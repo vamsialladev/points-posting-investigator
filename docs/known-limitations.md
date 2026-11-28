@@ -110,9 +110,15 @@ Kept current at every milestone. Each line says what is limited, why, and what w
 ## Added in Milestone 3, Phase 1: the pre-registration (2026-11-27)
 - **The catalog names commands that don't exist yet.** `python -m app.scenarios trigger|reset` is built in Phase 2 of
   RFC-0002. Until then FAIL-01 to FAIL-18 stay `Planned (M3)`.
-- **The catalog can still change until the first arm or investigator commit.** A trigger may show an entry's
-  evidence to be wrong. Each change must update the lock file, so it is a visible commit. After that point only
-  dated amendments that never change a ground truth.
+- **The pre-registration is frozen (2026-11-28, the first commit under `app/arms/`).** Before it, every change
+  updated the lock file in a visible commit. From now on the catalog, hypotheses, thresholds and protocol don't
+  change; a result that contradicts them is reported, not edited around.
+- **The rules baseline is minimal and was written looking at the 18 dev incidents.** Its 12/18 says how it
+  behaves on them, not how good it is. It misses S06, S07, S09, S13, S14 and S18 by design (ADR-0023).
+- **The dev snapshots are clean single incidents,** taken one at a time on a new stack with a settle wait. Real
+  incidents overlap and have background traffic; those variants are M9's.
+- **A snapshot holds stored evidence only.** Metrics the catalog names (`posting_*`) are not stored until M4, so
+  no arm sees them yet.
 - **The evidence lines for S03 and S12 name `ledger_timeout_not_found`** from reading the code. The first real
   trigger run confirms the class or corrects the entry.
 - **The thresholds are judgment, made before any arm ran.** A threshold that proves badly chosen is reported next to

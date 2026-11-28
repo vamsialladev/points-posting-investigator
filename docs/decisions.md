@@ -730,3 +730,43 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
   `tests/test_scenarios_real.py` (real stack; S05 and S13 assert on the snapshot); verification log, M3 Phase 3.
 - **What would change this decision:** a hosted deployment (a password per role, from a secret manager), or
   evidence volumes that need pagination instead of one bounded read.
+
+## ADR-0023: The minimal rules baseline reads structured fields only, and says "insufficient evidence" otherwise
+- **Context:** RFC-0002 Phase 3 needs arm B in its smallest form: the thing the investigator is compared with on
+  the dev incidents, and the fallback when the model is down. Its first commit freezes the pre-registration, so
+  the catalog's "rules enough" predictions could no longer be adjusted to whatever the rules turned out to do.
+- **Options considered:**
+  - **Which rules:**
+    1. The spec's four families for arm B, each in its smallest form.
+    2. As many rules as it takes to get the dev incidents right (a skew check, restart and rebalance lines, lag).
+    3. Only the rules that make the catalog's predictions come true.
+  - **Free text** (log messages, error details, correlation IDs):
+    1. Read with patterns.
+    2. Never read.
+  - **No rule matches:**
+    1. `insufficient_evidence`.
+    2. A best guess from lag or alerts.
+- **Decision:** option 1 for the rules, option 2 for free text, option 1 for no match.
+  - **Rules** (`app/arms/rules.py`, a pure function of one snapshot): the error class of dead letters and of
+    parked events; unpublished outbox rows at the `outbox_backlog` alert's numbers (5 rows, 10 s); one event ID at
+    more than one offset of the input topic; a change record followed by parked failures, ranked above the
+    failures' own signature.
+  - **A replay is proposed** only for a dead-lettered correction whose original has a posting in the snapshot,
+    and the proposal is exactly those event IDs. Nothing executes it: approval and replay are Phase 5.
+  - **`rules.field()` refuses every field in `evidence.model.UNTRUSTED`,** so a rule can't come to depend on
+    text. A test rewrites all free text in all 18 dev snapshots and gets the same answers.
+  - **A fact can't be built without a citation,** and every citation is an ID from the snapshot.
+- **Tradeoff:**
+  - **Six dev incidents are missed by design** (S06, S07, S09, S13, S14, S18). A skew rule would be three lines
+    now that the evidence layer returns both timestamps; it is left out because it is not in the spec's families
+    for arm B, and adding rules until dev is right would make the comparison meaningless. M5 builds the full arm
+    and may add it, on dev and validation only.
+  - **Three "rules are not enough" predictions failed on dev** (S12, S15 pair A, S16). They stay in the catalog as
+    registered; M9 decides them on held-out.
+  - **`insufficient_evidence` is right for S16 for a weak reason:** nothing matched. The rules can't name the
+    missing evidence, which the catalog asks of a good answer.
+  - **Affected members come from what is parked or dead-lettered when the evidence is read,** so members whose
+    events are still waiting behind a slow ledger are missed (S03: 1 of 4).
+- **Result:** `benchmarks/results/deterministic/rules-dev.md`: root cause top-1 12/18, wrong recovery proposals
+  0/18, citations in the snapshot 69/69, $0.00. Dev incidents only. `tests/test_arms_rules.py`.
+- **What would change this decision:** M5's full arm B, or a held-out result showing a rule family misfiring.

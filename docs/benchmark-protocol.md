@@ -54,8 +54,9 @@ with its message set, and affected members.
 - The first held-out run happens after the freeze file is committed. After it, a change to a frozen file makes
   every earlier held-out result stale, and the report says so.
 - Held-out incidents are not used as examples, in prompts, in tests of the arms, or in the mock provider's scripts.
-- Before M9, only the **18 dev incidents** (one per scenario, with the catalog's default seed) may be run through
-  any arm or model. That covers the mock evaluation and the one pre-approved live run in RFC-0002.
+- Before M9, only the **18 dev incidents** (one per scenario, at the catalog's default run, which is run 0; S15 is
+  its pair A) may be run through any arm or model. That covers the mock evaluation and the one pre-approved live
+  run in RFC-0002.
 
 ## 5. Runs and providers
 - **3 runs per incident** for any arm that isn't deterministic. A rate is reported over all runs, with the range
