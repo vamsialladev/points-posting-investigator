@@ -1,7 +1,7 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (UTC). **RFC-0002 Phases 1 to 3 are done; Phase 4 (the investigator) is next. The
-pre-registration is frozen.** All 18 scenarios trigger and reset on a real stack in GitHub Actions (6 in the
+**Updated:** 2026-11-28 (UTC). **RFC-0002 Phases 1 to 3 are done, and the first part of Phase 4 (the
+investigator core, mock providers only). The pre-registration is frozen.** All 18 scenarios trigger and reset on a real stack in GitHub Actions (6 in the
 required CI job, 12 in the "Scenario batch" workflow), Kafka asks every client for a login with a broker-enforced
 access list, evidence is read through read-only logins, and a minimal rules baseline answers the 18 dev incidents
 offline. Merged: PRs #11 to #21. **$0 spent** of the $3 live-run cap.
@@ -18,7 +18,7 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
-2. Run `scripts\test.ps1`: it should give **741 passed, 140 skipped**, coverage 83.12% (after PR #21).
+2. Run `scripts\test.ps1`: it should give **882 passed, 140 skipped**, coverage 84.94% (after PR #23).
 3. Continue with the first phase below that isn't done. The plan is approved: no new approval is needed for a
    phase, only for what "Standing orders" lists.
 
@@ -60,7 +60,7 @@ Already approved:
 | 1 | Pre-registration: catalog, hypotheses, thresholds, protocol, lock, order test | done (`4828940`), PR #11 |
 | 2 | Trigger and reset for all 18 scenarios (`python -m app.scenarios`); `log_event`, `change_event`, the lag reader, alert rules as YAML; Kafka SASL and ACLs | done, PRs #13 to #18 |
 | 3 | Read-only evidence layer (`app/evidence/`, ADR-0022), per-scenario snapshots, then the minimal rules baseline (`app/arms/`) | done, PRs #19 to #21. **The pre-registration is frozen** by the first commit under `app/arms/` (2026-11-28) |
-| 4 | Investigator (`app/investigator/`): tools, loop, citations, mock and hostile-mock providers, audit, GenAI spans | not started |
+| 4 | Investigator (`app/investigator/`): tools, loop, citations, mock and hostile-mock providers, audit, GenAI spans | **in progress.** Done (PR #23, ADR-0024): the nine tools, the loop with ten stop reasons, the verifier and proposal gate, the three free providers, in-memory audit records. **Not done:** the `investigator` database (run and tool-call records through an insert-only role), OpenTelemetry GenAI spans (check the conventions' stability in the official docs first, OBS-07), a command that collects a live snapshot and investigates it, the runbook, trace and metrics tools' data (M4) |
 | 5 | Proposal, approval bound to the message-set hash, replay through the idempotent path | not started |
 | 6 | Mock evaluation of the 18 dev scenarios, evidence, teaching notes | not started |
 | 7 | One live run, cap $3 | not started; see "Standing orders" |
@@ -252,6 +252,11 @@ Evidence that exists now:
 ## Waiting on the owner
 1. **Your look at the re-checked cost estimate before the live run** (Phase 7). Real-stack runs need no OK any
    more: they run in GitHub Actions only (your decision, 2026-11-28).
+   **Your decision wanted (ADR-0025): how M9 keeps held-out answers out of the public repo.** No held-out
+   ground truth is public today (there is no held-out split yet). But every run's answer is computable from
+   public code, member numbers encode the scenario, and CI artifacts with labelled manifests (runs 0, 1, 11, 12)
+   are public for 30 days. Recommended: a private salt, held-out runs in a private repo or with no artifact,
+   a committed SHA-256 seal before the first run, and never using runs 0, 1, 11 or 12 outside dev.
    **Decisions made on autopilot in Phase 3, each with what was done; say so if you want one changed:**
    - **S15's dev incident is pair A** (run 0). Pair B first appears in M9's dataset. Written into the protocol
      before the freeze.

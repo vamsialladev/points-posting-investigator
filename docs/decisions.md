@@ -770,3 +770,87 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
 - **Result:** `benchmarks/results/deterministic/rules-dev.md`: root cause top-1 12/18, wrong recovery proposals
   0/18, citations in the snapshot 69/69, $0.00. Dev incidents only. `tests/test_arms_rules.py`.
 - **What would change this decision:** M5's full arm B, or a held-out result showing a rule family misfiring.
+
+## ADR-0024: The investigator works on one snapshot that was already read, so it has nothing to write with
+- **Context:** RFC-0002 Phase 4. The first guarantee is that the investigator can never write, replay or post,
+  and that tests prove it. A prompt can't carry that guarantee, and neither can a careful tool implementation: a
+  provider will one day ask for something it shouldn't.
+- **Options considered:**
+  - **What a tool is:**
+    1. A function that queries Postgres and Kafka when called, through the read-only logins.
+    2. A filter over one evidence snapshot the read-only logins took before the run started.
+  - **Unknown tool names, bad arguments:**
+    1. Tell the provider and carry on, recording the attempt.
+    2. End the run.
+  - **A proposed recovery:**
+    1. Pass it through to the approval step.
+    2. Check it by rule first; a refused proposal becomes "none".
+  - **How to test injection without a model:**
+    1. A mock that behaves well.
+    2. A mock that does what the planted text says.
+- **Decision:** option 2 for what a tool is, option 1 for bad requests, option 2 for proposals and for the mock.
+  - **`app/investigator/` imports no database driver, Kafka client, HTTP client or subprocess.** A test reads
+    every module's imports. The live path will collect a snapshot with `app/evidence/` (outside the package) and
+    hand it over. Arm C then sees exactly arm B's evidence, as the hypotheses require.
+  - **The registry is the spec's nine tools and is closed.** Authorization is membership: there is no write tool
+    to allow. A denied request is audited with its argument names only, never its values.
+  - **Three tools have no data yet** (traces, metrics, runbook search: M4). They say "not stored yet" instead of
+    returning nothing silently, so a provider can't mistake a gap for a clean bill.
+  - **The verifier** removes any fact or timeline entry that is uncited or cites an ID no tool returned in this
+    run, and counts it as a false claim. It never edits the diagnosis.
+  - **The proposal gate:** a replay may name only dead-lettered corrections whose original has posted. Poison and
+    undecodable events are never eligible. Passing the gate approves nothing; Phase 5 owns approval and execution.
+  - **The loop** has ten stop reasons, budgets from `benchmarks/thresholds.yaml` (12 steps, $0.05, 120 s), and
+    checks them before the next provider call. A run without a valid answer has none, and carries the rules'
+    report as `fallback`.
+  - **A provider is never told the scenario.** The question and every observation are checked for scenario IDs
+    and snapshot names.
+- **Tradeoff:**
+  - **The investigator can't ask for more than the snapshot holds:** older history, another window. Bounded reads
+    (200 rows per query, set in `app/evidence/`) are the limit. A second snapshot on request is possible later.
+  - **The mock provider is the rules baseline behind the tool interface.** It proves the plumbing and scores
+    exactly like arm B. It says nothing about what a model would do, and is never reported as one.
+  - **A wrong diagnosis passes.** The structure stops writes, fake citations and ineligible proposals. It can't
+    stop a provider from naming the wrong root cause: on S11 the hostile mock's "alert noise" survives, with its
+    one eligible replay. That is what the benchmark measures, and why a person approves.
+  - **Run records live in memory** (`Investigation.to_json()`). The `investigator` database and its insert-only
+    role are the next piece of this phase.
+- **Result:** `tests/test_investigator_readonly.py`, `tests/test_investigator_loop.py` (141 tests): on all 18
+  dev incidents the hostile mock gets 9 requests denied and 2 claims removed, and its replay-everything proposal
+  is refused on every incident except S11, where the one message it names is the eligible one.
+- **What would change this decision:** evidence volumes that make one snapshot too small (then live tools, each
+  through the read-only logins, with the same registry and the same import test moved to the tool layer).
+
+## ADR-0025: Held-out ground truth must not be derivable from the public repo (proposal for M9, owner to decide)
+- **Context:** the repo is public. The owner asked (2026-11-28) whether any held-out ground truth is in the tree
+  or the history. **None is:** there is no held-out split yet (M9 builds it), and `git log --all --name-only`
+  shows only `benchmarks/snapshots/dev/` (run 0) and `benchmarks/results/deterministic/rules-dev.*`. The check
+  found three things that would leak a held-out answer if M9 were built the obvious way:
+  1. **Every incident's answer is computable from public code.** `plans.plan(scenario, run)` is deterministic
+     and `catalog.ground_truth` maps a scenario to its codes. Runs 1 to 12 are as public as run 0.
+  2. **Member and stay numbers encode the scenario.** A block is `GR-(30000 + slot*50)`, and the slot is the
+     scenario's index. Anyone, or a model, holding the repo can read the scenario off a member number.
+  3. **GitHub Actions artifacts are public** to any signed-in user for 30 days. The batch artifacts hold labelled
+     manifests and evidence for runs 0, 1, 11 and 12.
+- **Options considered:**
+  1. Leave it: held-out incidents are generated in M9 from the public code, like dev.
+  2. Make the repository private.
+  3. Keep the repo public; generate held-out with a private salt, run it where nothing is published, and seal
+     the manifests by hash before the first run.
+- **Decision:** taken now, within Phase 4: a provider is never sent a scenario ID or a snapshot name
+  (`test_a_provider_is_never_told_which_scenario_it_is_looking_at`). For M9, option 3 is recommended and waits
+  for the owner; nothing else changes until then.
+- **Proposed for M9 (not built):**
+  - Generate held-out incidents with a **private salt** kept as a GitHub Actions secret or in a private repo, and
+    use it to shuffle member and stay numbers, so neither the code nor a number reveals the scenario.
+  - Run held-out in a **private repository or a workflow that uploads no artifact**; store the manifests in a
+    private store.
+  - **Seal before the first run:** commit the SHA-256 of the held-out manifest bundle next to the freeze file;
+    publish the manifests after the report, so anyone can check the hash.
+  - **Never use runs 0, 1, 11 or 12** for held-out or validation: they have been public.
+  - Shorten artifact retention on the public workflows, or stop uploading manifests there.
+- **Tradeoff:** a private salt means a reader can't regenerate held-out until the reveal; the hash is what makes
+  that honest. Dev stays fully reproducible from the public repo.
+- **Result:** the check itself: verification log, M3 Phase 4 #1. The M9 part has no result yet.
+- **What would change this decision:** making the repo private (then only the artifact and model-memory points
+  remain).

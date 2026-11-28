@@ -3,6 +3,17 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Milestone 3, Phase 4: the investigator, mock providers only (2026-11-28 onwards)
+RFC-0002 Phase 4. **$0: no model was called; the providers are deterministic mocks.** No stack on the owner's
+laptop. Results from mock providers are not a model's results.
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | Is any held-out ground truth in the public tree or history? (owner's question; the repo is public) | `git ls-files`, `git log --all --name-only` filtered for benchmarks, splits, manifests; `gh api …/actions/artifacts`; two artifacts downloaded and read | **None.** No held-out split exists yet. Tracked: 18 dev snapshots (run 0) and the rules' dev result. Found and written up in ADR-0025: answers are computable from public code for every run; member numbers encode the scenario; 38 public artifacts, the batch ones holding labelled manifests for runs 0, 1, 11 and 12 |
+| 2 | The mock and the hostile mock on all 18 dev incidents | a scratch loop over `loop.investigate` | Mock: the rules' answer on 18/18, 8 tool calls, 0 false claims. Hostile: 9 requests denied and 2 claims removed on 18/18; its proposal refused on 17, and on S11 the one message it named was the eligible one |
+| 3 | The investigator's tests | `uv run pytest tests/test_investigator_loop.py tests/test_investigator_readonly.py` | **141 passed.** First run: 2 failed. One was a loop defect: a turn whose tool timed out was also counted as "no new evidence", so the run stopped as `no_new_evidence` before `repeated_failures`; fixed in `loop.py`. The other was the fallback report holding tuples, not JSON lists; fixed in `loop.py`. Earlier, 1 failed on my test's letter case for the ACL operations |
+| 4 | Offline suite with the investigator core | `uv run pytest --cov`; output in `.test-logs\phase4-core-offline.txt` | **882 passed, 140 skipped**; coverage 84.94% (gate 80%); `app/investigator/` 99 to 100% per module; ruff and mypy clean. First attempt: 1 failed, the ADR heading guard on my new ADR-0025 (no "Options considered"); the ADR was completed, the test not touched |
+
 ## Milestone 3, Phase 3: the read-only evidence layer, snapshots, the rules baseline (2026-11-28 onwards)
 RFC-0002 Phase 3. Real-stack rows are GitHub Actions runs: by the owner's decision (2026-11-28) there is no local
 scenario batch. **No stack has run on the owner's laptop in this phase.** $0, no AI.
