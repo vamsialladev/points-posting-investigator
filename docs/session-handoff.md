@@ -1,8 +1,10 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (UTC). **RFC-0002 Phases 1 and 2 are done; Phase 3 is in progress.** All 18 scenarios
-trigger and reset on a real stack in GitHub Actions (6 in the required CI job, 12 in the "Scenario batch"
-workflow), and Kafka asks every client for a login with a broker-enforced access list. Merged: PRs #11 to #18.
+**Updated:** 2026-11-28 (UTC). **RFC-0002 Phases 1 to 3 are done; Phase 4 (the investigator) is next. The
+pre-registration is frozen.** All 18 scenarios trigger and reset on a real stack in GitHub Actions (6 in the
+required CI job, 12 in the "Scenario batch" workflow), Kafka asks every client for a login with a broker-enforced
+access list, evidence is read through read-only logins, and a minimal rules baseline answers the 18 dev incidents
+offline. Merged: PRs #11 to #21. **$0 spent** of the $3 live-run cap.
 Milestone 2 is complete.
 
 **Owner's decision, 2026-11-28: no local scenario batch. GitHub Actions is the source of truth for scenario
@@ -16,7 +18,7 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
-2. Run `scripts\test.ps1`: it should give **607 passed, 140 skipped**, coverage 82.19% (branch `m3/evidence-layer`).
+2. Run `scripts\test.ps1`: it should give **741 passed, 140 skipped**, coverage 83.12% (after PR #21).
 3. Continue with the first phase below that isn't done. The plan is approved: no new approval is needed for a
    phase, only for what "Standing orders" lists.
 
@@ -57,14 +59,27 @@ Already approved:
 | 0 | RFC-0002, ADR-0019 | done (`49dc098`) |
 | 1 | Pre-registration: catalog, hypotheses, thresholds, protocol, lock, order test | done (`4828940`), PR #11 |
 | 2 | Trigger and reset for all 18 scenarios (`python -m app.scenarios`); `log_event`, `change_event`, the lag reader, alert rules as YAML; Kafka SASL and ACLs | done, PRs #13 to #18 |
-| 3 | Read-only evidence layer (`app/evidence/`, ADR-0022), per-scenario snapshots, then the minimal rules baseline (`app/arms/`) | **in progress**: evidence layer and snapshot capture on branch `m3/evidence-layer`; fixtures and rules not started. **The first commit under `app/arms/` freezes the pre-registration** |
+| 3 | Read-only evidence layer (`app/evidence/`, ADR-0022), per-scenario snapshots, then the minimal rules baseline (`app/arms/`) | done, PRs #19 to #21. **The pre-registration is frozen** by the first commit under `app/arms/` (2026-11-28) |
 | 4 | Investigator (`app/investigator/`): tools, loop, citations, mock and hostile-mock providers, audit, GenAI spans | not started |
 | 5 | Proposal, approval bound to the message-set hash, replay through the idempotent path | not started |
 | 6 | Mock evaluation of the 18 dev scenarios, evidence, teaching notes | not started |
 | 7 | One live run, cap $3 | not started; see "Standing orders" |
 
-**Before Phase 3's first commit,** any correction to a pre-registered file needs
-`uv run python scripts/prereg_lock.py --write` in the same commit. After it, those files don't change.
+**The pre-registration is frozen (2026-11-28).** `docs/failure-catalog.md`, `docs/hypotheses.md`,
+`docs/benchmark-protocol.md` and `benchmarks/thresholds.yaml` don't change any more; the last correction before the
+freeze said that a dev incident is run 0 and, for S15, pair A. `tests/test_preregistration.py` fails on any edit.
+A result that contradicts the plan is a hard stop: report it to the owner, don't edit around it.
+
+## The rules baseline on the 18 dev incidents (2026-11-28, `benchmarks/results/deterministic/rules-dev.md`)
+- **Root cause top-1: 12/18 (67%).** Wrong recovery proposals: 0/18. Citations found in the snapshot: 69/69.
+  Affected members exact: 6/11. Correct abstention: 1/2. Cost $0.00. Dev incidents only: the rules were written
+  looking at them, so this says how the baseline behaves, not how good it is.
+- **Against the catalog's prediction (FAIL-19):** 9/9 of the "rules enough" list, and 3/9 of the rest: S12 (the
+  spec gives arm B a recent-change rule), S15 pair A (both parts have a signature) and S16 (no signature means
+  `insufficient_evidence`, which is S16's answer). The prediction is decided on held-out in M9, not here.
+- **The six misses** (S06, S07, S09, S13, S14, S18) all answer `insufficient_evidence`: the rules read no free
+  text, compare no timestamps and weigh no alerts (ADR-0023). That is where the investigator has room.
+- **Refresh:** `uv run python -m app.arms.report`; a test fails if the stored files differ from a fresh run.
 
 ## Solved in PR #18: stored log lines were being lost (it showed up as S07 failing)
 - **The defect:** the log handler's insert of **one** row was refused for the insert-only role `ops_app`

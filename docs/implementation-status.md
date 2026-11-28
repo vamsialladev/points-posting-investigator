@@ -1,9 +1,11 @@
 # Implementation status
 
-- **Last updated:** 2026-11-27
-- **Current milestone:** 3, under RFC-0002 (approved 2026-11-27), which runs M3, M6 and M7 as phases. Phase 1 done:
-  the pre-registration is committed before any arm or investigator code. M2 complete (2026-11-27)
-- **Next:** RFC-0002 Phase 2: a trigger and a reset for each of the 18 scenarios, four minimal M4 pieces, Kafka ACLs
+- **Last updated:** 2026-11-28
+- **Current milestone:** 3, under RFC-0002 (approved 2026-11-27), which runs M3, M6 and M7 as phases. Phases 1 to 3
+  are done: the pre-registration, all 18 scenarios on a real stack in GitHub Actions, Kafka logins and ACLs, the
+  read-only evidence layer, the 18 dev snapshots, and the minimal rules baseline. **The pre-registration is frozen**
+  (the first commit under `app/arms/`, 2026-11-28). M2 complete (2026-11-27)
+- **Next:** RFC-0002 Phase 4: the investigator (`app/investigator/`) with a mock and a hostile-mock provider
 - **Waiting on the owner:** see `docs/session-handoff.md`
 
 ## Milestones
@@ -11,7 +13,7 @@
 |---|---|---|---|
 | 1 | Workspace, continuity, tracking, preflight, discovery | v1 | Implemented and verified |
 | 2 | Kafka, schema registry, Postgres, pipeline, outbox, idempotent ledger | v1 | Implemented and verified |
-| 3 | Pre-registration (catalog, hypotheses, thresholds, protocol), scenario triggers and resets | v1 | Pre-registration: Implemented and verified. Triggers and resets: Planned (M3) |
+| 3 | Pre-registration (catalog, hypotheses, thresholds, protocol), scenario triggers and resets | v1 | Implemented and verified (pre-registration frozen 2026-11-28; 18 triggers and resets run in GitHub Actions) |
 | 4 | Observability, dashboards, alert rules, change feed, runbooks | v1 | Planned (M4) |
 | 5 | Arms A and B | v1 | Planned (M5) |
 | 6 | AI investigator (arm C) on the mock provider | v1 | Planned (M6) |

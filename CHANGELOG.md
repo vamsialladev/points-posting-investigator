@@ -119,6 +119,10 @@ All notable changes to this project are documented here. The format follows
   - a test reads S13's clock skew from the topic
   - the 18 dev incidents' snapshots (run 0, from GitHub Actions) in `benchmarks/snapshots/dev/`, with offline
     tests that each is complete, holds one incident only, and has its catalog entry's stored evidence
+- The minimal rules baseline (arm B, ADR-0023): `app/arms/rules.py`, a pure function from an evidence snapshot to
+  ranked root-cause codes, cited facts, a recovery code with its exact message set, and affected members. It reads
+  no free text. `python -m app.arms.report` writes `benchmarks/results/deterministic/rules-dev.{json,md}` for the
+  18 dev incidents. **Its first commit froze the pre-registration.**
 
 ### Changed
 - CI's `checks` job fetches the full history, so the pre-registration order test can read it.

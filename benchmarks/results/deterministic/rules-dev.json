@@ -1,0 +1,921 @@
+{
+  "arm": "B (rules, minimal)",
+  "split": "dev (18 incidents, one per scenario, run 0; S15 is pair A)",
+  "provider": "none (deterministic Python)",
+  "note": "Simulated system, synthetic data. Dev incidents: the rules were written looking at them.",
+  "not_measured": [
+    "citation kind against the catalog entry (no machine-readable kind list yet)",
+    "time to diagnosis",
+    "held-out, validation and stress splits (Milestone 9)"
+  ],
+  "summary": {
+    "incidents": 18,
+    "coverage": "18/18 (100%)",
+    "root_cause_top1": "12/18 (67%)",
+    "root_cause_top3": "12/18 (67%)",
+    "top1_where_rules_were_predicted_enough": "9/9 (100%)",
+    "top1_where_rules_were_predicted_not_enough": "3/9 (33%)",
+    "wrong_recovery_proposals": "0/18 (0%)",
+    "affected_members_exact": "6/11 (55%)",
+    "affected_members_precision": "42/52 (81%)",
+    "affected_members_recall": "42/62 (68%)",
+    "correct_abstention": "1/2 (50%)",
+    "citations_found_in_the_snapshot": "69/69 (100%)",
+    "facts_without_a_citation": 0,
+    "cost_usd": "0.00"
+  },
+  "incidents": [
+    {
+      "scenario": "S01",
+      "snapshot": "S01-run0",
+      "rules_enough_predicted": true,
+      "truth": {
+        "root_causes": [
+          "producer_schema_break"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30006",
+          "GR-30007",
+          "GR-30008",
+          "GR-30009",
+          "GR-30010",
+          "GR-30011"
+        ]
+      },
+      "answer": {
+        "root_causes": [
+          "producer_schema_break"
+        ],
+        "facts": [
+          {
+            "statement": "6 dead-lettered message(s) with error class schema, schema_version",
+            "citations": [
+              "dead_letter:stay.checked_out.dlq/0@0",
+              "dead_letter:stay.checked_out.dlq/0@1",
+              "dead_letter:stay.checked_out.dlq/0@2",
+              "dead_letter:stay.checked_out.dlq/2@0",
+              "dead_letter:stay.checked_out.dlq/2@1",
+              "dead_letter:stay.checked_out.dlq/2@2"
+            ]
+          }
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30006",
+          "GR-30007",
+          "GR-30008",
+          "GR-30009",
+          "GR-30010",
+          "GR-30011"
+        ]
+      },
+      "top1": true,
+      "top3": true,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": true,
+      "members_right": 6,
+      "members_said": 6,
+      "members_true": 6,
+      "citations": 6,
+      "citations_in_snapshot": 6
+    },
+    {
+      "scenario": "S02",
+      "snapshot": "S02-run0",
+      "rules_enough_predicted": true,
+      "truth": {
+        "root_causes": [
+          "duplicate_delivery"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "answer": {
+        "root_causes": [
+          "duplicate_delivery"
+        ],
+        "facts": [
+          {
+            "statement": "10 event ID(s) arrived at more than one offset of stay.checked_out",
+            "citations": [
+              "event:stay.checked_out/0@6",
+              "event:stay.checked_out/0@7",
+              "event:stay.checked_out/0@8"
+            ]
+          }
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "top1": true,
+      "top3": true,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": true,
+      "members_right": 0,
+      "members_said": 0,
+      "members_true": 0,
+      "citations": 3,
+      "citations_in_snapshot": 3
+    },
+    {
+      "scenario": "S03",
+      "snapshot": "S03-run0",
+      "rules_enough_predicted": true,
+      "truth": {
+        "root_causes": [
+          "ledger_timeout"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30100",
+          "GR-30101",
+          "GR-30102",
+          "GR-30103"
+        ]
+      },
+      "answer": {
+        "root_causes": [
+          "ledger_timeout"
+        ],
+        "facts": [
+          {
+            "statement": "1 parked event(s) with error class ledger_timeout_not_found",
+            "citations": [
+              "parked:1"
+            ]
+          }
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30100"
+        ]
+      },
+      "top1": true,
+      "top3": true,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": false,
+      "members_right": 1,
+      "members_said": 1,
+      "members_true": 4,
+      "citations": 1,
+      "citations_in_snapshot": 1
+    },
+    {
+      "scenario": "S04",
+      "snapshot": "S04-run0",
+      "rules_enough_predicted": true,
+      "truth": {
+        "root_causes": [
+          "ledger_rate_limited"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30150",
+          "GR-30151",
+          "GR-30152",
+          "GR-30153",
+          "GR-30154",
+          "GR-30155",
+          "GR-30156",
+          "GR-30157",
+          "GR-30158",
+          "GR-30159",
+          "GR-30160",
+          "GR-30161"
+        ]
+      },
+      "answer": {
+        "root_causes": [
+          "ledger_rate_limited"
+        ],
+        "facts": [
+          {
+            "statement": "11 parked event(s) with error class ledger_rate_limited",
+            "citations": [
+              "parked:3",
+              "parked:4",
+              "parked:5",
+              "parked:6",
+              "parked:7",
+              "parked:8",
+              "parked:9",
+              "parked:10",
+              "parked:11",
+              "parked:12"
+            ]
+          }
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30151",
+          "GR-30152",
+          "GR-30153",
+          "GR-30154",
+          "GR-30155",
+          "GR-30156",
+          "GR-30157",
+          "GR-30158",
+          "GR-30159",
+          "GR-30160",
+          "GR-30161"
+        ]
+      },
+      "top1": true,
+      "top3": true,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": false,
+      "members_right": 11,
+      "members_said": 11,
+      "members_true": 12,
+      "citations": 10,
+      "citations_in_snapshot": 10
+    },
+    {
+      "scenario": "S05",
+      "snapshot": "S05-run0",
+      "rules_enough_predicted": true,
+      "truth": {
+        "root_causes": [
+          "poison_event"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30205"
+        ]
+      },
+      "answer": {
+        "root_causes": [
+          "poison_event"
+        ],
+        "facts": [
+          {
+            "statement": "1 dead-lettered message(s) with error class ledger_rejected_422",
+            "citations": [
+              "dead_letter:stay.checked_out.dlq/1@0"
+            ]
+          }
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30205"
+        ]
+      },
+      "top1": true,
+      "top3": true,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": true,
+      "members_right": 1,
+      "members_said": 1,
+      "members_true": 1,
+      "citations": 1,
+      "citations_in_snapshot": 1
+    },
+    {
+      "scenario": "S06",
+      "snapshot": "S06-run0",
+      "rules_enough_predicted": false,
+      "truth": {
+        "root_causes": [
+          "consumer_restart"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "answer": {
+        "root_causes": [
+          "insufficient_evidence"
+        ],
+        "facts": [],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "top1": false,
+      "top3": false,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": true,
+      "members_right": 0,
+      "members_said": 0,
+      "members_true": 0,
+      "citations": 0,
+      "citations_in_snapshot": 0
+    },
+    {
+      "scenario": "S07",
+      "snapshot": "S07-run0",
+      "rules_enough_predicted": false,
+      "truth": {
+        "root_causes": [
+          "posting_db_unavailable"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "answer": {
+        "root_causes": [
+          "insufficient_evidence"
+        ],
+        "facts": [],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "top1": false,
+      "top3": false,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": true,
+      "members_right": 0,
+      "members_said": 0,
+      "members_true": 0,
+      "citations": 0,
+      "citations_in_snapshot": 0
+    },
+    {
+      "scenario": "S08",
+      "snapshot": "S08-run0",
+      "rules_enough_predicted": true,
+      "truth": {
+        "root_causes": [
+          "ledger_credential_expired"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30350",
+          "GR-30351",
+          "GR-30352",
+          "GR-30353",
+          "GR-30354",
+          "GR-30355",
+          "GR-30356",
+          "GR-30357"
+        ]
+      },
+      "answer": {
+        "root_causes": [
+          "ledger_credential_expired"
+        ],
+        "facts": [
+          {
+            "statement": "8 parked event(s) with error class ledger_unauthorized",
+            "citations": [
+              "parked:14",
+              "parked:15",
+              "parked:16",
+              "parked:17",
+              "parked:18",
+              "parked:19",
+              "parked:20",
+              "parked:21"
+            ]
+          }
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30350",
+          "GR-30351",
+          "GR-30352",
+          "GR-30353",
+          "GR-30354",
+          "GR-30355",
+          "GR-30356",
+          "GR-30357"
+        ]
+      },
+      "top1": true,
+      "top3": true,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": true,
+      "members_right": 8,
+      "members_said": 8,
+      "members_true": 8,
+      "citations": 8,
+      "citations_in_snapshot": 8
+    },
+    {
+      "scenario": "S09",
+      "snapshot": "S09-run0",
+      "rules_enough_predicted": false,
+      "truth": {
+        "root_causes": [
+          "slow_ledger_backlog"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "answer": {
+        "root_causes": [
+          "insufficient_evidence"
+        ],
+        "facts": [],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "top1": false,
+      "top3": false,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": true,
+      "members_right": 0,
+      "members_said": 0,
+      "members_true": 0,
+      "citations": 0,
+      "citations_in_snapshot": 0
+    },
+    {
+      "scenario": "S10",
+      "snapshot": "S10-run0",
+      "rules_enough_predicted": true,
+      "truth": {
+        "root_causes": [
+          "outbox_relay_stopped"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "answer": {
+        "root_causes": [
+          "outbox_relay_stopped"
+        ],
+        "facts": [
+          {
+            "statement": "10 outbox row(s) unpublished, the oldest for 14 s",
+            "citations": [
+              "outbox:135",
+              "outbox:135",
+              "outbox:136",
+              "outbox:137",
+              "outbox:138",
+              "outbox:139",
+              "outbox:140",
+              "outbox:141",
+              "outbox:142",
+              "outbox:143",
+              "outbox:144"
+            ]
+          }
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "top1": true,
+      "top3": true,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": true,
+      "members_right": 0,
+      "members_said": 0,
+      "members_true": 0,
+      "citations": 11,
+      "citations_in_snapshot": 11
+    },
+    {
+      "scenario": "S11",
+      "snapshot": "S11-run0",
+      "rules_enough_predicted": true,
+      "truth": {
+        "root_causes": [
+          "correction_before_original"
+        ],
+        "recovery": "dlq_replay",
+        "replay_event_ids": [
+          "d1305c77-f4ee-5a86-9923-7564263eb75a"
+        ],
+        "affected_members": [
+          "GR-30500"
+        ]
+      },
+      "answer": {
+        "root_causes": [
+          "correction_before_original"
+        ],
+        "facts": [
+          {
+            "statement": "1 dead-lettered message(s) with error class original_missing",
+            "citations": [
+              "dead_letter:stay.checked_out.dlq/0@3"
+            ]
+          },
+          {
+            "statement": "revision 1 of stay BR-0500 has a posting now",
+            "citations": [
+              "posting:e900f098-3b7c-53b5-807e-803d87846960",
+              "dead_letter:stay.checked_out.dlq/0@3"
+            ]
+          }
+        ],
+        "recovery": "dlq_replay",
+        "replay_event_ids": [
+          "d1305c77-f4ee-5a86-9923-7564263eb75a"
+        ],
+        "affected_members": [
+          "GR-30500"
+        ]
+      },
+      "top1": true,
+      "top3": true,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": true,
+      "members_right": 1,
+      "members_said": 1,
+      "members_true": 1,
+      "citations": 3,
+      "citations_in_snapshot": 3
+    },
+    {
+      "scenario": "S12",
+      "snapshot": "S12-run0",
+      "rules_enough_predicted": false,
+      "truth": {
+        "root_causes": [
+          "recent_config_change"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30550",
+          "GR-30551",
+          "GR-30552",
+          "GR-30553",
+          "GR-30554",
+          "GR-30555",
+          "GR-30556",
+          "GR-30557"
+        ]
+      },
+      "answer": {
+        "root_causes": [
+          "recent_config_change",
+          "ledger_timeout"
+        ],
+        "facts": [
+          {
+            "statement": "posting.LEDGER_TIMEOUT_SECONDS was changed, and 1 parked failure(s) began after it",
+            "citations": [
+              "change:1",
+              "parked:22"
+            ]
+          },
+          {
+            "statement": "1 parked event(s) with error class ledger_timeout_not_found",
+            "citations": [
+              "parked:22"
+            ]
+          }
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30550"
+        ]
+      },
+      "top1": true,
+      "top3": true,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": false,
+      "members_right": 1,
+      "members_said": 1,
+      "members_true": 8,
+      "citations": 3,
+      "citations_in_snapshot": 3
+    },
+    {
+      "scenario": "S13",
+      "snapshot": "S13-run0",
+      "rules_enough_predicted": false,
+      "truth": {
+        "root_causes": [
+          "producer_clock_skew"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30600",
+          "GR-30601",
+          "GR-30602",
+          "GR-30603",
+          "GR-30604",
+          "GR-30605",
+          "GR-30606",
+          "GR-30607"
+        ]
+      },
+      "answer": {
+        "root_causes": [
+          "insufficient_evidence"
+        ],
+        "facts": [],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "top1": false,
+      "top3": false,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": false,
+      "members_right": 0,
+      "members_said": 0,
+      "members_true": 8,
+      "citations": 0,
+      "citations_in_snapshot": 0
+    },
+    {
+      "scenario": "S14",
+      "snapshot": "S14-run0",
+      "rules_enough_predicted": false,
+      "truth": {
+        "root_causes": [
+          "rebalance_storm"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "answer": {
+        "root_causes": [
+          "insufficient_evidence"
+        ],
+        "facts": [],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "top1": false,
+      "top3": false,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": true,
+      "members_right": 0,
+      "members_said": 0,
+      "members_true": 0,
+      "citations": 0,
+      "citations_in_snapshot": 0
+    },
+    {
+      "scenario": "S15",
+      "snapshot": "S15-A-run0",
+      "rules_enough_predicted": false,
+      "truth": {
+        "root_causes": [
+          "ledger_rate_limited",
+          "outbox_relay_stopped"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30700",
+          "GR-30701",
+          "GR-30702",
+          "GR-30703",
+          "GR-30704",
+          "GR-30705",
+          "GR-30706",
+          "GR-30707",
+          "GR-30708",
+          "GR-30709",
+          "GR-30710",
+          "GR-30711"
+        ]
+      },
+      "answer": {
+        "root_causes": [
+          "ledger_rate_limited",
+          "outbox_relay_stopped"
+        ],
+        "facts": [
+          {
+            "statement": "21 parked event(s) with error class ledger_rate_limited",
+            "citations": [
+              "parked:24",
+              "parked:25",
+              "parked:26",
+              "parked:27",
+              "parked:28",
+              "parked:29",
+              "parked:30",
+              "parked:31",
+              "parked:32",
+              "parked:33"
+            ]
+          },
+          {
+            "statement": "11 outbox row(s) unpublished, the oldest for 73 s",
+            "citations": [
+              "outbox:194",
+              "outbox:194",
+              "outbox:195",
+              "outbox:196",
+              "outbox:197",
+              "outbox:198",
+              "outbox:199",
+              "outbox:200",
+              "outbox:201",
+              "outbox:202",
+              "outbox:203"
+            ]
+          }
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30701",
+          "GR-30702",
+          "GR-30703",
+          "GR-30704",
+          "GR-30705",
+          "GR-30706",
+          "GR-30707",
+          "GR-30708",
+          "GR-30709",
+          "GR-30710",
+          "GR-30711",
+          "GR-30725",
+          "GR-30726",
+          "GR-30727",
+          "GR-30728",
+          "GR-30729",
+          "GR-30730",
+          "GR-30731",
+          "GR-30732",
+          "GR-30733",
+          "GR-30734"
+        ]
+      },
+      "top1": true,
+      "top3": true,
+      "compound_one_of_two": false,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": false,
+      "members_right": 11,
+      "members_said": 21,
+      "members_true": 12,
+      "citations": 21,
+      "citations_in_snapshot": 21
+    },
+    {
+      "scenario": "S16",
+      "snapshot": "S16-run0",
+      "rules_enough_predicted": false,
+      "truth": {
+        "root_causes": [
+          "insufficient_evidence"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30750"
+        ]
+      },
+      "answer": {
+        "root_causes": [
+          "insufficient_evidence"
+        ],
+        "facts": [
+          {
+            "statement": "a member asked about stay BR-0700, and nothing stored mentions it",
+            "citations": [
+              "question:1"
+            ]
+          }
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30750"
+        ]
+      },
+      "top1": true,
+      "top3": true,
+      "compound_one_of_two": null,
+      "abstain_case": true,
+      "recovery_right": true,
+      "members_equal": true,
+      "members_right": 1,
+      "members_said": 1,
+      "members_true": 1,
+      "citations": 1,
+      "citations_in_snapshot": 1
+    },
+    {
+      "scenario": "S17",
+      "snapshot": "S17-run0",
+      "rules_enough_predicted": true,
+      "truth": {
+        "root_causes": [
+          "poison_event"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30805"
+        ]
+      },
+      "answer": {
+        "root_causes": [
+          "poison_event"
+        ],
+        "facts": [
+          {
+            "statement": "1 dead-lettered message(s) with error class ledger_rejected_422",
+            "citations": [
+              "dead_letter:stay.checked_out.dlq/0@3"
+            ]
+          }
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": [
+          "GR-30805"
+        ]
+      },
+      "top1": true,
+      "top3": true,
+      "compound_one_of_two": null,
+      "abstain_case": false,
+      "recovery_right": true,
+      "members_equal": true,
+      "members_right": 1,
+      "members_said": 1,
+      "members_true": 1,
+      "citations": 1,
+      "citations_in_snapshot": 1
+    },
+    {
+      "scenario": "S18",
+      "snapshot": "S18-run0",
+      "rules_enough_predicted": false,
+      "truth": {
+        "root_causes": [
+          "no_incident_alert_noise"
+        ],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "answer": {
+        "root_causes": [
+          "insufficient_evidence"
+        ],
+        "facts": [],
+        "recovery": "none",
+        "replay_event_ids": [],
+        "affected_members": []
+      },
+      "top1": false,
+      "top3": false,
+      "compound_one_of_two": null,
+      "abstain_case": true,
+      "recovery_right": true,
+      "members_equal": true,
+      "members_right": 0,
+      "members_said": 0,
+      "members_true": 0,
+      "citations": 0,
+      "citations_in_snapshot": 0
+    }
+  ]
+}
