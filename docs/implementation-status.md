@@ -5,7 +5,10 @@
   are done: the pre-registration, all 18 scenarios on a real stack in GitHub Actions, Kafka logins and ACLs, the
   read-only evidence layer, the 18 dev snapshots, and the minimal rules baseline. **The pre-registration is frozen**
   (the first commit under `app/arms/`, 2026-11-28). M2 complete (2026-11-27)
-- **Next:** RFC-0002 Phase 4: the investigator (`app/investigator/`) with a mock and a hostile-mock provider
+- **Phase 4, first part, done (2026-11-28):** the investigator core (`app/investigator/`): nine read-only tools,
+  the bounded loop, the citation verifier and proposal gate, mock and hostile-mock providers. $0, no model.
+- **Next:** the rest of Phase 4: the `investigator` database for run and tool-call records (insert-only role), and
+  OpenTelemetry GenAI spans. Then Phase 5 (approval and replay)
 - **Waiting on the owner:** see `docs/session-handoff.md`
 
 ## Milestones
@@ -46,5 +49,5 @@ Plus `Planned (M#)` for a v1 requirement no milestone has reached, and `Planned 
 
 | Release | Rows | Implemented and verified | Manual step required | Planned |
 |---|---|---|---|---|
-| v1 | 142 | 65 | 0 | 77 |
+| v1 | 142 | 71 | 0 | 71 |
 | v2 | 32 | 0 | 0 | 32 |

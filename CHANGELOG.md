@@ -123,6 +123,11 @@ All notable changes to this project are documented here. The format follows
   ranked root-cause codes, cited facts, a recovery code with its exact message set, and affected members. It reads
   no free text. `python -m app.arms.report` writes `benchmarks/results/deterministic/rules-dev.{json,md}` for the
   18 dev incidents. **Its first commit froze the pre-registration.**
+- The investigator core (RFC-0002 Phase 4, ADR-0024), mock providers only, no model: `app/investigator/` with the
+  nine read-only tools over one evidence snapshot, a bounded loop with ten tested stop reasons, a verifier that
+  removes uncited or unreturned claims, a rule-based gate on proposed recoveries, and a deterministic mock, a
+  hostile mock and a scripted provider. The package imports nothing that can reach a database, a broker or the
+  network, and a test keeps it so.
 
 ### Changed
 - CI's `checks` job fetches the full history, so the pre-registration order test can read it.
