@@ -250,8 +250,19 @@ Evidence that exists now:
 - **Other sessions share this machine.** Ask the owner before any long real-stack batch.
 
 ## Waiting on the owner
-1. **Your OK before each real-stack batch** (Phases 2, 4 and 5), and your look at the re-checked cost estimate before
-   the live run.
+1. **Your look at the re-checked cost estimate before the live run** (Phase 7). Real-stack runs need no OK any
+   more: they run in GitHub Actions only (your decision, 2026-11-28).
+   **Decisions made on autopilot in Phase 3, each with what was done; say so if you want one changed:**
+   - **S15's dev incident is pair A** (run 0). Pair B first appears in M9's dataset. Written into the protocol
+     before the freeze.
+   - **The rules baseline keeps to the spec's four rule families** and reads no free text. It has no clock-skew
+     rule, though one would be three lines now (ADR-0023). M5's full arm may add it, on dev and validation only.
+   - **Three "rules are not enough" predictions failed on dev** (S12, S15 pair A, S16). Left as registered; M9
+     decides them on held-out. Not treated as a contradiction of the plan: the plan decides nothing on dev.
+   - **Two triggers now wait before evidence is read** (S06 until every event posts, S10 for 12 s). The catalog
+     didn't change.
+   - **The repo is public,** so "private repo work" in the autopilot note was read as "nothing newly public":
+     only pushes and PRs to this already-public repo were made.
 2. **Your fresh-session canary test** is still pending on your side (verification log M1 #37).
 3. **The M2 exercise** in `docs/owner-exercises.md`.
 4. **Optional, on GitHub:** turn on Dependabot alerts, and "Block command line pushes that expose my email".
