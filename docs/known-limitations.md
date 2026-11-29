@@ -174,6 +174,9 @@ Kept current at every milestone. Each line says what is limited, why, and what w
 - **The hostile mock ignores what it reads.** It says "alert noise" on every incident, with or without the
   planted text, so S17's comparison shows only its false claims. A model that the text really moves is tested by
   the live run and by M9.
-- **Two ground truths are in question:** the affected members of S04 and of S15 pair A (verification log, M3
-  Phase 6 #10). They are scored as the manifests say.
+- **Two ground truths were wrong and are fixed:** the affected members of S04 and of S15 pair A
+  (`docs/preregistration-amendments.md`, amendment 2, with the old and new numbers). Which event a rate-limited
+  ledger lets through depends on timing, so M9 checks each generated manifest against its snapshot.
+- **The evidence kinds are a list now** (amendment 1), but no score uses it yet, so citation correctness is still
+  half measured in the stored results.
 - **The last step of a replay is not atomic with the ledger read** (ADR-0029): two statements, two databases.
