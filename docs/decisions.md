@@ -821,7 +821,32 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
 - **What would change this decision:** evidence volumes that make one snapshot too small (then live tools, each
   through the read-only logins, with the same registry and the same import test moved to the tool layer).
 
-## ADR-0025: Held-out ground truth must not be derivable from the public repo (proposal for M9, owner to decide)
+## ADR-0025: Held-out ground truth must not be derivable from the public repo (approved with conditions, 2026-11-29)
+- **Owner's decision (2026-11-29): approved, on four conditions.**
+  1. Held-out answers live only in a private store (a private repo, or an encrypted file outside the public
+     tree). The public repo holds only their hash, committed before M9 runs.
+  2. CI fails if any held-out answer, label or expected root cause appears in the public tree.
+  3. Held-out scoring runs in a private workflow. Only aggregate results are published, after the freeze.
+  4. The git history is checked too; anything that ever leaked is reported before M9.
+- **Done now (2026-11-29):**
+  - Condition 2: `tests/test_heldout_guard.py`, part of the required test job. It fails on a tracked path that
+    names held-out data, a snapshot outside `benchmarks/snapshots/dev/` or other than the 18 run-0 incidents, a
+    data file labelled with a non-dev split or a non-dev run, a scenario manifest, a workflow that mentions
+    held-out data, and a seal (`benchmarks/heldout.seal.json`) that holds anything but a hash and a count. It
+    fails if it scanned nothing. `.gitignore` also refuses `heldout/` folders.
+  - Condition 4: every commit on every ref was searched (125 commits, 26 branches, 24 pull-request refs). No
+    held-out data, label or answer was ever committed: the only data paths in history are
+    `benchmarks/snapshots/dev/` (18 files) and `benchmarks/results/deterministic/rules-dev.*`; "held-out" appears
+    only in prose and code. Verification log, M3 Phase 4 #7. To repeat before M9.
+- **Still to do in M9 (conditions 1 and 3):** the private store, the private salt, the seal commit and the private
+  scoring workflow. Two limits to carry there:
+  - The public guard can't see an unmarked file. The private workflow must also scan this tree for the held-out
+    incidents' member numbers and event IDs, and fail if one is found.
+  - Changed from the first proposal: held-out manifests are **not** published after the report. Only aggregate
+    results are (condition 3). The hash still lets the owner prove later which set was scored.
+- **Already known to be public, and so never held-out:** runs 0, 1, 11 and 12 (CI artifacts, 30 days).
+
+### The proposal as first written (2026-11-28)
 - **Context:** the repo is public. The owner asked (2026-11-28) whether any held-out ground truth is in the tree
   or the history. **None is:** there is no held-out split yet (M9 builds it), and `git log --all --name-only`
   shows only `benchmarks/snapshots/dev/` (run 0) and `benchmarks/results/deterministic/rules-dev.*`. The check
@@ -854,3 +879,61 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
 - **Result:** the check itself: verification log, M3 Phase 4 #1. The M9 part has no result yet.
 - **What would change this decision:** making the repo private (then only the artifact and model-memory points
   remain).
+
+## ADR-0026: Runs are stored by a role that can only insert, and spans are made outside the investigator
+- **Context:** RFC-0002 Phase 4 asks for three more things: every run and tool request stored (AI-08),
+  OpenTelemetry spans named after the GenAI conventions with their stability noted (OBS-07), and a command that
+  investigates live evidence. ADR-0024 says `app/investigator/` imports nothing that can reach a database or a
+  network. A database driver and an OTLP exporter are exactly that.
+- **Options considered:**
+  - **Where the records go:**
+    1. New tables in the `ops` database.
+    2. A separate `investigator` database with its own role (RFC-0002).
+  - **What the storing role may do:**
+    1. INSERT and SELECT (convenient: read your own writes, use RETURNING).
+    2. INSERT only.
+  - **Where spans are made:**
+    1. In the loop, importing the OpenTelemetry API.
+    2. The loop reports start and end of three operations to an observer it is handed; an adapter outside the
+       package turns the reports into spans.
+  - **What goes on a span:**
+    1. The conventions' content attributes too (messages, tool arguments, tool results), which are opt-in there.
+    2. Names, counts and outcomes only.
+- **Decision:** option 2 each time.
+  - **`investigator` database, role `investigator_recorder`, password `RECORDER_DB_PASSWORD`.** Tables
+    `investigation_run` and `tool_call`. The role may INSERT and nothing else: it can't read a run back, change
+    it or delete it, so the process that wrote a record can't edit it later. No `*_investigator` read role exists
+    on this database, and no other runtime role can connect to it. A run and its tool rows are stored in one
+    transaction, once per run ID. Both tables set `implicit_returning=False`: RETURNING needs SELECT, which is
+    how single log lines were lost in Phase 2.
+  - **`app/records/` does the storing,** outside `app/investigator/`. The caller that ran the investigator hands
+    over the finished run. The investigator's import allow-list did not change.
+  - **`app/investigator/observe.py`** defines the observer (plain Python). **`app/telemetry/genai.py`** is the
+    OpenTelemetry adapter: `invoke_agent points-posting-investigator` (INTERNAL) with child spans
+    `chat <model>` (CLIENT) and `execute_tool <tool>` (INTERNAL). A failing observer is ignored; a test shows a
+    watched run equals an unwatched one.
+  - **Stability, checked 2026-11-29 in the official source:** the GenAI conventions have moved from
+    opentelemetry.io's semantic-conventions pages to the repository `open-telemetry/semantic-conventions-genai`,
+    and every GenAI document there is marked **"Status: Development"**. They are not stable and names may
+    change. Used here: `gen_ai.operation.name`, `gen_ai.provider.name` (not the older `gen_ai.system`),
+    `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `gen_ai.agent.name`,
+    `gen_ai.tool.name`, `gen_ai.tool.type`, and the stable `error.type`. Everything else is `investigator.*`.
+    The names are in one table (`ATTRIBUTES`) and one test pins the span tree.
+  - **Nothing sensitive on a span.** No prompt, argument value, tool result, answer, member number or evidence
+    ID. A tool name outside the registry is reported as "(unregistered)", because it is the provider's text.
+  - **Export is off unless `OTEL_EXPORTER_OTLP_ENDPOINT` is set.** OpenTelemetry API, SDK and OTLP/HTTP exporter
+    1.45.2, pinned.
+  - **`python -m app.investigate`** takes a live read-only snapshot (or a stored one), runs the mock provider,
+    stores the run with `--record`, and prints it labelled as the mock's. It has no live provider option.
+- **Tradeoff:**
+  - Nobody can read the records through a runtime role yet. Tests read them as the superuser. A read role for
+    reviewers comes with the approval flow (Phase 5) or the UI (M8).
+  - Insert-only stops edits by the recorder, not by a database superuser. That is a local-stack limit.
+  - Spans from the mock carry zero tokens. Token attributes only mean something from Phase 7.
+  - `gen_ai.conversation.id` is not set: a run is not a conversation, and the run ID has its own attribute.
+- **Result:** `tests/test_records_postgres.py` (real Postgres, as the real role), `tests/test_records_unit.py`,
+  `tests/test_telemetry_genai.py` (in-memory exporter), `tests/test_investigate_command.py`,
+  `tests/test_investigate_real.py` (real stack). Numbers: verification log, M3 Phase 4.
+- **What would change this decision:** the GenAI conventions reaching "Stable" (then re-check every name once and
+  drop the warning); a need to show stored runs in a UI (add a read-only reviewer role, never SELECT for the
+  recorder).

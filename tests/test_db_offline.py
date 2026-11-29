@@ -5,7 +5,7 @@ from psycopg import sql
 
 from app.db.bootstrap import conninfo, grant_statements
 from app.db.migrate import TREES, alembic_config
-from app.db.roles import PASSWORD_VARIABLES, RUNTIME_ROLES, Database, loopback, runtime_url
+from app.db.roles import EVIDENCE_DATABASES, PASSWORD_VARIABLES, RUNTIME_ROLES, Database, loopback, runtime_url
 from app.ledger.schema import metadata as ledger_metadata
 from app.pipeline.tables import metadata as posting_metadata
 
@@ -85,6 +85,7 @@ def test_every_runtime_role_has_its_own_password_variable():
         "POSTING_DB_PASSWORD",
         "RELAY_DB_PASSWORD",
         "OPS_DB_PASSWORD",
+        "RECORDER_DB_PASSWORD",
     )
     service_roles = [r for roles in RUNTIME_ROLES.values() for r in roles if r.suffix != "investigator"]
     assert len({r.password_variable for r in service_roles}) == len(service_roles)
@@ -107,7 +108,9 @@ def test_grants_are_revoke_then_grant_for_each_object_and_role():
 
 def test_every_investigator_role_can_only_select_and_never_the_raw_bytes_of_a_parked_event():
     """The read-only guarantee, as data: no investigator grant names anything but SELECT."""
-    for base, roles in RUNTIME_ROLES.items():
+    assert set(RUNTIME_ROLES) == {*EVIDENCE_DATABASES, "investigator"}
+    for base in EVIDENCE_DATABASES:
+        roles = RUNTIME_ROLES[base]
         (reader,) = [role for role in roles if role.suffix == "investigator"]
         assert reader.read_only and reader.password_variable == "INVESTIGATOR_DB_PASSWORD", base
         for target, privileges in reader.grants.items():
@@ -120,6 +123,24 @@ def test_every_investigator_role_can_only_select_and_never_the_raw_bytes_of_a_pa
         f"TABLE {name}"
         for name in ("log_event", "change_event", "member_question", "alert_evaluation", "runbook_section")
     }
+
+
+def test_the_records_database_has_one_role_that_can_only_insert_and_no_reader_for_the_investigator():
+    """ADR-0026, as data: the role that stores runs can't read, change or delete one, and nothing reads them back."""
+    (recorder,) = RUNTIME_ROLES["investigator"]
+    assert recorder.suffix == "recorder" and not recorder.read_only
+    assert recorder.password_variable == "RECORDER_DB_PASSWORD"
+    assert recorder.grants == {
+        "TABLE investigation_run": "INSERT",
+        "TABLE tool_call": "INSERT",
+        "SEQUENCE tool_call_id_seq": "USAGE",
+    }
+    assert Database("investigator", "test_").role_name("recorder") == "test_investigator_recorder"
+    with pytest.raises(ValueError):
+        Database("investigator").role_name("investigator")
+    _, metadata = TREES["investigator"]
+    assert set(metadata.tables) == {"investigation_run", "tool_call"}
+    assert all(table.implicit_returning is False for table in metadata.tables.values()), "RETURNING needs SELECT"
 
 
 def test_each_database_has_a_migration_tree_matching_its_tables():

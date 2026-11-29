@@ -33,7 +33,7 @@ from pydantic import ValidationError
 
 from app.arms import rules
 from app.evidence.model import Snapshot
-from app.investigator import prompt, schema, tools, verify
+from app.investigator import observe, prompt, schema, tools, verify
 from app.investigator.provider import Observation, Provider, ProviderUnavailable, Request, Usage
 
 STOP_REASONS = (
@@ -146,9 +146,13 @@ def investigate(
     clock: Callable[[], float] = time.monotonic,
     cancelled: Callable[[], bool] = lambda: False,
     run_id: str | None = None,
+    observer: observe.Observer | None = None,
 ) -> Investigation:
     run = run_id or uuid.uuid4().hex
     started = clock()
+    watch = observe.Quiet(observer or observe.NoObserver())
+    who = {"provider": str(provider.name), "model": str(provider.model)}
+    whole = watch.start(observe.INVOKE_AGENT, {**who, "run_id": run, "prompt_version": prompt.PROMPT_VERSION})
     specs = tuple(tool.schema() for tool in tools.TOOLS.values())
     window = {"since": snapshot.since, "taken_at": snapshot.taken_at}
     observations: list[Observation] = []
@@ -186,15 +190,27 @@ def investigate(
             tuple(observations),
             budget.max_steps - steps,
         )
+        chat = watch.start(observe.CHAT, {**who, "step": steps})
         try:
             turn = provider.turn(request)
         except ProviderUnavailable:
+            watch.end(chat, {}, "provider_unavailable")
             stop = "provider_unavailable"
             break
         except Exception as error:  # any provider fault is a failed turn, never a crash
+            watch.end(chat, {}, "provider_error")
             failures += 1
             observations.append(Observation(steps, "(provider)", False, reason=f"error:{type(error).__name__}"))
             continue
+        watch.end(
+            chat,
+            {
+                "input_tokens": turn.usage.input_tokens,
+                "output_tokens": turn.usage.output_tokens,
+                "tool_requests": len(turn.tool_calls),
+                "answered": turn.answer is not None,
+            },
+        )
         usage = usage.plus(turn.usage)
 
         if turn.answer is not None:
@@ -218,9 +234,13 @@ def investigate(
         for requested in turn.tool_calls[:MAX_CALLS_PER_TURN]:
             name = str(requested.name)[:80]
             before = clock()
+            # A name outside the registry is the provider's own text: it is not reported, only that there was one.
+            known = name if isinstance(requested.name, str) and requested.name in tools.TOOLS else observe.UNREGISTERED
+            used = watch.start(observe.EXECUTE_TOOL, {"tool": known, "step": steps})
             try:
                 result, arguments = tools.call(requested.name, requested.args, snapshot)
             except tools.ToolDenied as refusal:
+                watch.end(used, {"decision": "denied"}, refusal.reason)
                 denied += 1
                 audit.append(AuditRecord(run, steps, name, "denied", refusal.reason, _names(requested.args), (), 0.0))
                 observations.append(Observation(steps, name, False, reason=f"denied:{refusal.reason}"))
@@ -228,12 +248,14 @@ def investigate(
             took = clock() - before
             allowed += 1
             if took > budget.tool_timeout_seconds:
+                watch.end(used, {"decision": "allowed"}, "timeout")
                 failures += 1
                 timed_out = True
                 audit.append(AuditRecord(run, steps, name, "allowed", "timeout", arguments, (), took * 1000))
                 observations.append(Observation(steps, name, False, reason="timeout"))
                 continue
             ids = result.ids()
+            watch.end(used, {"decision": "allowed", "evidence_items": len(ids), "available": result.available})
             new_evidence = new_evidence or bool(set(ids) - returned)
             returned.update(ids)
             audit.append(AuditRecord(run, steps, name, "allowed", "", arguments, ids, took * 1000))
@@ -243,6 +265,19 @@ def investigate(
         elif not timed_out:  # a turn that failed is a failure, not a turn that learned nothing
             stale += 1
 
+    watch.end(
+        whole,
+        {
+            "stop_reason": stop,
+            "steps": steps,
+            "tool_calls": allowed,
+            "denied_calls": denied,
+            "input_tokens": usage.input_tokens,
+            "output_tokens": usage.output_tokens,
+            "answered": verified is not None,
+        },
+        "" if verified else stop,
+    )
     return Investigation(
         run_id=run,
         provider=provider.name,

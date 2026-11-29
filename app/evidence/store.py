@@ -139,7 +139,7 @@ def engines_from_env(env: Mapping[str, str]) -> dict[str, Any]:
     """Engines for the three read-only roles, from INVESTIGATOR_DB_PASSWORD. Never an owner or a service role."""
     from sqlalchemy import create_engine
 
-    from app.db.roles import INVESTIGATOR, RUNTIME_ROLES, Database, runtime_url
+    from app.db.roles import EVIDENCE_DATABASES, INVESTIGATOR, Database, runtime_url
 
     password = env.get("INVESTIGATOR_DB_PASSWORD", "")
     if not password:
@@ -153,5 +153,5 @@ def engines_from_env(env: Mapping[str, str]) -> dict[str, Any]:
         base: create_engine(
             runtime_url(Database(base, prefix), password, host=host, port=port, role=INVESTIGATOR), pool_pre_ping=True
         )
-        for base in RUNTIME_ROLES
+        for base in EVIDENCE_DATABASES
     }

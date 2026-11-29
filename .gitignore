@@ -14,6 +14,13 @@ secrets/
 # Scenario run manifests (local evidence of what a trigger sent)
 .scenario-runs/
 
+# Held-out incidents and their answers never live in this public tree (ADR-0025). Only the seal's hash does;
+# tests/test_heldout_guard.py fails CI if anything else appears.
+heldout/
+held-out/
+held_out/
+.heldout/
+
 # Python
 __pycache__/
 *.py[cod]

@@ -32,6 +32,7 @@ class RuntimeRole:
 
 
 INVESTIGATOR = "investigator"
+RECORDER = "recorder"
 # RFC-0002: the investigator and the rules baseline read stored evidence through these roles. SELECT only, on
 # every database; never the raw bytes of a parked event (`raw_key`, `raw_value`), which they have no use for.
 _PARKED_READABLE = (
@@ -113,7 +114,22 @@ RUNTIME_ROLES: dict[str, tuple[RuntimeRole, ...]] = {
             }
         ),
     ),
+    # RFC-0002 Phase 4, ADR-0026: the investigator's own records (runs and tool calls). One role, which may only add
+    # rows: it can't read them back, change them or delete them, so a record can't be edited after the fact by the
+    # process that wrote it. No `*_investigator` role exists here: the investigator can't read its own records.
+    "investigator": (
+        RuntimeRole(
+            RECORDER,
+            "RECORDER_DB_PASSWORD",
+            {
+                "TABLE investigation_run": "INSERT",
+                "TABLE tool_call": "INSERT",
+                "SEQUENCE tool_call_id_seq": "USAGE",
+            },
+        ),
+    ),
 }
+EVIDENCE_DATABASES = ("ledger", "posting", "ops")  # where the read-only roles exist; `investigator` holds records
 
 # In order, without repeats: several roles may share one variable.
 PASSWORD_VARIABLES = tuple(dict.fromkeys(role.password_variable for roles in RUNTIME_ROLES.values() for role in roles))
@@ -121,7 +137,7 @@ PASSWORD_VARIABLES = tuple(dict.fromkeys(role.password_variable for roles in RUN
 
 @dataclass(frozen=True)
 class Database:
-    base: str  # ledger | posting | ops
+    base: str  # ledger | posting | ops | investigator
     prefix: str = ""
 
     def __post_init__(self) -> None:
