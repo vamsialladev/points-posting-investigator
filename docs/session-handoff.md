@@ -18,7 +18,7 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
-2. Run `scripts\test.ps1`: it should give **969 passed, 151 skipped**, coverage 85.16% (after PR #25).
+2. Run `scripts\test.ps1`: it should give **970 passed, 151 skipped**, coverage 85.16% (after PR #25). Next piece: Phase 5.
 3. Continue with the first phase below that isn't done. The plan is approved: no new approval is needed for a
    phase, only for what "Standing orders" lists.
 
