@@ -4,9 +4,11 @@
     python -m app.recovery approve --proposal PROPOSAL_ID --version 1 --by ben [--ttl 900]
     python -m app.recovery reject  --proposal PROPOSAL_ID --version 1 --by ben
     python -m app.recovery execute --approval APPROVAL_ID [--resume]
-    python -m app.recovery trail   --run RUN_ID
+    python -m app.recovery trail   --run RUN_ID | --not-found
 
-`propose`, `approve`, `reject` and `trail` log in as the desk; `execute` logs in as the replayer. `--by` is a
+`propose`, `approve`, `reject` and `trail` log in as the desk; `execute` logs in as the replayer. Each logs in
+to three databases as three roles, each with its own password. `trail --not-found` lists the requests that named
+a run, proposal or approval that isn't stored. `--by` is a
 local name that nothing authenticates yet: until M8 the two-person rule separates names, not signed-in people.
 A refusal prints its code and exits 2. Nothing here calls a model.
 """
@@ -48,21 +50,27 @@ def _parser() -> argparse.ArgumentParser:
     execute.add_argument("--approval", required=True)
     execute.add_argument("--resume", action="store_true")
     trail = commands.add_parser("trail")
-    trail.add_argument("--run", required=True)
+    which = trail.add_mutually_exclusive_group(required=True)
+    which.add_argument("--run")
+    which.add_argument("--not-found", action="store_true")
     return parser
 
 
 def make_desk(env: Mapping[str, str]) -> tuple[Desk, store.DeskRecords]:
-    records, posting = store.engines_from_env(env, DESK)
+    records, posting, ledger = store.engines_from_env(env, DESK)
     desk_records = store.DeskRecords(records)
-    return Desk(desk_records, store.DeskPipeline(posting)), desk_records
+    return Desk(desk_records, store.DeskPipeline(posting), store.LedgerReader(ledger)), desk_records
 
 
 def make_replayer(env: Mapping[str, str]) -> Replayer:
-    records, posting = store.engines_from_env(env, REPLAYER)
+    records, posting, ledger = store.engines_from_env(env, REPLAYER)
     executor = env.get("REPLAYER_ID") or socket.gethostname()[:64]
     return Replayer(
-        store.ReplayRecords(records), store.ReplayPipeline(posting), executor, kill_switch=lambda: kill_switch_on(env)
+        store.ReplayRecords(records),
+        store.ReplayPipeline(posting),
+        store.LedgerReader(ledger),
+        executor,
+        kill_switch=lambda: kill_switch_on(env),
     )
 
 
@@ -79,6 +87,7 @@ def run(args: argparse.Namespace, env: Mapping[str, str]) -> dict[str, object]:
             "root_cause": proposal.root_cause,
             "events": list(proposal.event_ids),
             "binding_hash": proposal.binding_hash,
+            "ledger_state": list(proposal.ledger_state),  # the credits the ledger holds for these stays now
         }
     if args.command == "approve":
         approval = desk.approve(args.proposal, args.version, args.by, args.ttl)
@@ -86,6 +95,8 @@ def run(args: argparse.Namespace, env: Mapping[str, str]) -> dict[str, object]:
     if args.command == "reject":
         desk.reject(args.proposal, args.version, args.by)
         return {"rejected": args.proposal, "version": args.version}
+    if args.not_found:
+        return {"unknown_requests": records.unknown_requests()}
     return {"run_id": args.run, "trail": records.trail(args.run)}
 
 

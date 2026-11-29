@@ -1,7 +1,9 @@
 """The approval desk: a stored run's proposal becomes a bound proposal, and a person approves or rejects it.
 
-It never changes the pipeline. It reads what each event is (fields and a content digest) and writes recovery
-records. Every decision, and every refusal, is an audit event that names the stored run.
+It never changes the pipeline or the ledger. It reads what each event is (fields and a content digest) and which
+credits the ledger holds for the events' stays, and writes recovery records. Every decision, and every refusal, is
+an audit event that names the stored run. A request that names nothing stored is audited too, with no run
+reference (ADR-0028).
 """
 
 from __future__ import annotations
@@ -11,7 +13,18 @@ from collections.abc import Callable
 from typing import Protocol
 
 from app.recovery import policy
-from app.recovery.model import DLQ_REPLAY, Approval, AuditEvent, Proposal, StoredRun, Target, binding_hash, message_set
+from app.recovery.model import (
+    DLQ_REPLAY,
+    Approval,
+    AuditEvent,
+    LedgerState,
+    Proposal,
+    StoredRun,
+    Target,
+    binding_hash,
+    message_set,
+    not_found,
+)
 from app.recovery.policy import NotFound, Refusal
 
 INVALID_ACTOR = "(invalid)"
@@ -32,6 +45,10 @@ class Pipeline(Protocol):
     def fingerprints(self, event_ids: tuple[str, ...]) -> list[Target]: ...
 
 
+class Ledger(Protocol):
+    def credits(self, stay_ids: tuple[str, ...]) -> LedgerState: ...
+
+
 def _actor(name: str) -> str:
     try:
         return policy.principal(name)
@@ -40,8 +57,10 @@ def _actor(name: str) -> str:
 
 
 class Desk:
-    def __init__(self, records: Records, pipeline: Pipeline, new_id: Callable[[], str] | None = None) -> None:
-        self.records, self.pipeline = records, pipeline
+    def __init__(
+        self, records: Records, pipeline: Pipeline, ledger: Ledger, new_id: Callable[[], str] | None = None
+    ) -> None:
+        self.records, self.pipeline, self.ledger = records, pipeline, ledger
         self.new_id = new_id or (lambda: uuid.uuid4().hex)
 
     def propose(
@@ -57,10 +76,11 @@ class Desk:
         its next version, which makes any approval of an earlier version useless."""
         run = self.records.run(run_id)
         if run is None:
+            self.records.audit(not_found("propose", "run", run_id, _actor(requested_by)))
             raise NotFound(f"no stored run {run_id!r}")
         version, earlier = 1, None
         if proposal_id:
-            earlier = self._proposal(proposal_id, self.records.latest_version(proposal_id))
+            earlier = self._proposal("propose", requested_by, proposal_id, self.records.latest_version(proposal_id))
             version = earlier.version + 1
         try:
             if earlier is not None and earlier.run_id != run_id:
@@ -71,6 +91,9 @@ class Desk:
             wanted = tuple(event_ids) if event_ids is not None else proposed
             targets = self.pipeline.fingerprints(wanted)
             policy.check_targets(wanted, proposed, targets)
+            messages = message_set([target for target in targets if target.event_id in set(wanted)])
+            ledger = self.ledger.credits(tuple(sorted({str(message["stay_id"]) for message in messages})))
+            policy.check_not_credited(messages, ledger)
         except Refusal as refusal:
             # A refused first version has no proposal: its audit event names the run only.
             self._refused(
@@ -78,10 +101,9 @@ class Desk:
             )
             raise
         proposal_id = proposal_id or self.new_id()
-        messages = message_set([target for target in targets if target.event_id in set(wanted)])
-        bound = binding_hash(proposal_id, version, run_id, DLQ_REPLAY, cause, messages)
-        proposal = Proposal(proposal_id, version, run_id, DLQ_REPLAY, cause, actor, messages, bound)
-        detail = {"events": len(messages), "binding_hash": bound, "root_cause": cause}
+        bound = binding_hash(proposal_id, version, run_id, DLQ_REPLAY, cause, messages, ledger)
+        proposal = Proposal(proposal_id, version, run_id, DLQ_REPLAY, cause, actor, messages, bound, ledger)
+        detail = {"events": len(messages), "binding_hash": bound, "root_cause": cause, "ledger_credits": len(ledger)}
         self.records.add_proposal(proposal, AuditEvent("proposed", run_id, actor, proposal_id, version, detail=detail))
         return proposal
 
@@ -93,7 +115,7 @@ class Desk:
         ttl_seconds: float = policy.DEFAULT_TTL_SECONDS,
     ) -> Approval:
         """Record a person's approval of one proposal version, if nothing has changed since it was written."""
-        proposal = self._proposal(proposal_id, version)
+        proposal = self._proposal("approve", approved_by, proposal_id, version)
         try:
             actor = policy.principal(approved_by)
             policy.check_approver(proposal.requested_by, actor)
@@ -110,6 +132,7 @@ class Desk:
             now = self.pipeline.fingerprints(ids)
             policy.check_targets(ids, ids, now)
             policy.check_unchanged(proposal, message_set(now))
+            policy.check_ledger_unchanged(proposal, self.ledger.credits(proposal.stay_ids))
         except Refusal as refusal:
             self._refused(
                 "approval_refused", proposal.run_id, approved_by, refusal, proposal_id=proposal_id, version=version
@@ -123,14 +146,15 @@ class Desk:
 
     def reject(self, proposal_id: str, version: int, rejected_by: str, reason_code: str = "not_wanted") -> None:
         """A person says no. The version can't be approved afterwards."""
-        proposal = self._proposal(proposal_id, version)
+        proposal = self._proposal("reject", rejected_by, proposal_id, version)
         actor = policy.principal(rejected_by)
         detail = {"reason": reason_code[:40]}
         self.records.audit(AuditEvent("rejected", proposal.run_id, actor, proposal_id, version, detail=detail))
 
-    def _proposal(self, proposal_id: str, version: int) -> Proposal:
+    def _proposal(self, request: str, by: str, proposal_id: str, version: int) -> Proposal:
         proposal = self.records.proposal(proposal_id, version)
         if proposal is None:
+            self.records.audit(not_found(request, "proposal", proposal_id, _actor(by), version))
             raise NotFound(f"no proposal {proposal_id!r} version {version}")
         return proposal
 

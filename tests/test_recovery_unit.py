@@ -143,7 +143,8 @@ def test_a_run_without_an_answer_or_an_unknown_run_proposes_nothing(s11):
         s11.desk.propose("fallback", "ana")
     with pytest.raises(NotFound):
         s11.desk.propose("never-stored", "ana")
-    assert s11.records.kinds() == ["proposal_refused"], "an unknown run has no record to audit against"
+    assert s11.records.kinds() == ["proposal_refused", "not_found"]
+    assert not s11.records.proposals and s11.ledger.reads == 0
 
 
 def test_a_proposal_may_narrow_what_the_run_proposed_and_never_widen_it(s11):
@@ -256,7 +257,9 @@ def test_a_new_version_stays_with_its_run_and_needs_an_existing_proposal(s11):
         s11.desk.propose("run-other", "ana", proposal_id=first.proposal_id)
     with pytest.raises(NotFound):
         s11.desk.propose("run-s11", "ana", proposal_id="never-written")
-    refusal = s11.records.trail[-1]
+    refusal, unknown = s11.records.trail[-2:]
+    assert (unknown.kind, unknown.run_id, unknown.actor) == ("not_found", None, "ana")
+    assert unknown.detail == {"request": "propose", "asked": "proposal", "id": "never-written", "version": 0}
     assert (refusal.kind, refusal.run_id, refusal.proposal_id, refusal.version) == (
         "proposal_refused",
         "run-other",
@@ -323,6 +326,124 @@ def test_an_event_edited_after_approval_is_refused_and_nothing_is_reopened(s11):
     assert s11.records.kinds()[-3:] == ["replay_started", "replay_event", "replay_refused"]
     with refused("already_executed"):  # the approval is spent; a new proposal and a new approval are needed
         s11.replayer().execute(approval.approval_id)
+
+
+# ---------- the ledger's state is part of what is approved (ADR-0028) ----------
+
+
+def stay_of(w: World) -> str:
+    return w.pipeline.events[EVENT].stay_id
+
+
+def test_a_proposal_records_the_ledgers_credits_for_its_stays_and_binds_them(s11):
+    proposal = s11.desk.propose("run-s11", "ana")
+    assert proposal.stay_ids == (stay_of(s11),)
+    assert [credit["idempotency_key"] for credit in proposal.ledger_state] == [f"{stay_of(s11)}:1"]
+    assert all(set(credit) == set(model.LEDGER_FIELDS) for credit in proposal.ledger_state)
+    assert proposal.computed_hash() == proposal.binding_hash
+    for edited in (
+        (),
+        (*proposal.ledger_state, {**proposal.ledger_state[0], "idempotency_key": f"{stay_of(s11)}:3"}),
+        ({**proposal.ledger_state[0], "points": 1},),
+        ({**proposal.ledger_state[0], "entry_id": "L-9999999"},),
+    ):
+        assert dataclasses.replace(proposal, ledger_state=edited).computed_hash() != proposal.binding_hash
+    assert s11.records.trail[-1].detail["ledger_credits"] == 1
+
+
+def test_a_credit_added_between_proposal_and_approval_makes_the_proposal_unapprovable(s11):
+    proposal = s11.desk.propose("run-s11", "ana")
+    s11.ledger.credit(stay_of(s11), 3)
+    with refused("ledger_changed"):
+        s11.desk.approve(proposal.proposal_id, 1, "ben")
+    assert not s11.records.approvals and s11.records.reasons("approval_refused") == ["ledger_changed"]
+    assert s11.records.trail[-1].detail == {"reason": "ledger_changed", "credits_then": 1, "credits_now": 2}
+    again = s11.desk.propose("run-s11", "ana")  # a new proposal sees, and binds, the ledger as it is now
+    assert len(again.ledger_state) == 2 and s11.desk.approve(again.proposal_id, 1, "ben")
+
+
+def test_a_credit_added_between_approval_and_replay_is_refused_audited_and_reopens_nothing(s11):
+    """The planted change: after the approval, something credits the same stay. The replayer reads the ledger
+    itself, finds it is no longer what was approved, refuses, and says so in the audit trail."""
+    _, approval = approved(s11)
+    reads = s11.ledger.reads
+    s11.ledger.credit(stay_of(s11), 3)
+    with refused("ledger_changed"):
+        s11.replayer("replayer-7").execute(approval.approval_id)
+    assert s11.ledger.reads == reads + 1, "the replayer read the ledger itself"
+    assert s11.pipeline.reopen_calls == 0 and not s11.records.claims and not s11.records.recorded
+    last = s11.records.trail[-1]
+    assert (last.kind, last.run_id, last.actor, last.approval_id) == (
+        "replay_refused",
+        "run-s11",
+        "replayer-7",
+        approval.approval_id,
+    )
+    assert last.detail == {"reason": "ledger_changed", "credits_then": 1, "credits_now": 2}
+    with refused("ledger_changed"):  # credits are never removed, so this approval can never be executed
+        s11.replayer().execute(approval.approval_id)
+    assert s11.pipeline.events[EVENT].status == "dead"
+
+
+def test_a_credit_for_another_stay_changes_nothing(s11):
+    _, approval = approved(s11)
+    s11.ledger.credit("ML-9998", 1)
+    assert s11.replayer().execute(approval.approval_id).outcomes == {EVENT: "reopened"}
+
+
+def test_an_event_the_ledger_has_credited_already_is_not_proposed_whatever_the_posting_table_says(s11):
+    s11.ledger.credit(stay_of(s11), s11.pipeline.events[EVENT].revision)
+    with refused("already_credited"):
+        s11.desk.propose("run-s11", "ana")
+    assert not s11.records.proposals
+    assert s11.records.trail[-1].detail == {"reason": "already_credited", "event_id": EVENT}
+
+
+def test_a_resume_does_not_mistake_its_own_replays_credit_for_a_change(s11):
+    _, approval = approved(s11)
+
+    def crash(at: str) -> None:
+        if at == "after_reopen":
+            raise ReplayCrash(at)
+
+    with pytest.raises(ReplayCrash):
+        s11.replayer(fault=crash).execute(approval.approval_id)
+    s11.pipeline.work()  # the retry worker posts: the ledger now holds this replay's credit
+    assert len(s11.ledger.credits((stay_of(s11),))) == 2
+    with refused("already_executed"):
+        s11.replayer().execute(approval.approval_id)
+    assert s11.replayer().execute(approval.approval_id, resume=True).outcomes == {EVENT: "already_posted"}
+    assert s11.pipeline.posted == {EVENT: 1}
+
+
+# ---------- a request that names nothing stored is recorded (ADR-0028) ----------
+
+
+def test_every_request_for_something_that_is_not_stored_is_audited_with_no_run_and_who_asked(s11):
+    for ask in (
+        lambda: s11.desk.propose("no-run", "ana"),
+        lambda: s11.desk.propose("run-s11", "Ana ", proposal_id="no-proposal"),
+        lambda: s11.desk.approve("no-proposal", 2, "ben"),
+        lambda: s11.desk.reject("no-proposal", 1, "not a name"),
+        lambda: s11.replayer("replayer-7").execute("no-approval"),
+        lambda: s11.replayer("replayer-7").execute("x" * 500, resume=True),
+    ):
+        with pytest.raises(NotFound):
+            ask()
+    trail = s11.records.trail
+    assert [event.kind for event in trail] == ["not_found"] * 6
+    assert all(event.run_id is None and event.proposal_id is None and event.approval_id is None for event in trail)
+    assert [event.actor for event in trail] == ["ana", "ana", "ben", "(invalid)", "replayer-7", "replayer-7"]
+    assert [event.detail for event in trail] == [
+        {"request": "propose", "asked": "run", "id": "no-run"},
+        {"request": "propose", "asked": "proposal", "id": "no-proposal", "version": 0},
+        {"request": "approve", "asked": "proposal", "id": "no-proposal", "version": 2},
+        {"request": "reject", "asked": "proposal", "id": "no-proposal", "version": 1},
+        {"request": "execute", "asked": "approval", "id": "no-approval"},
+        {"request": "execute", "asked": "approval", "id": "x" * 64},
+    ]
+    assert "not a name" not in json.dumps([dataclasses.asdict(event) for event in trail])
+    assert not s11.records.proposals and s11.pipeline.reopen_calls == 0 and s11.ledger.reads == 0
 
 
 def test_an_approval_can_not_be_used_for_another_proposal_or_an_edited_one(s11):

@@ -4,7 +4,7 @@ A guard that no test would miss is not proven. For each guard there is one check
 - `test_the_check_passes_on_the_real_code`: the check holds as the code is;
 - `test_a_planted_bug_fails_its_check`: with the guard removed, the same check raises AssertionError.
 
-Six plants remove a rule in `app.recovery.policy`. Two (`edited_after_approval`, `double_replay`) remove a rule
+Seven plants remove a rule in `app.recovery.policy`. Two (`edited_after_approval`, `double_replay`) remove a rule
 that lives in the database function `replay_reopen`; offline they are planted in the stand-in that follows its
 contract, and `edited_after_approval` is planted again in the real function on real Postgres
 (tests/test_recovery_postgres.py). The stores here enforce nothing, so the code's rule is the only barrier.
@@ -113,6 +113,15 @@ def check_expiry(w: World) -> None:
     assert w.pipeline.reopen_calls == 0, "an expired approval was executed"
 
 
+def check_ledger_changed_after_approval(w: World) -> None:
+    """A credit for the same stay appears in the ledger between the approval and the replay."""
+    _, approval = approved(w)
+    w.ledger.credit(w.pipeline.events[EVENT].stay_id, 3)
+    assert code(lambda: w.replayer().execute(approval.approval_id)) == "ledger_changed"
+    assert w.pipeline.reopen_calls == 0, "a replay ran against a ledger that was not the one approved"
+    assert w.records.reasons("replay_refused") == ["ledger_changed"], "the refusal was not audited"
+
+
 # ---------- the plants ----------
 
 
@@ -158,12 +167,17 @@ GUARDS: dict[str, tuple[Callable[[World], None], Callable[[pytest.MonkeyPatch], 
     "double_replay": (check_double_replay, lambda mp: mp.setattr(FakePipeline, "_verdict", _no_status_check)),
     "diagnosis_disagrees": (check_diagnosis, lambda mp: mp.setattr(policy, "supporting_cause", _any_diagnosis)),
     "expired_approval": (check_expiry, lambda mp: mp.setattr(policy, "check_current", nothing)),
+    "ledger_changed_after_approval": (
+        check_ledger_changed_after_approval,
+        lambda mp: mp.setattr(policy, "check_ledger_unchanged", nothing),
+    ),
 }
 
 
 def test_the_owners_four_bugs_are_all_planted():
     assert {"approval_reuse", "edited_after_approval", "self_approval", "double_replay"} <= set(GUARDS)
-    assert len(GUARDS) == 8
+    assert "ledger_changed_after_approval" in GUARDS  # the owner's fifth, 2026-11-29 (ADR-0028)
+    assert len(GUARDS) == 9
 
 
 @pytest.mark.parametrize("guard", sorted(GUARDS))

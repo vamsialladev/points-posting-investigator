@@ -17,10 +17,11 @@ import pytest
 from psycopg import errors
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
-from app.db.roles import DESK, INVESTIGATOR, REPLAYER, Database
+from app.db.roles import DESK, INVESTIGATOR, RECOVERY_PASSWORD_VARIABLES, REPLAYER, Database
 from app.recovery import __main__ as cli
+from app.recovery import policy
 from app.recovery.model import Approval, AuditEvent
-from app.recovery.policy import Refusal
+from app.recovery.policy import NotFound, Refusal
 from app.recovery.replayer import ReplayCrash
 from tests.infra import LEDGER, POSTING, PREFIX, conninfo, role_url, runtime_connect
 from tests.recovery_helpers import RECORDS
@@ -38,6 +39,7 @@ def ready(recovery):
     """One dead-lettered correction whose original has posted since, and a stored run that proposes replaying it."""
     recovery.dead_event(EVENT)
     recovery.posted("evt-original-1")
+    recovery.credit()  # the original's credit, in the ledger's own table: BR-0700:1, 4,000 points
     recovery.store_run("run-1", (EVENT,))
     return recovery
 
@@ -462,7 +464,200 @@ def test_an_audit_event_must_name_a_stored_run_and_a_known_kind(ready):
         ready.desk_records.audit(AuditEvent("proposal_refused", "no-such-run", "ana"))
     with pytest.raises(IntegrityError, match="audit_kind_known"):
         ready.desk_records.audit(AuditEvent("quietly_done", "run-1", "ana"))
+    # ADR-0028: a null run reference is for `not_found` only, and `not_found` never names a run.
+    for kind in ("proposal_refused", "approved", "replay_started", "replay_refused", "replay_finished"):
+        with pytest.raises(IntegrityError, match="audit_names_a_run_unless_not_found"):
+            ready.replay_records.audit(AuditEvent(kind, None, "ana"))
+    with pytest.raises(IntegrityError, match="audit_names_a_run_unless_not_found"):
+        ready.desk_records.audit(AuditEvent("not_found", "run-1", "ana"))
     assert ready.trail() == []
+
+
+def test_a_request_that_names_nothing_stored_is_audited_with_a_null_run_and_who_asked(ready):
+    """The audit gap of Phase 5, closed: probing for IDs leaves rows, written by each component's own login."""
+    _, approval = approved(ready)
+    for ask in (
+        lambda: ready.desk.propose("no-such-run", "ana"),
+        lambda: ready.desk.approve("no-such-proposal", 1, "ben"),
+        lambda: ready.desk.reject("no-such-proposal", 3, "not a name"),
+        lambda: ready.replayer("replayer-7").execute("no-such-approval"),
+        lambda: ready.replayer("replayer-7").execute("x" * 300),
+    ):
+        with pytest.raises(NotFound):
+            ask()
+    rows = ready.records(
+        "SELECT kind, run_id, proposal_id, approval_id, actor, detail FROM recovery_audit"
+        " WHERE kind = 'not_found' ORDER BY id"
+    )
+    assert [row[:4] for row in rows] == [("not_found", None, None, None)] * 5
+    assert [row[4] for row in rows] == ["ana", "ben", "(invalid)", "replayer-7", "replayer-7"]
+    assert [row[5] for row in rows] == [
+        {"request": "propose", "asked": "run", "id": "no-such-run"},
+        {"request": "approve", "asked": "proposal", "id": "no-such-proposal", "version": 1},
+        {"request": "reject", "asked": "proposal", "id": "no-such-proposal", "version": 3},
+        {"request": "execute", "asked": "approval", "id": "no-such-approval"},
+        {"request": "execute", "asked": "approval", "id": "x" * 64},
+    ]
+    listed = ready.desk_records.unknown_requests()
+    assert [row["detail"]["id"] for row in listed] == [row[5]["id"] for row in reversed(rows)]
+    assert [row["kind"] for row in ready.desk_records.trail("run-1")] == ["proposed", "approved"]
+    # Nothing else happened: the real approval is untouched and still executes.
+    assert ready.records("SELECT count(*) FROM replay_claim") == [(0,)] and ready.parked(EVENT)[0] == "dead"
+    assert ready.replayer().execute(approval.approval_id).outcomes == {EVENT: "reopened"}
+
+
+# ---------- the ledger's state is part of what is approved (ADR-0028) ----------
+
+
+def test_the_proposal_stores_the_ledgers_credits_for_its_stay_and_binds_them(ready):
+    ready.credit("BR-0999", 1, 123)  # another stay: not part of this proposal
+    proposal = ready.desk.propose("run-1", "ana")
+    ((stored,),) = ready.records("SELECT ledger_state FROM recovery_proposal")
+    assert stored == list(proposal.ledger_state) and len(stored) == 1
+    assert {key: stored[0][key] for key in ("idempotency_key", "stay_id", "points")} == {
+        "idempotency_key": "BR-0700:1",
+        "stay_id": "BR-0700",
+        "points": 4000,
+    }
+    assert set(stored[0]) == {"idempotency_key", "stay_id", "points", "entry_id"}, "no member, no request hash"
+    assert ready.replay_ledger.credits(("BR-0700",)) == proposal.ledger_state, "both logins read the same state"
+    assert ready.desk_records.proposal(proposal.proposal_id, 1).computed_hash() == proposal.binding_hash
+    # Edited in the table by the superuser: the stored proposal no longer hashes to its binding.
+    ready.records("UPDATE recovery_proposal SET ledger_state = '[]'::jsonb RETURNING 1")
+    with refused("proposal_altered"):
+        ready.desk.approve(proposal.proposal_id, 1, "ben")
+
+
+def test_a_credit_planted_between_approval_and_replay_is_refused_and_audited_and_nothing_is_reopened(ready):
+    """Owner's instruction, 2026-11-29: a planted change between approval and replay. After the approval, a credit
+    for the same stay is written into the ledger's table. The replayer reads the ledger through its own read-only
+    login, finds it differs from what the approval assumed, refuses, and audits the refusal."""
+    proposal, approval = approved(ready)
+    ready.credit("BR-0700", 3, 250)
+    with refused("ledger_changed"):
+        ready.replayer("replayer-7").execute(approval.approval_id)
+    assert ready.parked(EVENT) == ("dead", 5, False, "w1", b"\x00original-bytes"), "the event was not touched"
+    assert ready.records("SELECT count(*) FROM replay_claim") == [(0,)]
+    assert ready.records("SELECT count(*) FROM replay_outcome") == [(0,)]
+    assert ready.records(
+        "SELECT kind, run_id, actor, proposal_id, version, approval_id, detail FROM recovery_audit"
+        " ORDER BY id DESC LIMIT 1"
+    ) == [
+        (
+            "replay_refused",
+            "run-1",
+            "replayer-7",
+            proposal.proposal_id,
+            1,
+            approval.approval_id,
+            {"reason": "ledger_changed", "credits_then": 1, "credits_now": 2},
+        )
+    ]
+    with refused("ledger_changed"):  # a credit is never removed, so this approval can never be executed
+        ready.replayer().execute(approval.approval_id)
+    # The way forward is a new proposal, which records the ledger as it is now, and a new approval.
+    ready.store_run("run-2", (EVENT,))
+    again = ready.desk.propose("run-2", "ana")
+    assert len(again.ledger_state) == 2
+    fresh = ready.desk.approve(again.proposal_id, 1, "ben")
+    assert ready.replayer().execute(fresh.approval_id).outcomes == {EVENT: "reopened"}
+
+
+def test_a_credit_planted_between_proposal_and_approval_makes_the_proposal_unapprovable(ready):
+    proposal = ready.desk.propose("run-1", "ana")
+    ready.credit("BR-0700", 3, 250)
+    with refused("ledger_changed"):
+        ready.desk.approve(proposal.proposal_id, 1, "ben")
+    assert ready.records("SELECT count(*) FROM recovery_approval") == [(0,)]
+    assert ready.trail()[-1] == ("approval_refused", "run-1", "ben", "ledger_changed")
+
+
+def test_an_event_the_ledger_has_credited_is_not_proposed_even_when_the_posting_table_has_no_row(ready):
+    ready.credit("BR-0700", 2, 600)  # the correction's own key, credited behind the pipeline's back
+    with refused("already_credited"):
+        ready.desk.propose("run-1", "ana")
+    assert ready.records("SELECT count(*) FROM recovery_proposal") == [(0,)]
+    assert ready.trail() == [("proposal_refused", "run-1", "ana", "already_credited")]
+
+
+def test_a_planted_bug_in_the_ledger_check_is_caught_on_the_real_stack(ready, monkeypatch):
+    """Owner's condition 6, for the new guard: with `check_ledger_unchanged` removed, the replay goes ahead
+    against a ledger that is not the one approved, and the check that passed above fails."""
+
+    def check(run_id: str) -> None:
+        ready.store_run(run_id, (EVENT,))
+        proposal = ready.desk.propose(run_id, "ana")
+        approval = ready.desk.approve(proposal.proposal_id, 1, "ben")
+        ready.credit("BR-0700", 10 + len(ready.records("SELECT 1 FROM recovery_proposal")), 1)
+        try:
+            ready.replayer().execute(approval.approval_id)
+            code = None
+        except Refusal as refusal:
+            code = refusal.code
+        assert code == "ledger_changed", f"a replay ran against a changed ledger: {code}"
+        assert ready.parked(EVENT)[0] == "dead"
+
+    with monkeypatch.context() as planted:
+        planted.setattr(policy, "check_ledger_unchanged", lambda *_: None)
+        with pytest.raises(AssertionError, match="a replay ran against a changed ledger"):
+            check("run-planted")
+        assert ready.parked(EVENT)[0] == "pending", "with the bug planted the event really was re-opened"
+    ready.posting("UPDATE parked_event SET status = 'dead', dead_at = now() WHERE event_id = %s", EVENT)
+    check("run-restored")
+
+
+@pytest.mark.parametrize("role", [DESK, REPLAYER])
+def test_in_the_ledgers_database_each_login_reads_four_columns_and_can_do_nothing_else(ready, passwords, host, role):
+    with runtime_connect(LEDGER, passwords, host, role) as conn:
+        assert conn.execute(
+            "SELECT entry_id LIKE 'L-%%', idempotency_key, stay_id, points FROM credits WHERE stay_id = 'BR-0700'"
+        ).fetchall() == [(True, "BR-0700:1", "BR-0700", 4000)]
+        assert conn.execute("SHOW transaction_read_only").fetchone() == ("on",)
+        for statement in (
+            "SELECT * FROM credits",
+            "SELECT member_number FROM credits",
+            "SELECT request_hash FROM credits",
+            "SELECT correlation_id FROM credits",
+            "SELECT count(*) FROM credits WHERE member_number = 'GR-30201'",
+        ):
+            with pytest.raises(errors.InsufficientPrivilege):
+                conn.execute(statement)
+        # A write is refused twice over: the session is read-only, and with that switched off, by the grants.
+        with pytest.raises(errors.ReadOnlySqlTransaction):
+            conn.execute("UPDATE credits SET points = 0")
+        conn.execute("SET default_transaction_read_only = off")
+        for statement in (
+            "INSERT INTO credits (idempotency_key, request_hash, member_number, stay_id, points, correlation_id)"
+            " VALUES ('BR-0700:9', 'h', 'GR-30201', 'BR-0700', 1, 'c')",
+            "UPDATE credits SET points = 0",
+            "DELETE FROM credits",
+            "TRUNCATE credits",
+            "DROP TABLE credits",
+            "CREATE TABLE elsewhere (id int)",
+            "SELECT nextval('credit_entry_seq')",
+        ):
+            with pytest.raises(errors.InsufficientPrivilege):
+                conn.execute(statement)
+    assert ready.replay_ledger.credits(("BR-0700",))[0]["points"] == 4000, "nothing was changed"
+    # A ledger login is no use in any other database.
+    for elsewhere in (POSTING, RECORDS, Database("ops", PREFIX)):
+        info = conninfo(role_url(LEDGER, passwords, host, role)) | {"dbname": elsewhere.name}
+        with pytest.raises(psycopg.OperationalError, match="permission denied for database"):
+            psycopg.connect(**info)
+
+
+def test_every_recovery_role_has_its_own_password_and_no_other_roles_password_logs_it_in(passwords, host):
+    """One role, one credential (owner, 2026-11-29): six roles, six different passwords, and each role refuses
+    the other five."""
+    roles = [(database, role) for role in (DESK, REPLAYER) for database in (RECORDS, POSTING, LEDGER)]
+    urls = {pair: role_url(pair[0], passwords, host, pair[1]) for pair in roles}
+    assert len({url.password for url in urls.values()}) == 6
+    for pair, url in urls.items():
+        psycopg.connect(**conninfo(url)).close()  # its own password works
+        for other, wrong in urls.items():
+            if other != pair:
+                with pytest.raises(psycopg.OperationalError, match="password authentication failed"):
+                    psycopg.connect(**(conninfo(url) | {"password": wrong.password}))
 
 
 # ---------- the refusals reach the audit trail, and the command line ----------
@@ -495,8 +690,7 @@ def test_the_command_line_runs_the_whole_path_as_the_two_logins(ready, passwords
         "DB_PREFIX": PREFIX,
         "POSTGRES_HOST": str(host["host"]),
         "POSTGRES_PORT": str(host["port"]),
-        "DESK_DB_PASSWORD": passwords["DESK_DB_PASSWORD"],
-        "REPLAYER_DB_PASSWORD": passwords["REPLAYER_DB_PASSWORD"],
+        **{variable: passwords[variable] for variable in RECOVERY_PASSWORD_VARIABLES.values()},
         "REPLAYER_ID": "cli-replayer",
     }
 
@@ -526,5 +720,13 @@ def test_the_command_line_runs_the_whole_path_as_the_two_logins(ready, passwords
     ]  # fmt: skip
     assert {event["actor"] for event in trail["trail"]} == {"ana", "ben", "cli-replayer"}
     assert ready.parked(EVENT)[:2] == ("pending", 0)
-    for secret in (passwords["DESK_DB_PASSWORD"], passwords["REPLAYER_DB_PASSWORD"]):
-        assert secret not in json.dumps([proposal, approval, report, trail], default=str)
+    status, unknown = call("trail", "--not-found")
+    assert status == 0 and [(row["actor"], row["detail"]) for row in unknown["unknown_requests"]] == [
+        ("cli-replayer", {"request": "execute", "asked": "approval", "id": "nobody"})
+    ]
+    for variable in RECOVERY_PASSWORD_VARIABLES.values():
+        assert passwords[variable] not in json.dumps([proposal, approval, report, trail, unknown], default=str)
+    # Without one of the replayer's three logins nothing is opened, and the missing variable is named.
+    less = {name: value for name, value in env.items() if name != "REPLAYER_LEDGER_DB_PASSWORD"}
+    assert cli.main(["execute", "--approval", approval["approval_id"]], less) == 3
+    assert json.loads(capsys.readouterr().out) == {"not_run": "REPLAYER_LEDGER_DB_PASSWORD is not set"}
