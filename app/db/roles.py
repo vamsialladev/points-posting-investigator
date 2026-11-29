@@ -39,6 +39,25 @@ REPLAYER = "replayer"  # executes an approved replay; a different login from the
 # database owner (migration 0005). Neither role has any right on any table there.
 FINGERPRINT_FUNCTION = "FUNCTION replay_fingerprint(text[])"
 REOPEN_FUNCTION = "FUNCTION replay_reopen(text[], text[])"
+# What the desk and the replayer may read in the ledger's database: which keys are credited for a stay, and with
+# how many points. Never the member, the request hash or the correlation ID, and never a write (ADR-0028).
+LEDGER_STATE_COLUMNS = "entry_id, idempotency_key, stay_id, points"
+_LEDGER_STATE = {"TABLE credits": f"SELECT ({LEDGER_STATE_COLUMNS})"}
+# Every role of the two recovery components has its own password: one role, one credential (owner, 2026-11-29).
+RECOVERY_PASSWORD_VARIABLES = {
+    (DESK, "investigator"): "DESK_RECORDS_DB_PASSWORD",
+    (DESK, "posting"): "DESK_POSTING_DB_PASSWORD",
+    (DESK, "ledger"): "DESK_LEDGER_DB_PASSWORD",
+    (REPLAYER, "investigator"): "REPLAYER_RECORDS_DB_PASSWORD",
+    (REPLAYER, "posting"): "REPLAYER_POSTING_DB_PASSWORD",
+    (REPLAYER, "ledger"): "REPLAYER_LEDGER_DB_PASSWORD",
+}
+
+
+def _recovery(component: str, base: str, grants: dict[str, str], read_only: bool = False) -> RuntimeRole:
+    return RuntimeRole(component, RECOVERY_PASSWORD_VARIABLES[(component, base)], grants, read_only=read_only)
+
+
 # RFC-0002: the investigator and the rules baseline read stored evidence through these roles. SELECT only, on
 # every database; never the raw bytes of a parked event (`raw_key`, `raw_value`), which they have no use for.
 _PARKED_READABLE = (
@@ -61,6 +80,10 @@ RUNTIME_ROLES: dict[str, tuple[RuntimeRole, ...]] = {
             "LEDGER_DB_PASSWORD",
             {"TABLE credits": "SELECT, INSERT", "SEQUENCE credit_entry_seq": "USAGE"},
         ),
+        # ADR-0028: the desk records the ledger's state for a proposal's stays, and the replayer reads it again
+        # before it executes. Both are read-only here, twice over: a column-level SELECT and read-only sessions.
+        _recovery(DESK, "ledger", _LEDGER_STATE, read_only=True),
+        _recovery(REPLAYER, "ledger", _LEDGER_STATE, read_only=True),
         # The investigator reads the ledger's table, never its API: it holds no token that could credit.
         _reader({"TABLE credits": "SELECT"}),
     ),
@@ -90,8 +113,8 @@ RUNTIME_ROLES: dict[str, tuple[RuntimeRole, ...]] = {
         ),
         # ADR-0027: the desk may ask what a parked event is (fields and a content hash, never its bytes). The
         # replayer may ask for approved dead events to be re-opened, and nothing else: it can't read a row.
-        RuntimeRole(DESK, "DESK_DB_PASSWORD", {FINGERPRINT_FUNCTION: "EXECUTE"}),
-        RuntimeRole(REPLAYER, "REPLAYER_DB_PASSWORD", {REOPEN_FUNCTION: "EXECUTE"}),
+        _recovery(DESK, "posting", {FINGERPRINT_FUNCTION: "EXECUTE"}),
+        _recovery(REPLAYER, "posting", {REOPEN_FUNCTION: "EXECUTE"}),
         _reader(
             {
                 "TABLE posting": "SELECT",
@@ -140,9 +163,9 @@ RUNTIME_ROLES: dict[str, tuple[RuntimeRole, ...]] = {
         # RFC-0002 Phase 5, ADR-0027: recovery records are append-only for every role. The desk writes proposals
         # and approvals and can't claim or record a replay. The replayer claims an approval and records outcomes
         # and can't write a proposal or an approval, so it can never approve its own work.
-        RuntimeRole(
+        _recovery(
             DESK,
-            "DESK_DB_PASSWORD",
+            "investigator",
             {
                 "TABLE investigation_run": "SELECT",
                 "TABLE recovery_proposal": "SELECT, INSERT",
@@ -153,9 +176,9 @@ RUNTIME_ROLES: dict[str, tuple[RuntimeRole, ...]] = {
                 "SEQUENCE recovery_audit_id_seq": "USAGE",
             },
         ),
-        RuntimeRole(
+        _recovery(
             REPLAYER,
-            "REPLAYER_DB_PASSWORD",
+            "investigator",
             {
                 "TABLE recovery_proposal": "SELECT",
                 "TABLE recovery_approval": "SELECT",
@@ -169,7 +192,7 @@ RUNTIME_ROLES: dict[str, tuple[RuntimeRole, ...]] = {
 }
 EVIDENCE_DATABASES = ("ledger", "posting", "ops")  # where the read-only roles exist; `investigator` holds records
 
-# In order, without repeats: several roles may share one variable.
+# In order, without repeats: the three read-only investigator roles share one variable; no other role shares.
 PASSWORD_VARIABLES = tuple(dict.fromkeys(role.password_variable for roles in RUNTIME_ROLES.values() for role in roles))
 
 
