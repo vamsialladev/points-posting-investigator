@@ -35,11 +35,11 @@ Recovery records (ADR-0027), all append-only. People's names are simulated local
 
 | Table | One row per | Key columns | Who may insert |
 |---|---|---|---|
-| `recovery_proposal` | version of a proposal | `proposal_id` + `version` (PK), `run_id` (a stored run), `action`, `root_cause`, `requested_by`, `message_set` (events with origin and digest, never bytes), `binding_hash` | desk |
+| `recovery_proposal` | version of a proposal | `proposal_id` + `version` (PK), `run_id` (a stored run), `action`, `root_cause`, `requested_by`, `message_set` (events with origin and digest, never bytes), `ledger_state` (the ledger's credits for the events' stays: key, stay, points, entry ID; ADR-0028), `binding_hash` (covers both) | desk |
 | `recovery_approval` | approval of one version | `approval_id` (PK), `proposal_id` + `version` (unique), `requested_by`, `binding_hash` (all four must match the proposal), `approved_by` (not the requester), `expires_at` | desk |
 | `replay_claim` | executed approval | `approval_id` (PK: single use), `executor` | replayer |
 | `replay_outcome` | approval and event | `approval_id` + `event_id` (PK), `outcome` (`reopened`, `already_posted`, `not_dead`, `changed`, `missing`, `ineligible`, `held`) | replayer |
-| `recovery_audit` | proposal, approval, refusal or replay step | `kind`, `run_id` (required, a stored run), `proposal_id`, `version`, `approval_id`, `actor`, `detail` (codes, counts, IDs) | desk, replayer |
+| `recovery_audit` | proposal, approval, refusal or replay step | `kind`, `run_id` (a stored run; null only for `not_found`, a request that named nothing stored, ADR-0028), `proposal_id`, `version`, `approval_id`, `actor`, `detail` (codes, counts, IDs) | desk, replayer |
 
 Runs and tool requests:
 
@@ -52,6 +52,10 @@ Runs and tool requests:
 | Table | One row per | Key columns |
 |---|---|---|
 | `credits` | credit | `entry_id` `L-#######`, `UNIQUE(idempotency_key)` = `stay_id:revision`, `request_hash`, `points` (negative only for a correction) |
+
+Besides the ledger app and the investigator's reader, two read-only roles read four columns of `credits`
+(`entry_id`, `idempotency_key`, `stay_id`, `points`): `ledger_desk` and `ledger_replayer` (ADR-0028). Neither can
+read a member number or write.
 
 ## Mapping to Stage 9's `PostingQueueItem`
 Stage 9 shows agents a posting queue item. This is where each of its fields comes from in Stage 10:

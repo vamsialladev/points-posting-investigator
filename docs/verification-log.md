@@ -3,6 +3,24 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Milestone 3, Phase 5 hardening: ledger state, one credential per role, unknown requests, JUnit (2026-11-29)
+ADR-0028, on the owner's four instructions after Phase 5. **$0: nothing here calls a model.** No stack on the
+owner's laptop: the real-Postgres and real-pipeline tests ran in GitHub Actions only. Tool: Claude Code (Fable 5.2).
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | Offline suite | `uv run pytest --cov --cov-report=term-missing -rs -p no:cacheprovider --junitxml=test-reports/offline.xml` (`.test-logs\hardening-full-2.txt`, local) | **1106 passed, 216 skipped**, 0 failed; coverage 85%. Was 1077 passed, 207 skipped. The 9 new skips are the new real-Postgres tests |
+| 2 | Lint, format, types | `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` | All pass |
+| 3 | The original credential rule is back | `tests/test_db_offline.py::test_every_runtime_role_has_its_own_password_variable` | The assertion is the pre-Phase 5 one again: every role that isn't a read-only investigator role has a variable no other role uses. 12 variables; the desk and the replayer have 3 each. The exception I added in Phase 5 is removed |
+| 4 | An existing assertion I had to change | `tests/test_db_offline.py::test_every_investigator_role_can_only_select_and_never_the_raw_bytes_of_a_parked_event` | "No role but the investigator's is read-only" became "none but the investigator's and the two ledger readers". The two new roles are read-only on purpose; nothing was loosened |
+| 5 | Existing tests whose expected values changed with the new behaviour | `tests/test_recovery_unit.py` (2), `tests/test_recovery_command.py` (2) | An unknown run or proposal now leaves a `not_found` audit event, so two tests that asserted "no audit event" assert the event instead. The two login tests name the new variables. No assertion was removed |
+| 6 | Planted bug for the new guard, offline | `tests/test_recovery_planted_bugs.py` (`ledger_changed_after_approval`) | 9 guards now. With `check_ledger_unchanged` removed, the check fails on "a replay ran against a ledger that was not the one approved"; with it in place it passes; with it planted, at least five other checks still hold |
+| 7 | The new SQL parses | PostgreSQL's parser through `pglast`, run once with `uv run --with pglast` (not added to the project): the statements of `app/recovery/store.py` and every grant of the ledger, posting and investigator databases | 78 statements parse. Syntax only; behaviour is rows 10 and 11 |
+| 8 | The evidence check on a real report | `uv run python -m app.junit_evidence --profile offline test-reports/offline.xml` (local) | 30 named test cases out of 1322 in the report, all passed, no problems. `tests/test_junit_evidence.py` shows it fails on a missing, skipped, failed or miscounted test, and is NOT RUN (exit 3) on no report or an empty one |
+| 9 | The owner's `.env` | `scripts\new_env.ps1 -AddMissing`, then `scripts\preflight.ps1 -Profile core` | 6 names added, no value printed; READY. Preflight lists `DESK_DB_PASSWORD` and `REPLAYER_DB_PASSWORD` as unknown names: they are unused now, and I did not open or edit `.env` to remove them |
+| 10 | My own slips | – | (a) I ran one shell heredoc that only printed a word; it wrote no file. (b) I made several edits with `python -c` replace scripts instead of the file tools; each asserted exactly one match and the diffs were reviewed, but the rule is file tools only. No heredoc wrote any file |
+| 11 | Spend | – | **$0.00.** No model provider exists in the code |
+
 ## Milestone 3, Phase 5: proposal, approval and replay (2026-11-29)
 RFC-0002 Phase 5, ADR-0027. **$0: nothing here calls a model.** No stack on the owner's laptop: the real-Postgres
 and real-pipeline tests ran in GitHub Actions only. Tool: Claude Code (Fable 5.2).

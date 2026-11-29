@@ -985,17 +985,14 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
     requester: checked by the desk, again by the replayer, and by a check constraint in the database.
   - **Every rule is a pure function in `policy.py`,** so a planted bug is one replaced function.
 - **Tradeoff:**
-  - **The ledger's state is not in the hash** (a change from RFC-0002). The replayer has no ledger login, by
-    design, so it could not re-check it. What is checked instead, live, at proposal, approval and execution: the
-    posting table (the event is not posted; its original is). The ledger's unique key still refuses a second
-    credit. REC-03 and REC-06 stay "Planned (M7)" until the owner accepts this or asks for a read-only ledger
-    login for the desk.
+  - **The ledger's state was not in the hash** when this was written (a change from RFC-0002). The owner chose
+    the ledger login on 2026-11-29: **superseded by ADR-0028**, which puts the ledger's state in the hash.
   - **People are names.** `--by ana` is not authenticated until M8, so today the two-person rule separates
     names, not signed-in people.
   - Only `dlq_replay` is built. Pause and resume, and the outbox re-run, are not (REC-01 is partly done).
   - An approval whose events changed is spent by the refused execution: a new proposal and approval are needed.
-  - A refusal that names no stored run or approval is "not found" and has no audit row: there is no run to
-    refer to.
+  - A request that named no stored run or approval was "not found" and had no audit row. **Superseded by
+    ADR-0028:** it is audited now, with a null run reference.
   - A database superuser can still change anything. That is a local-stack limit.
 - **Result:** `tests/test_recovery_unit.py`, `tests/test_recovery_planted_bugs.py` (eight guards, each removed
   and caught), `tests/test_recovery_command.py`, `tests/test_recovery_postgres.py` (real Postgres, as the real
@@ -1003,5 +1000,71 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
   Kafka, Postgres, retry worker and ledger). Numbers: verification log, M3 Phase 5.
 - **What would change this decision:** an eligible error class whose events were never parked (then the
   main-topic path and the replayer's Kafka login come into use); the owner wanting the ledger's state in the
-  hash (a read-only ledger login for the desk and the replayer); real sign-in in M8 (the principal becomes the
-  signed-in user).
+  hash (a read-only ledger login for the desk and the replayer; done in ADR-0028); real sign-in in M8 (the
+  principal becomes the signed-in user).
+
+## ADR-0028: The ledger's state is part of what is approved, one credential per role, and unknown requests are audited
+- **Context:** The owner's four instructions after Phase 5 (2026-11-29).
+  1. ADR-0027 left the ledger's state out of the approval hash, against RFC-0002. The owner chose a ledger login:
+     a read-only role for the replayer that re-checks the ledger at execution time, refuses if it differs from
+     what the approval assumed, and audits the refusal; tested with a planted change between approval and replay.
+  2. Phase 5 gave the desk and the replayer one password each across two databases, and I changed the test
+     "every role has its own password variable" to allow it. The owner asked for the original rule back.
+  3. A request that named nothing stored had no audit row. The owner asked for one, with a null run reference
+     and the requester, so that probing is visible.
+  4. CI showed the planted-bug tests only as part of a count. The owner asked for a JUnit report that names each.
+- **Options considered:**
+  - **For the ledger: (a) only the replayer reads it**, and checks an implied state ("the event has no credit").
+    Rejected: an approval then assumes nothing it wrote down, so a credit for another revision of the same stay
+    would pass. **(b) The desk records the ledger's credits for the proposal's stays, the hash covers them, and
+    the replayer reads them again through its own login.** Chosen: it is what RFC-0002 said, and "differs from
+    what the approval assumed" has an exact meaning. **(c) A database function across both databases.**
+    Rejected: the ledger is a different database, and a link between them would be a new way in.
+  - **For the credentials: (a) one password per component. (b) One per role.** Chosen (b), on instruction.
+  - **For unknown requests: (a) a separate table. (b) A `not_found` kind in the same audit table, with a null
+    run.** Chosen (b): one trail, and a check that null means `not_found` and nothing else.
+  - **For CI evidence: (a) print every test name (`-rA`). (b) A JUnit report, and a check that reads it.**
+    Chosen (b): a list in a log is still read by eye; a check fails the job when a named test is missing,
+    skipped or failed.
+- **Decision:**
+  - **Two new roles, `ledger_desk` and `ledger_replayer`.** Each may SELECT four columns of `credits`
+    (`entry_id`, `idempotency_key`, `stay_id`, `points`) and nothing else: no member number, no request hash,
+    no write. Their sessions are read-only as well. Neither holds the ledger's API token.
+  - **A proposal stores `ledger_state`:** the credits for its events' stays, read by the desk. The binding hash
+    covers it. An event the ledger has credited already is not proposed (`already_credited`).
+  - **The desk re-reads the ledger at approval; the replayer re-reads it before it claims the approval.** A
+    difference is `ledger_changed`: refused, audited as `approval_refused` or `replay_refused` with the two
+    counts, and nothing is claimed or re-opened. Credits are never removed, so such an approval can never be
+    executed; a new proposal and a new approval are needed.
+  - **A resume skips the ledger check.** After a crash, this replay's own credit may be in the ledger.
+  - **Six password variables, one per role** (`DESK_RECORDS_`, `DESK_POSTING_`, `DESK_LEDGER_`,
+    `REPLAYER_RECORDS_`, `REPLAYER_POSTING_`, `REPLAYER_LEDGER_DB_PASSWORD`). `DESK_DB_PASSWORD` and
+    `REPLAYER_DB_PASSWORD` are gone. The original test is restored as it was.
+  - **`not_found` audit events:** `run_id` is null for this kind only (a database check), with the actor, the
+    request, what was asked for and the ID, cut to 64 characters. `python -m app.recovery trail --not-found`
+    lists them.
+  - **`python -m app.junit_evidence`** reads the job's JUnit report, writes each required test's full name and
+    result to the job summary, and fails on a missing, skipped or failed one, or a wrong number of cases. The
+    reports are kept as artifacts. Both steps sit inside the two existing required jobs.
+- **Tradeoff:**
+  - **The desk has a ledger login too.** The owner's words named the replayer. Without the desk's reading there
+    is nothing written down for the replayer to compare with. It is read-only, like the replayer's.
+  - **The ledger is read before the claim, not in one transaction with the re-open.** A credit that lands in the
+    moment between is not seen. The pipeline's own rules and the ledger's unique key still hold then (ADR-0027).
+  - **Any new credit for the same stay blocks the replay,** including a harmless one. That is the cautious
+    side: a person looks again and proposes again.
+  - **A proposal written before migration 0003 can't be approved or executed** (`proposal_altered`): its hash
+    was made without the ledger's state.
+  - **The ID in a `not_found` row is text somebody typed.** It is cut to 64 characters and stored as data.
+  - Twelve database password variables instead of eight. An existing `.env` keeps two unused names until the
+    owner removes them.
+  - One existing assertion changed with the new roles: "no role but the investigator's is read-only" is now
+    "none but the investigator's and the two ledger readers".
+- **Result:** `tests/test_recovery_unit.py` (the ledger rules and the `not_found` events),
+  `tests/test_recovery_planted_bugs.py` (a ninth guard, `ledger_changed_after_approval`),
+  `tests/test_recovery_postgres.py` (the planted credit, the planted bug in the check, both ledger logins'
+  rights, six passwords, `not_found` rows), `tests/test_junit_evidence.py`, `tests/test_db_offline.py` (the
+  original rule). Numbers: verification log, M3 Phase 5 hardening.
+- **What would change this decision:** the ledger and the pipeline sharing one database (then one transaction
+  can hold the check and the re-open); a ledger that can reverse a credit (then "never removed" is false and the
+  comparison needs a version); real sign-in in M8 (the actor of a `not_found` row becomes the signed-in user).
