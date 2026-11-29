@@ -27,6 +27,14 @@ Simulated system, synthetic data. Shapes follow Stage 9 (`loyalty-support-modern
 | `parked_event` | event waiting for a retry | the original bytes, `status` (pending, in_flight, done, dead), `attempts`, `transient_failures`, `error_class` |
 | `skipped_event` | stale revision, not credited | `event_id` (PK), `revision`, `latest_revision`, `reason` |
 
+## Investigator database (`investigator`, the investigator's own records; ADR-0026)
+Written only by `investigator_recorder`, which may INSERT and nothing else. No runtime role can read it.
+
+| Table | One row per | Key columns |
+|---|---|---|
+| `investigation_run` | investigator run | `run_id` (PK), `provider`, `model`, `prompt_version`, `tools`, `question`, `stop_reason`, `steps`, `tool_calls`, `denied_calls`, `false_claims`, `input_tokens`, `output_tokens`, `cost_usd`, `duration_ms`, and exactly one of `answer` (verified) or `fallback` (the rules' report) |
+| `tool_call` | tool request, allowed or denied | `run_id`, `position`, `step`, `tool`, `decision`, `reason`, `arguments` (names only when denied), `evidence_ids`, `duration_ms` |
+
 ## Ledger database (`ledger`, the mock system of record)
 | Table | One row per | Key columns |
 |---|---|---|

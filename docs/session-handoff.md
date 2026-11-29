@@ -18,7 +18,7 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
-2. Run `scripts\test.ps1`: it should give **882 passed, 140 skipped**, coverage 84.94% (after PR #23).
+2. Run `scripts\test.ps1`: it should give **969 passed, 151 skipped**, coverage 85.16% (after PR #25).
 3. Continue with the first phase below that isn't done. The plan is approved: no new approval is needed for a
    phase, only for what "Standing orders" lists.
 
@@ -60,7 +60,7 @@ Already approved:
 | 1 | Pre-registration: catalog, hypotheses, thresholds, protocol, lock, order test | done (`4828940`), PR #11 |
 | 2 | Trigger and reset for all 18 scenarios (`python -m app.scenarios`); `log_event`, `change_event`, the lag reader, alert rules as YAML; Kafka SASL and ACLs | done, PRs #13 to #18 |
 | 3 | Read-only evidence layer (`app/evidence/`, ADR-0022), per-scenario snapshots, then the minimal rules baseline (`app/arms/`) | done, PRs #19 to #21. **The pre-registration is frozen** by the first commit under `app/arms/` (2026-11-28) |
-| 4 | Investigator (`app/investigator/`): tools, loop, citations, mock and hostile-mock providers, audit, GenAI spans | **in progress.** Done (PR #23, ADR-0024): the nine tools, the loop with ten stop reasons, the verifier and proposal gate, the three free providers, in-memory audit records. **Not done:** the `investigator` database (run and tool-call records through an insert-only role), OpenTelemetry GenAI spans (check the conventions' stability in the official docs first, OBS-07), a command that collects a live snapshot and investigates it, the runbook, trace and metrics tools' data (M4) |
+| 4 | Investigator (`app/investigator/`): tools, loop, citations, mock and hostile-mock providers, audit, GenAI spans | **done for what Phase 4 owns.** PR #23 (ADR-0024): the nine tools, the loop with ten stop reasons, the verifier and proposal gate, the three free providers. PR #25 (ADR-0026): the `investigator` database with the insert-only role `investigator_recorder` (`app/records/`), GenAI spans (`app/telemetry/genai.py`; the conventions are "Development", not stable), `python -m app.investigate` (live read-only snapshot or a stored one, mock provider, `--record`). **Left to M4:** data for the runbook, trace and metrics tools (they answer "not stored yet"). **Not built:** the automatic trigger on an alert (AI-01), a read role for stored runs (Phase 5 or M8) |
 | 5 | Proposal, approval bound to the message-set hash, replay through the idempotent path | not started |
 | 6 | Mock evaluation of the 18 dev scenarios, evidence, teaching notes | not started |
 | 7 | One live run, cap $3 | not started; see "Standing orders" |
@@ -252,11 +252,15 @@ Evidence that exists now:
 ## Waiting on the owner
 1. **Your look at the re-checked cost estimate before the live run** (Phase 7). Real-stack runs need no OK any
    more: they run in GitHub Actions only (your decision, 2026-11-28).
-   **Your decision wanted (ADR-0025): how M9 keeps held-out answers out of the public repo.** No held-out
-   ground truth is public today (there is no held-out split yet). But every run's answer is computable from
-   public code, member numbers encode the scenario, and CI artifacts with labelled manifests (runs 0, 1, 11, 12)
-   are public for 30 days. Recommended: a private salt, held-out runs in a private repo or with no artifact,
-   a committed SHA-256 seal before the first run, and never using runs 0, 1, 11 or 12 outside dev.
+   **ADR-0025 is approved with four conditions (owner, 2026-11-29).** Done: the CI guard
+   (`tests/test_heldout_guard.py`) and the history check (nothing held-out was ever committed; verification log
+   M3 Phase 4 #7). **For M9, before any held-out run:** a private store for held-out incidents and answers (a
+   private repo or an encrypted file outside this tree), a private salt, the seal's hash committed here first
+   (`benchmarks/heldout.seal.json`), scoring in a private workflow, only aggregate results published, the
+   history check repeated, and the private workflow scanning this tree for held-out member numbers and event
+   IDs. Runs 0, 1, 11 and 12 are never held-out.
+   **Backlog, wanted by the owner, not built (2026-11-29):** a second safeguard before a replay, so approval
+   isn't the only barrier (the S11 finding; `docs/backlog.md`, first row). Design it with Phase 5.
    **Decisions made on autopilot in Phase 3, each with what was done; say so if you want one changed:**
    - **S15's dev incident is pair A** (run 0). Pair B first appears in M9's dataset. Written into the protocol
      before the freeze.

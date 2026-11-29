@@ -128,6 +128,18 @@ All notable changes to this project are documented here. The format follows
   removes uncited or unreturned claims, a rule-based gate on proposed recoveries, and a deterministic mock, a
   hostile mock and a scripted provider. The package imports nothing that can reach a database, a broker or the
   network, and a test keeps it so.
+- Run records, spans and a command (RFC-0002 Phase 4, ADR-0026), mock providers only:
+  - the `investigator` database (`investigation_run`, `tool_call`) and the role `investigator_recorder`, which may
+    only INSERT; `app/records/` stores a run and its tool requests in one transaction, once per run ID. New local
+    value `RECORDER_DB_PASSWORD` (`scripts\new_env.ps1 -AddMissing`).
+  - OpenTelemetry spans named after the GenAI semantic conventions (`invoke_agent`, `chat`, `execute_tool`),
+    made in `app/telemetry/genai.py` from what the loop reports. The conventions are in "Development" status.
+    No prompt, argument, result or answer text goes on a span; export is off unless
+    `OTEL_EXPORTER_OTLP_ENDPOINT` is set.
+  - `python -m app.investigate`: a live read-only snapshot (or a stored one) in, a run labelled as the mock's out,
+    stored with `--record`.
+- `tests/test_heldout_guard.py`: CI fails if held-out data, labels or answers appear in the public tree
+  (ADR-0025, approved with conditions on 2026-11-29).
 
 ### Changed
 - CI's `checks` job fetches the full history, so the pre-registration order test can read it.
