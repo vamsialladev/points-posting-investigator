@@ -121,7 +121,7 @@ def test_the_mock_scores_exactly_as_the_rules_do_on_every_incident(results):
     assert summary["root_cause_top1"].startswith("12/18 (67%")
     assert summary["wrong_recovery_proposals"].startswith("0/18 (0%")
     assert summary["citations_returned_by_a_tool_in_the_run"].startswith("69/69 (100%")
-    assert summary["affected_members_exact"].startswith("6/11 (55%")
+    assert summary["affected_members_exact"].startswith("8/11 (73%")  # 6/11 before amendment 2 fixed two manifests
     assert summary["correct_abstention"].startswith("1/2 (50%")
     assert summary["false_claims"].startswith("0 in 18 incidents")
     assert [c["top1"] for c in results["mock"]["against_arm_b"]] == ["equal"] * 18
@@ -291,7 +291,8 @@ def test_every_incorrect_answer_has_one_class_from_the_protocols_list_and_no_cor
                 assert row["failure_class"] in mock_dev.FAILURE_CLASSES and len(row["failure_note"]) > 20
             else:
                 assert row["failure_class"] is None and row["failure_note"] is None
-    assert {cls for cls, _ in failures.CLASSES["mock"].values()} == {"rule", "data"}
+    assert {cls for cls, _ in failures.CLASSES["mock"].values()} == {"rule"}
+    assert sorted(failures.CLASSES["mock"]) == ["S03", "S06", "S07", "S09", "S12", "S13", "S14", "S18"]
     assert {cls for cls, _ in failures.CLASSES["hostile-mock"].values()} == {"model"}
 
 

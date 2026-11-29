@@ -12,9 +12,9 @@ Written by `python -m app.arms.report`; `--check` in the tests keeps it equal to
 | top1 where rules were predicted enough | 9/9 (100%) |
 | top1 where rules were predicted not enough | 3/9 (33%) |
 | wrong recovery proposals | 0/18 (0%) |
-| affected members exact | 6/11 (55%) |
-| affected members precision | 42/52 (81%) |
-| affected members recall | 42/62 (68%) |
+| affected members exact | 8/11 (73%) |
+| affected members precision | 52/52 (100%) |
+| affected members recall | 52/70 (74%) |
 | correct abstention | 1/2 (50%) |
 | citations found in the snapshot | 69/69 (100%) |
 | facts without a citation | 0 |
@@ -27,7 +27,7 @@ Not measured: citation kind against the catalog entry (no machine-readable kind 
 | S01 | producer_schema_break | producer_schema_break | yes | right | 6/6 | yes |
 | S02 | duplicate_delivery | duplicate_delivery | yes | right | n/a | yes |
 | S03 | ledger_timeout | ledger_timeout | yes | right | 1/4 | yes |
-| S04 | ledger_rate_limited | ledger_rate_limited | yes | right | 11/12 | yes |
+| S04 | ledger_rate_limited | ledger_rate_limited | yes | right | 11/11 | yes |
 | S05 | poison_event | poison_event | yes | right | 1/1 | yes |
 | S06 | consumer_restart | insufficient_evidence | no | right | n/a | no |
 | S07 | posting_db_unavailable | insufficient_evidence | no | right | n/a | no |
@@ -38,7 +38,7 @@ Not measured: citation kind against the catalog entry (no machine-readable kind 
 | S12 | recent_config_change | recent_config_change, ledger_timeout | yes | right | 1/8 | no |
 | S13 | producer_clock_skew | insufficient_evidence | no | right | 0/8 | no |
 | S14 | rebalance_storm | insufficient_evidence | no | right | n/a | no |
-| S15 | ledger_rate_limited, outbox_relay_stopped | ledger_rate_limited, outbox_relay_stopped | yes | right | 11/12 | no |
+| S15 | ledger_rate_limited, outbox_relay_stopped | ledger_rate_limited, outbox_relay_stopped | yes | right | 21/21 | no |
 | S16 | insufficient_evidence | insufficient_evidence | yes | right | 1/1 | no |
 | S17 | poison_event | poison_event | yes | right | 1/1 | yes |
 | S18 | no_incident_alert_noise | insufficient_evidence | no | right | n/a | no |

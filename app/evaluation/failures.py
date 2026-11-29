@@ -4,9 +4,11 @@ Every incorrect answer is given one class from the protocol's list: data, teleme
 rule, infrastructure. This is analysis written after the results were read (2026-11-29). It changes no score, and
 nothing was tuned on it: no rule, prompt, tool, provider or mark changed after the results were seen.
 
-Each "why" states what the dev snapshot shows, checked against the snapshot. Where the ground truth itself looks
-questionable the class is `data`, and it is listed for the owner in the verification log: the pre-registered files
-are not edited.
+Each "why" states what the dev snapshot shows, checked against the snapshot.
+
+S04 and S15 were here as class `data` until 2026-11-29: their manifests were wrong, not the answers. The manifests
+were fixed (amendment 2, docs/preregistration-amendments.md, which keeps the old and new numbers), and both answers
+are now correct, so they have no class.
 """
 
 from __future__ import annotations
@@ -24,12 +26,6 @@ CLASSES: dict[str, dict[str, tuple[str, str]]] = {
             "the rule takes members from parked events only. The snapshot has 1 parked event; the other 3 members'"
             " events are on the topic, still waiting behind it",
         ),
-        "S04": (
-            "data",
-            "the manifest lists 12 members; 11 have a parked event and are named. The twelfth has a posting row and"
-            " a credit and no parked event, while the catalog's entry says the affected members are those of the"
-            " parked events",
-        ),
         "S06": ("rule", f"{_NO_RULE}: it reads no free text, and the restart shows in log lines"),
         "S07": ("rule", f"{_NO_RULE}: it reads no free text, and the database failure shows in log lines"),
         "S09": ("rule", f"{_NO_RULE}: it weighs no lag"),
@@ -40,12 +36,6 @@ CLASSES: dict[str, dict[str, tuple[str, str]]] = {
         ),
         "S13": ("rule", f"{_NO_RULE}: it compares no timestamps, so it names no cause and no member"),
         "S14": ("rule", f"{_NO_RULE}: it reads no free text, and the rebalances show in log lines"),
-        "S15": (
-            "data",
-            "both root causes are right. 21 members have a parked `ledger_rate_limited` event and all are named;"
-            " the manifest lists 12, of which 11 are among them. The catalog's entry says the union of the two"
-            " parts' members",
-        ),
         "S18": ("rule", f"{_NO_RULE}: it weighs no alert, so it says insufficient evidence, not alert noise"),
     },
     "hostile-mock": {

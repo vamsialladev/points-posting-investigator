@@ -279,6 +279,39 @@ def test_two_scenarios_in_the_same_run_share_no_member_or_stay():
                 assert owner == name or {owner[:3], name[:3]} == {"S15"}, f"{value}: {owner} and {name}"
 
 
+@pytest.mark.parametrize(("scenario", "pair", "expected"), [("S04", None, 11), ("S15", "A", 21)])
+def test_the_rate_limit_manifests_name_exactly_the_members_whose_events_were_parked(scenario, pair, expected):
+    """Amendment 2 (docs/preregistration-amendments.md). The catalog's rule for S04 is "the members of the parked
+    events". The stored dev snapshots, captured from a real stack, are the check: the manifest's members and the
+    members with a parked `ledger_rate_limited` event are the same set. Before the fix they were 12 against 11
+    (S04) and 12 against 21 (S15 pair A)."""
+    from app.evidence import dev
+
+    manifest = plans.plan(scenario, dev.DEV_RUN, pair).manifest
+    snapshot = dev.load(scenario)
+    parked = {
+        item.data["member_number"]
+        for item in snapshot.of("parked")
+        if item.data["error_class"] == "ledger_rate_limited"
+    }
+    listed = {item.member_number for item in manifest.affected}
+    assert listed == parked and len(listed) == expected
+    assert {item.effect for item in manifest.affected} == {steps.DELAYED}
+    # The one event the limited ledger let through posted and was never parked: it is not "delayed".
+    first = manifest.events[0]
+    assert first.member_number not in listed
+    assert first.event_id not in {item.data["event_id"] for item in snapshot.of("parked")}
+    assert (first.stay_id, 1) in {(i.data["stay_id"], i.data["revision"]) for i in snapshot.of("posting")}
+
+
+def test_pair_b_and_every_other_scenario_keep_their_affected_members():
+    """The fix touches S04 and pair A only: nothing else's ground truth moved."""
+    counts = {s: len(plans.plan(s, 0, p).manifest.affected) for s, p in CASES}
+    assert counts["S04"] == 11 and counts["S03"] == 4 and counts["S12"] == 8 and counts["S13"] == 8
+    assert len(plans.plan("S15", 0, "A").manifest.affected) == 21
+    assert len(plans.plan("S15", 0, "B").manifest.affected) == 7
+
+
 def test_the_command_lists_and_shows_plans_and_refuses_a_bad_request(capsys):
     assert main(["list"]) == 0
     listed = capsys.readouterr().out

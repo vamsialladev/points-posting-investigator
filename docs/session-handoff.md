@@ -74,7 +74,7 @@ A result that contradicts the plan is a hard stop: report it to the owner, don't
 
 ## The rules baseline on the 18 dev incidents (2026-11-28, `benchmarks/results/deterministic/rules-dev.md`)
 - **Root cause top-1: 12/18 (67%).** Wrong recovery proposals: 0/18. Citations found in the snapshot: 69/69.
-  Affected members exact: 6/11. Correct abstention: 1/2. Cost $0.00. Dev incidents only: the rules were written
+  Affected members exact: 8/11 (6/11 before two manifests were fixed; `docs/preregistration-amendments.md`, amendment 2). Correct abstention: 1/2. Cost $0.00. Dev incidents only: the rules were written
   looking at them, so this says how the baseline behaves, not how good it is.
 - **Against the catalog's prediction (FAIL-19):** 9/9 of the "rules enough" list, and 3/9 of the rest: S12 (the
   spec gives arm B a recent-change rule), S15 pair A (both parts have a signature) and S16 (no signature means
@@ -252,16 +252,22 @@ Evidence that exists now:
 - **Other sessions share this machine.** Ask the owner before any long real-stack batch.
 
 ## Waiting on the owner
-0. **Three decisions from Phase 6, none blocking Phase 7** (verification log, M3 Phase 6):
-   - **The catalog's evidence kinds as a list.** Citation correctness is pre-registered as "returned by a tool
-     and of a kind the scenario's entry lists". The frozen catalog lists kinds as prose. Recommended: before M9's
-     freeze file, write the list in its own commit, next to the catalog and not in it, before any score uses it.
-   - **Affected members of S04 and S15 pair A.** The manifests list 12 and 12; the snapshots show 11 and 21
-     members with a parked event. Recommended: check the two trigger plans against the catalog's wording when
-     M9 builds the dataset, and record whichever is right as a correction, not an edit.
-   - **The per-stay lock** for the replay's last gap (`docs/backlog.md`). Recommended: after M9's benchmark.
-1. **Your look at the re-checked cost estimate before the live run** (Phase 7). Real-stack runs need no OK any
-   more: they run in GitHub Actions only (your decision, 2026-11-28).
+0. **The three Phase 6 decisions are made (owner, 2026-11-29); `docs/preregistration-amendments.md`:**
+   - **Evidence kinds as a list: done** (amendment 1, commit `20e98f7`, meaning unchanged):
+     `docs/failure-catalog.evidence-kinds.yaml`. No score uses it yet. **Next:** a later commit lets the scorers
+     use it for the kind half of citation correctness, and says so in the amendment.
+   - **S04 and S15 pair A: a manifest bug, fixed** (amendment 2). Affected members exact went 6/11 → 8/11 for the
+     rules and the mock; nothing else moved. **For M9:** check every generated incident's manifest against its
+     own snapshot before it enters the dataset.
+   - **The per-stay lock: agreed, after M9's benchmark,** under ADR-0029 (`docs/backlog.md`).
+1. **Phase 7 (the one live run): the estimate is shown, nothing is spent.** Verification log, "Phase 7
+   estimate". Price re-checked on the official page on 2026-11-29: Claude Haiku 5.5 is $0.10 per million input
+   tokens and $0.50 per million output tokens for prompts up to 100,000 tokens. Expected about $0.27 for 54 runs
+   (18 incidents, 3 runs each); the code's own limit of $0.05 per incident makes $2.70 the most it can be, under
+   the $3 cap. **Two standing conditions (owner, 2026-11-29):** no local live run until the owner says "machine
+   is free" (Stage 11 is benchmarking on the laptop); the API key never goes into a GitHub repository secret
+   without asking first. **Not built yet:** the live provider itself; writing it costs $0.
+   Real-stack runs need no OK any more: they run in GitHub Actions only (your decision, 2026-11-28).
    **ADR-0025 is approved with four conditions (owner, 2026-11-29).** Done: the CI guard
    (`tests/test_heldout_guard.py`) and the history check (nothing held-out was ever committed; verification log
    M3 Phase 4 #7). **For M9, before any held-out run:** a private store for held-out incidents and answers (a

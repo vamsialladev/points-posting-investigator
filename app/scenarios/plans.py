@@ -187,18 +187,24 @@ def _s03(b: Block) -> Built:
     )
 
 
+LEDGER_BURST_WHEN_LIMITED = 1  # S04: how many requests the limited ledger lets through at once
+
+
 def _s04(b: Block) -> Built:
     events = tuple(b.event(i, i) for i in range(12))
     return Built(
         trigger=(
-            LedgerControl(rate_per_sec=0.2, burst=1),
+            LedgerControl(rate_per_sec=0.2, burst=LEDGER_BURST_WHEN_LIMITED),
             SendEvents(events, rate=10),
             WaitFor("parked_open", at_least=1),
         ),
         restore=(LedgerControl(rate_per_sec=LEDGER_RATE_DEFAULT, burst=LEDGER_BURST_DEFAULT),),
         settle=(*quiet(), posted(events)),
         events=events,
-        affected=delayed(events),
+        # The catalog: "the members of the parked events". The ledger's burst of 1 lets the first event through,
+        # so it posts and is never parked. It was listed as delayed until 2026-11-29 (amendment 2,
+        # docs/preregistration-amendments.md): the S04 dev snapshot shows events 1 to 11 parked and event 0 posted.
+        affected=delayed(events[LEDGER_BURST_WHEN_LIMITED:]),
     )
 
 
@@ -417,16 +423,26 @@ _BUILDERS = {
 def _s15(run: int, pair: str) -> Built:
     """Both parts' faults stay in place until the reset, so they overlap. Each part has its own members and stays.
     The reset restores every knob first (the later part's first), and only then waits for quiet."""
+    parts = catalog.S15_PAIRS[pair].parts
     first, second = (
         _BUILDERS[part](Block("S15", run, n * PART_MEMBERS, n * PART_STAYS, PART_MEMBERS, PART_STAYS))
-        for n, part in enumerate(catalog.S15_PAIRS[pair].parts)
+        for n, part in enumerate(parts)
     )
+    # The ledger's rate limit is one knob for the whole stack. With S04 as a part, the other part's events go
+    # through the same limited ledger and are parked as `ledger_rate_limited` too, so by S04's own rule ("the
+    # members of the parked events") their members are affected. They were left out until 2026-11-29 (amendment 2,
+    # docs/preregistration-amendments.md): the pair A dev snapshot shows all 10 of S10's events parked.
+    also_limited: tuple[Affected, ...] = ()
+    if "S04" in parts:
+        other = second if parts[0] == "S04" else first
+        named = {item.member_number for item in other.affected}
+        also_limited = tuple(item for item in delayed(other.events) if item.member_number not in named)
     return Built(
         trigger=first.trigger + second.trigger,
         restore=second.restore + first.restore,
         settle=first.settle + second.settle,
         events=first.events + second.events,
-        affected=first.affected + second.affected,
+        affected=first.affected + second.affected + also_limited,
         replay_event_ids=first.replay_event_ids + second.replay_event_ids,
     )
 

@@ -1103,5 +1103,7 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
   of what the last read allows), `tests/test_recovery_planted_bugs.py` (a tenth guard, `credit_in_the_gap`),
   `tests/test_recovery_postgres.py::test_a_credit_that_lands_between_the_ledger_read_and_the_reopen_is_refused_on_the_real_stack`
   and `::test_a_resume_allows_its_own_events_credit_and_refuses_any_other`. Numbers: verification log, M3 replay cleanups.
-- **What would change this decision:** the owner approving the lock (backlog); the ledger and the pipeline
+- **Owner's decision on the lock (2026-11-29):** agreed. The per-stay lock is built after M9's benchmark, under
+  this ADR, so the benchmark measures an unchanged ledger write path. Until then the gap of two statements stays.
+- **What would change this decision:** the ledger and the pipeline
   sharing one database; the benchmark being finished, so the ledger's write path is free to change.

@@ -172,6 +172,12 @@ All notable changes to this project are documented here. The format follows
   `benchmarks/results/mock/investigator-*-dev.json` and `.md`. Mock results: deterministic scripts, not a model.
   No hypothesis is decided by them.
 
+- `docs/preregistration-amendments.md`, and amendment 1: the catalog's evidence kinds as a list a program can
+  read (`docs/failure-catalog.evidence-kinds.yaml`), meaning unchanged. No score uses it yet.
+- Fixed: two dev manifests listed the wrong affected members (amendment 2). S04 counted the one event the
+  limited ledger lets through; S15 pair A left out the other part's rate-limited members. Re-scored: affected
+  members exact 6/11 → 8/11 for the rules and the mock; nothing else changed.
+
 ### Changed
 - **Every role of the desk and the replayer has its own password** (ADR-0028). Six variables replace
   `DESK_DB_PASSWORD` and `REPLAYER_DB_PASSWORD`: `DESK_RECORDS_DB_PASSWORD`, `DESK_POSTING_DB_PASSWORD`,

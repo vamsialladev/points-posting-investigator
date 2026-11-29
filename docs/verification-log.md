@@ -3,6 +3,26 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Milestone 3, before Phase 7: the price re-check, the estimate, and two amendments (2026-11-29)
+**Nothing was spent and no model was called.** The estimate is an estimate: its token counts come from character
+counts and a stated assumption, not from a tokenizer. Every edit was made with the file tools. Tool: Claude Code
+(Fable 5.2).
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | The model's price, from the official page | `https://platform.claude.com/docs/en/about-claude/pricing`, read on 2026-11-29 | **Claude Haiku 5.5, prompts up to 100,000 tokens: $0.10 per million input tokens, $0.50 per million output tokens;** cache read $0.01, 5-minute cache write $0.125. Prompts over 100,000 tokens: $0.50 and $2.50. Tool use adds 286 system-prompt tokens per request. The page says Claude 4.7 and later models use a tokenizer that gives about 30% more tokens for the same text. Batch is half price (not planned here) |
+| 2 | What a live provider would be sent, measured | a scratch script running the mock through the real loop on the 18 dev snapshots and counting characters | System prompt 1,240 characters and tool schemas 4,465: 5,705 fixed. Tool results over the 18 incidents: 453,760 characters in total, 25,208 on average, 76,389 at most (S14). The mock's answers: 410 to 1,096 characters |
+| 3 | Assumptions (not measured) | – | 2.5 characters per token (JSON full of IDs, the newer tokenizer); so about 2,570 fixed tokens per request with the 286, about 10,100 evidence tokens on average and about 30,600 at most, which keeps every request under the 100,000-token price step. 4,000 output tokens per run, thinking included. No prompt caching assumed |
+| 4 | **Expected cost** | 3 model turns per run: one to ask for evidence, two with all of it in context | About 27,900 input and 4,000 output tokens per run: **$0.0048 per run. 18 runs: about $0.09. 54 runs (3 per incident, as the protocol asks for an arm that isn't deterministic): about $0.26** |
+| 5 | Pessimistic cost | 12 turns per run (the step limit), all evidence resent every turn | About 152,000 input and 18,000 output tokens per run: $0.024 per run. 18 runs: about $0.44. 54 runs: about $1.31 |
+| 6 | The most it can be | the loop's own budget, `max_cost_usd` 0.05 per run (`app/investigator/loop.py`), checked before each call | 54 runs: **$2.70**; 18 runs: $0.90; plus at most one call's cost per run over the line, because the check is before the call. Under the $3 cap. The live runner must also stop before the call that would pass $3 in total; that runner is not built yet |
+| 7 | What the estimate leaves out | – | The exact token counts (the token-counting endpoint would give them; it needs the API key, so it waits for the go-ahead). Retries after a failed call |
+| 8 | Conditions before any live run (owner, 2026-11-29) | – | No local live run until the owner says "machine is free". The API key never goes into a GitHub repository secret without asking first. Status: **NOT RUN** |
+| 9 | Amendment 1: the evidence kinds as a list | `tests/test_evidence_kinds.py` (22 tests); commit `20e98f7`, on its own | Every kind is a real kind and every quote is in its entry's Evidence line. The catalog's lock still matches. No scorer imports the list |
+| 10 | Amendment 2: the cause of the S04 and S15 pair A mismatch | a scratch script listing each planned event's state in the two dev snapshots | **A manifest bug, in two parts.** S04: event 0 took the limited ledger's burst of 1, posted and was never parked; the manifest listed it as delayed. S15 pair A: all 10 of the S10 part's events were parked as `ledger_rate_limited`; the manifest listed none of them. The catalog and the triggers were right |
+| 11 | The fix and the re-score | `app/scenarios/plans.py`; `uv run python -m app.arms.report`; `uv run python -m app.evaluation.mock_dev` | Ground truth: S04 12 → 11 members, S15 pair A 12 → 21. Rules and mock: affected members exact **6/11 → 8/11**, precision 42/52 → 52/52, recall 42/62 → 52/70. Root cause, recovery, citations, false claims: unchanged. Old and new are both in `docs/preregistration-amendments.md` |
+| 12 | Existing tests whose expected values changed | `tests/test_evaluation_mock_dev.py` (2 assertions) | "6/11" became "8/11", and the failure classes lost S04 and S15 (their answers are now correct). No assertion was removed |
+
 ## Milestone 3, Phase 6: mock evaluation of the 18 dev incidents (2026-11-29)
 RFC-0002 Phase 6. **Mock providers only: deterministic scripts, not a model. $0.** Scored by the frozen
 `docs/benchmark-protocol.md`, sections 2 and 6. No pre-registered file changed; no rule, prompt, tool, provider or
