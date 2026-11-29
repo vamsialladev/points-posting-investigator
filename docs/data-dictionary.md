@@ -27,8 +27,21 @@ Simulated system, synthetic data. Shapes follow Stage 9 (`loyalty-support-modern
 | `parked_event` | event waiting for a retry | the original bytes, `status` (pending, in_flight, done, dead), `attempts`, `transient_failures`, `error_class` |
 | `skipped_event` | stale revision, not credited | `event_id` (PK), `revision`, `latest_revision`, `reason` |
 
-## Investigator database (`investigator`, the investigator's own records; ADR-0026)
-Written only by `investigator_recorder`, which may INSERT and nothing else. No runtime role can read it.
+## Investigator database (`investigator`, the investigator's own records; ADR-0026, ADR-0027)
+Runs are written only by `investigator_recorder`, which may INSERT and nothing else. Since Phase 5 the approval
+desk (`investigator_desk`) may read a stored run. No role may UPDATE or DELETE anything here.
+
+Recovery records (ADR-0027), all append-only. People's names are simulated local principals.
+
+| Table | One row per | Key columns | Who may insert |
+|---|---|---|---|
+| `recovery_proposal` | version of a proposal | `proposal_id` + `version` (PK), `run_id` (a stored run), `action`, `root_cause`, `requested_by`, `message_set` (events with origin and digest, never bytes), `binding_hash` | desk |
+| `recovery_approval` | approval of one version | `approval_id` (PK), `proposal_id` + `version` (unique), `requested_by`, `binding_hash` (all four must match the proposal), `approved_by` (not the requester), `expires_at` | desk |
+| `replay_claim` | executed approval | `approval_id` (PK: single use), `executor` | replayer |
+| `replay_outcome` | approval and event | `approval_id` + `event_id` (PK), `outcome` (`reopened`, `already_posted`, `not_dead`, `changed`, `missing`, `ineligible`, `held`) | replayer |
+| `recovery_audit` | proposal, approval, refusal or replay step | `kind`, `run_id` (required, a stored run), `proposal_id`, `version`, `approval_id`, `actor`, `detail` (codes, counts, IDs) | desk, replayer |
+
+Runs and tool requests:
 
 | Table | One row per | Key columns |
 |---|---|---|

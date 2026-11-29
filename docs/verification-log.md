@@ -3,6 +3,20 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Milestone 3, Phase 5: proposal, approval and replay (2026-11-29)
+RFC-0002 Phase 5, ADR-0027. **$0: nothing here calls a model.** No stack on the owner's laptop: the real-Postgres
+and real-pipeline tests ran in GitHub Actions only. Tool: Claude Code (Fable 5.2).
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | Offline suite after Phase 5 | `uv run pytest -p no:cacheprovider -rA` (`.test-logs\phase5-offline-3.txt`, local) | **1077 passed, 207 skipped**, 0 failed; coverage 85% (`.test-logs\phase5-offline-2.txt`). Was 970 passed, 151 skipped. The 56 new skips are the new real-stack tests, which need a database |
+| 2 | Lint, format, types | `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` | All pass. mypy first found 12 errors (a dict splatted into typed arguments, in my new code); fixed by passing the fields by name |
+| 3 | The new SQL parses | PostgreSQL's own parser through `pglast`, run once with `uv run --with pglast` (not added to the project): the four functions, the plpgsql body, every statement in `app/recovery/store.py`, every grant | All parse. This checks syntax only; behaviour is rows 6 and 7 |
+| 4 | Planted bugs: is each one caught, and for the right reason? | `tests/test_recovery_planted_bugs.py`, and a scratch loop printing the assertion each plant trips | 8 guards (the owner's four among them). Each check passes on the real code and fails with its guard removed, on the assertion about that guard. With one bug planted, at least five other checks still hold |
+| 5 | The S11 finding on all 18 dev incidents | `tests/test_recovery_unit.py::test_only_a_run_whose_diagnosis_supports_a_replay_becomes_a_proposal` | The mock's run becomes a proposal on S11 only. The hostile mock's run becomes a proposal on 0 of 18; on S11 it is refused as `diagnosis_disagrees` |
+| 6 | My own slip | – | I typed an empty shell heredoc once while editing (it wrote no file and changed nothing). The rule is file tools only; no heredoc was used for any file |
+| 7 | Spend in Phase 5 | – | **$0.00.** No model provider exists in the code |
+
 ## Milestone 3, Phase 4: the investigator, mock providers only (2026-11-28 onwards)
 RFC-0002 Phase 4. **$0: no model was called; the providers are deterministic mocks.** No stack on the owner's
 laptop. Results from mock providers are not a model's results.
