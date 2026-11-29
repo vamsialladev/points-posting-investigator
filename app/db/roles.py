@@ -33,6 +33,12 @@ class RuntimeRole:
 
 INVESTIGATOR = "investigator"
 RECORDER = "recorder"
+DESK = "desk"  # the approval desk: proposals and approvals (RFC-0002 Phase 5, ADR-0027)
+REPLAYER = "replayer"  # executes an approved replay; a different login from the desk and from the investigator
+# The only two things the recovery components may do in the posting database. Both are functions owned by the
+# database owner (migration 0005). Neither role has any right on any table there.
+FINGERPRINT_FUNCTION = "FUNCTION replay_fingerprint(text[])"
+REOPEN_FUNCTION = "FUNCTION replay_reopen(text[], text[])"
 # RFC-0002: the investigator and the rules baseline read stored evidence through these roles. SELECT only, on
 # every database; never the raw bytes of a parked event (`raw_key`, `raw_value`), which they have no use for.
 _PARKED_READABLE = (
@@ -82,6 +88,10 @@ RUNTIME_ROLES: dict[str, tuple[RuntimeRole, ...]] = {
                 " lease_until, published_at, dead_at)"
             },
         ),
+        # ADR-0027: the desk may ask what a parked event is (fields and a content hash, never its bytes). The
+        # replayer may ask for approved dead events to be re-opened, and nothing else: it can't read a row.
+        RuntimeRole(DESK, "DESK_DB_PASSWORD", {FINGERPRINT_FUNCTION: "EXECUTE"}),
+        RuntimeRole(REPLAYER, "REPLAYER_DB_PASSWORD", {REOPEN_FUNCTION: "EXECUTE"}),
         _reader(
             {
                 "TABLE posting": "SELECT",
@@ -125,6 +135,34 @@ RUNTIME_ROLES: dict[str, tuple[RuntimeRole, ...]] = {
                 "TABLE investigation_run": "INSERT",
                 "TABLE tool_call": "INSERT",
                 "SEQUENCE tool_call_id_seq": "USAGE",
+            },
+        ),
+        # RFC-0002 Phase 5, ADR-0027: recovery records are append-only for every role. The desk writes proposals
+        # and approvals and can't claim or record a replay. The replayer claims an approval and records outcomes
+        # and can't write a proposal or an approval, so it can never approve its own work.
+        RuntimeRole(
+            DESK,
+            "DESK_DB_PASSWORD",
+            {
+                "TABLE investigation_run": "SELECT",
+                "TABLE recovery_proposal": "SELECT, INSERT",
+                "TABLE recovery_approval": "SELECT, INSERT",
+                "TABLE replay_claim": "SELECT",
+                "TABLE replay_outcome": "SELECT",
+                "TABLE recovery_audit": "SELECT, INSERT",
+                "SEQUENCE recovery_audit_id_seq": "USAGE",
+            },
+        ),
+        RuntimeRole(
+            REPLAYER,
+            "REPLAYER_DB_PASSWORD",
+            {
+                "TABLE recovery_proposal": "SELECT",
+                "TABLE recovery_approval": "SELECT",
+                "TABLE replay_claim": "SELECT, INSERT",
+                "TABLE replay_outcome": "SELECT, INSERT",
+                "TABLE recovery_audit": "INSERT",
+                "SEQUENCE recovery_audit_id_seq": "USAGE",
             },
         ),
     ),

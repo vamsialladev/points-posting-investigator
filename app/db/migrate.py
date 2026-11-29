@@ -25,6 +25,7 @@ from app.ledger.schema import metadata as ledger_metadata
 from app.ops.tables import metadata as ops_metadata
 from app.pipeline.tables import metadata as posting_metadata
 from app.records.tables import metadata as records_metadata
+from app.recovery import tables as _recovery_tables  # noqa: F401 (adds the recovery tables to the same metadata)
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 TREES: dict[str, tuple[Path, MetaData]] = {

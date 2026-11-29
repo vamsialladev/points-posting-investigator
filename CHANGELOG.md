@@ -140,6 +140,19 @@ All notable changes to this project are documented here. The format follows
     stored with `--record`.
 - `tests/test_heldout_guard.py`: CI fails if held-out data, labels or answers appear in the public tree
   (ADR-0025, approved with conditions on 2026-11-29).
+- Human-approved replay (RFC-0002 Phase 5, ADR-0027). Deterministic code only; no model is called:
+  - `app/recovery/`: the approval desk (`desk.py`), the replayer (`replayer.py`), every rule as a pure function
+    (`policy.py`), the binding hash (`model.py`), and `python -m app.recovery propose|approve|reject|execute|trail`.
+  - Two database functions (posting migration 0005): `replay_fingerprint` and `replay_reopen`. The replayer's
+    only right in the pipeline is to execute the second; it holds no right on any table.
+  - Five append-only tables in the `investigator` database (migration 0002): proposals, approvals, claims,
+    outcomes and the audit trail. Every audit event names a stored run.
+  - The S11 safeguard: a replay is refused unless the stored run's diagnosis supports it, and the approver is a
+    different person from the requester (code, and a database check).
+  - Two new logins, `DESK_DB_PASSWORD` and `REPLAYER_DB_PASSWORD`. **After pulling, an existing `.env` needs
+    them** (`scripts\new_env.ps1 -AddMissing`).
+  - A kill switch, `REPLAY_KILL_SWITCH`, and a batch limit of 50 events.
+  - Not built: pause and resume, the outbox re-run, the ledger's state in the hash, real sign-in (M8).
 
 ### Changed
 - CI's `checks` job fetches the full history, so the pre-registration order test can read it.

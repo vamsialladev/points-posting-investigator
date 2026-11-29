@@ -937,3 +937,71 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
 - **What would change this decision:** the GenAI conventions reaching "Stable" (then re-check every name once and
   drop the warning); a need to show stored runs in a UI (add a read-only reviewer role, never SELECT for the
   recorder).
+
+## ADR-0027: A replay is a bound proposal, a second person's approval, and one database function
+- **Context:** RFC-0002 Phase 5, with the owner's six conditions of 2026-11-29: the investigator only proposes;
+  the approval is bound to the exact events (IDs and a content hash), the proposal version and an expiry; no
+  double-posting, proven for a second replay, a concurrent replay and a replay after a crash; the S11 safeguard
+  built now (the diagnosis and the replay target must agree, and a different person approves); every proposal,
+  approval, refusal and replay is an audit event that names a stored run; planted bugs prove the guards.
+  Phase 4 found that the message gate passes a replay proposed under the wrong diagnosis (S11, the hostile mock).
+- **Options considered:**
+  - **How the replayer changes the pipeline:**
+    1. Its own role with column rights on `parked_event` (it needs SELECT to say which row).
+    2. Re-publish the DLQ message to the main topic through its Kafka login.
+    3. One database function, owned by the database owner, that re-opens approved dead events for the retry
+       worker; the replayer's role may execute it and holds no right on any table.
+  - **Where the content hash is checked at execution:** in Python before the write, or inside the same function
+    and transaction as the write.
+  - **How state is kept:** a `status` column that is updated, or append-only rows whose keys are the fences.
+  - **How many logins:** one for approval and replay, or two.
+  - **Whether the ledger's state is part of the hash** (RFC-0002 said it would be).
+- **Decision:**
+  - **Three components, three logins.** `app/investigator/` is unchanged and imports nothing from
+    `app/recovery/`. The **desk** (`desk.py`, role suffix `desk`, `DESK_DB_PASSWORD`) writes proposals and
+    approvals. The **replayer** (`replayer.py`, role suffix `replayer`, `REPLAYER_DB_PASSWORD`) executes one
+    approval. In the `investigator` database the desk can't claim or record a replay and the replayer can't
+    write a proposal or an approval. In the `posting` database each holds EXECUTE on one function and no table.
+  - **Option 3 for the write.** `replay_reopen(ids, digests)` (migration 0005) locks the rows, and re-opens all
+    of them or none. Each event must be dead, must have failed as `original_missing`, must not be posted, and
+    must hash to the approved digest. The digest is a SHA-256 over the event's identity, origin, error class,
+    original key, value and headers, and the time it was dead-lettered. `replay_fingerprint(ids)` gives the desk
+    the same digest and never the bytes. PUBLIC may execute neither.
+  - **The event re-enters the retry worker,** not the topic. The worker posts through the path every parked
+    event takes: "already posted" is checked first, the ledger key is `stay_id:revision`, and the ledger's
+    unique key is the last guard. Only `original_missing` is replayable, and it is always a parked event, so the
+    "back to the main topic" path of RFC-0002 has no eligible event and is not built.
+  - **The binding.** A proposal row is one version and is never edited. Its hash covers the proposal ID,
+    version, run, action, diagnosis and the exact events with their digests. An approval row carries that hash,
+    the version, the requester, the approver and an expiry. A new version, an expiry, an edited event or an
+    edited row each invalidate it.
+  - **Append-only records.** No role may UPDATE or DELETE in the `investigator` database. One approval per
+    proposal version (unique key); one claim per approval (primary key), written only while the approval is live
+    and the version is the latest; one outcome per approval and event. A state row and its audit event are
+    written in one transaction.
+  - **The S11 safeguard, two parts.** (a) A proposal is refused unless the stored run's own diagnosis includes
+    `correction_before_original` and does not lead with "alert noise" or "insufficient evidence". The diagnosis
+    is read from the stored run, never from the request. (b) The approver is a different person from the
+    requester: checked by the desk, again by the replayer, and by a check constraint in the database.
+  - **Every rule is a pure function in `policy.py`,** so a planted bug is one replaced function.
+- **Tradeoff:**
+  - **The ledger's state is not in the hash** (a change from RFC-0002). The replayer has no ledger login, by
+    design, so it could not re-check it. What is checked instead, live, at proposal, approval and execution: the
+    posting table (the event is not posted; its original is). The ledger's unique key still refuses a second
+    credit. REC-03 and REC-06 stay "Planned (M7)" until the owner accepts this or asks for a read-only ledger
+    login for the desk.
+  - **People are names.** `--by ana` is not authenticated until M8, so today the two-person rule separates
+    names, not signed-in people.
+  - Only `dlq_replay` is built. Pause and resume, and the outbox re-run, are not (REC-01 is partly done).
+  - An approval whose events changed is spent by the refused execution: a new proposal and approval are needed.
+  - A refusal that names no stored run or approval is "not found" and has no audit row: there is no run to
+    refer to.
+  - A database superuser can still change anything. That is a local-stack limit.
+- **Result:** `tests/test_recovery_unit.py`, `tests/test_recovery_planted_bugs.py` (eight guards, each removed
+  and caught), `tests/test_recovery_command.py`, `tests/test_recovery_postgres.py` (real Postgres, as the real
+  roles, including the digest check removed from the real function), `tests/test_replay_pipeline_real.py` (real
+  Kafka, Postgres, retry worker and ledger). Numbers: verification log, M3 Phase 5.
+- **What would change this decision:** an eligible error class whose events were never parked (then the
+  main-topic path and the replayer's Kafka login come into use); the owner wanting the ledger's state in the
+  hash (a read-only ledger login for the desk and the replayer); real sign-in in M8 (the principal becomes the
+  signed-in user).
