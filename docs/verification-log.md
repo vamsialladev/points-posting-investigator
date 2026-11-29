@@ -23,6 +23,7 @@ mark changed after the results were seen. Every edit was made with the file tool
 | 11 | Offline suite | `uv run pytest --cov -rs -p no:cacheprovider` (`.test-logs\phase6-full-1.txt`, local) | **1148 passed, 219 skipped**, 0 failed; coverage 86%. 18 new tests in `tests/test_evaluation_mock_dev.py`. ruff and mypy clean |
 | 12 | PR #31 (the cleanups), first CI run | GitHub Actions run 46320457956 (`.test-logs\pr31-ci-full.txt`, local) | All five required jobs green on the first run. Real stack: **205 passed** (202 before). Evidence step: 22 named cases on the real stack, 33 offline, no problems; `test_a_credit_that_lands_between_the_ledger_read_and_the_reopen_is_refused_on_the_real_stack` named and passed. Merged as `d250795` |
 | 13 | Spend | – | **$0.00** of the $3 cap |
+| 14 | PR #32 (Phase 6), first CI run | GitHub Actions run 46321454577 (`.test-logs\pr32-ci-full.txt`, local) | All five required jobs green on the first run. Linux offline job: 1147 passed, 220 skipped, which includes the test that the stored mock result files equal a fresh run on Linux. Real stack: 205 passed. Merged as `91c54c3` |
 
 ## Milestone 3, replay cleanups before Phase 6: the ledger gap and two unused `.env` names (2026-11-29)
 ADR-0029, on the owner's two cleanup instructions. **$0.** Real-stack tests in GitHub Actions only. Every edit was
