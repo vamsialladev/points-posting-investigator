@@ -9,8 +9,8 @@ that changes; it is which rows exist. That makes each transition a fence the dat
   refuses an approver who is the requester.
 - `replay_claim`: at most one per approval. Whoever inserts it is the one executor; an approval is single use.
 - `replay_outcome`: at most one per approval and event.
-- `recovery_audit`: every proposal, approval, refusal and replay step. `run_id` is required and must be a stored
-  run.
+- `recovery_audit`: every proposal, approval, refusal and replay step. `run_id` must be a stored run. It is
+  null for one kind only, `not_found`: a request that named nothing stored, kept so that probing is visible.
 
 People's names here are simulated local principals; real sign-in is M8.
 """
@@ -47,6 +47,7 @@ AUDIT_KINDS = (
     "replay_refused",
     "replay_event",
     "replay_finished",
+    "not_found",  # a request that named nothing stored; the one kind with no run reference (ADR-0028)
 )
 
 
@@ -66,6 +67,8 @@ recovery_proposal = Table(
     Column("message_set", JSONB, nullable=False),  # the exact events, each with its content digest
     Column("binding_hash", Text, nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    # The ledger's credits for these stays when the proposal was written; part of the binding hash (ADR-0028).
+    Column("ledger_state", JSONB, nullable=False),
     PrimaryKeyConstraint("proposal_id", "version", name="recovery_proposal_pkey"),
     UniqueConstraint("proposal_id", "version", "requested_by", "binding_hash", name="recovery_proposal_bound_key"),
     CheckConstraint(f"action IN ({_in(ACTIONS)})", name="proposal_action_known"),
@@ -129,7 +132,7 @@ recovery_audit = Table(
     Column("id", BigInteger, Identity(), primary_key=True),
     Column("at", DateTime(timezone=True), nullable=False, server_default=func.now()),
     Column("kind", Text, nullable=False),
-    Column("run_id", Text, ForeignKey("investigation_run.run_id"), nullable=False),
+    Column("run_id", Text, ForeignKey("investigation_run.run_id")),
     Column("proposal_id", Text),
     Column("version", Integer),
     Column("approval_id", Text),
@@ -137,6 +140,7 @@ recovery_audit = Table(
     Column("detail", JSONB, nullable=False),
     CheckConstraint(f"kind IN ({_in(AUDIT_KINDS)})", name="audit_kind_known"),
     CheckConstraint("char_length(actor) BETWEEN 1 AND 64", name="audit_actor_bounded"),
+    CheckConstraint("(run_id IS NULL) = (kind = 'not_found')", name="audit_names_a_run_unless_not_found"),
     Index("recovery_audit_run_idx", "run_id", "id"),
     implicit_returning=False,
 )

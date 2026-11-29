@@ -4,7 +4,8 @@ The rules, and which of the owner's conditions each one serves (2026-11-29):
 - only what the stored run proposed, and only eligible events (the investigator proposes; code decides);
 - the diagnosis and the replay target must agree (the S11 safeguard);
 - the approver is a different person from the requester (the second safeguard);
-- nothing may have changed between proposal, approval and execution (the binding);
+- nothing may have changed between proposal, approval and execution (the binding), in the pipeline or in the
+  ledger;
 - a batch is bounded and an approval expires.
 """
 
@@ -13,7 +14,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from app.recovery.model import DLQ_REPLAY, Proposal, StoredRun, Target
+from app.recovery.model import DLQ_REPLAY, LedgerState, Proposal, StoredRun, Target, ledger_key
 
 MAX_BATCH = 50
 DEFAULT_TTL_SECONDS = 900.0
@@ -35,7 +36,7 @@ class Refusal(Exception):
 
 
 class NotFound(Exception):
-    """The request names a run, proposal or approval that isn't stored. There is nothing to audit it against."""
+    """The request names a run, proposal or approval that isn't stored. It is audited with no run reference."""
 
 
 def principal(name: str) -> str:
@@ -108,6 +109,23 @@ def check_unchanged(proposal: Proposal, now: tuple[dict[str, Any], ...]) -> None
     """The events are, right now, exactly what the proposal bound: same events, same origin, same content."""
     if now != proposal.message_set:
         raise Refusal("changed_since_proposal")
+
+
+def check_not_credited(messages: tuple[dict[str, Any], ...], ledger: LedgerState) -> None:
+    """No event to replay has a credit in the ledger already, whatever the posting table says."""
+    credited = {str(credit["idempotency_key"]) for credit in ledger}
+    for message in messages:
+        if ledger_key(message) in credited:
+            raise Refusal("already_credited", event_id=str(message["event_id"]))
+
+
+def check_ledger_unchanged(proposal: Proposal, now: LedgerState) -> None:
+    """The ledger holds, right now, exactly the credits the proposal recorded for these stays (ADR-0028).
+
+    Credits are never changed or removed, so a difference is a credit that was added since: somebody or something
+    else has acted on one of these stays, and the approval was given for a state that no longer exists."""
+    if now != proposal.ledger_state:
+        raise Refusal("ledger_changed", credits_then=len(proposal.ledger_state), credits_now=len(now))
 
 
 def check_bound(proposal: Proposal, approved_hash: str) -> None:

@@ -4,7 +4,8 @@
 request and a stored row is the code's own rules, which is what those tests are about. What the database refuses
 by itself is proven on real Postgres in tests/test_recovery_postgres.py.
 
-`FakePipeline` follows the contract of the `replay_fingerprint` and `replay_reopen` functions (migration 0005)
+`FakeLedger` is the ledger's `credits` table as the two read-only ledger logins see it. `FakePipeline` follows the
+contract of the `replay_fingerprint` and `replay_reopen` functions (migration 0005)
 and counts every re-open and every posting, so a test can assert "exactly once".
 """
 
@@ -18,7 +19,16 @@ from typing import Any
 from app.evidence.model import Snapshot
 from app.investigator import loop
 from app.recovery.desk import Desk
-from app.recovery.model import Approval, ApprovalState, AuditEvent, Proposal, StoredRun, Target
+from app.recovery.model import (
+    Approval,
+    ApprovalState,
+    AuditEvent,
+    LedgerState,
+    Proposal,
+    StoredRun,
+    Target,
+    ledger_state,
+)
 from app.recovery.replayer import Replayer
 
 
@@ -93,8 +103,27 @@ class FakeRecords:
         return [event.detail["reason"] for event in self.trail if event.kind == kind]
 
 
+class FakeLedger:
+    """The ledger's credits, append-only as in the real table: one row per idempotency key, never changed."""
+
+    def __init__(self) -> None:
+        self.rows: list[dict[str, Any]] = []
+        self.reads = 0
+
+    def credit(self, stay_id: str, revision: int, points: int = 600) -> None:
+        key = f"{stay_id}:{revision}"
+        if all(row["idempotency_key"] != key for row in self.rows):
+            entry = f"L-{len(self.rows) + 1:07d}"
+            self.rows.append({"idempotency_key": key, "stay_id": stay_id, "points": points, "entry_id": entry})
+
+    def credits(self, stay_ids: tuple[str, ...]) -> LedgerState:
+        self.reads += 1
+        return ledger_state([row for row in self.rows if row["stay_id"] in stay_ids])
+
+
 class FakePipeline:
-    def __init__(self, targets: list[Target]) -> None:
+    def __init__(self, targets: list[Target], ledger: FakeLedger | None = None) -> None:
+        self.ledger = ledger
         self.events = {target.event_id: target for target in targets}
         self.reopened: Counter[str] = Counter()
         self.posted: Counter[str] = Counter()
@@ -137,6 +166,8 @@ class FakePipeline:
             if target.status == "pending":
                 if not target.already_posted:
                     self.posted[event_id] += 1
+                    if self.ledger is not None:
+                        self.ledger.credit(target.stay_id, target.revision)
                 self.change(event_id, status="done", already_posted=True)
 
 
@@ -175,14 +206,20 @@ class World:
     pipeline: FakePipeline
     desk: Desk
     kill: list[bool]
+    ledger: FakeLedger
 
     def replayer(self, executor: str = "replayer-1", fault: Any = None) -> Replayer:
-        return Replayer(self.records, self.pipeline, executor, kill_switch=lambda: self.kill[0], fault=fault)
+        return Replayer(
+            self.records, self.pipeline, self.ledger, executor, kill_switch=lambda: self.kill[0], fault=fault
+        )
 
 
 def world(snapshot: Snapshot, *runs: loop.Investigation) -> World:
-    records, pipeline = FakeRecords(), FakePipeline(targets_from(snapshot))
+    ledger = FakeLedger()
+    for item in snapshot.of("posting"):  # what has posted has a credit
+        ledger.credit(str(item.data["stay_id"]), int(item.data["revision"]), int(item.data.get("credited_points", 0)))
+    records, pipeline = FakeRecords(), FakePipeline(targets_from(snapshot), ledger)
     for run in runs:
         records.runs[run.run_id] = stored(run)
     ids = iter(f"id-{n}" for n in range(1, 1000))
-    return World(records, pipeline, Desk(records, pipeline, new_id=lambda: next(ids)), [False])
+    return World(records, pipeline, Desk(records, pipeline, ledger, new_id=lambda: next(ids)), [False], ledger)

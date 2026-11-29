@@ -149,12 +149,26 @@ All notable changes to this project are documented here. The format follows
     outcomes and the audit trail. Every audit event names a stored run.
   - The S11 safeguard: a replay is refused unless the stored run's diagnosis supports it, and the approver is a
     different person from the requester (code, and a database check).
-  - Two new logins, `DESK_DB_PASSWORD` and `REPLAYER_DB_PASSWORD`. **After pulling, an existing `.env` needs
-    them** (`scripts\new_env.ps1 -AddMissing`).
+  - Two new components with their own logins, the desk and the replayer (one password per role since ADR-0028;
+    see "Changed").
   - A kill switch, `REPLAY_KILL_SWITCH`, and a batch limit of 50 events.
-  - Not built: pause and resume, the outbox re-run, the ledger's state in the hash, real sign-in (M8).
+  - Not built: pause and resume, the outbox re-run, real sign-in (M8).
+- Replay hardening (ADR-0028), on the owner's four instructions of 2026-11-29:
+  - The ledger's state is part of what is approved. Two read-only roles, `ledger_desk` and `ledger_replayer`,
+    read four columns of `credits`. A proposal stores the credits for its stays, the binding hash covers them,
+    and the replayer reads the ledger again before it executes. A difference is refused as `ledger_changed` and
+    audited (investigator migration 0003).
+  - A request that names a run, proposal or approval that isn't stored is audited as `not_found`, with a null
+    run reference and who asked. `python -m app.recovery trail --not-found` lists them.
+  - `python -m app.junit_evidence`: CI writes a JUnit report in both test jobs, names each planted-bug and
+    replay test in the job summary, and fails if one is missing, skipped or failed.
 
 ### Changed
+- **Every role of the desk and the replayer has its own password** (ADR-0028). Six variables replace
+  `DESK_DB_PASSWORD` and `REPLAYER_DB_PASSWORD`: `DESK_RECORDS_DB_PASSWORD`, `DESK_POSTING_DB_PASSWORD`,
+  `DESK_LEDGER_DB_PASSWORD`, `REPLAYER_RECORDS_DB_PASSWORD`, `REPLAYER_POSTING_DB_PASSWORD` and
+  `REPLAYER_LEDGER_DB_PASSWORD`. **After pulling, an existing `.env` needs them**
+  (`scripts\new_env.ps1 -AddMissing`); the two old names can be deleted from it.
 - CI's `checks` job fetches the full history, so the pre-registration order test can read it.
 - The ledger `members` table moves to v2 (ADR-0019).
 

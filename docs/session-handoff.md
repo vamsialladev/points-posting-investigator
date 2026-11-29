@@ -18,7 +18,7 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
-2. Run `scripts\test.ps1`: it should give **1077 passed, 207 skipped**, coverage 85% (after Phase 5). Next piece: Phase 6.
+2. Run `scripts\test.ps1`: it should give **1106 passed, 216 skipped**, coverage 85% (after the Phase 5 hardening, ADR-0028). Next piece: Phase 6.
 3. Continue with the first phase below that isn't done. The plan is approved: no new approval is needed for a
    phase, only for what "Standing orders" lists.
 
@@ -61,7 +61,7 @@ Already approved:
 | 2 | Trigger and reset for all 18 scenarios (`python -m app.scenarios`); `log_event`, `change_event`, the lag reader, alert rules as YAML; Kafka SASL and ACLs | done, PRs #13 to #18 |
 | 3 | Read-only evidence layer (`app/evidence/`, ADR-0022), per-scenario snapshots, then the minimal rules baseline (`app/arms/`) | done, PRs #19 to #21. **The pre-registration is frozen** by the first commit under `app/arms/` (2026-11-28) |
 | 4 | Investigator (`app/investigator/`): tools, loop, citations, mock and hostile-mock providers, audit, GenAI spans | **done for what Phase 4 owns.** PR #23 (ADR-0024): the nine tools, the loop with ten stop reasons, the verifier and proposal gate, the three free providers. PR #25 (ADR-0026): the `investigator` database with the insert-only role `investigator_recorder` (`app/records/`), GenAI spans (`app/telemetry/genai.py`; the conventions are "Development", not stable), `python -m app.investigate` (live read-only snapshot or a stored one, mock provider, `--record`). **Left to M4:** data for the runbook, trace and metrics tools (they answer "not stored yet"). **Not built:** the automatic trigger on an alert (AI-01), a read role for stored runs (Phase 5 or M8) |
-| 5 | Proposal, approval bound to the message-set hash, replay through the idempotent path | **built (ADR-0027), `dlq_replay` only.** `app/recovery/`: the desk (propose, approve, reject), the replayer (execute, resume), every rule a pure function in `policy.py`, `python -m app.recovery`. Two logins (`DESK_DB_PASSWORD`, `REPLAYER_DB_PASSWORD`); the replayer's only right in the pipeline is the function `replay_reopen`. Five append-only tables. The S11 safeguard: the stored run's diagnosis must support the replay, and the approver is another person. **Not built:** pause and resume, the outbox re-run, reconciliation of an "uncertain" outcome, the ledger's state in the hash (waiting on the owner), real sign-in (M8) |
+| 5 | Proposal, approval bound to the message-set hash, replay through the idempotent path | **built (ADR-0027), `dlq_replay` only.** `app/recovery/`: the desk (propose, approve, reject), the replayer (execute, resume), every rule a pure function in `policy.py`, `python -m app.recovery`. Two components, six roles, one password each (ADR-0028); the replayer's only right in the pipeline is the function `replay_reopen`. Five append-only tables. The S11 safeguard: the stored run's diagnosis must support the replay, and the approver is another person. **Hardening (ADR-0028, 2026-11-29):** the ledger's credits for a proposal's stays are stored and hashed, and the replayer re-reads them through its own read-only ledger login before it executes (`ledger_changed`); a request that names nothing stored is a `not_found` audit row with a null run; CI names each planted-bug test from a JUnit report (`python -m app.junit_evidence`). **Not built:** pause and resume, the outbox re-run, reconciliation of an "uncertain" outcome, real sign-in (M8) |
 | 6 | Mock evaluation of the 18 dev scenarios, evidence, teaching notes | not started |
 | 7 | One live run, cap $3 | not started; see "Standing orders" |
 
@@ -260,12 +260,12 @@ Evidence that exists now:
    history check repeated, and the private workflow scanning this tree for held-out member numbers and event
    IDs. Runs 0, 1, 11 and 12 are never held-out.
    **The second safeguard before a replay is built** (owner, 2026-11-29; ADR-0027; `docs/backlog.md`, first row).
-   **One decision from Phase 5 (recommended: accept):** RFC-0002 said the approval hash would include the
-   ledger's state. It doesn't: the replayer holds no ledger login, by design. The posting table is checked live
-   instead (the event isn't posted, its original is) and the ledger's unique key is the last guard. Accept, and
-   REC-03 and REC-06 become "Implemented and verified"; or ask for a read-only ledger login for the desk.
-   **After pulling Phase 5, your `.env` needs two new logins:** `scripts\new_env.ps1 -AddMissing` (done on this
-   machine on 2026-11-29; preflight READY). The local stack creates the new roles the next time it starts.
+   **The Phase 5 decision is made (owner, 2026-11-29): the ledger login.** The ledger's state is in the
+   approval hash and the replayer re-checks it (ADR-0028). REC-03 and REC-06 are "Implemented and verified".
+   **Your `.env` has six new logins, one per role** (`scripts\new_env.ps1 -AddMissing`, done on this machine on
+   2026-11-29; preflight READY). **Two old names are now unused, and preflight lists them as unknown:**
+   `DESK_DB_PASSWORD` and `REPLAYER_DB_PASSWORD`. Delete those two lines from `.env` when convenient; nothing
+   reads them. The local stack creates the new roles the next time it starts.
    **Decisions made on autopilot in Phase 3, each with what was done; say so if you want one changed:**
    - **S15's dev incident is pair A** (run 0). Pair B first appears in M9's dataset. Written into the protocol
      before the freeze.

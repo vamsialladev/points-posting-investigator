@@ -1,4 +1,5 @@
-"""Postgres for the desk and the replayer. Each logs in as its own role; neither may UPDATE or DELETE a record.
+"""Postgres for the desk and the replayer. Each logs in as its own role in each of three databases (the recovery
+records, the pipeline's and the ledger's), with a password per role; neither may UPDATE or DELETE a record.
 
 A state row and its audit event are written in one transaction, so one can't exist without the other.
 """
@@ -12,25 +13,37 @@ from typing import Any
 from sqlalchemy import Connection, Engine, create_engine, text
 from sqlalchemy.exc import IntegrityError
 
-from app.db.roles import DESK, REPLAYER, Database, runtime_url
-from app.recovery.model import Approval, ApprovalState, AuditEvent, Proposal, StoredRun, Target
+from app.db.roles import LEDGER_STATE_COLUMNS, RECOVERY_PASSWORD_VARIABLES, Database, runtime_url
+from app.recovery.model import (
+    NOT_FOUND,
+    Approval,
+    ApprovalState,
+    AuditEvent,
+    LedgerState,
+    Proposal,
+    StoredRun,
+    Target,
+    ledger_state,
+)
 
-PASSWORD_VARIABLES = {DESK: "DESK_DB_PASSWORD", REPLAYER: "REPLAYER_DB_PASSWORD"}
+DATABASES = ("investigator", "posting", "ledger")  # the order of `engines_from_env`
 
 _AUDIT = text(
     "INSERT INTO recovery_audit (kind, run_id, proposal_id, version, approval_id, actor, detail)"
     " VALUES (:kind, :run_id, :proposal_id, :version, :approval_id, :actor, CAST(:detail AS jsonb))"
 )
 _PROPOSAL = text(
-    "SELECT proposal_id, version, run_id, action, root_cause, requested_by, message_set, binding_hash"
+    "SELECT proposal_id, version, run_id, action, root_cause, requested_by, message_set, binding_hash, ledger_state"
     " FROM recovery_proposal WHERE proposal_id = :proposal_id AND version = :version"
 )
 _ADD_PROPOSAL = text(
     "INSERT INTO recovery_proposal"
-    " (proposal_id, version, run_id, action, root_cause, requested_by, message_set, binding_hash)"
+    " (proposal_id, version, run_id, action, root_cause, requested_by, message_set, binding_hash, ledger_state)"
     " VALUES (:proposal_id, :version, :run_id, :action, :root_cause, :requested_by,"
-    " CAST(:message_set AS jsonb), :binding_hash)"
+    " CAST(:message_set AS jsonb), :binding_hash, CAST(:ledger_state AS jsonb))"
 )
+# The columns are named one by one: the two ledger logins may read these four and no other (ADR-0028).
+_CREDITS = text(f"SELECT {LEDGER_STATE_COLUMNS} FROM credits WHERE stay_id = ANY(CAST(:stays AS text[]))")  # noqa: S608
 _ADD_APPROVAL = text(
     "INSERT INTO recovery_approval"
     " (approval_id, proposal_id, version, requested_by, binding_hash, approved_by, approved_at, expires_at)"
@@ -87,6 +100,7 @@ def _proposal(conn: Connection, proposal_id: str, version: int) -> Proposal | No
         return None
     fields: dict[str, Any] = dict(row._mapping)
     fields["message_set"] = tuple(fields["message_set"])
+    fields["ledger_state"] = ledger_state(fields["ledger_state"])
     return Proposal(**fields)
 
 
@@ -141,6 +155,7 @@ class DeskRecords(_Audited):
     def add_proposal(self, proposal: Proposal, audit: AuditEvent) -> None:
         values = {name: getattr(proposal, name) for name in proposal.__dataclass_fields__}
         values["message_set"] = json.dumps(list(proposal.message_set), sort_keys=True)
+        values["ledger_state"] = json.dumps(list(proposal.ledger_state), sort_keys=True)
         with self.engine.begin() as conn:
             conn.execute(_ADD_PROPOSAL, values)
             _write_audit(conn, audit)
@@ -159,6 +174,15 @@ class DeskRecords(_Audited):
         )
         with self.engine.connect() as conn:
             return [dict(row._mapping) for row in conn.execute(query, {"run_id": run_id})]
+
+    def unknown_requests(self, limit: int = 200) -> list[dict[str, Any]]:
+        """Requests that named nothing stored, newest first. They belong to no run, so `trail` can't show them."""
+        query = text(
+            "SELECT id, at, kind, actor, detail FROM recovery_audit WHERE kind = :kind ORDER BY id DESC LIMIT :limit"
+        )
+        with self.engine.connect() as conn:
+            rows = conn.execute(query, {"kind": NOT_FOUND, "limit": max(1, min(limit, 1000))})
+            return [dict(row._mapping) for row in rows]
 
 
 class DeskPipeline:
@@ -236,14 +260,29 @@ class ReplayPipeline:
         return {row.replayed_event: row.outcome for row in rows}
 
 
-def engines_from_env(env: Mapping[str, str], role: str) -> tuple[Engine, Engine]:
-    """(recovery records, posting database) engines for the desk or the replayer, from that role's password."""
-    variable = PASSWORD_VARIABLES[role]
-    password = env.get(variable, "")
-    if not password:
-        raise ValueError(f"{variable} is not set")
+class LedgerReader:
+    """Runs as `ledger_desk` or `ledger_replayer`: four columns of `credits`, read-only. It can't credit."""
+
+    def __init__(self, engine: Engine) -> None:
+        self.engine = engine
+
+    def credits(self, stay_ids: tuple[str, ...]) -> LedgerState:
+        with self.engine.connect() as conn:
+            rows = conn.execute(_CREDITS, {"stays": list(stay_ids)}).all()
+        return ledger_state([dict(row._mapping) for row in rows])
+
+
+def engines_from_env(env: Mapping[str, str], role: str) -> tuple[Engine, Engine, Engine]:
+    """(recovery records, posting database, ledger database) engines for the desk or the replayer.
+
+    Each is a different role with its own password variable. All three are checked before any engine is made."""
+    variables = {base: RECOVERY_PASSWORD_VARIABLES[(role, base)] for base in DATABASES}
+    missing = [variable for variable in variables.values() if not env.get(variable)]
+    if missing:
+        raise ValueError(f"{missing[0]} is not set")
     host, port = env.get("POSTGRES_HOST", "localhost"), int(env.get("POSTGRES_PORT", "5432"))
     prefix = env.get("DB_PREFIX", "")
-    records = create_engine(runtime_url(Database("investigator", prefix), password, host, port, role))
-    posting = create_engine(runtime_url(Database("posting", prefix), password, host, port, role))
-    return records, posting
+    records, posting, ledger = (
+        create_engine(runtime_url(Database(base, prefix), env[variables[base]], host, port, role)) for base in DATABASES
+    )
+    return records, posting, ledger

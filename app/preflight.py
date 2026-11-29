@@ -90,6 +90,16 @@ def _bootstrap_servers(value: str) -> bool:
     return re.fullmatch(r"[A-Za-z0-9.\-]+:\d{2,5}(,[A-Za-z0-9.\-]+:\d{2,5})*", value.strip()) is not None
 
 
+# One password per role of the desk and the replayer (app.db.roles.RECOVERY_PASSWORD_VARIABLES;
+# tests/test_db_offline.py keeps the two equal).
+_RECOVERY_LOGINS = (
+    "DESK_RECORDS_DB_PASSWORD",
+    "DESK_POSTING_DB_PASSWORD",
+    "DESK_LEDGER_DB_PASSWORD",
+    "REPLAYER_RECORDS_DB_PASSWORD",
+    "REPLAYER_POSTING_DB_PASSWORD",
+    "REPLAYER_LEDGER_DB_PASSWORD",
+)
 _KAFKA_PASSWORDS = (
     "KAFKA_ADMIN_PASSWORD",
     "KAFKA_PRODUCER_PASSWORD",
@@ -130,8 +140,7 @@ VARS: dict[str, Var] = {
         Var("OPS_DB_PASSWORD", _min_len(8), "at least 8 characters", secret=True),
         Var("INVESTIGATOR_DB_PASSWORD", _min_len(8), "at least 8 characters", secret=True),
         Var("RECORDER_DB_PASSWORD", _min_len(8), "at least 8 characters", secret=True),
-        Var("DESK_DB_PASSWORD", _min_len(8), "at least 8 characters", secret=True),
-        Var("REPLAYER_DB_PASSWORD", _min_len(8), "at least 8 characters", secret=True),
+        *(Var(name, _min_len(8), "at least 8 characters", secret=True) for name in _RECOVERY_LOGINS),
         # Kafka
         Var("KAFKA_BOOTSTRAP_SERVERS", _bootstrap_servers, "host:port[,host:port]"),
         Var("SCHEMA_REGISTRY_URL", _url("http", "https"), "an http(s) URL"),
@@ -193,8 +202,7 @@ _CORE = (
     "OPS_DB_PASSWORD",
     "INVESTIGATOR_DB_PASSWORD",
     "RECORDER_DB_PASSWORD",
-    "DESK_DB_PASSWORD",
-    "REPLAYER_DB_PASSWORD",
+    *_RECOVERY_LOGINS,
     "KAFKA_BOOTSTRAP_SERVERS",
     *_KAFKA_PASSWORDS,
     "SCHEMA_REGISTRY_URL",
@@ -448,8 +456,7 @@ FEATURES: dict[str, tuple[str, ...]] = {
         "OPS_DB_PASSWORD",
         "INVESTIGATOR_DB_PASSWORD",
         "RECORDER_DB_PASSWORD",
-        "DESK_DB_PASSWORD",
-        "REPLAYER_DB_PASSWORD",
+        *_RECOVERY_LOGINS,
         "KAFKA_BOOTSTRAP_SERVERS",
         *_KAFKA_PASSWORDS,
         "LEDGER_API_TOKEN",

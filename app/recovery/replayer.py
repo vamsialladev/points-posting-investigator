@@ -6,7 +6,8 @@ posts through the same idempotent path as any parked event, so an event that is 
 
 Order of an execution:
 1. Re-check everything the approval rests on: the kill switch, the binding, the diagnosis, the two people, that
-   no later version exists, that it hasn't expired, that nobody executed it.
+   no later version exists, that it hasn't expired, that nobody executed it, and that the ledger still holds
+   exactly the credits the proposal recorded (read through the replayer's own read-only ledger login, ADR-0028).
 2. Claim the approval. The claim is a row with the approval as its key, so one executor wins.
 3. Re-open the events, then record one outcome per event.
 
@@ -21,7 +22,7 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 
 from app.recovery import policy
-from app.recovery.model import ApprovalState, AuditEvent, Proposal
+from app.recovery.model import ApprovalState, AuditEvent, LedgerState, Proposal, not_found
 from app.recovery.policy import NotFound, Refusal
 
 KILL_SWITCH_VARIABLE = "REPLAY_KILL_SWITCH"
@@ -45,6 +46,10 @@ class Pipeline(Protocol):
     def reopen(self, event_ids: tuple[str, ...], digests: tuple[str, ...]) -> dict[str, str]: ...
 
 
+class Ledger(Protocol):
+    def credits(self, stay_ids: tuple[str, ...]) -> LedgerState: ...
+
+
 @dataclass(frozen=True)
 class Report:
     approval_id: str
@@ -64,13 +69,14 @@ class Replayer:
         self,
         records: Records,
         pipeline: Pipeline,
+        ledger: Ledger,
         executor: str,
         kill_switch: Callable[[], bool] = lambda: False,
         fault: Callable[[str], None] | None = None,  # tests only: "after_claim", "after_reopen", "mid_outcomes"
     ) -> None:
         if not executor or len(executor) > 64:
             raise ValueError("executor is a name of 1 to 64 characters")
-        self.records, self.pipeline, self.executor = records, pipeline, executor
+        self.records, self.pipeline, self.ledger, self.executor = records, pipeline, ledger, executor
         self.kill_switch, self.fault = kill_switch, fault
 
     def _fault(self, point: str) -> None:
@@ -80,10 +86,12 @@ class Replayer:
     def execute(self, approval_id: str, resume: bool = False) -> Report:
         state = self.records.approval(approval_id)
         if state is None:
+            self.records.audit(not_found("execute", "approval", approval_id, self.executor))
             raise NotFound(f"no approval {approval_id!r}")
         approval = state.approval
         proposal = self.records.proposal(approval.proposal_id, approval.version)
         if proposal is None:
+            self.records.audit(not_found("execute", "proposal", approval.proposal_id, self.executor, approval.version))
             raise NotFound(f"approval {approval_id!r} names a proposal that isn't stored")
 
         def event(kind: str, detail: dict[str, Any]) -> AuditEvent:
@@ -106,6 +114,9 @@ class Replayer:
             policy.check_current(state.superseded, state.live)
             policy.check_unused(state.claimed, resume)
             if not resume:
+                # Read with the replayer's own ledger login, and compared with what the approval was given for.
+                # A resume skips it: by then this replay's own credit may be in the ledger, as it should be.
+                policy.check_ledger_unchanged(proposal, self.ledger.credits(proposal.stay_ids))
                 size = {"events": len(proposal.message_set)}
                 started = event("replay_started", size)
                 claimed = self.records.claim(approval_id, self.executor, started)

@@ -81,27 +81,23 @@ def test_every_runtime_role_has_its_own_password_variable():
     # uses all three, and none of them can write).
     assert PASSWORD_VARIABLES == (
         "LEDGER_DB_PASSWORD",
+        "DESK_LEDGER_DB_PASSWORD",
+        "REPLAYER_LEDGER_DB_PASSWORD",
         "INVESTIGATOR_DB_PASSWORD",
         "POSTING_DB_PASSWORD",
         "RELAY_DB_PASSWORD",
-        "DESK_DB_PASSWORD",
-        "REPLAYER_DB_PASSWORD",
+        "DESK_POSTING_DB_PASSWORD",
+        "REPLAYER_POSTING_DB_PASSWORD",
         "OPS_DB_PASSWORD",
         "RECORDER_DB_PASSWORD",
+        "DESK_RECORDS_DB_PASSWORD",
+        "REPLAYER_RECORDS_DB_PASSWORD",
     )
-    # The desk and the replayer each log in to two databases with one password (ADR-0027): one component, one
-    # variable. No two different components share one, apart from the read-only investigator roles above.
-    across = {"desk", "replayer"}
-    service_roles = [r for roles in RUNTIME_ROLES.values() for r in roles if r.suffix not in {"investigator", *across}]
+    # The original rule, as it stood before Phase 5 (restored 2026-11-29 on the owner's instruction): every role
+    # that isn't a read-only investigator role has a password variable no other role uses. That includes the desk
+    # and the replayer, which are three roles each.
+    service_roles = [r for roles in RUNTIME_ROLES.values() for r in roles if r.suffix != "investigator"]
     assert len({r.password_variable for r in service_roles}) == len(service_roles)
-    for suffix in across:
-        used = {r.password_variable for roles in RUNTIME_ROLES.values() for r in roles if r.suffix == suffix}
-        assert used == {f"{suffix.upper()}_DB_PASSWORD"}
-        assert not used & {r.password_variable for r in service_roles}
-        assert [base for base, roles in RUNTIME_ROLES.items() if suffix in {r.suffix for r in roles}] == [
-            "posting",
-            "investigator",
-        ]
     assert Database("posting", "test_").role_name("relay") == "test_posting_relay"
     with pytest.raises(ValueError):
         Database("ledger").role_name("relay")
@@ -129,7 +125,9 @@ def test_every_investigator_role_can_only_select_and_never_the_raw_bytes_of_a_pa
         for target, privileges in reader.grants.items():
             assert target.startswith("TABLE "), f"{base}: no sequence, so no nextval: {target}"
             assert privileges.split(" (")[0] == "SELECT", f"{base}.{target}: {privileges}"
-        assert all(not role.read_only for role in roles if role.suffix != "investigator")
+        # Read-only sessions besides the investigator's: only the two ledger readers added by ADR-0028.
+        others = sorted(role.suffix for role in roles if role.read_only and role.suffix != "investigator")
+        assert others == (["desk", "replayer"] if base == "ledger" else []), base
     parked = next(r for r in RUNTIME_ROLES["posting"] if r.suffix == "investigator").grants["TABLE parked_event"]
     assert "raw_value" not in parked and "raw_key" not in parked and "raw_headers" in parked
     assert set(RUNTIME_ROLES["ops"][-1].grants) == {
@@ -187,8 +185,36 @@ def test_the_replayer_cannot_approve_and_the_desk_cannot_replay_as_data():
     # In the pipeline's database each holds exactly one function and no table, sequence or other right.
     assert grants("posting", "desk") == {"FUNCTION replay_fingerprint(text[])": "EXECUTE"}
     assert grants("posting", "replayer") == {"FUNCTION replay_reopen(text[], text[])": "EXECUTE"}
-    for base in ("ledger", "ops"):
-        assert not {"desk", "replayer"} & {role.suffix for role in RUNTIME_ROLES[base]}
+    assert not {"desk", "replayer"} & {role.suffix for role in RUNTIME_ROLES["ops"]}
+    # ADR-0028: in the ledger's database each reads four columns of the credits and can do nothing else. Neither
+    # can read the member, and both sessions are read-only.
+    for suffix in ("desk", "replayer"):
+        assert grants("ledger", suffix) == {"TABLE credits": "SELECT (entry_id, idempotency_key, stay_id, points)"}
+        (role,) = [role for role in RUNTIME_ROLES["ledger"] if role.suffix == suffix]
+        assert role.read_only
+    assert [role.suffix for role in RUNTIME_ROLES["ledger"]] == ["app", "desk", "replayer", "investigator"]
+
+
+def test_the_desk_and_the_replayer_are_three_roles_each_and_every_one_has_its_own_password_variable():
+    from app import preflight
+    from app.db.roles import RECOVERY_PASSWORD_VARIABLES
+
+    assert sorted(RECOVERY_PASSWORD_VARIABLES) == sorted(
+        (component, base) for component in ("desk", "replayer") for base in ("investigator", "posting", "ledger")
+    )
+    assert len(set(RECOVERY_PASSWORD_VARIABLES.values())) == 6
+    for (component, base), variable in RECOVERY_PASSWORD_VARIABLES.items():
+        (role,) = [role for role in RUNTIME_ROLES[base] if role.suffix == component]
+        assert role.password_variable == variable and variable.startswith(component.upper() + "_")
+    assert tuple(RECOVERY_PASSWORD_VARIABLES.values()) == preflight._RECOVERY_LOGINS
+    # The two shared variables of Phase 5 are gone from everything that is committed and read by a program.
+    root = TREES["ledger"][0].parents[1]
+    for name in (".env.example", "docker-compose.yml", "scripts/new_env.ps1", ".github/workflows/ci.yml",
+                 ".github/workflows/scenario-batch.yml"):  # fmt: skip
+        content = (root / name).read_text(encoding="utf-8")
+        assert "DESK_DB_PASSWORD" not in content and "REPLAYER_DB_PASSWORD" not in content, name
+        for variable in RECOVERY_PASSWORD_VARIABLES.values():
+            assert variable in content, f"{name}: {variable}"
     rendered = [s.as_string(None) for s in grant_statements(Database("posting", "test_"))]
     assert 'GRANT EXECUTE ON FUNCTION "replay_reopen"(text[], text[]) TO "test_posting_replayer"' in rendered
     assert 'REVOKE ALL ON FUNCTION "replay_fingerprint"(text[]) FROM "test_posting_desk"' in rendered
