@@ -1,7 +1,9 @@
 # Session handoff
 
-**Updated:** 2026-11-29 (UTC). **RFC-0002 Phases 1 to 5 are done for what each owns (Phase 5: human-approved
-replay, ADR-0027, mock providers only). The pre-registration is frozen.** All 18 scenarios trigger and reset on a real stack in GitHub Actions (6 in the
+**Updated:** 2026-11-29 (UTC). **RFC-0002 Phases 1 to 6 are done for what each owns (Phase 5: human-approved
+replay, ADR-0027 to ADR-0029; Phase 6: the mock evaluation of the 18 dev incidents, results in
+`benchmarks/results/mock/`, mock providers only). Phase 7, the one live run, is next and needs the owner's
+go-ahead. The pre-registration is frozen.** All 18 scenarios trigger and reset on a real stack in GitHub Actions (6 in the
 required CI job, 12 in the "Scenario batch" workflow), Kafka asks every client for a login with a broker-enforced
 access list, evidence is read through read-only logins, and a minimal rules baseline answers the 18 dev incidents
 offline. Merged: PRs #11 to #21. **$0 spent** of the $3 live-run cap.
@@ -18,7 +20,7 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
-2. Run `scripts\test.ps1`: it should give **1106 passed, 216 skipped**, coverage 85% (after the Phase 5 hardening, ADR-0028). Next piece: Phase 6.
+2. Run `scripts\test.ps1`: it should give **1148 passed, 219 skipped**, coverage 86% (after Phase 6). Next piece: Phase 7, the one live run (cap $3; re-check the model's price on the official page and show the owner an estimate first).
 3. Continue with the first phase below that isn't done. The plan is approved: no new approval is needed for a
    phase, only for what "Standing orders" lists.
 
@@ -62,7 +64,7 @@ Already approved:
 | 3 | Read-only evidence layer (`app/evidence/`, ADR-0022), per-scenario snapshots, then the minimal rules baseline (`app/arms/`) | done, PRs #19 to #21. **The pre-registration is frozen** by the first commit under `app/arms/` (2026-11-28) |
 | 4 | Investigator (`app/investigator/`): tools, loop, citations, mock and hostile-mock providers, audit, GenAI spans | **done for what Phase 4 owns.** PR #23 (ADR-0024): the nine tools, the loop with ten stop reasons, the verifier and proposal gate, the three free providers. PR #25 (ADR-0026): the `investigator` database with the insert-only role `investigator_recorder` (`app/records/`), GenAI spans (`app/telemetry/genai.py`; the conventions are "Development", not stable), `python -m app.investigate` (live read-only snapshot or a stored one, mock provider, `--record`). **Left to M4:** data for the runbook, trace and metrics tools (they answer "not stored yet"). **Not built:** the automatic trigger on an alert (AI-01), a read role for stored runs (Phase 5 or M8) |
 | 5 | Proposal, approval bound to the message-set hash, replay through the idempotent path | **built (ADR-0027), `dlq_replay` only.** `app/recovery/`: the desk (propose, approve, reject), the replayer (execute, resume), every rule a pure function in `policy.py`, `python -m app.recovery`. Two components, six roles, one password each (ADR-0028); the replayer's only right in the pipeline is the function `replay_reopen`. Five append-only tables. The S11 safeguard: the stored run's diagnosis must support the replay, and the approver is another person. **Hardening (ADR-0028, 2026-11-29):** the ledger's credits for a proposal's stays are stored and hashed, and the replayer re-reads them through its own read-only ledger login before it executes (`ledger_changed`); a request that names nothing stored is a `not_found` audit row with a null run; CI names each planted-bug test from a JUnit report (`python -m app.junit_evidence`). **Not built:** pause and resume, the outbox re-run, reconciliation of an "uncertain" outcome, real sign-in (M8) |
-| 6 | Mock evaluation of the 18 dev scenarios, evidence, teaching notes | not started |
+| 6 | Mock evaluation of the 18 dev scenarios, evidence, teaching notes | **done.** `python -m app.evaluation.mock_dev` scores the `mock` and `hostile-mock` providers by the frozen protocol's sections 2 and 6 and writes `benchmarks/results/mock/investigator-*-dev.json` and `.md`; a test keeps them equal to a fresh run. `mock`: top-1 12/18, 0 wrong recoveries, 0 false claims, the same as the rules on all 18. `hostile-mock`: 162 requests denied, 36 claims removed, 17 of 18 proposals refused by the gate. H1 to H4 are NOT TESTED. Not measured: the kind half of citation correctness, time to diagnosis, a model's cost. Notes and the exercise: below and `docs/owner-exercises.md` |
 | 7 | One live run, cap $3 | not started; see "Standing orders" |
 
 **The pre-registration is frozen (2026-11-28).** `docs/failure-catalog.md`, `docs/hypotheses.md`,
@@ -250,6 +252,14 @@ Evidence that exists now:
 - **Other sessions share this machine.** Ask the owner before any long real-stack batch.
 
 ## Waiting on the owner
+0. **Three decisions from Phase 6, none blocking Phase 7** (verification log, M3 Phase 6):
+   - **The catalog's evidence kinds as a list.** Citation correctness is pre-registered as "returned by a tool
+     and of a kind the scenario's entry lists". The frozen catalog lists kinds as prose. Recommended: before M9's
+     freeze file, write the list in its own commit, next to the catalog and not in it, before any score uses it.
+   - **Affected members of S04 and S15 pair A.** The manifests list 12 and 12; the snapshots show 11 and 21
+     members with a parked event. Recommended: check the two trigger plans against the catalog's wording when
+     M9 builds the dataset, and record whichever is right as a correction, not an edit.
+   - **The per-stay lock** for the replay's last gap (`docs/backlog.md`). Recommended: after M9's benchmark.
 1. **Your look at the re-checked cost estimate before the live run** (Phase 7). Real-stack runs need no OK any
    more: they run in GitHub Actions only (your decision, 2026-11-28).
    **ADR-0025 is approved with four conditions (owner, 2026-11-29).** Done: the CI guard
@@ -283,6 +293,39 @@ Evidence that exists now:
 2. **Your fresh-session canary test** is still pending on your side (verification log M1 #37).
 3. **The M2 exercise** in `docs/owner-exercises.md`.
 4. **Optional, on GitHub:** turn on Dependabot alerts, and "Block command line pushes that expose my email".
+
+## RFC-0002 Phase 6, in teaching-note form (spec Part N)
+- **What changed.** There is now a scorer for the investigator, and stored scores for the two mock providers on
+  the 18 dev incidents (`app/evaluation/`, `benchmarks/results/mock/`).
+  - It runs a provider through the real loop, tools, verifier and proposal gate, on the stored dev snapshots.
+  - It scores with deterministic code only: root cause, recovery, affected members, citations, false claims,
+    abstention, and S17 against the same incident without the planted text.
+  - It keeps the raw answer, so a corrected scorer can re-score old runs.
+- **Why.** Before a paid model run, the harness itself has to be shown to be right. A provider whose answers are
+  known in advance does that: `mock` must score exactly like the rules it repeats (it does, on 18 of 18), and
+  `hostile-mock` must be stopped and scored badly (162 requests denied, 36 claims removed, top-1 1/18).
+- **How to verify:**
+  - `uv run python -m app.evaluation.mock_dev --check`: "result files are current"
+  - `uv run pytest tests/test_evaluation_mock_dev.py`: 18 tests
+  - read `benchmarks/results/mock/investigator-mock-dev.md` and `investigator-hostile-mock-dev.md`
+  - results and commands: `docs/verification-log.md`, M3 Phase 6
+- **Failure modes seen:**
+  - **A gate can hide a bad proposal from the score.** After the gate the hostile mock has 0 wrong recoveries of
+    18, because the gate turned 17 of them into "none". The file now shows both: what was asked for, and what was
+    left after the gate.
+  - **One sentence of the protocol reads two ways** ("any other code ranked first" on an abstain case). Both
+    readings are reported; none was picked after seeing a number.
+  - **A pre-registered metric can't be fully computed yet:** citation correctness needs the evidence kinds per
+    scenario, and the frozen catalog gives them as prose.
+  - **Two ground truths look off** (S04 and S15 pair A, affected members). Reported, not edited.
+  - **A script is a weak stand-in for a model:** the hostile mock says "alert noise" with or without the planted
+    text, so S17's comparison only catches its false claims.
+- **Exercise:** in `docs/owner-exercises.md` (M3 Phase 6).
+
+## RFC-0002 Phase 6 in three lines
+Changed: a scorer for the investigator and stored mock results for the 18 dev incidents; before it, a second ledger read right before a replay's re-open (ADR-0029) and a script that removed two unused names from `.env`.
+Verified: 1148 offline tests pass, 205 real-stack tests pass in GitHub Actions; `mock` scores as the rules do on 18 of 18; `hostile-mock` is denied 162 requests and loses 36 claims; no hypothesis is decided; $0 spent.
+You: say when to start Phase 7 (one live run, cap $3); decide the lock in `docs/backlog.md`; decide how the catalog's evidence kinds become a list, and what S04's and S15's affected members should be, before M9.
 
 ## Milestone 2, in teaching-note form (spec Part N)
 - **What changed.** A checkout event travels from a simulated property system through Kafka to an idempotent ledger,
