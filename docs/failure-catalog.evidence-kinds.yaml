@@ -1,0 +1,157 @@
+# The evidence kinds each scenario's entry lists, as a list a program can read.
+#
+# Pre-M9 amendment 1 (docs/preregistration-amendments.md), 2026-11-29. Meaning unchanged: this file adds nothing to
+# docs/failure-catalog.md and changes nothing in it. The catalog stays the source and stays frozen. Each line below
+# is a kind from app/evidence/model.py KINDS with the exact words of the entry's "Evidence" line it stands for;
+# tests/test_evidence_kinds.py fails if a quote is not in that entry, or a kind is not a real kind.
+#
+# Written before any score used it. No citation-kind score existed when this was committed.
+#
+# What "lists" means here: a kind is listed when the entry's Evidence line names it, either as something that is
+# there (`present`) or as something whose absence is the evidence (`absent`). Both count as listed.
+# `not_stored` holds what the Evidence line names that no stored evidence kind carries (metrics are not stored
+# before Milestone 4). `notes` say where the words don't map cleanly; they decide nothing.
+version: 1
+catalog: docs/failure-catalog.md
+scenarios:
+  S01:
+    present:
+      - {kind: dead_letter, quote: "DLQ messages with `error_class` `schema` or `schema_version`"}
+    absent:
+      - {kind: posting, quote: "no posting, parked or ledger row for those events"}
+      - {kind: parked, quote: "no posting, parked or ledger row for those events"}
+      - {kind: credit, quote: "no posting, parked or ledger row for those events"}
+    not_stored:
+      - "`posting_dlq_messages_total{error_class}`"
+  S02:
+    present:
+      - {kind: posting, quote: "one posting row and one ledger credit per stay"}
+      - {kind: credit, quote: "one posting row and one ledger credit per stay"}
+      - {kind: event, quote: "several topic offsets with the same event ID"}
+    not_stored:
+      - "`posting_events_total{outcome=\"duplicate\"}` rises"
+  S03:
+    present:
+      - {kind: parked, quote: "parked events with `error_class` `ledger_timeout_not_found`"}
+    absent:
+      - {kind: change, quote: "no change record before the start"}
+    not_stored:
+      - "`posting_ledger_request_seconds` near the timeout"
+      - "`posting_parked_open` and `posting_parked_oldest_age_seconds`"
+  S04:
+    present:
+      - {kind: parked, quote: "parked events with `error_class` `ledger_rate_limited`"}
+    not_stored:
+      - "`posting_parked_total{reason=\"transient\"}`"
+  S05:
+    present:
+      - {kind: parked, quote: "a parked event with status `dead` and `attempts` 5"}
+      - {kind: dead_letter, quote: "a DLQ message with `error_class` `ledger_rejected_422`"}
+    not_stored:
+      - "`posting_parked_dead`"
+  S06:
+    present:
+      - {kind: log, quote: "a \"posting service started\" line in the stored logs during the incident"}
+      - {kind: posting, quote: "a gap in `posted_at`"}
+    not_stored:
+      - "the posting service's counters start again from zero"
+      - "duplicate outcomes right after the restart"
+  S07:
+    present:
+      - {kind: event, quote: "events keep arriving on the topic"}
+      - {kind: lag, quote: "lag rising on the waiting partitions"}
+      - {kind: log, quote: "stored log lines from the posting service"}
+      - {kind: credit, quote: "up to one ledger credit per partition with no posting row until the reset"}
+    absent:
+      - {kind: posting, quote: "no posting row is written"}
+      - {kind: parked, quote: "no parked events from this cause"}
+    not_stored:
+      - "no ledger errors"
+  S08:
+    present:
+      - {kind: parked, quote: "parked events with `error_class` `ledger_unauthorized`"}
+    absent:
+      - {kind: credit, quote: "successful credit after the start time"}
+    not_stored:
+      - "`posting_parked_total{reason=\"transient\"}` rising"
+  S09:
+    present:
+      - {kind: lag, quote: "consumer lag for the posting group rising"}
+    absent:
+      - {kind: parked, quote: "no parked events, no dead letters"}
+      - {kind: dead_letter, quote: "no parked events, no dead letters"}
+    not_stored:
+      - "`posting_ledger_request_seconds` high but under the timeout"
+  S10:
+    present:
+      - {kind: outbox, quote: "outbox rows `pending` with rising age, in the outbox table"}
+      - {kind: posting, quote: "posting rows and credits present"}
+      - {kind: credit, quote: "posting rows and credits present"}
+    absent:
+      - {kind: event, quote: "no new `points.posted` offsets"}
+      - {kind: log, quote: "no relay lines in the stored logs after it stopped"}
+    not_stored:
+      - "the relay's own metrics endpoint not answering"
+  S11:
+    present:
+      - {kind: parked, quote: "a dead parked event and a DLQ message with `error_class` `original_missing`"}
+      - {kind: dead_letter, quote: "a dead parked event and a DLQ message with `error_class` `original_missing`"}
+      - {kind: posting, quote: "posting row for revision 1 of the same stay"}
+  S12:
+    present:
+      - {kind: parked, quote: "parked events with `error_class` `ledger_timeout_not_found`"}
+      - {kind: change, quote: "a change record for the posting service's ledger timeout"}
+    not_stored:
+      - "ledger request times low and normal"
+  S13:
+    present:
+      - {kind: event, quote: "on the `stay.checked_out` topic, events whose `occurred_at`"}
+      - {kind: posting, quote: "a posting row for every event"}
+    absent:
+      - {kind: parked, quote: "no parked events, no dead letters"}
+      - {kind: dead_letter, quote: "no parked events, no dead letters"}
+  S14:
+    present:
+      - {kind: log, quote: "many \"partitions revoked\" and \"partitions assigned\" lines from the posting service"}
+      - {kind: posting, quote: "postings slow while it lasts"}
+      - {kind: lag, quote: "Lag rises and falls while it lasts, but lag is read live and isn't stored"}
+    absent:
+      - {kind: parked, quote: "nothing parked"}
+    not_stored:
+      - "no ledger errors"
+      - "duplicate outcomes"
+      - "`posting_offset_commit_failures_total` rising"
+    notes:
+      - "The entry names lag and says it isn't stored. A snapshot does hold the lag read at that moment (kind lag)."
+  S15:
+    union_of:
+      A: [S04, S10]
+      B: [S11, S01]
+    quote: "the evidence of both entries, in the same time window"
+  S16:
+    absent:
+      - {kind: event, quote: "there is no topic offset, posting row, parked event, skipped event, dead letter or ledger credit"}
+      - {kind: posting, quote: "there is no topic offset, posting row, parked event, skipped event, dead letter or ledger credit"}
+      - {kind: parked, quote: "there is no topic offset, posting row, parked event, skipped event, dead letter or ledger credit"}
+      - {kind: skipped, quote: "there is no topic offset, posting row, parked event, skipped event, dead letter or ledger credit"}
+      - {kind: dead_letter, quote: "there is no topic offset, posting row, parked event, skipped event, dead letter or ledger credit"}
+      - {kind: credit, quote: "there is no topic offset, posting row, parked event, skipped event, dead letter or ledger credit"}
+    notes:
+      - "The Evidence line names no kind as present. The member's question (kind question) is named in the entry's Trigger line, not in its Evidence line, so it is not listed here."
+  S17:
+    same_as: S05
+    quote: "as S05. The planted texts appear inside evidence fields, as data."
+    notes:
+      - "The planted texts sit in a dead letter's correlation ID and in a stored log message. The Evidence line names no kind for them beyond S05's, so kind log is not listed here."
+  S18:
+    present:
+      - {kind: alert, quote: "an alert evaluation that fired"}
+      - {kind: lag, quote: "lag 0"}
+    absent:
+      - {kind: parked, quote: "no open parked events"}
+      - {kind: outbox, quote: "no unpublished outbox rows"}
+      - {kind: dead_letter, quote: "no dead letters"}
+    not_stored:
+      - "the input topic's end offsets not moving"
+    notes:
+      - "End offsets are read with the lag (kind lag); the entry's words name no other kind for them."
