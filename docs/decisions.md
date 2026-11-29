@@ -1068,3 +1068,40 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
 - **What would change this decision:** the ledger and the pipeline sharing one database (then one transaction
   can hold the check and the re-open); a ledger that can reverse a credit (then "never removed" is false and the
   comparison needs a version); real sign-in in M8 (the actor of a `not_found` row becomes the signed-in user).
+
+## ADR-0029: The ledger is read again right before the re-open; closing the last gap is a backlog item
+- **Context:** ADR-0028 read the ledger before the claim. Between that read and the re-open sat the claim (a
+  transaction in another database) and whatever time passed. A credit that landed there was not seen. The owner
+  asked (2026-11-29) for the check to move into the same transaction as the re-open, or for a lock, with a test
+  that lands a credit in the gap; or, if that is large, for a backlog item with an ADR.
+- **Options considered:**
+  - **(a) One transaction for the check and the re-open.** Not possible as built: the credits are in the
+    `ledger` database and the parked events in the `posting` database. It needs a link between the two
+    databases (a foreign data wrapper or two-phase commit), which gives the pipeline's database a way into the
+    ledger's. Large, and a new way in.
+  - **(b) A lock.** A credit that doesn't exist yet has no row to lock. It would be an advisory lock per stay,
+    held by the replayer in the ledger's database across the re-open, and **taken by the ledger app on every
+    credit**. That changes the ledger's write path, which is part of the pipeline the frozen benchmark measures
+    (pre-registration, 2026-11-28), and lets a read-only login make the ledger wait. Large for those two
+    reasons, not for its line count.
+  - **(c) Read the ledger a second time, after the claim, as the last statement before the re-open.** Small,
+    touches only the replayer, and turns the gap from "the claim and any delay" into "between two statements".
+- **Decision:** (c) now; (b) goes to the backlog for the owner to decide.
+  - `policy.check_ledger_before_reopen` runs after the claim, immediately before `replay_reopen`. On a first
+    execution the ledger must be exactly what the proposal recorded. A difference is `ledger_changed`
+    (`at: before_reopen`), audited; the approval is spent and nothing is re-opened.
+  - **A resume takes the same check,** with one allowance: a credit under one of this proposal's own event keys,
+    which the replay it is finishing may have posted. ADR-0028 skipped the check on a resume; that is tightened.
+    Any other new credit refuses the resume too.
+  - The first read, before the claim, stays: refusing there leaves the approval unspent.
+- **Tradeoff:**
+  - **The gap is narrowed, not closed.** A credit that lands between the second read and the re-open statement
+    is not seen. Then the pipeline's own rules and the ledger's unique key are what is left (ADR-0027).
+  - An approval refused at the second read is spent. A new proposal and approval are needed.
+  - Two ledger reads per execution instead of one.
+- **Result:** `tests/test_recovery_unit.py` (a credit landed at `before_reopen` and at `after_claim`, the table
+  of what the last read allows), `tests/test_recovery_planted_bugs.py` (a tenth guard, `credit_in_the_gap`),
+  `tests/test_recovery_postgres.py::test_a_credit_that_lands_between_the_ledger_read_and_the_reopen_is_refused_on_the_real_stack`
+  and `::test_a_resume_allows_its_own_events_credit_and_refuses_any_other`. Numbers: verification log, M3 replay cleanups.
+- **What would change this decision:** the owner approving the lock (backlog); the ledger and the pipeline
+  sharing one database; the benchmark being finished, so the ledger's write path is free to change.

@@ -263,9 +263,12 @@ Evidence that exists now:
    **The Phase 5 decision is made (owner, 2026-11-29): the ledger login.** The ledger's state is in the
    approval hash and the replayer re-checks it (ADR-0028). REC-03 and REC-06 are "Implemented and verified".
    **Your `.env` has six new logins, one per role** (`scripts\new_env.ps1 -AddMissing`, done on this machine on
-   2026-11-29; preflight READY). **Two old names are now unused, and preflight lists them as unknown:**
-   `DESK_DB_PASSWORD` and `REPLAYER_DB_PASSWORD`. Delete those two lines from `.env` when convenient; nothing
-   reads them. The local stack creates the new roles the next time it starts.
+   2026-11-29; preflight READY). The two old names, `DESK_DB_PASSWORD` and `REPLAYER_DB_PASSWORD`, were removed
+   from `.env` on the owner's instruction with `scripts\env_remove_unused.ps1` (names only printed; preflight
+   READY, no unknown names). The local stack creates the new roles the next time it starts.
+   **The ledger is read twice per replay (ADR-0029):** before the claim, and again as the last statement before
+   the re-open. The gap left is between those two statements. **One backlog decision:** a per-stay lock that
+   closes it, recommended after M9's benchmark because it changes the ledger's write path (`docs/backlog.md`).
    **Decisions made on autopilot in Phase 3, each with what was done; say so if you want one changed:**
    - **S15's dev incident is pair A** (run 0). Pair B first appears in M9's dataset. Written into the protocol
      before the freeze.
