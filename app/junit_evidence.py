@@ -36,7 +36,7 @@ _BUGS = "tests.test_recovery_planted_bugs"
 _UNIT = "tests.test_recovery_unit"
 _POSTGRES = "tests.test_recovery_postgres"
 _PIPELINE = "tests.test_replay_pipeline_real"
-PLANTED_GUARDS = 9  # tests/test_recovery_planted_bugs.py GUARDS; tests/test_junit_evidence.py keeps the two equal
+PLANTED_GUARDS = 10  # tests/test_recovery_planted_bugs.py GUARDS; tests/test_junit_evidence.py keeps the two equal
 
 REQUIRED: dict[str, tuple[Required, ...]] = {
     # The offline job: every guard removed on purpose, in code.
@@ -77,6 +77,12 @@ REQUIRED: dict[str, tuple[Required, ...]] = {
             "test_a_credit_planted_between_approval_and_replay_is_refused_and_audited_and_nothing_is_reopened",
             1,
             "a credit planted after approval: refused, audited, nothing re-opened",
+        ),
+        Required(
+            _POSTGRES,
+            "test_a_credit_that_lands_between_the_ledger_read_and_the_reopen_is_refused_on_the_real_stack",
+            1,
+            "a credit landing between the ledger read and the re-open: refused (ADR-0029)",
         ),
         Required(
             _POSTGRES,

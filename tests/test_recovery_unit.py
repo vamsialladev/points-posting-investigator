@@ -399,6 +399,93 @@ def test_an_event_the_ledger_has_credited_already_is_not_proposed_whatever_the_p
     assert s11.records.trail[-1].detail == {"reason": "already_credited", "event_id": EVENT}
 
 
+def lands_at(w: World, point: str, revision: int = 3):
+    """A fault hook that puts a credit for the event's stay into the ledger when the replayer reaches `point`."""
+
+    def fault(at: str) -> None:
+        if at == point:
+            w.ledger.credit(stay_of(w), revision)
+
+    return fault
+
+
+def test_a_credit_that_lands_between_the_first_read_and_the_reopen_is_refused_and_nothing_is_reopened(s11):
+    """The gap (ADR-0029): the first read passed and the approval is claimed; then a credit lands. The second
+    read, the last thing before the re-open, finds it."""
+    _, approval = approved(s11)
+    reads = s11.ledger.reads
+    with refused("ledger_changed"):
+        s11.replayer("replayer-7", fault=lands_at(s11, "before_reopen")).execute(approval.approval_id)
+    assert s11.ledger.reads == reads + 2, "read once before the claim and once before the re-open"
+    assert s11.pipeline.reopen_calls == 0 and s11.pipeline.events[EVENT].status == "dead"
+    assert s11.records.claims == {approval.approval_id: ["replayer-7"]} and not s11.records.recorded
+    assert s11.records.kinds()[-2:] == ["replay_started", "replay_refused"]
+    assert s11.records.trail[-1].detail == {
+        "reason": "ledger_changed",
+        "credits_then": 1,
+        "credits_now": 2,
+        "at": "before_reopen",
+        "resumed": False,
+    }
+    # The approval is spent, and a resume doesn't get around it: the same credit is still foreign to this replay.
+    with refused("already_executed"):
+        s11.replayer().execute(approval.approval_id)
+    with refused("ledger_changed"):
+        s11.replayer().execute(approval.approval_id, resume=True)
+    assert s11.pipeline.reopen_calls == 0 and s11.records.trail[-1].detail["resumed"] is True
+
+
+def test_a_credit_that_lands_right_after_the_claim_is_seen_by_the_second_read_too(s11):
+    _, approval = approved(s11)
+    with refused("ledger_changed"):
+        s11.replayer(fault=lands_at(s11, "after_claim")).execute(approval.approval_id)
+    assert s11.pipeline.reopen_calls == 0
+
+
+def test_on_a_first_execution_even_a_credit_for_the_events_own_key_refuses_the_reopen(s11):
+    """Only a resume may find this replay's own credit. On a first execution nothing has been re-opened yet, so
+    a credit under the event's key was put there by something else."""
+    _, approval = approved(s11)
+    own = s11.pipeline.events[EVENT].revision
+    with refused("ledger_changed"):
+        s11.replayer(fault=lands_at(s11, "before_reopen", own)).execute(approval.approval_id)
+    assert s11.pipeline.reopen_calls == 0
+
+
+@pytest.mark.parametrize(
+    ("change", "resumed", "allowed"),
+    [
+        ("nothing", False, True),
+        ("nothing", True, True),
+        ("own", True, True),
+        ("own", False, False),
+        ("foreign", True, False),
+        ("own and foreign", True, False),
+        ("recorded credit gone", True, False),
+        ("recorded credit edited", True, False),
+    ],
+)
+def test_what_the_last_ledger_read_allows(s11, change, resumed, allowed):
+    proposal = s11.desk.propose("run-s11", "ana")
+    (recorded,) = proposal.ledger_state
+    stay, revision = stay_of(s11), s11.pipeline.events[EVENT].revision
+    own = {**recorded, "idempotency_key": f"{stay}:{revision}", "entry_id": "L-0000090", "points": 600}
+    foreign = {**recorded, "idempotency_key": f"{stay}:9", "entry_id": "L-0000091", "points": 1}
+    now = {
+        "nothing": (recorded,),
+        "own": (recorded, own),
+        "foreign": (recorded, foreign),
+        "own and foreign": (recorded, own, foreign),
+        "recorded credit gone": (own,),
+        "recorded credit edited": ({**recorded, "points": 1},),
+    }[change]
+    if allowed:
+        policy.check_ledger_before_reopen(proposal, model.ledger_state(now), resumed)
+    else:
+        with refused("ledger_changed"):
+            policy.check_ledger_before_reopen(proposal, model.ledger_state(now), resumed)
+
+
 def test_a_resume_does_not_mistake_its_own_replays_credit_for_a_change(s11):
     _, approval = approved(s11)
 

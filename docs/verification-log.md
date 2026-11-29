@@ -3,6 +3,22 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Milestone 3, replay cleanups before Phase 6: the ledger gap and two unused `.env` names (2026-11-29)
+ADR-0029, on the owner's two cleanup instructions. **$0.** Real-stack tests in GitHub Actions only. Every edit was
+made with the file tools. Tool: Claude Code (Fable 5.2).
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | Offline suite | `uv run pytest --cov -rs -p no:cacheprovider --junitxml=test-reports/offline.xml` (`.test-logs\gap-full-1.txt`, local) | **1130 passed, 219 skipped**, 0 failed; coverage 85%. Was 1106 passed, 216 skipped. The 3 new skips are the new real-Postgres tests |
+| 2 | Lint, format, types | `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` | All pass |
+| 3 | A credit landed in the gap, offline | `tests/test_recovery_unit.py::test_a_credit_that_lands_between_the_first_read_and_the_reopen_is_refused_and_nothing_is_reopened` | The first read passes and the approval is claimed; a credit lands at `before_reopen`; the second read refuses with `ledger_changed`; 0 re-open calls; the refusal is audited; a resume is refused too |
+| 4 | Planted bug for the second read | `tests/test_recovery_planted_bugs.py` (`credit_in_the_gap`) | 10 guards now. With `check_ledger_before_reopen` removed the check fails; in place it passes. The first read's check gained one assertion (the approval is not spent), so removing the first read alone is still caught now that a second read exists |
+| 5 | An existing real-stack test changed with the second read | `tests/test_recovery_postgres.py::test_a_planted_bug_in_the_ledger_check_is_caught_on_the_real_stack` | It removed the one ledger rule; it now removes both, or the second read would catch the planted change and the test would prove nothing. Its assertions are unchanged |
+| 6 | Is the gap closed? | – | **No, narrowed.** The second read and the re-open are two statements in two databases. A credit between them is not seen. Closing it needs a lock the ledger app takes on every credit, which changes the write path the frozen benchmark measures: backlog, for the owner |
+| 7 | The script that edits `.env` | `tests/test_env_remove_unused.py` (run by PowerShell on a made-up file) | It removes exactly the named lines, keeps every other line in order, refuses a name still in `.env.example`, prints names and no value, writes no backup |
+| 8 | The owner's `.env` | `scripts\env_remove_unused.ps1 -Names DESK_DB_PASSWORD,REPLAYER_DB_PASSWORD`, then `scripts\preflight.ps1 -Profile core` | "Removed 2 line(s)", 98 lines kept, no value printed. Preflight: **READY**, and the "Unknown names" line is gone |
+| 9 | Spend | – | **$0.00** |
+
 ## Milestone 3, Phase 5 hardening: ledger state, one credential per role, unknown requests, JUnit (2026-11-29)
 ADR-0028, on the owner's four instructions after Phase 5. **$0: nothing here calls a model.** No stack on the
 owner's laptop: the real-Postgres and real-pipeline tests ran in GitHub Actions only. Tool: Claude Code (Fable 5.2).
