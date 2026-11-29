@@ -84,11 +84,24 @@ def test_every_runtime_role_has_its_own_password_variable():
         "INVESTIGATOR_DB_PASSWORD",
         "POSTING_DB_PASSWORD",
         "RELAY_DB_PASSWORD",
+        "DESK_DB_PASSWORD",
+        "REPLAYER_DB_PASSWORD",
         "OPS_DB_PASSWORD",
         "RECORDER_DB_PASSWORD",
     )
-    service_roles = [r for roles in RUNTIME_ROLES.values() for r in roles if r.suffix != "investigator"]
+    # The desk and the replayer each log in to two databases with one password (ADR-0027): one component, one
+    # variable. No two different components share one, apart from the read-only investigator roles above.
+    across = {"desk", "replayer"}
+    service_roles = [r for roles in RUNTIME_ROLES.values() for r in roles if r.suffix not in {"investigator", *across}]
     assert len({r.password_variable for r in service_roles}) == len(service_roles)
+    for suffix in across:
+        used = {r.password_variable for roles in RUNTIME_ROLES.values() for r in roles if r.suffix == suffix}
+        assert used == {f"{suffix.upper()}_DB_PASSWORD"}
+        assert not used & {r.password_variable for r in service_roles}
+        assert [base for base, roles in RUNTIME_ROLES.items() if suffix in {r.suffix for r in roles}] == [
+            "posting",
+            "investigator",
+        ]
     assert Database("posting", "test_").role_name("relay") == "test_posting_relay"
     with pytest.raises(ValueError):
         Database("ledger").role_name("relay")
@@ -127,8 +140,9 @@ def test_every_investigator_role_can_only_select_and_never_the_raw_bytes_of_a_pa
 
 def test_the_records_database_has_one_role_that_can_only_insert_and_no_reader_for_the_investigator():
     """ADR-0026, as data: the role that stores runs can't read, change or delete one, and nothing reads them back."""
-    (recorder,) = RUNTIME_ROLES["investigator"]
-    assert recorder.suffix == "recorder" and not recorder.read_only
+    (recorder,) = [role for role in RUNTIME_ROLES["investigator"] if role.suffix == "recorder"]
+    assert [role.suffix for role in RUNTIME_ROLES["investigator"]] == ["recorder", "desk", "replayer"]
+    assert not recorder.read_only
     assert recorder.password_variable == "RECORDER_DB_PASSWORD"
     assert recorder.grants == {
         "TABLE investigation_run": "INSERT",
@@ -139,8 +153,55 @@ def test_the_records_database_has_one_role_that_can_only_insert_and_no_reader_fo
     with pytest.raises(ValueError):
         Database("investigator").role_name("investigator")
     _, metadata = TREES["investigator"]
-    assert set(metadata.tables) == {"investigation_run", "tool_call"}
+    assert set(metadata.tables) == {
+        "investigation_run",
+        "tool_call",
+        "recovery_proposal",
+        "recovery_approval",
+        "replay_claim",
+        "replay_outcome",
+        "recovery_audit",
+    }
     assert all(table.implicit_returning is False for table in metadata.tables.values()), "RETURNING needs SELECT"
+    # Phase 5 added a reader of stored runs (the desk). Still nobody can write a run but the recorder, and no
+    # role in this database can change or delete anything.
+    for role in RUNTIME_ROLES["investigator"]:
+        if role.suffix != "recorder":
+            assert (
+                role.grants.get("TABLE investigation_run", "SELECT") == "SELECT"
+                and "TABLE tool_call" not in role.grants
+            )
+        for target, privileges in role.grants.items():
+            assert set(privileges.split(", ")) <= {"SELECT", "INSERT", "USAGE"}, f"{role.suffix}: {target}"
+
+
+def test_the_replayer_cannot_approve_and_the_desk_cannot_replay_as_data():
+    """ADR-0027: the two recovery logins, as data. Each right is checked on real Postgres in
+    tests/test_recovery_postgres.py."""
+    desk, replayer = (grants("investigator", suffix) for suffix in ("desk", "replayer"))
+    for table in ("recovery_proposal", "recovery_approval"):
+        assert desk[f"TABLE {table}"] == "SELECT, INSERT" and replayer[f"TABLE {table}"] == "SELECT"
+    for table in ("replay_claim", "replay_outcome"):
+        assert desk[f"TABLE {table}"] == "SELECT" and replayer[f"TABLE {table}"] == "SELECT, INSERT"
+    assert "TABLE investigation_run" not in replayer
+    # In the pipeline's database each holds exactly one function and no table, sequence or other right.
+    assert grants("posting", "desk") == {"FUNCTION replay_fingerprint(text[])": "EXECUTE"}
+    assert grants("posting", "replayer") == {"FUNCTION replay_reopen(text[], text[])": "EXECUTE"}
+    for base in ("ledger", "ops"):
+        assert not {"desk", "replayer"} & {role.suffix for role in RUNTIME_ROLES[base]}
+    rendered = [s.as_string(None) for s in grant_statements(Database("posting", "test_"))]
+    assert 'GRANT EXECUTE ON FUNCTION "replay_reopen"(text[], text[]) TO "test_posting_replayer"' in rendered
+    assert 'REVOKE ALL ON FUNCTION "replay_fingerprint"(text[]) FROM "test_posting_desk"' in rendered
+
+
+@pytest.mark.parametrize("name", ["replay_reopen(text); DROP TABLE posting", "x(int)", "Reopen(text)", "f()"])
+def test_a_function_grant_must_have_the_exact_shape(name, monkeypatch):
+    from app.db import roles
+
+    broken = roles.RuntimeRole("replayer", "REPLAYER_DB_PASSWORD", {f"FUNCTION {name}": "EXECUTE"})
+    monkeypatch.setitem(roles.RUNTIME_ROLES, "posting", (broken,))
+    with pytest.raises(ValueError, match="not a function signature"):
+        grant_statements(Database("posting"))
 
 
 def test_each_database_has_a_migration_tree_matching_its_tables():

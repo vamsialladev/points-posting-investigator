@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 from collections.abc import Mapping
 from typing import Any
@@ -36,14 +37,27 @@ def conninfo(url: URL, database: str | None = None) -> dict[str, Any]:
     }
 
 
+_FUNCTION = re.compile(r"([a-z_]{1,48})\(((?:text|text\[\])(?:, (?:text|text\[\]))*)\)")
+
+
+def _target(obj: str) -> sql.Composed:
+    kind, name = obj.split(" ", 1)
+    if kind != "FUNCTION":
+        return sql.SQL("{} {}").format(sql.SQL(kind), sql.Identifier(name))
+    # A function is named with its argument types, which an identifier can't hold. Only this exact shape passes.
+    signature = _FUNCTION.fullmatch(name)
+    if not signature:
+        raise ValueError(f"not a function signature this bootstrap grants: {name!r}")
+    return sql.SQL("FUNCTION {}({})").format(sql.Identifier(signature[1]), sql.SQL(signature[2]))
+
+
 def grant_statements(database: Database) -> list[sql.Composed]:
     """REVOKE then GRANT for each object and runtime role, so every role ends with exactly what RUNTIME_ROLES lists."""
     statements = []
     for runtime in database.roles:
         role = sql.Identifier(database.role_name(runtime.suffix))
         for obj, privileges in runtime.grants.items():
-            kind, name = obj.split(" ", 1)
-            target = sql.SQL("{} {}").format(sql.SQL(kind), sql.Identifier(name))
+            target = _target(obj)
             statements.append(sql.SQL("REVOKE ALL ON {} FROM {}").format(target, role))
             statements.append(sql.SQL("GRANT {} ON {} TO {}").format(sql.SQL(privileges), target, role))
     return statements
