@@ -9,10 +9,16 @@ Order of an execution:
    no later version exists, that it hasn't expired, that nobody executed it, and that the ledger still holds
    exactly the credits the proposal recorded (read through the replayer's own read-only ledger login, ADR-0028).
 2. Claim the approval. The claim is a row with the approval as its key, so one executor wins.
-3. Re-open the events, then record one outcome per event.
+3. Read the ledger once more, as the last thing before the re-open (ADR-0029). A credit that landed since step 1
+   refuses the replay; the approval is spent and nothing is re-opened.
+4. Re-open the events, then record one outcome per event.
 
 A crash after step 2 leaves a claim with outcomes missing. `resume=True` finishes it: re-opening is safe to
-repeat, and an outcome is recorded once per event.
+repeat, and an outcome is recorded once per event. A resume takes step 3 too, and there this replay's own credit
+is allowed.
+
+What is left open: the ledger and the pipeline are two databases, so step 3 and step 4 are two statements, not
+one transaction. A credit that lands between those two statements is not seen (ADR-0029, backlog).
 """
 
 from __future__ import annotations
@@ -72,7 +78,8 @@ class Replayer:
         ledger: Ledger,
         executor: str,
         kill_switch: Callable[[], bool] = lambda: False,
-        fault: Callable[[str], None] | None = None,  # tests only: "after_claim", "after_reopen", "mid_outcomes"
+        fault: Callable[[str], None]
+        | None = None,  # tests only: after_claim, before_reopen, after_reopen, mid_outcomes
     ) -> None:
         if not executor or len(executor) > 64:
             raise ValueError("executor is a name of 1 to 64 characters")
@@ -115,7 +122,8 @@ class Replayer:
             policy.check_unused(state.claimed, resume)
             if not resume:
                 # Read with the replayer's own ledger login, and compared with what the approval was given for.
-                # A resume skips it: by then this replay's own credit may be in the ledger, as it should be.
+                # Refusing here leaves the approval unspent. A resume is checked once, before the re-open, by
+                # a rule that allows this replay's own credit.
                 policy.check_ledger_unchanged(proposal, self.ledger.credits(proposal.stay_ids))
                 size = {"events": len(proposal.message_set)}
                 started = event("replay_started", size)
@@ -130,6 +138,14 @@ class Replayer:
         left = [message for message in proposal.message_set if message["event_id"] not in done]
         results: dict[str, str] = {}
         if left:
+            # The gap between the first ledger read and the re-open holds the claim and, on a busy day, time.
+            # So the ledger is read again here, as the last thing before the one call that changes the pipeline.
+            self._fault("before_reopen")
+            try:
+                policy.check_ledger_before_reopen(proposal, self.ledger.credits(proposal.stay_ids), resume)
+            except Refusal as refusal:
+                # The approval is spent: the claim stands, nothing was re-opened, and a resume is refused too.
+                raise refuse(refusal) from None
             results = self.pipeline.reopen(
                 tuple(str(message["event_id"]) for message in left), tuple(str(message["digest"]) for message in left)
             )

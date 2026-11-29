@@ -581,8 +581,9 @@ def test_an_event_the_ledger_has_credited_is_not_proposed_even_when_the_posting_
 
 
 def test_a_planted_bug_in_the_ledger_check_is_caught_on_the_real_stack(ready, monkeypatch):
-    """Owner's condition 6, for the new guard: with `check_ledger_unchanged` removed, the replay goes ahead
-    against a ledger that is not the one approved, and the check that passed above fails."""
+    """Owner's condition 6, for the ledger guard: with both ledger reads' rules removed (the one before the claim
+    and the one before the re-open, ADR-0029), the replay goes ahead against a ledger that is not the one
+    approved, and the check that passed above fails."""
 
     def check(run_id: str) -> None:
         ready.store_run(run_id, (EVENT,))
@@ -599,11 +600,78 @@ def test_a_planted_bug_in_the_ledger_check_is_caught_on_the_real_stack(ready, mo
 
     with monkeypatch.context() as planted:
         planted.setattr(policy, "check_ledger_unchanged", lambda *_: None)
+        planted.setattr(policy, "check_ledger_before_reopen", lambda *_: None)
         with pytest.raises(AssertionError, match="a replay ran against a changed ledger"):
             check("run-planted")
         assert ready.parked(EVENT)[0] == "pending", "with the bug planted the event really was re-opened"
     ready.posting("UPDATE parked_event SET status = 'dead', dead_at = now() WHERE event_id = %s", EVENT)
     check("run-restored")
+
+
+def test_a_credit_that_lands_between_the_ledger_read_and_the_reopen_is_refused_on_the_real_stack(ready):
+    """The gap (ADR-0029), on real Postgres as the real roles. The first ledger read passes and the approval is
+    claimed. Then, before the re-open, a credit for the same stay is written into the ledger's table. The
+    replayer's second read finds it: the replay is refused and audited, and the event stays dead."""
+    proposal, approval = approved(ready)
+    landed = []
+
+    def lands(at: str) -> None:
+        if at == "before_reopen":
+            assert ready.records("SELECT executor FROM replay_claim") == [("replayer-7",)], "claimed already"
+            ready.credit("BR-0700", 3, 250)
+            landed.append(at)
+
+    with refused("ledger_changed"):
+        ready.replayer("replayer-7", fault=lands).execute(approval.approval_id)
+    assert landed == ["before_reopen"]
+    assert ready.parked(EVENT) == ("dead", 5, False, "w1", b"\x00original-bytes"), "the event was not touched"
+    assert ready.records("SELECT count(*) FROM replay_outcome") == [(0,)]
+    assert ready.records(
+        "SELECT kind, run_id, actor, proposal_id, approval_id, detail FROM recovery_audit ORDER BY id DESC LIMIT 2"
+    ) == [
+        (
+            "replay_refused",
+            "run-1",
+            "replayer-7",
+            proposal.proposal_id,
+            approval.approval_id,
+            {
+                "reason": "ledger_changed",
+                "credits_then": 1,
+                "credits_now": 2,
+                "at": "before_reopen",
+                "resumed": False,
+            },
+        ),
+        ("replay_started", "run-1", "replayer-7", proposal.proposal_id, approval.approval_id, {"events": 1}),
+    ]
+    # The approval is spent, and a resume is refused for the same reason: nothing is ever re-opened under it.
+    with refused("already_executed"):
+        ready.replayer().execute(approval.approval_id)
+    with refused("ledger_changed"):
+        ready.replayer().execute(approval.approval_id, resume=True)
+    assert ready.parked(EVENT)[0] == "dead" and ready.records("SELECT count(*) FROM replay_claim") == [(1,)]
+
+
+@pytest.mark.parametrize(("revision", "allowed"), [(2, True), (3, False)])
+def test_a_resume_allows_its_own_events_credit_and_refuses_any_other(ready, revision, allowed):
+    """A crash after the claim, then a credit lands: under the event's own key (BR-0700:2), or under another."""
+    _, approval = approved(ready)
+
+    def crash(at: str) -> None:
+        if at == "after_claim":
+            raise ReplayCrash(at)
+
+    with pytest.raises(ReplayCrash):
+        ready.replayer(fault=crash).execute(approval.approval_id)
+    ready.credit("BR-0700", revision, 600)
+    if allowed:
+        assert ready.replayer().execute(approval.approval_id, resume=True).outcomes == {EVENT: "reopened"}
+    else:
+        with refused("ledger_changed"):
+            ready.replayer().execute(approval.approval_id, resume=True)
+        assert ready.parked(EVENT)[0] == "dead"
+        assert ready.trail()[-1] == ("replay_refused", "run-1", "replayer-1", "ledger_changed")
 
 
 @pytest.mark.parametrize("role", [DESK, REPLAYER])

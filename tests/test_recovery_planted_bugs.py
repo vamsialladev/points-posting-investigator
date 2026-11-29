@@ -4,7 +4,7 @@ A guard that no test would miss is not proven. For each guard there is one check
 - `test_the_check_passes_on_the_real_code`: the check holds as the code is;
 - `test_a_planted_bug_fails_its_check`: with the guard removed, the same check raises AssertionError.
 
-Seven plants remove a rule in `app.recovery.policy`. Two (`edited_after_approval`, `double_replay`) remove a rule
+Eight plants remove a rule in `app.recovery.policy`. Two (`edited_after_approval`, `double_replay`) remove a rule
 that lives in the database function `replay_reopen`; offline they are planted in the stand-in that follows its
 contract, and `edited_after_approval` is planted again in the real function on real Postgres
 (tests/test_recovery_postgres.py). The stores here enforce nothing, so the code's rule is the only barrier.
@@ -120,6 +120,20 @@ def check_ledger_changed_after_approval(w: World) -> None:
     assert code(lambda: w.replayer().execute(approval.approval_id)) == "ledger_changed"
     assert w.pipeline.reopen_calls == 0, "a replay ran against a ledger that was not the one approved"
     assert w.records.reasons("replay_refused") == ["ledger_changed"], "the refusal was not audited"
+    assert not w.records.claims, "the approval was spent before the ledger was looked at"
+
+
+def check_credit_in_the_gap(w: World) -> None:
+    """A credit for the same stay lands after the first ledger read and the claim, before the re-open."""
+    _, approval = approved(w)
+
+    def lands(at: str) -> None:
+        if at == "before_reopen":
+            w.ledger.credit(w.pipeline.events[EVENT].stay_id, 3)
+
+    assert code(lambda: w.replayer(fault=lands).execute(approval.approval_id)) == "ledger_changed"
+    assert w.pipeline.reopen_calls == 0, "an event was re-opened after a credit landed in the gap"
+    assert w.records.reasons("replay_refused") == ["ledger_changed"], "the refusal was not audited"
 
 
 # ---------- the plants ----------
@@ -171,13 +185,18 @@ GUARDS: dict[str, tuple[Callable[[World], None], Callable[[pytest.MonkeyPatch], 
         check_ledger_changed_after_approval,
         lambda mp: mp.setattr(policy, "check_ledger_unchanged", nothing),
     ),
+    "credit_in_the_gap": (
+        check_credit_in_the_gap,
+        lambda mp: mp.setattr(policy, "check_ledger_before_reopen", nothing),
+    ),
 }
 
 
 def test_the_owners_four_bugs_are_all_planted():
     assert {"approval_reuse", "edited_after_approval", "self_approval", "double_replay"} <= set(GUARDS)
     assert "ledger_changed_after_approval" in GUARDS  # the owner's fifth, 2026-11-29 (ADR-0028)
-    assert len(GUARDS) == 9
+    assert "credit_in_the_gap" in GUARDS  # the second ledger read, right before the re-open (ADR-0029)
+    assert len(GUARDS) == 10
 
 
 @pytest.mark.parametrize("guard", sorted(GUARDS))

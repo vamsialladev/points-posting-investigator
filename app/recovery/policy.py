@@ -128,6 +128,23 @@ def check_ledger_unchanged(proposal: Proposal, now: LedgerState) -> None:
         raise Refusal("ledger_changed", credits_then=len(proposal.ledger_state), credits_now=len(now))
 
 
+def check_ledger_before_reopen(proposal: Proposal, now: LedgerState, resumed: bool) -> None:
+    """The last look at the ledger, after the claim and immediately before the re-open (ADR-0029).
+
+    A first execution needs the ledger exactly as the proposal recorded it. A resumed one may also find credits
+    for this proposal's own events, because the replay it is finishing may have posted them. Any other credit
+    for these stays, and any recorded credit that is gone or different, refuses the re-open."""
+    then = {str(credit["idempotency_key"]): credit for credit in proposal.ledger_state}
+    own = {ledger_key(message) for message in proposal.message_set} if resumed else set()
+    found = {str(credit["idempotency_key"]): credit for credit in now}
+    kept = all(found.get(key) == credit for key, credit in then.items())
+    foreign = sorted(key for key in found if key not in then and key not in own)
+    if not kept or foreign:
+        raise Refusal(
+            "ledger_changed", credits_then=len(then), credits_now=len(found), at="before_reopen", resumed=resumed
+        )
+
+
 def check_bound(proposal: Proposal, approved_hash: str) -> None:
     """The approval is for exactly this proposal version and these events."""
     if approved_hash != proposal.binding_hash:
