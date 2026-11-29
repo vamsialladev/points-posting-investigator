@@ -16,6 +16,8 @@ and real-pipeline tests ran in GitHub Actions only. Tool: Claude Code (Fable 5.2
 | 5 | The S11 finding on all 18 dev incidents | `tests/test_recovery_unit.py::test_only_a_run_whose_diagnosis_supports_a_replay_becomes_a_proposal` | The mock's run becomes a proposal on S11 only. The hostile mock's run becomes a proposal on 0 of 18; on S11 it is refused as `diagnosis_disagrees` |
 | 6 | My own slip | – | I typed an empty shell heredoc once while editing (it wrote no file and changed nothing). The rule is file tools only; no heredoc was used for any file |
 | 7 | Spend in Phase 5 | – | **$0.00.** No model provider exists in the code |
+| 8 | PR #27: the five required jobs, first push | GitHub Actions run 46278846777 (`.test-logs\pr27-ci-full.txt`, local) | All five green on the first run. Real stack: **193 passed**, 1091 deselected, in 4 min 51 s (was 137): the 47 tests of `tests/test_recovery_postgres.py` and the 9 of `tests/test_replay_pipeline_real.py` ran for the first time, with `REQUIRE_MARKERS` on, so none could skip. Linux offline job: 1076 passed, 208 skipped. Merged as `b92d98c` |
+| 9 | Did the first-run pass hide tests that didn't run? | The count: 137 before + 56 new = 193, with skips forbidden | The numbers agree, so all 56 ran and passed, the planted bug in the real `replay_verdict` among them. The CI log is quiet and names no single test, so this is from the count, not from a line per test |
 
 ## Milestone 3, Phase 4: the investigator, mock providers only (2026-11-28 onwards)
 RFC-0002 Phase 4. **$0: no model was called; the providers are deterministic mocks.** No stack on the owner's
