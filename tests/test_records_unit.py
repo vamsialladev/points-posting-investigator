@@ -63,6 +63,13 @@ def test_the_code_that_stores_runs_builds_no_statement_but_insert():
     assert all(table.implicit_returning is False for table in tables.metadata.tables.values())
 
 
+def test_a_missing_answer_is_stored_as_sql_null_not_as_json_null():
+    """Without `none_as_null`, None becomes the JSON value `null`, which Postgres counts as NOT NULL: the
+    "answer or fallback, exactly one" check then refused every run (the first real-database run of PR #25)."""
+    for name in ("answer", "fallback"):
+        assert tables.investigation_run.c[name].type.none_as_null is True, name
+
+
 def test_the_migration_and_the_loop_agree_on_the_stop_reasons():
     path = ROOT / "migrations" / "investigator" / "versions" / "0001_run_records.py"
     spec = importlib.util.spec_from_file_location("run_records_migration", path)

@@ -60,8 +60,10 @@ investigation_run = Table(
     Column("output_tokens", BigInteger, nullable=False),
     Column("cost_usd", Float, nullable=False),
     Column("duration_ms", Float, nullable=False),
-    Column("answer", JSONB),
-    Column("fallback", JSONB),
+    # `none_as_null`: Python None is stored as SQL NULL. The default stores the JSON value `null`, which is NOT
+    # NULL to Postgres, so the check below refused every run (found by the first real-database run, PR #25).
+    Column("answer", JSONB(none_as_null=True)),
+    Column("fallback", JSONB(none_as_null=True)),
     CheckConstraint(f"stop_reason IN ({_STOPS})", name="run_stop_reason_known"),
     CheckConstraint("char_length(run_id) BETWEEN 1 AND 64", name="run_id_bounded"),
     # Exactly one of the two: a run either has a verified answer or carries the rules' report, labelled as such.
