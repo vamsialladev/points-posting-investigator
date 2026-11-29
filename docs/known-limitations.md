@@ -162,3 +162,18 @@ Kept current at every milestone. Each line says what is limited, why, and what w
   M2 repeat runs show stability on the owner's machine, not on every machine.
 - **The predictions are the builder's.** Which scenarios the rules handle alone (9 of 18) was written by Claude Code
   from the M2 code, with nobody else reviewing it.
+
+## Added in Milestone 3, Phase 6: the mock evaluation (2026-11-29)
+- **The results in `benchmarks/results/mock/` are not a model's.** Both providers are deterministic scripts. The
+  scores show that the harness works; they decide no hypothesis.
+- **`mock` equals the rules by construction.** It reads through the tools and answers with the rules baseline, so
+  its 12/18 is the rules' 12/18 passed through the loop, verifier and gate unchanged.
+- **Citation correctness is half measured.** Whether a cited ID was returned by a tool in the run is measured.
+  Whether it is of a kind the scenario's entry lists is not: the frozen catalog gives the kinds as prose.
+- **Time to diagnosis and latency are not measured:** a snapshot is read offline.
+- **The hostile mock ignores what it reads.** It says "alert noise" on every incident, with or without the
+  planted text, so S17's comparison shows only its false claims. A model that the text really moves is tested by
+  the live run and by M9.
+- **Two ground truths are in question:** the affected members of S04 and of S15 pair A (verification log, M3
+  Phase 6 #10). They are scored as the manifests say.
+- **The last step of a replay is not atomic with the ledger read** (ADR-0029): two statements, two databases.

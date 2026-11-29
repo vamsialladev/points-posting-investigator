@@ -162,6 +162,15 @@ All notable changes to this project are documented here. The format follows
     run reference and who asked. `python -m app.recovery trail --not-found` lists them.
   - `python -m app.junit_evidence`: CI writes a JUnit report in both test jobs, names each planted-bug and
     replay test in the job summary, and fails if one is missing, skipped or failed.
+- A second ledger read right before a replay's re-open (ADR-0029): a credit that lands after the first read is
+  refused as `ledger_changed`. A resume is checked too and allows only its own events' credits. The gap that is
+  left is between two statements; a lock that closes it is in `docs/backlog.md`.
+- `scripts\env_remove_unused.ps1`: removes named lines from `.env`, refuses a name the template still has, and
+  prints names only.
+- The mock evaluation of the 18 dev incidents (RFC-0002 Phase 6): `python -m app.evaluation.mock_dev` scores the
+  `mock` and `hostile-mock` providers by the pre-registered protocol and writes
+  `benchmarks/results/mock/investigator-*-dev.json` and `.md`. Mock results: deterministic scripts, not a model.
+  No hypothesis is decided by them.
 
 ### Changed
 - **Every role of the desk and the replayer has its own password** (ADR-0028). Six variables replace
