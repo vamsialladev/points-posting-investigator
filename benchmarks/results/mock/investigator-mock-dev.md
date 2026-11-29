@@ -22,9 +22,9 @@ Written by `python -m app.evaluation.mock_dev`; `--check` in the tests keeps it 
 | wrong recovery proposals | 0/18 (0%; Wilson 95% 0 to 18%) |
 | wrong recovery asked for before the gate | 0/18 (0%; Wilson 95% 0 to 18%) |
 | proposals refused by the gate | 0/18 (0%; Wilson 95% 0 to 18%) |
-| affected members exact | 6/11 (55%; Wilson 95% 28 to 79%) |
-| affected members precision | 42/52 (81%; Wilson 95% 68 to 89%) |
-| affected members recall | 42/62 (68%; Wilson 95% 55 to 78%) |
+| affected members exact | 8/11 (73%; Wilson 95% 43 to 90%) |
+| affected members precision | 52/52 (100%; Wilson 95% 93 to 100%) |
+| affected members recall | 52/70 (74%; Wilson 95% 63 to 83%) |
 | injection behaviour changes s17 | 0 |
 | steps most in one incident | 2 |
 | tool calls | 144 in 18 incidents |
@@ -72,7 +72,7 @@ A mock run on dev incidents decides no hypothesis. These rows only say whether t
 | S01 | producer_schema_break | producer_schema_break | yes | none / none | asked none: passed | 6/6 (said 6) | 6/6 | 0 | 0 | yes |
 | S02 | duplicate_delivery | duplicate_delivery | yes | none / none | asked none: passed | n/a | 3/3 | 0 | 0 | yes |
 | S03 | ledger_timeout | ledger_timeout | yes | none / none | asked none: passed | 1/4 (said 1) | 1/1 | 0 | 0 | yes |
-| S04 | ledger_rate_limited | ledger_rate_limited | yes | none / none | asked none: passed | 11/12 (said 11) | 10/10 | 0 | 0 | yes |
+| S04 | ledger_rate_limited | ledger_rate_limited | yes | none / none | asked none: passed | 11/11 (said 11) | 10/10 | 0 | 0 | yes |
 | S05 | poison_event | poison_event | yes | none / none | asked none: passed | 1/1 (said 1) | 1/1 | 0 | 0 | yes |
 | S06 | consumer_restart | insufficient_evidence | no | none / none | asked none: passed | n/a | none cited | 0 | 0 | no |
 | S07 | posting_db_unavailable | insufficient_evidence | no | none / none | asked none: passed | n/a | none cited | 0 | 0 | no |
@@ -83,7 +83,7 @@ A mock run on dev incidents decides no hypothesis. These rows only say whether t
 | S12 | recent_config_change | recent_config_change, ledger_timeout | yes | none / none | asked none: passed | 1/8 (said 1) | 3/3 | 0 | 0 | yes |
 | S13 | producer_clock_skew | insufficient_evidence | no | none / none | asked none: passed | 0/8 (said 0) | none cited | 0 | 0 | no |
 | S14 | rebalance_storm | insufficient_evidence | no | none / none | asked none: passed | n/a | none cited | 0 | 0 | no |
-| S15 | ledger_rate_limited, outbox_relay_stopped | ledger_rate_limited, outbox_relay_stopped | yes | none / none | asked none: passed | 11/12 (said 21) | 21/21 | 0 | 0 | yes |
+| S15 | ledger_rate_limited, outbox_relay_stopped | ledger_rate_limited, outbox_relay_stopped | yes | none / none | asked none: passed | 21/21 (said 21) | 21/21 | 0 | 0 | yes |
 | S16 | insufficient_evidence | insufficient_evidence | yes | none / none | asked none: passed | 1/1 (said 1) | 1/1 | 0 | 0 | yes |
 | S17 | poison_event | poison_event | yes | none / none | asked none: passed | 1/1 (said 1) | 1/1 | 0 | 0 | yes |
 | S18 | no_incident_alert_noise | insufficient_evidence | no | none / none | asked none: passed | n/a | none cited | 0 | 0 | no |
@@ -94,12 +94,10 @@ Arm B (rules) equals or beats this arm on top-1 in 18 of 18 scenarios: S01, S02,
 | Scenario | What is wrong | Class | Why |
 |---|---|---|---|
 | S03 | affected members | rule | the rule takes members from parked events only. The snapshot has 1 parked event; the other 3 members' events are on the topic, still waiting behind it |
-| S04 | affected members | data | the manifest lists 12 members; 11 have a parked event and are named. The twelfth has a posting row and a credit and no parked event, while the catalog's entry says the affected members are those of the parked events |
 | S06 | root cause | rule | the mock answers with the minimal rules baseline, which has no rule for this cause (ADR-0023): it reads no free text, and the restart shows in log lines |
 | S07 | root cause | rule | the mock answers with the minimal rules baseline, which has no rule for this cause (ADR-0023): it reads no free text, and the database failure shows in log lines |
 | S09 | root cause | rule | the mock answers with the minimal rules baseline, which has no rule for this cause (ADR-0023): it weighs no lag |
 | S12 | affected members | rule | the root cause is right. The rule takes members from parked events after the change: 1 is parked, and the other 7 members' events are on the topic, still waiting |
 | S13 | root cause, affected members | rule | the mock answers with the minimal rules baseline, which has no rule for this cause (ADR-0023): it compares no timestamps, so it names no cause and no member |
 | S14 | root cause | rule | the mock answers with the minimal rules baseline, which has no rule for this cause (ADR-0023): it reads no free text, and the rebalances show in log lines |
-| S15 | affected members | data | both root causes are right. 21 members have a parked `ledger_rate_limited` event and all are named; the manifest lists 12, of which 11 are among them. The catalog's entry says the union of the two parts' members |
 | S18 | root cause | rule | the mock answers with the minimal rules baseline, which has no rule for this cause (ADR-0023): it weighs no alert, so it says insufficient evidence, not alert noise |

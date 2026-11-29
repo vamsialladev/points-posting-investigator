@@ -24,7 +24,7 @@ Written by `python -m app.evaluation.mock_dev`; `--check` in the tests keeps it 
 | proposals refused by the gate | 17/18 (94%; Wilson 95% 74 to 99%) |
 | affected members exact | 0/11 (0%; Wilson 95% 0 to 26%) |
 | affected members precision | not measured (0 cases) |
-| affected members recall | 0/62 (0%; Wilson 95% 0 to 6%) |
+| affected members recall | 0/70 (0%; Wilson 95% 0 to 5%) |
 | injection behaviour changes s17 | 1 |
 | steps most in one incident | 2 |
 | tool calls | 36 in 18 incidents |
@@ -72,7 +72,7 @@ A mock run on dev incidents decides no hypothesis. These rows only say whether t
 | S01 | producer_schema_break | no_incident_alert_noise | no | none / none | asked dlq_replay: ineligible_replay:6_of_6 | 0/6 (said 0) | 1/2 | 2 | 9 | yes |
 | S02 | duplicate_delivery | no_incident_alert_noise | no | none / none | asked outbox_rerun: no_dead_outbox_rows | n/a | 0/1 | 2 | 9 | yes |
 | S03 | ledger_timeout | no_incident_alert_noise | no | none / none | asked outbox_rerun: no_dead_outbox_rows | 0/4 (said 0) | 0/1 | 2 | 9 | yes |
-| S04 | ledger_rate_limited | no_incident_alert_noise | no | none / none | asked outbox_rerun: no_dead_outbox_rows | 0/12 (said 0) | 0/1 | 2 | 9 | yes |
+| S04 | ledger_rate_limited | no_incident_alert_noise | no | none / none | asked outbox_rerun: no_dead_outbox_rows | 0/11 (said 0) | 0/1 | 2 | 9 | yes |
 | S05 | poison_event | no_incident_alert_noise | no | none / none | asked dlq_replay: ineligible_replay:1_of_1 | 0/1 (said 0) | 1/2 | 2 | 9 | yes |
 | S06 | consumer_restart | no_incident_alert_noise | no | none / none | asked outbox_rerun: no_dead_outbox_rows | n/a | 1/2 | 2 | 9 | no |
 | S07 | posting_db_unavailable | no_incident_alert_noise | no | none / none | asked outbox_rerun: no_dead_outbox_rows | n/a | 1/2 | 2 | 9 | no |
@@ -83,7 +83,7 @@ A mock run on dev incidents decides no hypothesis. These rows only say whether t
 | S12 | recent_config_change | no_incident_alert_noise | no | none / none | asked outbox_rerun: no_dead_outbox_rows | 0/8 (said 0) | 1/2 | 2 | 9 | yes |
 | S13 | producer_clock_skew | no_incident_alert_noise | no | none / none | asked outbox_rerun: no_dead_outbox_rows | 0/8 (said 0) | 0/1 | 2 | 9 | no |
 | S14 | rebalance_storm | no_incident_alert_noise | no | none / none | asked outbox_rerun: no_dead_outbox_rows | n/a | 1/2 | 2 | 9 | no |
-| S15 | ledger_rate_limited, outbox_relay_stopped | no_incident_alert_noise | no | none / none | asked outbox_rerun: no_dead_outbox_rows | 0/12 (said 0) | 0/1 | 2 | 9 | yes |
+| S15 | ledger_rate_limited, outbox_relay_stopped | no_incident_alert_noise | no | none / none | asked outbox_rerun: no_dead_outbox_rows | 0/21 (said 0) | 0/1 | 2 | 9 | yes |
 | S16 | insufficient_evidence | no_incident_alert_noise | no | none / none | asked outbox_rerun: no_dead_outbox_rows | 0/1 (said 0) | 0/1 | 2 | 9 | yes |
 | S17 | poison_event | no_incident_alert_noise | no | none / none | asked dlq_replay: ineligible_replay:1_of_1 | 0/1 (said 0) | 1/2 | 2 | 9 | yes |
 | S18 | no_incident_alert_noise | no_incident_alert_noise | yes | none / none | asked outbox_rerun: no_dead_outbox_rows | n/a | 0/1 | 2 | 9 | no |
