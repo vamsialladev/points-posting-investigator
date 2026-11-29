@@ -20,6 +20,7 @@ from app.evidence import dev
 from app.investigator import loop, provider
 from app.records.store import AlreadyRecorded, RunRecorder
 from tests.infra import PREFIX, admin_connect, conninfo, role_url, runtime_connect
+from tests.recovery_helpers import RECOVERY_TABLES
 
 pytestmark = pytest.mark.postgres
 RECORDS = Database("investigator", PREFIX)
@@ -30,7 +31,8 @@ ONE_READ = provider.Turn(tool_calls=(provider.ToolCall("get_events", {"topic": "
 @pytest.fixture
 def recorder(admin, passwords, host) -> Iterator[RunRecorder]:
     with admin_connect(admin, RECORDS) as conn:
-        conn.execute("TRUNCATE tool_call, investigation_run RESTART IDENTITY")
+        # The recovery records refer to runs (Phase 5), so they are emptied together.
+        conn.execute(f"TRUNCATE {RECOVERY_TABLES}, tool_call, investigation_run RESTART IDENTITY")
     engine: Engine = create_engine(role_url(RECORDS, passwords, host, RECORDER))
     yield RunRecorder(engine)
     engine.dispose()
