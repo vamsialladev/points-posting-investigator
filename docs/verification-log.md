@@ -3,6 +3,28 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Milestone 3, Phase 7 build: the live provider and runner, built and not run (2026-11-29)
+**No model was called and nothing was spent.** Every result below is from a scripted client (a dry run) or from
+unit tests. The live result is **NOT RUN**: it waits for the owner's "machine is free" and key confirmation. Every
+edit was made with the file tools. Tool: Claude Code (Fable 5.2).
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | PR #34 (the pre-M9 amendments), first CI run | GitHub Actions run 46324524614 | All five required jobs and the scenario batch green on the first run. Linux offline job: 1172 passed, 220 skipped. Real stack: 205 passed. Merged as `88a6d54` |
+| 2 | The hard cap, checked before every call | `tests/test_live_provider.py`, `tests/test_live_runner.py` | A call's worst case (one token per request byte, plus the whole output limit) is reserved in the ledger before it is sent; a call that would pass the cap is never sent (the scripted client saw 0 requests). A ledger refuses a cap above $3.00. A client that reports worst-case tokens on every call never passed the cap |
+| 3 | The stored ledger | the same tests | One JSON line per reserve, settlement and refusal, flushed before the call. A new process continues from the file; a call never settled, or failed, counts at its full reserve |
+| 4 | **The dry run: the runner refuses to start over the cap** | `tests/test_live_runner.py::test_the_runner_refuses_to_start_when_the_planned_runs_could_pass_the_cap` | 57 runs at up to $0.05 could cost $2.85; under a $2 cap the runner exits 2 with 0 requests, no ledger line and no run file. Also refused: when an earlier process used the room; a cap above $3 |
+| 5 | The whole dry run | `uv run python -m app.evaluation.live_dev --dry-run` | 57 runs (3 passes of 18 incidents and S17's twin), 114 scripted calls, all stored, labelled DRY RUN, written under `.live-dry-run/` (git-ignored). Scores built from the stored files equal the committed mock result mark for mark (12/18 a pass) |
+| 6 | The full answer text is saved, secrets redacted | `tests/test_live_runner.py::test_a_secret_in_a_models_reply_is_redacted_in_everything_stored` | Every reply is stored in full. A planted token and a key shape in a reply are in no written file; the count of replacements is stored |
+| 7 | Live without the go-ahead is NOT RUN | `tests/test_live_runner.py` (8 cases) | Exit 3, names only, nothing written, client never called. No workflow names the key or the runner |
+| 8 | **The repo's own guard caught a mistake of mine** | `tests/test_investigator_readonly.py` | I first put the provider in `app/investigator/`, which may import nothing that reaches a network. The guard failed. The provider moved to `app/evaluation/live_provider.py`; the guard is unchanged |
+| 9 | **Manifest against snapshot, automated** | `uv run python -m app.scenarios.manifest_check benchmarks/snapshots/dev`; `tests/test_manifest_check.py` (31 tests) | 16 of 18 dev incidents agree. **S03 and S12 disagree: the manifests list 4 and 8 delayed members, each snapshot shows 1 parked event** (the rest were still waiting behind it). Recorded as an open question for the owner in `docs/preregistration-amendments.md`; no ground truth was changed. CI fails on any other mismatch, on any mismatch in snapshots a real stack just made, and when no snapshot is found |
+| 10 | Local checks | `uv run pytest --cov -rs` (`.test-logs\phase7-build-full.txt`), ruff, mypy | **1256 passed, 219 skipped, coverage 87%** (1173 before; 1254 before amendment 3's two tests). ruff and mypy clean. The CI run is recorded after the PR merges |
+| 11 | **Amendment 3: thinking as a registered setting** (owner, 2026-11-29) | commit `2bb2a76`, on its own; `tests/test_live_settings.py` | `benchmarks/live-run-settings.yaml`: thinking `adaptive`, effort `medium`, 8,192 output tokens per call, sent explicitly on every call. The code and the file are kept equal by a test. Committed before any live call |
+| 12 | The estimate and thinking | – | The 4,000 output tokens per run in the estimate below was a guess that included thinking. It is rewritten with measured output tokens after the first live run (one run of S05), before the full run. The most the 57 runs can cost is unchanged: $2.85 |
+| 14 | **PR #35, first CI run: the secret scan failed, on my test fixtures** | GitHub Actions run 46351226123 | "Secret scan of the full history": 116 commits scanned, **2 leaks found**. They were made-up token values I wrote as literals in the new redaction tests; no real secret. The other four required jobs and the scenario batch passed (offline 1255 passed, 220 skipped). Fix: the made-up values are put together at run time, so no secret-looking literal is in a file. Because the scan reads history, the three commits were made again on a new branch, `m3/phase7-live-runner-clean` (amendment 3 is `2bb2a76` there); PR #35 was closed unmerged. The scan and its rules are unchanged. Nothing was force-pushed |
+| 13 | A slip, recorded | – | One shell command of mine contained a `sed -i` aimed at `/dev/null`. It failed and edited nothing. Every edit was made with the file tools |
+
 ## Milestone 3, before Phase 7: the price re-check, the estimate, and two amendments (2026-11-29)
 **Nothing was spent and no model was called.** The estimate is an estimate: its token counts come from character
 counts and a stated assumption, not from a tokenizer. Every edit was made with the file tools. Tool: Claude Code

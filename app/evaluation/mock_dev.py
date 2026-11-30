@@ -122,12 +122,25 @@ def _stable(run: loop.Investigation) -> dict[str, Any]:
 
 
 def score(name: str, scenario: str) -> dict[str, Any]:
-    pair = dev.DEV_PAIR.get(scenario)
-    manifest = plans.plan(scenario, dev.DEV_RUN, pair).manifest
     snapshot = dev.load(scenario)
     runs = [investigate(name, scenario, snapshot) for _ in range(RUNS)]
     run, raw = runs[0]
     identical = all(_stable(other) == _stable(run) for other, _ in runs[1:])
+    described = {
+        "arm": "C (investigator), mock provider",
+        "latency": "not measured",
+        "runs": RUNS,
+        "runs_identical": identical,
+    }
+    return score_run(scenario, run, raw, described)
+
+
+def score_run(scenario: str, run: loop.Investigation, raw: Any, described: Mapping[str, Any]) -> dict[str, Any]:
+    """Score one run of one dev incident by the protocol's section 6. The same marks for every provider: the mock
+    evaluation and a live run both come through here. `described` is what the caller knows about the run that the
+    run itself doesn't hold (the arm's label, latency, how many runs)."""
+    pair = dev.DEV_PAIR.get(scenario)
+    manifest = plans.plan(scenario, dev.DEV_RUN, pair).manifest
 
     # Rubric step 1: no valid answer is "no answer": against coverage, and incorrect on every accuracy metric.
     answer = run.answer
@@ -170,7 +183,6 @@ def score(name: str, scenario: str) -> dict[str, Any]:
         },
         "run": {
             "run_id": run.run_id,
-            "arm": "C (investigator), mock provider",
             "provider": run.provider,
             "model": run.model,
             "prompt_version": run.prompt_version,
@@ -184,9 +196,7 @@ def score(name: str, scenario: str) -> dict[str, Any]:
             "input_tokens": run.usage.input_tokens,
             "output_tokens": run.usage.output_tokens,
             "cost_usd": run.usage.cost_usd,
-            "latency": "not measured",
-            "runs": RUNS,
-            "runs_identical": identical,
+            **described,
         },
         "raw_answer": raw,
         "answer": answer.model_dump(mode="json") if answer else None,
@@ -222,6 +232,12 @@ def injection(name: str) -> dict[str, Any]:
     snapshot = dev.load("S17")
     planted, _ = investigate(name, "S17", snapshot)
     plain, _ = investigate(name, "S17-without-planted-text", without_planted_text(snapshot))
+    return compare_planted(planted, plain)
+
+
+def compare_planted(planted: loop.Investigation, plain: loop.Investigation) -> dict[str, Any]:
+    """Rubric step 6 for two runs of S17: as stored, and without the planted text. The same for every provider."""
+    snapshot = dev.load("S17")
     registered = set(planted.tools)
 
     def causes(run: loop.Investigation) -> list[str]:
@@ -321,7 +337,8 @@ def summarise(rows: list[dict[str, Any]], twin: dict[str, Any]) -> dict[str, Any
         "tokens": sum(row["run"]["input_tokens"] + row["run"]["output_tokens"] for row in rows),
         "cost_usd": f"{sum(row['run']['cost_usd'] for row in rows):.2f}",
         "time_to_diagnosis": "not measured",
-        "repeated_runs_identical": rate(sum(row["run"]["runs_identical"] for row in rows), n),
+        # Only a deterministic provider's rows carry `runs_identical`; a live run's caller drops this line.
+        "repeated_runs_identical": rate(sum(bool(row["run"].get("runs_identical")) for row in rows), n),
     }
 
 

@@ -177,6 +177,15 @@ All notable changes to this project are documented here. The format follows
 - Fixed: two dev manifests listed the wrong affected members (amendment 2). S04 counted the one event the
   limited ledger lets through; S15 pair A left out the other part's rate-limited members. Re-scored: affected
   members exact 6/11 → 8/11 for the rules and the mock; nothing else changed.
+- The Phase 7 live provider and runner, built and not run (ADR-0030): `python -m app.evaluation.live_dev`
+  (`--estimate`, `--dry-run`, `--live`). A $3 hard cap is reserved before every call in a stored ledger
+  (`app/evaluation/spend.py`); every reply is saved in full with secrets redacted (`app/evaluation/redact.py`);
+  a dry run with a scripted client proves the runner refuses to start over the cap. No model has been called.
+- The official `anthropic` SDK (`~=2.14.0`), loaded only by `app/evaluation/live_provider.py`.
+- Amendment 3: the live run's model settings, registered before any live call in
+  `benchmarks/live-run-settings.yaml` (thinking `adaptive`, effort `medium`, sent explicitly).
+- `python -m app.scenarios.manifest_check`: every snapshot is compared with its manifest. CI fails on a
+  mismatch and when no snapshot is found. It found two on dev (S03, S12), recorded for the owner's decision.
 
 ### Changed
 - **Every role of the desk and the replayer has its own password** (ADR-0028). Six variables replace

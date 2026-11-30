@@ -1,0 +1,35 @@
+# The model settings of the Phase 7 live run, registered before any live call (amendment 3 in
+# docs/preregistration-amendments.md, 2026-11-29). Simulated system, synthetic data.
+# The code sends exactly these, written out, on every call: tests/test_live_settings.py fails if
+# app/evaluation/live_provider.py and this file differ. Changing a value after the first live call makes
+# every earlier live result stale, and the result file says which settings each run used.
+version: 1
+registered_on: "2026-11-29"
+split: dev
+
+provider: anthropic
+model: claude-haiku-5-5
+
+# Thinking is ON, on purpose. Claude Haiku 5.5 thinks by default; here the setting is sent explicitly so that the
+# run does not depend on a default. "adaptive": the model decides how much to think on each turn.
+thinking:
+  type: adaptive
+# How hard the model works, thinking included. "medium" is the model's documented default, sent explicitly.
+effort: medium
+
+# Output limit per call, thinking included. Thinking tokens are billed as output tokens.
+max_output_tokens_per_call: 8192
+# Not sent, because the model rejects non-default values: temperature, top_p, top_k.
+sampling_parameters: none
+# No prompt caching is asked for.
+prompt_caching: none
+
+prompt_version: investigator-2026-11-28.1
+message_format_version: live-messages-2026-11-29.1
+
+# Money and repetition.
+passes_per_incident: 3
+per_run_limit_usd: 0.05
+total_cap_usd: 3.00
+sdk_retries: 0
+request_timeout_seconds: 90

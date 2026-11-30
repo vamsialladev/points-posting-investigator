@@ -7,7 +7,8 @@
   tests use it, because the guarantee is structural: it must hold whatever a provider does.
 - `ScriptedProvider`: plays back fixed turns, for the loop's stop-condition tests.
 
-A model provider (Claude) is Phase 7. It will implement the same two-attribute, one-method interface.
+The model provider (Claude) implements the same two-attribute, one-method interface. It lives outside this
+package, in `app/evaluation/live_provider.py`, because this package imports nothing that can reach a network.
 """
 
 from __future__ import annotations
