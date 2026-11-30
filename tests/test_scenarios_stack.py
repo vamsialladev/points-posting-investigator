@@ -219,6 +219,8 @@ def test_counts_and_event_conditions_read_the_right_places(world):
     assert effects.missing("posted", ("e1", "e2")) == ("e2",)
     state["dlq"] = {"e3"}
     assert effects.missing("dead_lettered", ("e2", "e3", "e4")) == ("e4",)  # parked-dead, or only in the topic
+    db.answers = {"FROM parked_event WHERE error_class IS NOT NULL": [("e1",), ("e3",)]}
+    assert effects.missing("parked_for_failure", ("e1", "e2", "e3")) == ("e2",)  # whatever its status now
     with pytest.raises(ValueError):
         effects.missing("credited", ("e1",))
 

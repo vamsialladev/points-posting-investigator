@@ -37,7 +37,9 @@ from app.scenarios.steps import (
 )
 
 POLL_SECONDS = 1.0
-EVENT_CONDITIONS = ("dead_lettered", "posted")  # true once every named event is in that state
+# True once every named event is in that state. `parked_for_failure`: the event has a parked row with an error
+# class, whatever its status now (a parked event that posted since was still delayed).
+EVENT_CONDITIONS = ("dead_lettered", "posted", "parked_for_failure")
 
 
 class StepFailed(RuntimeError):
