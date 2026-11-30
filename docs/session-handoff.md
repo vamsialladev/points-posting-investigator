@@ -2,8 +2,8 @@
 
 **Updated:** 2026-11-29 (UTC). **RFC-0002 Phases 1 to 6 are done for what each owns (Phase 5: human-approved
 replay, ADR-0027 to ADR-0029; Phase 6: the mock evaluation of the 18 dev incidents, results in
-`benchmarks/results/mock/`, mock providers only). Phase 7, the one live run, is next and needs the owner's
-go-ahead. The pre-registration is frozen.** All 18 scenarios trigger and reset on a real stack in GitHub Actions (6 in the
+`benchmarks/results/mock/`, mock providers only). Phase 7: the live provider and runner are built and proved
+with a dry run (ADR-0030); the live run itself is NOT RUN and needs the owner's go-ahead. The pre-registration is frozen.** All 18 scenarios trigger and reset on a real stack in GitHub Actions (6 in the
 required CI job, 12 in the "Scenario batch" workflow), Kafka asks every client for a login with a broker-enforced
 access list, evidence is read through read-only logins, and a minimal rules baseline answers the 18 dev incidents
 offline. Merged: PRs #11 to #21. **$0 spent** of the $3 live-run cap.
@@ -20,7 +20,13 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
-2. Run `scripts\test.ps1`: it should give **1148 passed, 219 skipped**, coverage 86% (after Phase 6). Next piece: Phase 7, the one live run (cap $3; re-check the model's price on the official page and show the owner an estimate first).
+2. Run `scripts\test.ps1`: it should give **1256 passed, 219 skipped**, coverage 87% (after the Phase 7 build). Next piece: the Phase 7 live run itself. **It waits for the owner to confirm the key and say "machine is free".** Then, in this order:
+   1. `scripts\preflight.ps1 -Profile live-ai` must say READY (never open `.env`).
+   2. `uv run python -m app.evaluation.live_dev --live --confirm "machine is free" --only S05 --passes 1` (one run, under a cent). Check the stored run holds the full answer text and that `call-ledger.jsonl` matches the run's tokens and cost.
+   3. Rewrite the cost estimate in the verification log with the measured output tokens.
+   4. If clean: `uv run python -m app.evaluation.live_dev --live --confirm "machine is free"` (the other 56 runs; $2.85 at most, $3 cap in code).
+   5. Commit `benchmarks/results/live/` in a PR; change `test_no_live_result_is_committed_before_the_owners_go_ahead` to check the result; write the failure analysis.
+   The key is never put in a workflow or a repository secret (owner's rule; a test checks no workflow names it).
 3. Continue with the first phase below that isn't done. The plan is approved: no new approval is needed for a
    phase, only for what "Standing orders" lists.
 
@@ -260,6 +266,15 @@ Evidence that exists now:
      rules and the mock; nothing else moved. **For M9:** check every generated incident's manifest against its
      own snapshot before it enters the dataset.
    - **The per-stay lock: agreed, after M9's benchmark,** under ADR-0029 (`docs/backlog.md`).
+0a. **Decide S03 and S12** (`docs/preregistration-amendments.md`, "Open question"). The manifest check found that
+   their manifests list 4 and 8 delayed members while each dev snapshot shows 1 parked event. Nothing was
+   changed. Recommended: the trigger waits until every event is parked, the two snapshots are captured again in
+   GitHub Actions, and the dev incidents are re-scored (amendment 4).
+0b. **The live provider and runner are built, not run (ADR-0030).** `.env` names the live run needs:
+   `ANTHROPIC_API_KEY` (the owner's separate "stage10" key), `ANTHROPIC_MODEL=claude-haiku-5-5`,
+   `AI_PROVIDER=anthropic`, `FEATURE_LIVE_AI=true`. Optional: `LLM_BUDGET_USD_DAILY`, `LLM_BUDGET_USD_PER_RUN`
+   (they can only lower the caps). Thinking is registered: `adaptive`, effort `medium` (amendment 3). 57 runs,
+   $2.85 at most.
 1. **Phase 7 (the one live run): the estimate is shown, nothing is spent.** Verification log, "Phase 7
    estimate". Price re-checked on the official page on 2026-11-29: Claude Haiku 5.5 is $0.10 per million input
    tokens and $0.50 per million output tokens for prompts up to 100,000 tokens. Expected about $0.27 for 54 runs
