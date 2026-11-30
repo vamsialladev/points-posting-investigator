@@ -114,7 +114,10 @@ def test_what_the_model_is_sent(tmp_path):
 
     assert first["model"] == MODEL and first["max_tokens"] == live.MAX_OUTPUT_TOKENS
     assert first["system"] == prompt.SYSTEM, "the versioned prompt, unchanged"
-    assert set(first) == {"model", "max_tokens", "system", "tools", "messages"}, "no sampling settings, nothing else"
+    assert set(first) == {"model", "max_tokens", "thinking", "output_config", "system", "tools", "messages"}, (
+        "no sampling settings, no caching, nothing else"
+    )
+    assert first["thinking"] == {"type": "adaptive"} and first["output_config"] == {"effort": "medium"}
     names = [tool["name"] for tool in first["tools"]]
     assert names == [*tools.TOOLS, live.ANSWER_TOOL] and len(names) == 10
     assert "$ref" not in json.dumps(first["tools"]) and "$defs" not in json.dumps(first["tools"])

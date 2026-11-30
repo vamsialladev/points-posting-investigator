@@ -43,6 +43,10 @@ from app.scenarios import catalog
 ANSWER_TOOL = "submit_answer"
 MESSAGE_FORMAT_VERSION = "live-messages-2026-11-29.1"  # the text below; a change to it changes this
 MAX_OUTPUT_TOKENS = 8_192  # per call, thinking included
+# Registered in benchmarks/live-run-settings.yaml before any live call (amendment 3). Sent on every call, written
+# out, so the run never depends on a model default. Thinking tokens are billed as output tokens.
+THINKING = {"type": "adaptive"}
+EFFORT = "medium"
 REQUEST_TIMEOUT_SECONDS = 90.0
 MAX_CALLS_PER_TURN = 20  # the loop's own limit (`loop.MAX_CALLS_PER_TURN`); a test keeps the two equal
 
@@ -243,6 +247,8 @@ class LiveProvider:
         arguments = {
             "model": self.model,
             "max_tokens": MAX_OUTPUT_TOKENS,
+            "thinking": dict(THINKING),
+            "output_config": {"effort": EFFORT},
             "system": request.system,
             "tools": [
                 *({**tool, "input_schema": _standalone(tool["input_schema"])} for tool in request.tools),

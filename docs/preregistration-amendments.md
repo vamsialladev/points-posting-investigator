@@ -80,6 +80,31 @@ root-cause code or a recovery code. Held-out data is never edited; none exists y
   way before it enters the dataset, and an incident that disagrees is regenerated, not relabelled.
 - **Held-out data:** none exists; none was touched. The M9 dataset will be generated with the fixed plans.
 
+## Amendment 3 (2026-11-29, before any live call): the live run's model settings, thinking included
+- **Decided by:** the owner, 2026-11-29: "Haiku 5.5's default thinking must be a recorded, pre-registered
+  setting, not an accident. Write the exact thinking setting into the pre-registration (in its own commit)
+  before any live call."
+- **Why:** Claude Haiku 5.5 thinks by default. The first build of the live provider sent no thinking setting,
+  so thinking would have been on only because of a default. Thinking changes answers, time and cost (thinking
+  tokens are billed as output tokens), so it is part of what is being measured.
+- **What was added:** `benchmarks/live-run-settings.yaml`, in its own commit, before any live call. The
+  provider now sends the settings written out on every call, and `tests/test_live_settings.py` fails if the
+  code and the file differ.
+  - **Thinking: `adaptive`** (on; the model decides how much to think on each turn).
+  - **Effort: `medium`** (the model's documented default, sent explicitly).
+  - **Output limit: 8,192 tokens per call,** thinking included.
+  - No sampling parameters (the model rejects non-default values). No prompt caching.
+  - Model `claude-haiku-5-5`; 3 passes per incident; $0.05 per run; $3.00 in total; no retries inside the SDK.
+- **What did not change:** no frozen file, threshold, hypothesis, prompt or tool. The frozen files are not
+  edited, so the setting is registered here and in the file beside them, as amendments 1 and 2 were.
+- **Order:** this commit comes before the first live call. No live result exists at this commit
+  (`tests/test_live_runner.py::test_no_live_result_is_committed_before_the_owners_go_ahead`).
+- **What it does to the estimate:** the earlier estimate assumed 4,000 output tokens per run, thinking
+  included. That was a guess. After the first live run (one run of S05) the estimate is rewritten with the
+  measured output tokens, before the full run starts.
+- **If a setting must change after a live call** (say the API refuses one): that is a new amendment, and every
+  live result made with the old settings is marked stale.
+
 ## Open question (2026-11-29, not an amendment yet): S03 and S12 list more delayed members than their snapshots show
 - **Found by:** `python -m app.scenarios.manifest_check`, the automated form of amendment 2's check, on its
   first run.
@@ -92,5 +117,5 @@ root-cause code or a recovery code. Held-out data is never edited; none exists y
 - **For the owner to decide:** (a) the trigger waits until every event is parked, the two dev snapshots are
   captured again in GitHub Actions and the dev incidents re-scored (recommended: the incident then shows what
   the manifest says); or (b) the manifests list only the members parked at the snapshot. Either becomes
-  amendment 3, with old and new numbers.
+  amendment 4, with old and new numbers.
 
