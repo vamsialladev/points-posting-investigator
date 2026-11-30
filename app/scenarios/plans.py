@@ -149,6 +149,13 @@ def posted(events: tuple[EventSpec, ...], timeout: float = 300.0) -> WaitFor:
     return WaitFor("posted", event_ids=ids(events), timeout_seconds=timeout)
 
 
+def parked(events: tuple[EventSpec, ...], timeout: float = 300.0) -> WaitFor:
+    """Wait until every one of these events has been parked for a failure. A trigger that ends at the first
+    parked event leaves the rest on the topic, and the snapshot then shows fewer delayed members than the
+    manifest lists (S03 and S12 until amendment 4)."""
+    return WaitFor("parked_for_failure", event_ids=ids(events), timeout_seconds=timeout)
+
+
 def delayed(events: tuple[EventSpec, ...]) -> tuple[Affected, ...]:
     return tuple(Affected(event.member_number, DELAYED, event.stay_id) for event in events)
 
@@ -178,7 +185,9 @@ def _s03(b: Block) -> Built:
         trigger=(
             LedgerControl(latency_ms=8_000),  # above the client's 5 s timeout
             SendEvents(events, rate=2),
-            WaitFor("parked_open", at_least=1),
+            # Every event, not the first: the manifest lists every member as delayed, and the catalog's rule is
+            # "the members of the parked events". Until 2026-11-30 this waited for one (amendment 4).
+            parked(events),
         ),
         restore=(LedgerControl(latency_ms=0),),
         settle=(*quiet(), posted(events)),
@@ -331,7 +340,7 @@ def _s12(b: Block) -> Built:
             RecordChange("posting", LEDGER_TIMEOUT_SETTING, LEDGER_TIMEOUT_DEFAULT, LEDGER_TIMEOUT_BROKEN),
             Compose("up", services, env=((LEDGER_TIMEOUT_SETTING, LEDGER_TIMEOUT_BROKEN),)),
             SendEvents(events, rate=5),
-            WaitFor("parked_open", at_least=1),
+            parked(events),  # every event, as S03 (amendment 4)
         ),
         restore=(
             RecordChange("posting", LEDGER_TIMEOUT_SETTING, LEDGER_TIMEOUT_BROKEN, LEDGER_TIMEOUT_DEFAULT),

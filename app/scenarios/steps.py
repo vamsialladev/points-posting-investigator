@@ -135,7 +135,7 @@ class Wait:
 class WaitFor:
     """Poll until a condition holds, or fail at the timeout. Conditions (read-only):
     parked_open, outbox_unpublished, lag: compared with `at_least` or `equals`;
-    dead_lettered, posted: every event in `event_ids` is in that state."""
+    dead_lettered, posted, parked_for_failure: every event in `event_ids` is in that state."""
 
     condition: str
     at_least: int | None = None
@@ -165,7 +165,7 @@ Step = (
     | WaitFor
     | EvaluateAlerts
 )
-CONDITIONS = ("parked_open", "outbox_unpublished", "lag", "dead_lettered", "posted")
+CONDITIONS = ("parked_open", "outbox_unpublished", "lag", "dead_lettered", "posted", "parked_for_failure")
 
 
 @dataclass(frozen=True)

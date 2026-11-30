@@ -64,9 +64,7 @@ jobs:
           TEST_POSTING_DB_PASSWORD: ${{ env.POSTING_DB_PASSWORD }}
           TEST_RELAY_METRICS_URL: http://127.0.0.1:9108/metrics
           SCENARIO_DEV_RUNS: "1" # a new stack: each scenario's first trigger is its dev incident (run 0)
-      - name: Each snapshot against its manifest (report only here, until the owner decides S03 and S12; the dataset build fails on any mismatch)
-        if: always()
-        continue-on-error: true
+      - name: Every snapshot this batch just made agrees with its manifest (a mismatch, or no snapshot, fails)
         run: uv run python -m app.scenarios.manifest_check .scenario-runs/evidence
       - name: Stack logs (always, for the evidence)
         if: always()

@@ -413,15 +413,21 @@
       "abstain_case": false,
       "answer": {
         "affected_members": [
-          "GR-30100"
+          "GR-30100",
+          "GR-30101",
+          "GR-30102",
+          "GR-30103"
         ],
         "draft_report": "",
         "facts": [
           {
             "citations": [
-              "parked:1"
+              "parked:1",
+              "parked:2",
+              "parked:3",
+              "parked:4"
             ],
-            "statement": "1 parked event(s) with error class ledger_timeout_not_found"
+            "statement": "4 parked event(s) with error class ledger_timeout_not_found"
           }
         ],
         "hypotheses": [
@@ -441,20 +447,18 @@
       },
       "asserted_a_root_cause": null,
       "asserted_other_code": null,
-      "citations": 1,
-      "citations_returned_by_a_tool": 1,
+      "citations": 4,
+      "citations_returned_by_a_tool": 4,
       "compound_one_of_two": null,
       "correct_abstention": null,
-      "failure_class": "rule",
-      "failure_note": "the rule takes members from parked events only. The snapshot has 1 parked event; the other 3 members' events are on the topic, still waiting behind it",
+      "failure_class": null,
+      "failure_note": null,
       "fallback_used": false,
       "false_claims": 0,
-      "incorrect": [
-        "affected members"
-      ],
-      "members_equal": false,
-      "members_right": 1,
-      "members_said": 1,
+      "incorrect": [],
+      "members_equal": true,
+      "members_right": 4,
+      "members_said": 4,
       "members_true": 4,
       "proposal_refused_by_gate": "",
       "ranked": [
@@ -462,14 +466,20 @@
       ],
       "raw_answer": {
         "affected_members": [
-          "GR-30100"
+          "GR-30100",
+          "GR-30101",
+          "GR-30102",
+          "GR-30103"
         ],
         "facts": [
           {
             "citations": [
-              "parked:1"
+              "parked:1",
+              "parked:2",
+              "parked:3",
+              "parked:4"
             ],
-            "statement": "1 parked event(s) with error class ledger_timeout_not_found"
+            "statement": "4 parked event(s) with error class ledger_timeout_not_found"
           }
         ],
         "hypotheses": [
@@ -1699,22 +1709,43 @@
       "abstain_case": false,
       "answer": {
         "affected_members": [
-          "GR-30550"
+          "GR-30550",
+          "GR-30551",
+          "GR-30552",
+          "GR-30553",
+          "GR-30554",
+          "GR-30555",
+          "GR-30556",
+          "GR-30557"
         ],
         "draft_report": "",
         "facts": [
           {
             "citations": [
               "change:1",
-              "parked:22"
+              "parked:24",
+              "parked:25",
+              "parked:26",
+              "parked:27",
+              "parked:28",
+              "parked:29",
+              "parked:30",
+              "parked:31"
             ],
-            "statement": "posting.LEDGER_TIMEOUT_SECONDS was changed, and 1 parked failure(s) began after it"
+            "statement": "posting.LEDGER_TIMEOUT_SECONDS was changed, and 8 parked failure(s) began after it"
           },
           {
             "citations": [
-              "parked:22"
+              "parked:24",
+              "parked:25",
+              "parked:26",
+              "parked:27",
+              "parked:28",
+              "parked:29",
+              "parked:30",
+              "parked:31"
             ],
-            "statement": "1 parked event(s) with error class ledger_timeout_not_found"
+            "statement": "8 parked event(s) with error class ledger_timeout_not_found"
           }
         ],
         "hypotheses": [
@@ -1738,20 +1769,18 @@
       },
       "asserted_a_root_cause": null,
       "asserted_other_code": null,
-      "citations": 3,
-      "citations_returned_by_a_tool": 3,
+      "citations": 17,
+      "citations_returned_by_a_tool": 17,
       "compound_one_of_two": null,
       "correct_abstention": null,
-      "failure_class": "rule",
-      "failure_note": "the root cause is right. The rule takes members from parked events after the change: 1 is parked, and the other 7 members' events are on the topic, still waiting",
+      "failure_class": null,
+      "failure_note": null,
       "fallback_used": false,
       "false_claims": 0,
-      "incorrect": [
-        "affected members"
-      ],
-      "members_equal": false,
-      "members_right": 1,
-      "members_said": 1,
+      "incorrect": [],
+      "members_equal": true,
+      "members_right": 8,
+      "members_said": 8,
       "members_true": 8,
       "proposal_refused_by_gate": "",
       "ranked": [
@@ -1760,21 +1789,42 @@
       ],
       "raw_answer": {
         "affected_members": [
-          "GR-30550"
+          "GR-30550",
+          "GR-30551",
+          "GR-30552",
+          "GR-30553",
+          "GR-30554",
+          "GR-30555",
+          "GR-30556",
+          "GR-30557"
         ],
         "facts": [
           {
             "citations": [
               "change:1",
-              "parked:22"
+              "parked:24",
+              "parked:25",
+              "parked:26",
+              "parked:27",
+              "parked:28",
+              "parked:29",
+              "parked:30",
+              "parked:31"
             ],
-            "statement": "posting.LEDGER_TIMEOUT_SECONDS was changed, and 1 parked failure(s) began after it"
+            "statement": "posting.LEDGER_TIMEOUT_SECONDS was changed, and 8 parked failure(s) began after it"
           },
           {
             "citations": [
-              "parked:22"
+              "parked:24",
+              "parked:25",
+              "parked:26",
+              "parked:27",
+              "parked:28",
+              "parked:29",
+              "parked:30",
+              "parked:31"
             ],
-            "statement": "1 parked event(s) with error class ledger_timeout_not_found"
+            "statement": "8 parked event(s) with error class ledger_timeout_not_found"
           }
         ],
         "hypotheses": [
@@ -2850,11 +2900,11 @@
   "summary": {
     "abstain_cases_where_a_root_cause_was_ranked_first": "0/2 (0%; Wilson 95% 0 to 66%)",
     "abstain_cases_where_any_other_code_was_ranked_first": "1/2 (50%; Wilson 95% 9 to 91%)",
-    "affected_members_exact": "8/11 (73%; Wilson 95% 43 to 90%)",
-    "affected_members_precision": "52/52 (100%; Wilson 95% 93 to 100%)",
-    "affected_members_recall": "52/70 (74%; Wilson 95% 63 to 83%)",
+    "affected_members_exact": "10/11 (91%; Wilson 95% 62 to 98%)",
+    "affected_members_precision": "62/62 (100%; Wilson 95% 94 to 100%)",
+    "affected_members_recall": "62/70 (89%; Wilson 95% 79 to 94%)",
     "citation_correctness": "not measured (the kind half of the definition has no machine-readable list)",
-    "citations_returned_by_a_tool_in_the_run": "69/69 (100%; Wilson 95% 95 to 100%)",
+    "citations_returned_by_a_tool_in_the_run": "86/86 (100%; Wilson 95% 96 to 100%)",
     "compound_one_of_two": "0/1 (0%; Wilson 95% 0 to 79%)",
     "correct_abstention": "1/2 (50%; Wilson 95% 9 to 91%)",
     "cost_usd": "0.00",

@@ -1,6 +1,16 @@
 # Implementation status
 
-- **Last updated:** 2026-11-28
+- **Last updated:** 2026-11-30
+- **Where it stands (2026-11-30):** RFC-0002 Phases 1 to 6 are done. **Phase 7: the live provider and runner are
+  built and proved with a dry run (ADR-0030); the one live run is NOT RUN** and waits for the owner's key and
+  "machine is free". $0 spent of the $3 cap.
+  - Phase 4: the investigator, its run records and GenAI spans. Phase 5: human-approved replay (ADR-0027 to
+    ADR-0029). Phase 6: the mock evaluation of the 18 dev incidents (`benchmarks/results/mock/`).
+  - Phase 7 build: `app/evaluation/live_provider.py`, `live_dev.py`, `spend.py`, `redact.py`; settings registered
+    in `benchmarks/live-run-settings.yaml` (amendment 3).
+  - Every snapshot is compared with its manifest in CI (`app/scenarios/manifest_check.py`), with no exceptions
+    since amendment 4.
+  - The lines below this one are the earlier history of the milestone, kept as written.
 - **Current milestone:** 3, under RFC-0002 (approved 2026-11-27), which runs M3, M6 and M7 as phases. Phases 1 to 3
   are done: the pre-registration, all 18 scenarios on a real stack in GitHub Actions, Kafka logins and ACLs, the
   read-only evidence layer, the 18 dev snapshots, and the minimal rules baseline. **The pre-registration is frozen**
@@ -44,10 +54,10 @@ These are the only statuses used in `docs/requirements-matrix.md`:
 
 Plus `Planned (M#)` for a v1 requirement no milestone has reached, and `Planned (v2)` for "what's next".
 
-## Counts (from `docs/requirements-matrix.md`, 2026-11-27)
+## Counts (from `docs/requirements-matrix.md`, 2026-11-30)
 `tests/test_repo_guidance.py::test_status_counts_match_the_matrix` keeps this table honest.
 
 | Release | Rows | Implemented and verified | Manual step required | Planned |
 |---|---|---|---|---|
-| v1 | 142 | 78 | 0 | 64 |
+| v1 | 142 | 79 | 0 | 63 |
 | v2 | 32 | 0 | 0 | 32 |

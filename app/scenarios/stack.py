@@ -263,6 +263,12 @@ class StackEffects:
                 found = {row[0] for row in rows}
                 if len(found) < len(wanted):  # an event that was never parked is only in the dead-letter topic
                     found |= self.kafka.dead_letter_event_ids()
+            elif condition == "parked_for_failure":
+                rows = conn.execute(
+                    "SELECT event_id FROM parked_event WHERE error_class IS NOT NULL AND event_id = ANY(%s)",
+                    (wanted,),
+                ).fetchall()
+                found = {row[0] for row in rows}
             else:
                 raise ValueError(f"unknown event condition {condition!r}")
         return tuple(event_id for event_id in event_ids if event_id not in found)

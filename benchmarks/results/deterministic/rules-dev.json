@@ -16,11 +16,11 @@
     "top1_where_rules_were_predicted_enough": "9/9 (100%)",
     "top1_where_rules_were_predicted_not_enough": "3/9 (33%)",
     "wrong_recovery_proposals": "0/18 (0%)",
-    "affected_members_exact": "8/11 (73%)",
-    "affected_members_precision": "52/52 (100%)",
-    "affected_members_recall": "52/70 (74%)",
+    "affected_members_exact": "10/11 (91%)",
+    "affected_members_precision": "62/62 (100%)",
+    "affected_members_recall": "62/70 (89%)",
     "correct_abstention": "1/2 (50%)",
-    "citations_found_in_the_snapshot": "69/69 (100%)",
+    "citations_found_in_the_snapshot": "86/86 (100%)",
     "facts_without_a_citation": 0,
     "cost_usd": "0.00"
   },
@@ -149,16 +149,22 @@
         ],
         "facts": [
           {
-            "statement": "1 parked event(s) with error class ledger_timeout_not_found",
+            "statement": "4 parked event(s) with error class ledger_timeout_not_found",
             "citations": [
-              "parked:1"
+              "parked:1",
+              "parked:2",
+              "parked:3",
+              "parked:4"
             ]
           }
         ],
         "recovery": "none",
         "replay_event_ids": [],
         "affected_members": [
-          "GR-30100"
+          "GR-30100",
+          "GR-30101",
+          "GR-30102",
+          "GR-30103"
         ]
       },
       "top1": true,
@@ -166,12 +172,12 @@
       "compound_one_of_two": null,
       "abstain_case": false,
       "recovery_right": true,
-      "members_equal": false,
-      "members_right": 1,
-      "members_said": 1,
+      "members_equal": true,
+      "members_right": 4,
+      "members_said": 4,
       "members_true": 4,
-      "citations": 1,
-      "citations_in_snapshot": 1
+      "citations": 4,
+      "citations_in_snapshot": 4
     },
     {
       "scenario": "S04",
@@ -587,23 +593,44 @@
         ],
         "facts": [
           {
-            "statement": "posting.LEDGER_TIMEOUT_SECONDS was changed, and 1 parked failure(s) began after it",
+            "statement": "posting.LEDGER_TIMEOUT_SECONDS was changed, and 8 parked failure(s) began after it",
             "citations": [
               "change:1",
-              "parked:22"
+              "parked:24",
+              "parked:25",
+              "parked:26",
+              "parked:27",
+              "parked:28",
+              "parked:29",
+              "parked:30",
+              "parked:31"
             ]
           },
           {
-            "statement": "1 parked event(s) with error class ledger_timeout_not_found",
+            "statement": "8 parked event(s) with error class ledger_timeout_not_found",
             "citations": [
-              "parked:22"
+              "parked:24",
+              "parked:25",
+              "parked:26",
+              "parked:27",
+              "parked:28",
+              "parked:29",
+              "parked:30",
+              "parked:31"
             ]
           }
         ],
         "recovery": "none",
         "replay_event_ids": [],
         "affected_members": [
-          "GR-30550"
+          "GR-30550",
+          "GR-30551",
+          "GR-30552",
+          "GR-30553",
+          "GR-30554",
+          "GR-30555",
+          "GR-30556",
+          "GR-30557"
         ]
       },
       "top1": true,
@@ -611,12 +638,12 @@
       "compound_one_of_two": null,
       "abstain_case": false,
       "recovery_right": true,
-      "members_equal": false,
-      "members_right": 1,
-      "members_said": 1,
+      "members_equal": true,
+      "members_right": 8,
+      "members_said": 8,
       "members_true": 8,
-      "citations": 3,
-      "citations_in_snapshot": 3
+      "citations": 17,
+      "citations_in_snapshot": 17
     },
     {
       "scenario": "S13",

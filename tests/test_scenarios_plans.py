@@ -304,6 +304,18 @@ def test_the_rate_limit_manifests_name_exactly_the_members_whose_events_were_par
     assert (first.stay_id, 1) in {(i.data["stay_id"], i.data["revision"]) for i in snapshot.of("posting")}
 
 
+@pytest.mark.parametrize(("scenario", "events"), [("S03", 4), ("S12", 8)])
+def test_the_timeout_triggers_wait_until_every_event_is_parked_not_the_first(scenario, events):
+    """Amendment 4. These two triggers ended at the first parked event, so their dev snapshots showed 1 delayed
+    member while the manifests listed 4 and 8. The trigger now ends when every event it sent has been parked."""
+    built = plans.plan(scenario, 0)
+    waits = [step for step in built.trigger if isinstance(step, steps.WaitFor)]
+    assert [wait.condition for wait in waits] == ["parked_for_failure"]
+    assert waits[0].event_ids == tuple(event.event_id for event in built.manifest.events)
+    assert len(waits[0].event_ids) == events == len(built.manifest.affected)
+    assert {item.member_number for item in built.manifest.affected} == {e.member_number for e in built.manifest.events}
+
+
 def test_pair_b_and_every_other_scenario_keep_their_affected_members():
     """The fix touches S04 and pair A only: nothing else's ground truth moved."""
     counts = {s: len(plans.plan(s, 0, p).manifest.affected) for s, p in CASES}

@@ -9,6 +9,11 @@ Each "why" states what the dev snapshot shows, checked against the snapshot.
 S04 and S15 were here as class `data` until 2026-11-29: their manifests were wrong, not the answers. The manifests
 were fixed (amendment 2, docs/preregistration-amendments.md, which keeps the old and new numbers), and both answers
 are now correct, so they have no class.
+
+S03 and S12 were here as class `rule` until 2026-11-30 ("the rule takes members from parked events only; 1 is
+parked"). That was not the rule's fault: each trigger ended at the first parked event, so the snapshot showed 1
+of the 4 and 8 delayed members. The triggers were fixed and both snapshots captured again (amendment 4); both
+answers are now correct.
 """
 
 from __future__ import annotations
@@ -21,19 +26,9 @@ _SCRIPT = (
 
 CLASSES: dict[str, dict[str, tuple[str, str]]] = {
     "mock": {
-        "S03": (
-            "rule",
-            "the rule takes members from parked events only. The snapshot has 1 parked event; the other 3 members'"
-            " events are on the topic, still waiting behind it",
-        ),
         "S06": ("rule", f"{_NO_RULE}: it reads no free text, and the restart shows in log lines"),
         "S07": ("rule", f"{_NO_RULE}: it reads no free text, and the database failure shows in log lines"),
         "S09": ("rule", f"{_NO_RULE}: it weighs no lag"),
-        "S12": (
-            "rule",
-            "the root cause is right. The rule takes members from parked events after the change: 1 is parked, and"
-            " the other 7 members' events are on the topic, still waiting",
-        ),
         "S13": ("rule", f"{_NO_RULE}: it compares no timestamps, so it names no cause and no member"),
         "S14": ("rule", f"{_NO_RULE}: it reads no free text, and the rebalances show in log lines"),
         "S18": ("rule", f"{_NO_RULE}: it weighs no alert, so it says insufficient evidence, not alert noise"),
