@@ -20,7 +20,6 @@ from app.scenarios import catalog, manifest_check, plans, steps
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = sorted(catalog.SCENARIOS)
-AGREEING = [s for s in SCENARIOS if dev.name(s) not in manifest_check.RECORDED]
 
 
 def manifest(scenario: str) -> steps.Manifest:
@@ -34,29 +33,24 @@ def without(snapshot: Snapshot, drop) -> Snapshot:
 # ---------- the committed dev snapshots ----------
 
 
-@pytest.mark.parametrize("scenario", AGREEING)
+@pytest.mark.parametrize("scenario", SCENARIOS)
 def test_a_dev_manifest_agrees_with_its_snapshot(scenario):
     assert manifest_check.compare(manifest(scenario), dev.load(scenario)) == []
 
 
-def test_sixteen_dev_incidents_agree_and_the_two_that_do_not_are_exactly_the_recorded_ones():
-    """S03 and S12: the manifest lists every member the trigger sent an event for, and each snapshot was taken
-    when one event was parked and the rest were still waiting behind it. Recorded for the owner's decision; this
-    test fails if the list hides anything else, or if it goes stale."""
-    assert len(AGREEING) == 16 and sorted(manifest_check.RECORDED) == ["S03-run0", "S12-run0"]
-    for name, recorded in manifest_check.RECORDED.items():
-        found = manifest_check.check_file(dev.FOLDER / f"{name}.json")
-        assert tuple(found) == recorded
-
-
-def test_the_command_fails_on_the_dev_folder_and_passes_only_with_the_recorded_two_named(capsys):
-    assert manifest_check.main([str(dev.FOLDER)]) == manifest_check.MISMATCH
-    strict = capsys.readouterr().out
-    assert strict.count("MISMATCH") == 2 and "18 snapshot(s) checked against their manifests; 2 disagree" in strict
-    assert manifest_check.main(["--allow-recorded", str(dev.FOLDER)]) == 0
-    allowed = capsys.readouterr().out
-    assert allowed.count("RECORDED, waiting for the owner's decision") == 2 and "MISMATCH" not in allowed
-    assert "0 disagree; 2 recorded disagreement(s) let through" in allowed
+def test_all_18_dev_incidents_agree_and_nothing_can_be_let_through(capsys):
+    """Amendment 4. S03 and S12 disagreed (4 and 8 delayed members listed, 1 parked event in each snapshot) and
+    were let through by name for a day. Their triggers now wait for every event and both snapshots were captured
+    again. The exception list and its flag are gone: this test fails if either comes back."""
+    assert len(SCENARIOS) == 18
+    assert manifest_check.main([str(dev.FOLDER)]) == 0
+    said = capsys.readouterr().out
+    assert "18 snapshot(s) checked against their manifests; 0 disagree" in said and "MISMATCH" not in said
+    assert not hasattr(manifest_check, "RECORDED") and not hasattr(manifest_check, "split_recorded")
+    assert manifest_check.main(["--allow-recorded", str(dev.FOLDER)]) == manifest_check.NOT_RUN, "no such flag"
+    for scenario, members in (("S03", 4), ("S12", 8)):
+        seen = manifest_check.observed(dev.load(scenario))[steps.DELAYED]
+        assert len(seen) == members == len(manifest(scenario).affected)
 
 
 # ---------- planted disagreements ----------
@@ -150,17 +144,16 @@ def test_a_folder_of_agreeing_snapshots_passes_and_one_planted_mismatch_fails_th
     copy_of("S04", tmp_path, change=drop_a_parked_event)
     assert manifest_check.main([str(tmp_path)]) == manifest_check.MISMATCH
     assert "MISMATCH" in capsys.readouterr().out
-    # The recorded list is exact: it does not excuse a different problem in a recorded file, or any other file.
-    assert manifest_check.main(["--allow-recorded", str(tmp_path)]) == manifest_check.MISMATCH
 
 
-def test_a_recorded_file_with_a_different_problem_is_not_let_through(tmp_path, capsys):
-    def drop_the_parked_event(raw):
-        raw["items"] = [item for item in raw["items"] if item["kind"] != "parked"]
+def test_the_two_incidents_that_once_had_an_exception_fail_like_any_other(tmp_path, capsys):
+    def keep_one_parked_event(raw):
+        parked = [item for item in raw["items"] if item["kind"] == "parked"]
+        raw["items"] = [item for item in raw["items"] if item not in parked[1:]]
 
-    copy_of("S03", tmp_path, change=drop_the_parked_event)
-    assert manifest_check.main(["--allow-recorded", str(tmp_path)]) == manifest_check.MISMATCH
-    assert "the snapshot shows 0" in capsys.readouterr().out
+    copy_of("S03", tmp_path, change=keep_one_parked_event)  # the shape of the old S03 snapshot
+    assert manifest_check.main([str(tmp_path)]) == manifest_check.MISMATCH
+    assert "the manifest lists 4, the snapshot shows 1" in capsys.readouterr().out
 
 
 def test_a_check_that_checked_nothing_is_not_run_never_a_pass(tmp_path, capsys):
@@ -211,5 +204,14 @@ def test_ci_runs_the_check_on_the_committed_snapshots_and_on_the_ones_a_real_sta
     commands = [step.get("run", "") for job in workflow["jobs"].values() for step in job["steps"]]
     committed = [c for c in commands if "app.scenarios.manifest_check" in c and "benchmarks/snapshots/dev" in c]
     generated = [c for c in commands if "app.scenarios.manifest_check" in c and ".scenario-runs/evidence" in c]
-    assert len(committed) == 1 and "--allow-recorded" in committed[0]
-    assert len(generated) == 1 and "--allow-recorded" not in generated[0], "new snapshots get no exceptions"
+    assert len(committed) == 1 and len(generated) == 1
+    batch = yaml.safe_load((ROOT / ".github" / "workflows" / "scenario-batch.yml").read_text(encoding="utf-8"))
+    in_batch = [
+        step
+        for job in batch["jobs"].values()
+        for step in job["steps"]
+        if "app.scenarios.manifest_check" in step.get("run", "")
+    ]
+    assert len(in_batch) == 1 and not in_batch[0].get("continue-on-error"), "the batch fails on a mismatch too"
+    for command in (*committed, *generated, in_batch[0]["run"]):
+        assert "--" not in command.split("manifest_check", 1)[1], "no flag, so no exception"

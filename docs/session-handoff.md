@@ -20,7 +20,7 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
-2. Run `scripts\test.ps1`: it should give **1256 passed, 219 skipped**, coverage 87% (after the Phase 7 build). Next piece: the Phase 7 live run itself. **It waits for the owner to confirm the key and say "machine is free".** Then, in this order:
+2. Run `scripts\test.ps1`: it should give **1259 passed, 219 skipped**, coverage 87% (after the Phase 7 build and amendment 4). Next piece: the Phase 7 live run itself. **It waits for the owner to confirm the key and say "machine is free".** Then, in this order:
    1. `scripts\preflight.ps1 -Profile live-ai` must say READY (never open `.env`).
    2. `uv run python -m app.evaluation.live_dev --live --confirm "machine is free" --only S05 --passes 1` (one run, under a cent). Check the stored run holds the full answer text and that `call-ledger.jsonl` matches the run's tokens and cost.
    3. Rewrite the cost estimate in the verification log with the measured output tokens.
@@ -266,10 +266,11 @@ Evidence that exists now:
      rules and the mock; nothing else moved. **For M9:** check every generated incident's manifest against its
      own snapshot before it enters the dataset.
    - **The per-stay lock: agreed, after M9's benchmark,** under ADR-0029 (`docs/backlog.md`).
-0a. **Decide S03 and S12** (`docs/preregistration-amendments.md`, "Open question"). The manifest check found that
-   their manifests list 4 and 8 delayed members while each dev snapshot shows 1 parked event. Nothing was
-   changed. Recommended: the trigger waits until every event is parked, the two snapshots are captured again in
-   GitHub Actions, and the dev incidents are re-scored (amendment 4).
+0a. **S03 and S12 are settled (owner, 2026-11-30; amendment 4).** Their triggers ended at the first parked
+   event; they now wait for every event. Both dev snapshots were captured again in GitHub Actions. Affected
+   members exact went 8/11 → 10/11 for the rules and the mock; nothing else moved. The manifest check has no
+   exceptions: any mismatch fails CI.
+   **Rule from the owner (2026-11-30): ask before deleting anything, branches included, even when superseded.**
 0b. **The live provider and runner are built, not run (ADR-0030).** `.env` names the live run needs:
    `ANTHROPIC_API_KEY` (the owner's separate "stage10" key), `ANTHROPIC_MODEL=claude-haiku-5-5`,
    `AI_PROVIDER=anthropic`, `FEATURE_LIVE_AI=true`. Optional: `LLM_BUDGET_USD_DAILY`, `LLM_BUDGET_USD_PER_RUN`

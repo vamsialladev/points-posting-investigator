@@ -39,8 +39,8 @@ jobs:
       - name: Planted-bug evidence (each test named in the job summary; a missing, skipped or failed one fails)
         if: success() || failure()
         run: uv run python -m app.junit_evidence --profile offline test-reports/offline.xml
-      - name: Every committed snapshot agrees with its manifest (two recorded disagreements wait for the owner; anything else fails)
-        run: uv run python -m app.scenarios.manifest_check --allow-recorded benchmarks/snapshots/dev
+      - name: Every committed snapshot agrees with its manifest (a mismatch, or no snapshot, fails; no exceptions)
+        run: uv run python -m app.scenarios.manifest_check benchmarks/snapshots/dev
       - name: Keep the JUnit report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

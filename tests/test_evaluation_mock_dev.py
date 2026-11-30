@@ -120,8 +120,10 @@ def test_the_mock_scores_exactly_as_the_rules_do_on_every_incident(results):
     summary = results["mock"]["summary"]
     assert summary["root_cause_top1"].startswith("12/18 (67%")
     assert summary["wrong_recovery_proposals"].startswith("0/18 (0%")
-    assert summary["citations_returned_by_a_tool_in_the_run"].startswith("69/69 (100%")
-    assert summary["affected_members_exact"].startswith("8/11 (73%")  # 6/11 before amendment 2 fixed two manifests
+    # 69/69 before amendment 4: the re-captured S03 and S12 snapshots hold more parked events to cite.
+    assert summary["citations_returned_by_a_tool_in_the_run"].startswith("86/86 (100%")
+    # 6/11 before amendment 2 fixed two manifests; 8/11 before amendment 4 fixed two triggers.
+    assert summary["affected_members_exact"].startswith("10/11 (91%")
     assert summary["correct_abstention"].startswith("1/2 (50%")
     assert summary["false_claims"].startswith("0 in 18 incidents")
     assert [c["top1"] for c in results["mock"]["against_arm_b"]] == ["equal"] * 18
@@ -292,7 +294,8 @@ def test_every_incorrect_answer_has_one_class_from_the_protocols_list_and_no_cor
             else:
                 assert row["failure_class"] is None and row["failure_note"] is None
     assert {cls for cls, _ in failures.CLASSES["mock"].values()} == {"rule"}
-    assert sorted(failures.CLASSES["mock"]) == ["S03", "S06", "S07", "S09", "S12", "S13", "S14", "S18"]
+    # S03 and S12 left the list with amendment 4: their answers are correct on the re-captured snapshots.
+    assert sorted(failures.CLASSES["mock"]) == ["S06", "S07", "S09", "S13", "S14", "S18"]
     assert {cls for cls, _ in failures.CLASSES["hostile-mock"].values()} == {"model"}
 
 

@@ -48,21 +48,8 @@ ORIGINAL_MISSING = "original_missing"
 DEAD = "dead"
 MEMBER_FIELDS = ("member_number", "key")
 SHOWN = 5
-# Disagreements on the committed dev snapshots that are recorded and wait for the owner's decision
-# (docs/preregistration-amendments.md, "Open question"). Found by this check on its first run, 2026-11-29.
-# The list is exact: `--allow-recorded` lets through these files with exactly these problems and nothing else, and
-# a test fails if the dev snapshots stop matching it. No incident generated from Milestone 9 on may be added here:
-# a generated incident that disagrees is regenerated.
-RECORDED = {
-    "S03-run0": (
-        "affected members (delayed): the manifest lists 4, the snapshot shows 1;"
-        " only in the manifest: GR-30101, GR-30102, GR-30103",
-    ),
-    "S12-run0": (
-        "affected members (delayed): the manifest lists 8, the snapshot shows 1;"
-        " only in the manifest: GR-30551, GR-30552, GR-30553, GR-30554, GR-30555 and 2 more",
-    ),
-}
+# There are no exceptions. From 2026-11-29 to 2026-11-30 two dev snapshots (S03, S12) were let through by name
+# while the owner decided; amendment 4 fixed their triggers and captured them again, and the list was removed.
 
 
 def _member(item: Evidence) -> str | None:
@@ -191,42 +178,20 @@ def check_folders(folders: Iterable[Path]) -> tuple[int, dict[str, list[str]]]:
     return checked, problems
 
 
-def split_recorded(problems: dict[str, list[str]]) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
-    """(new, recorded). A file counts as recorded only when its problems are exactly the recorded ones."""
-    new, recorded = {}, {}
-    for path, found in problems.items():
-        if tuple(found) == RECORDED.get(Path(path).stem):
-            recorded[path] = found
-        else:
-            new[path] = found
-    return new, recorded
-
-
 def main(argv: list[str]) -> int:
-    allow = "--allow-recorded" in argv
-    folders = [Path(arg) for arg in argv if not arg.startswith("--")]
-    if not folders or any(arg.startswith("--") and arg != "--allow-recorded" for arg in argv):
-        print(
-            "usage: python -m app.scenarios.manifest_check [--allow-recorded] <snapshot folder> [...]",
-            file=sys.stderr,
-        )
+    folders = [Path(arg) for arg in argv]
+    if not folders or any(arg.startswith("--") for arg in argv):  # no flag exists: nothing can be let through
+        print("usage: python -m app.scenarios.manifest_check <snapshot folder> [...]", file=sys.stderr)
         return NOT_RUN
     checked, problems = check_folders(folders)
     if checked == 0:
         print("NOT RUN: no snapshot file was found, so nothing was checked", file=sys.stderr)
         return NOT_RUN
-    new, recorded = split_recorded(problems) if allow else (problems, {})
-    for path, found in recorded.items():
-        for problem in found:
-            print(f"RECORDED, waiting for the owner's decision {path}: {problem}")
-    for path, found in new.items():
+    for path, found in problems.items():
         for problem in found:
             print(f"MISMATCH {path}: {problem}")
-    print(
-        f"{checked} snapshot(s) checked against their manifests; {len(new)} disagree"
-        + (f"; {len(recorded)} recorded disagreement(s) let through" if allow else "")
-    )
-    return MISMATCH if new else 0
+    print(f"{checked} snapshot(s) checked against their manifests; {len(problems)} disagree")
+    return MISMATCH if problems else 0
 
 
 if __name__ == "__main__":

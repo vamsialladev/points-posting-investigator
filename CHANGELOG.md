@@ -185,7 +185,11 @@ All notable changes to this project are documented here. The format follows
 - Amendment 3: the live run's model settings, registered before any live call in
   `benchmarks/live-run-settings.yaml` (thinking `adaptive`, effort `medium`, sent explicitly).
 - `python -m app.scenarios.manifest_check`: every snapshot is compared with its manifest. CI fails on a
-  mismatch and when no snapshot is found. It found two on dev (S03, S12), recorded for the owner's decision.
+  mismatch and when no snapshot is found. It found two on dev (S03, S12).
+- Fixed: the S03 and S12 triggers ended at the first parked event, so their dev snapshots showed 1 delayed
+  member of 4 and 8 (amendment 4). They now wait for every event; both snapshots were captured again in GitHub
+  Actions. Re-scored: affected members exact 8/11 → 10/11 for the rules and the mock; nothing else changed.
+  The manifest check has no exceptions.
 
 ### Changed
 - **Every role of the desk and the replayer has its own password** (ADR-0028). Six variables replace

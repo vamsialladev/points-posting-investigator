@@ -105,17 +105,53 @@ root-cause code or a recovery code. Held-out data is never edited; none exists y
 - **If a setting must change after a live call** (say the API refuses one): that is a new amendment, and every
   live result made with the old settings is marked stale.
 
-## Open question (2026-11-29, not an amendment yet): S03 and S12 list more delayed members than their snapshots show
+## Amendment 4 (2026-11-30, before M9): the S03 and S12 triggers ended too early. Fixed; two dev snapshots captured again; old and new numbers
+- **Decided by:** the owner, 2026-11-30: "make the trigger wait until every expected event is parked,
+  re-capture the S03 and S12 dev snapshots in GitHub Actions, re-score, and record old and new numbers as a
+  pre-M9 amendment. Then remove CI's exception for S03 and S12 so a mismatch fails the build again."
 - **Found by:** `python -m app.scenarios.manifest_check`, the automated form of amendment 2's check, on its
-  first run.
-- **What is seen:** S03's manifest lists 4 delayed members and S12's lists 8. Each dev snapshot shows 1 parked
-  event. The other events are on the topic, still waiting behind the first: each trigger ends as soon as one
-  event is parked.
-- **By the catalog's words** ("the members of the parked events") the snapshots show 1 member each.
-- **Nothing was changed.** No manifest, trigger, snapshot or score. The two disagreements are listed by name in
-  `app/scenarios/manifest_check.py` (`RECORDED`), and CI lets through exactly those two and nothing else.
-- **For the owner to decide:** (a) the trigger waits until every event is parked, the two dev snapshots are
-  captured again in GitHub Actions and the dev incidents re-scored (recommended: the incident then shows what
-  the manifest says); or (b) the manifests list only the members parked at the snapshot. Either becomes
-  amendment 4, with old and new numbers.
+  first run (2026-11-29).
+- **What was seen:** S03's manifest lists 4 delayed members and S12's lists 8. Each dev snapshot showed 1
+  parked event. The other events were on the topic, still waiting behind the first.
+- **Root cause: a trigger bug.** Both triggers ended at `parked_open >= 1`, the first parked event, and the
+  snapshot is taken when the trigger ends. The catalog was right ("the members of the parked events"), and the
+  manifests were right about what the scenario does when it is left to finish.
+- **The fix:** both triggers now end when every event they sent has been parked for a failure
+  (`plans.parked`, a new read-only wait condition `parked_for_failure`). No manifest changed: the ground truth
+  for S03 is still 4 members and for S12 still 8.
+- **The two dev snapshots were captured again,** in GitHub Actions, on a new stack, through the read-only
+  logins, by the "Scenario batch" workflow (run 46359199705). They replace `S03-run0.json` and `S12-run0.json`.
+  The old files are in the history at `3010733`. The other 16 snapshots are untouched. Neither file was edited
+  by hand.
+
+  | Snapshot | Parked events before | Parked events now |
+  |---|---|---|
+  | `S03-run0` | 1 | 4 |
+  | `S12-run0` | 1 | 8 |
+
+- **The dev incidents re-scored.** Only the affected-members and citation-count rows moved. Root cause,
+  recovery, false claims and abstention are the same to the digit.
+
+  | Result file | Metric | Before | After |
+  |---|---|---|---|
+  | `benchmarks/results/deterministic/rules-dev` (arm B) | affected members exact | 8/11 (73%) | 10/11 (91%) |
+  | | affected members precision | 52/52 (100%) | 62/62 (100%) |
+  | | affected members recall | 52/70 (74%) | 62/70 (89%) |
+  | | citations found in the snapshot | 69/69 | 86/86 |
+  | `benchmarks/results/mock/investigator-mock-dev` | affected members exact | 8/11 (73%) | 10/11 (91%) |
+  | | affected members precision | 52/52 (100%) | 62/62 (100%) |
+  | | affected members recall | 52/70 (74%) | 62/70 (89%) |
+  | | citations returned by a tool in the run | 69/69 | 86/86 |
+  | `benchmarks/results/mock/investigator-hostile-mock-dev` | every row | unchanged | unchanged (the file is the same to the byte) |
+  | all three | root cause top-1 (12/18, 12/18, 1/18), wrong recoveries, false claims | unchanged | unchanged |
+
+  In the mock result, S03 and S12 are no longer incorrect answers, so they left the failure analysis (8
+  incorrect answers became 6). They had been classed `rule`; the rule was not at fault.
+- **The exception is gone.** For one day the check let S03 and S12 through by name. The list and its flag were
+  removed: the check takes no flag, and CI fails on any mismatch in the committed snapshots, in the snapshots
+  the required real-stack job makes, and in the snapshots the scenario batch makes
+  (`tests/test_manifest_check.py::test_all_18_dev_incidents_agree_and_nothing_can_be_let_through`).
+- **What this changes for the live run:** the two snapshots are larger, so a model is sent a little more
+  evidence for S03 and S12. The cap and the most the run can cost are unchanged.
+- **Held-out data:** none exists; none was touched.
 

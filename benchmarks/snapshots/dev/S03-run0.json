@@ -1,13 +1,13 @@
 {
   "scenario_run": "S03-run0",
-  "taken_at": "2026-11-28T14:09:04.251328+00:00",
-  "since": "2026-11-28T14:08:47+00:00",
+  "taken_at": "2026-11-30T05:24:59.589317+00:00",
+  "since": "2026-11-30T05:23:55+00:00",
   "truncated": [],
   "items": [
     {
       "id": "parked:1",
       "kind": "parked",
-      "at": "2026-11-28T14:09:03.994528+00:00",
+      "at": "2026-11-30T05:24:11.246413+00:00",
       "data": {
         "event_id": "058835b7-f77e-5c50-b0e4-595d7b6f5ac4",
         "member_number": "GR-30100",
@@ -16,14 +16,86 @@
         "source_topic": "stay.checked_out",
         "source_partition": 2,
         "source_offset": 0,
+        "status": "in_flight",
+        "attempts": 0,
+        "transient_failures": 2,
+        "error_class": "ledger_timeout_not_found",
+        "last_error": "timeout_not_found",
+        "correlation_id": "corr-058835b7",
+        "first_failed_at": "2026-11-30T05:24:11.246413+00:00",
+        "last_failed_at": "2026-11-30T05:24:28.304715+00:00",
+        "done_at": null,
+        "dead_at": null
+      }
+    },
+    {
+      "id": "parked:2",
+      "kind": "parked",
+      "at": "2026-11-30T05:24:27.280906+00:00",
+      "data": {
+        "event_id": "56502e3a-9462-5933-b16b-c7aedd1bb94d",
+        "member_number": "GR-30101",
+        "stay_id": "ML-0180",
+        "revision": 1,
+        "source_topic": "stay.checked_out",
+        "source_partition": 2,
+        "source_offset": 1,
+        "status": "pending",
+        "attempts": 0,
+        "transient_failures": 2,
+        "error_class": "ledger_timeout_not_found",
+        "last_error": "timeout_not_found",
+        "correlation_id": "corr-56502e3a",
+        "first_failed_at": "2026-11-30T05:24:27.280906+00:00",
+        "last_failed_at": "2026-11-30T05:24:44.329255+00:00",
+        "done_at": null,
+        "dead_at": null
+      }
+    },
+    {
+      "id": "parked:3",
+      "kind": "parked",
+      "at": "2026-11-30T05:24:43.306479+00:00",
+      "data": {
+        "event_id": "92a555da-f4a0-5881-9d69-a66d138e5a38",
+        "member_number": "GR-30102",
+        "stay_id": "BR-0181",
+        "revision": 1,
+        "source_topic": "stay.checked_out",
+        "source_partition": 1,
+        "source_offset": 0,
+        "status": "in_flight",
+        "attempts": 0,
+        "transient_failures": 1,
+        "error_class": "ledger_timeout_not_found",
+        "last_error": "timeout_not_found",
+        "correlation_id": "corr-92a555da",
+        "first_failed_at": "2026-11-30T05:24:43.306479+00:00",
+        "last_failed_at": "2026-11-30T05:24:43.306479+00:00",
+        "done_at": null,
+        "dead_at": null
+      }
+    },
+    {
+      "id": "parked:4",
+      "kind": "parked",
+      "at": "2026-11-30T05:24:59.331059+00:00",
+      "data": {
+        "event_id": "72dc9e82-8b24-5c12-bb1c-9f2535d85c54",
+        "member_number": "GR-30103",
+        "stay_id": "ML-0181",
+        "revision": 1,
+        "source_topic": "stay.checked_out",
+        "source_partition": 1,
+        "source_offset": 1,
         "status": "pending",
         "attempts": 0,
         "transient_failures": 1,
         "error_class": "ledger_timeout_not_found",
         "last_error": "timeout_not_found",
-        "correlation_id": "corr-058835b7",
-        "first_failed_at": "2026-11-28T14:09:03.994528+00:00",
-        "last_failed_at": "2026-11-28T14:09:03.994528+00:00",
+        "correlation_id": "corr-72dc9e82",
+        "first_failed_at": "2026-11-30T05:24:59.331059+00:00",
+        "last_failed_at": "2026-11-30T05:24:59.331059+00:00",
         "done_at": null,
         "dead_at": null
       }
@@ -31,7 +103,7 @@
     {
       "id": "credit:L-0000001",
       "kind": "credit",
-      "at": "2026-11-28T14:08:55.979088+00:00",
+      "at": "2026-11-30T05:24:03.230665+00:00",
       "data": {
         "idempotency_key": "BR-0180:1",
         "member_number": "GR-30100",
@@ -41,9 +113,45 @@
       }
     },
     {
+      "id": "credit:L-0000002",
+      "kind": "credit",
+      "at": "2026-11-30T05:24:19.268375+00:00",
+      "data": {
+        "idempotency_key": "ML-0180:1",
+        "member_number": "GR-30101",
+        "stay_id": "ML-0180",
+        "points": 3020,
+        "correlation_id": "corr-56502e3a"
+      }
+    },
+    {
+      "id": "credit:L-0000004",
+      "kind": "credit",
+      "at": "2026-11-30T05:24:35.290106+00:00",
+      "data": {
+        "idempotency_key": "BR-0181:1",
+        "member_number": "GR-30102",
+        "stay_id": "BR-0181",
+        "points": 4560,
+        "correlation_id": "corr-92a555da"
+      }
+    },
+    {
+      "id": "credit:L-0000006",
+      "kind": "credit",
+      "at": "2026-11-30T05:24:51.316976+00:00",
+      "data": {
+        "idempotency_key": "ML-0181:1",
+        "member_number": "GR-30103",
+        "stay_id": "ML-0181",
+        "points": 6120,
+        "correlation_id": "corr-72dc9e82"
+      }
+    },
+    {
       "id": "event:stay.checked_out/1@0",
       "kind": "event",
-      "at": "2026-11-28T14:08:48.907000+00:00",
+      "at": "2026-11-30T05:23:56.176000+00:00",
       "data": {
         "topic": "stay.checked_out",
         "partition": 1,
@@ -55,7 +163,7 @@
         "stay_id": "BR-0181",
         "member_number": "GR-30102",
         "revision": 1,
-        "occurred_at": "2026-11-28T14:08:48.907000+00:00",
+        "occurred_at": "2026-11-30T05:23:56.176000+00:00",
         "occurred_minus_broker_seconds": 0.0,
         "decoded": true
       }
@@ -63,7 +171,7 @@
     {
       "id": "event:stay.checked_out/1@1",
       "kind": "event",
-      "at": "2026-11-28T14:08:49.407000+00:00",
+      "at": "2026-11-30T05:23:56.676000+00:00",
       "data": {
         "topic": "stay.checked_out",
         "partition": 1,
@@ -75,7 +183,7 @@
         "stay_id": "ML-0181",
         "member_number": "GR-30103",
         "revision": 1,
-        "occurred_at": "2026-11-28T14:08:49.407000+00:00",
+        "occurred_at": "2026-11-30T05:23:56.676000+00:00",
         "occurred_minus_broker_seconds": 0.0,
         "decoded": true
       }
@@ -83,7 +191,7 @@
     {
       "id": "event:stay.checked_out/2@0",
       "kind": "event",
-      "at": "2026-11-28T14:08:47.936000+00:00",
+      "at": "2026-11-30T05:23:55.200000+00:00",
       "data": {
         "topic": "stay.checked_out",
         "partition": 2,
@@ -95,15 +203,15 @@
         "stay_id": "BR-0180",
         "member_number": "GR-30100",
         "revision": 1,
-        "occurred_at": "2026-11-28T14:08:47.907000+00:00",
-        "occurred_minus_broker_seconds": -0.029,
+        "occurred_at": "2026-11-30T05:23:55.176000+00:00",
+        "occurred_minus_broker_seconds": -0.024,
         "decoded": true
       }
     },
     {
       "id": "event:stay.checked_out/2@1",
       "kind": "event",
-      "at": "2026-11-28T14:08:48.407000+00:00",
+      "at": "2026-11-30T05:23:55.676000+00:00",
       "data": {
         "topic": "stay.checked_out",
         "partition": 2,
@@ -115,15 +223,15 @@
         "stay_id": "ML-0180",
         "member_number": "GR-30101",
         "revision": 1,
-        "occurred_at": "2026-11-28T14:08:48.407000+00:00",
+        "occurred_at": "2026-11-30T05:23:55.676000+00:00",
         "occurred_minus_broker_seconds": 0.0,
         "decoded": true
       }
     },
     {
-      "id": "lag:posting-service/stay.checked_out/0@20261128T140904",
+      "id": "lag:posting-service/stay.checked_out/0@20261130T052459",
       "kind": "lag",
-      "at": "2026-11-28T14:09:04.500020+00:00",
+      "at": "2026-11-30T05:24:59.804294+00:00",
       "data": {
         "group": "posting-service",
         "topic": "stay.checked_out",
@@ -135,31 +243,31 @@
       }
     },
     {
-      "id": "lag:posting-service/stay.checked_out/1@20261128T140904",
+      "id": "lag:posting-service/stay.checked_out/1@20261130T052459",
       "kind": "lag",
-      "at": "2026-11-28T14:09:04.500020+00:00",
+      "at": "2026-11-30T05:24:59.804294+00:00",
       "data": {
         "group": "posting-service",
         "topic": "stay.checked_out",
         "partition": 1,
-        "committed": null,
+        "committed": 2,
         "low": 0,
         "high": 2,
-        "lag": 2
+        "lag": 0
       }
     },
     {
-      "id": "lag:posting-service/stay.checked_out/2@20261128T140904",
+      "id": "lag:posting-service/stay.checked_out/2@20261130T052459",
       "kind": "lag",
-      "at": "2026-11-28T14:09:04.500020+00:00",
+      "at": "2026-11-30T05:24:59.804294+00:00",
       "data": {
         "group": "posting-service",
         "topic": "stay.checked_out",
         "partition": 2,
-        "committed": 1,
+        "committed": 2,
         "low": 0,
         "high": 2,
-        "lag": 1
+        "lag": 0
       }
     }
   ]
