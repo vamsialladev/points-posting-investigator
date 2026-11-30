@@ -1107,3 +1107,54 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
   this ADR, so the benchmark measures an unchanged ledger write path. Until then the gap of two statements stays.
 - **What would change this decision:** the ledger and the pipeline
   sharing one database; the benchmark being finished, so the ledger's write path is free to change.
+
+## ADR-0030: The live run: a reserve before every call, a stored ledger, and a provider outside the investigator package
+- **Context:** RFC-0002 Phase 7 is one live run of the investigator on the 18 dev incidents, with Claude Haiku
+  5.5 and a cap of $3. The owner asked (2026-11-29) for the cap to be checked before every call, a stored ledger
+  of every call, the full answer text saved with secrets redacted, a dry run that proves the runner refuses to
+  start over the cap, and for the model's thinking to be a registered setting. The loop's own budget is checked
+  after a call, so by itself it can pass a limit by one call.
+- **Options considered:**
+  - **(a) Count spend after each call and stop when the cap is passed.** Simple, and wrong by one call: the
+    call that passes the cap has already been paid for.
+  - **(b) Ask the API to count tokens before each call.** Exact, but it is one more network call per turn, it
+    needs the key, and it still doesn't bound the output.
+  - **(c) Reserve a worst case before each call, from the request's size alone.** Every byte counted as one
+    input token, plus the whole output limit, at the dearer rate card when the size could pass 100,000 tokens.
+    No network. Too high by a wide margin, never too low.
+  - **Where the provider lives:** inside `app/investigator/`, next to the mocks; or outside it.
+  - **How the model hands in its answer:** free text to parse; structured output; or one more tool.
+- **Decision:**
+  - **(c).** `app/evaluation/spend.py`: the ledger reserves a call's worst case before it is sent and refuses a
+    call that would pass the cap. After the call the reserve is replaced by the cost from the API's token
+    counts. A failed or never-settled call keeps its full reserve.
+  - **The ledger is a file** (`call-ledger.jsonl`), appended and flushed before each call. A new process reads
+    it first, so the cap covers all of Phase 7. The code refuses a cap above the owner's $3.00.
+  - **Three checks, from wide to narrow:** the runner refuses to start unless every run left, at its full
+    per-run limit, fits under what remains; a run is not started unless its limit still fits; each call is
+    reserved.
+  - **No retries inside the SDK** (`max_retries=0`): every attempt passes the ledger.
+  - **The provider is `app/evaluation/live_provider.py`, outside `app/investigator/`.** That package may import
+    nothing that reaches a network (`tests/test_investigator_readonly.py`); the guard failed when the provider
+    was first put there, and the provider moved, not the guard.
+  - **The answer comes back through one more tool, `submit_answer`,** whose input goes to the same validator
+    and verifier as a mock's answer. It changes nothing.
+  - **Thinking is on, and registered** (amendment 3): `adaptive`, effort `medium`, sent explicitly. The model's
+    replies go back unchanged on the next turn, thinking blocks included.
+  - **Stored runs are redacted** (`app/evaluation/redact.py`) and scores are built from the stored files, so a
+    result can be rebuilt from what is committed.
+  - **A dry run** uses a scripted client in place of the SDK's and writes under `.live-dry-run/` (git-ignored).
+- **Tradeoff:**
+  - The reserve is far above the real cost (about 2.5 bytes a token), so near the cap a call can be refused that
+    would have fitted. The run then stops with money left. That is the safe direction.
+  - A failed call is counted as if it cost its whole reserve, though most failures cost nothing.
+  - 57 runs, not 54: S17 runs once more per pass without the planted text (rubric step 6). The most the plan can
+    cost is $2.85.
+  - Scores come from redacted files. If redaction ever changes an answer, the stored text differs from what the
+    model wrote; the count is stored so that it shows.
+  - The real API call has never been made. The first live step is one run of S05.
+- **Result:** `tests/test_live_provider.py`, `tests/test_live_runner.py`, `tests/test_live_settings.py`. Numbers:
+  verification log, M3 Phase 7 build. The live result is NOT RUN.
+- **What would change this decision:** a per-call reserve that refuses too much in practice (then count tokens
+  with the API before each call); a model or price change (a new price entry with its source and date); the
+  owner raising the cap (a code change in a reviewed PR).
