@@ -275,7 +275,8 @@ Evidence that exists now:
    `ANTHROPIC_API_KEY` (the owner's separate "stage10" key), `ANTHROPIC_MODEL=claude-haiku-5-5`,
    `AI_PROVIDER=anthropic`, `FEATURE_LIVE_AI=true`. Optional: `LLM_BUDGET_USD_DAILY`, `LLM_BUDGET_USD_PER_RUN`
    (they can only lower the caps). Thinking is registered: `adaptive`, effort `medium` (amendment 3). 57 runs,
-   $2.85 at most.
+   $2.85 at most. **The owner sets them with `scripts\env_set_live.ps1`** (hidden prompt, names only; `-Off`
+   goes back to mock and empties the key), then confirms "key set" and "machine is free".
 1. **Phase 7 (the one live run): the estimate is shown, nothing is spent.** Verification log, "Phase 7
    estimate". Price re-checked on the official page on 2026-11-29: Claude Haiku 5.5 is $0.10 per million input
    tokens and $0.50 per million output tokens for prompts up to 100,000 tokens. Expected about $0.27 for 54 runs

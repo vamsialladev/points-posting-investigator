@@ -190,6 +190,8 @@ All notable changes to this project are documented here. The format follows
   member of 4 and 8 (amendment 4). They now wait for every event; both snapshots were captured again in GitHub
   Actions. Re-scored: affected members exact 8/11 → 10/11 for the rules and the mock; nothing else changed.
   The manifest check has no exceptions.
+- `scripts\env_set_live.ps1`: switches `.env` to the live model (key at a hidden prompt) or back to mock with
+  `-Off`. Prints names only.
 
 ### Changed
 - **Every role of the desk and the replayer has its own password** (ADR-0028). Six variables replace
