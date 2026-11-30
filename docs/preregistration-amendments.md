@@ -80,3 +80,17 @@ root-cause code or a recovery code. Held-out data is never edited; none exists y
   way before it enters the dataset, and an incident that disagrees is regenerated, not relabelled.
 - **Held-out data:** none exists; none was touched. The M9 dataset will be generated with the fixed plans.
 
+## Open question (2026-11-29, not an amendment yet): S03 and S12 list more delayed members than their snapshots show
+- **Found by:** `python -m app.scenarios.manifest_check`, the automated form of amendment 2's check, on its
+  first run.
+- **What is seen:** S03's manifest lists 4 delayed members and S12's lists 8. Each dev snapshot shows 1 parked
+  event. The other events are on the topic, still waiting behind the first: each trigger ends as soon as one
+  event is parked.
+- **By the catalog's words** ("the members of the parked events") the snapshots show 1 member each.
+- **Nothing was changed.** No manifest, trigger, snapshot or score. The two disagreements are listed by name in
+  `app/scenarios/manifest_check.py` (`RECORDED`), and CI lets through exactly those two and nothing else.
+- **For the owner to decide:** (a) the trigger waits until every event is parked, the two dev snapshots are
+  captured again in GitHub Actions and the dev incidents re-scored (recommended: the incident then shows what
+  the manifest says); or (b) the manifests list only the members parked at the snapshot. Either becomes
+  amendment 3, with old and new numbers.
+
