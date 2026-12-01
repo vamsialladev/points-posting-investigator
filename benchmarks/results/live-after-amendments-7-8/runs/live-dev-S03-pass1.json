@@ -1,0 +1,675 @@
+{
+  "calls": [
+    {
+      "call": 14,
+      "content": [
+        {
+          "signature": "CAQSqwUKEAgUGAI4AUIIdGhpbmtpbmcSDCGmufFYfMroHaqyBxoM0E1renkOxPwmshRHIjBFhQ1hiqt+HmTK1sQji5gFaadacNj3MuZTgkYYYIL9MYH1o5lIiB5HknVxLHGMO0YqyATZR7qfLcB44t02kd9DXLpmvg+i97AVMkGy3f3VTheaqcb5qspvZ4XYRqRVSQlFLTFq1cHjnMOiaHTV+f07zu/9ij80G7Qyte6BhMqhNACYsxwrou6rBsvedZVUdrzxLmlqjkBUEHOLqka+VYpZZWglz5thTDG91T2PHPqf7urM7/ZP++LWmMXMBLSCxuMAoZvzr7acdAN8c6b94WKU0vBzxPG8uDqu2u6JXdhmsdFHbFYqNerEBBD5slUkIziRKkXMfKTA1K43HglYl5CoXIHaQ53zHR9xJrUyEy3I02JukZUAD28Eb5yYwgVFV2Ii9vQ5xCllmeKCm2h5qPx5X+O4kbBeta9t5+EXeeMGzEhHuz310Lu/FmqpcL007CRPmasju0gtKtDKyBGIHHl6U7IKIBJJ+g2qTmmHDI9MjVYRxdY0nYYaQBkexlktJljHP42qkcvwEe67OwvCDr6naf5plbCniNJhz3WGjUAntDabsxE5hyjWOQOjYBCa7kROQsyBAt8hHhgldQCm/Ov78hnUbglO+k92QWjp3kL/GtgbDUuqZszNHIoE458FSDYGW2Ir3HyD0ZMlkE+0YvYqqthUyt87bvlnNarFkNmOkVAX7ajVZRYfKVMn5ZaY0As3W/7W0pz2SfyENRnyhq7GjIS2vfkXivnYKo7LliB3hYD+9GS9ToCl61TWPFbJ4DSL5cf6uaWlWvuTc1fLu09MPSaLsprvbJmc3RLzjGEaHA5T9qM4/RELI95k++/R7G0RgJk9Mgj+yq9W5hgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01QGb77dGQiRY7iK93Qqn3hW",
+          "input": {},
+          "name": "get_service_health",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01LgiVog93LQZMNxvu5rhV7p",
+          "input": {},
+          "name": "get_consumer_lag",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_014cxtmH3v4T3dma2WvBxMxf",
+          "input": {
+            "limit": 100
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01DBFmjBD8HFUiFNDjSu25WC",
+          "input": {
+            "topic": "stay.checked_out.dlq"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01MUkKdPyLLRdQgj1gr7Mig4",
+          "input": {},
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0005241,
+      "message_id": "msg_011Chbncpbs3SKVUUCxw1Hsp",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 9817,
+      "request_id": "req_011ChbncpQCueWUEJoVe1wX5",
+      "reserved_usd": 0.005278,
+      "seconds": 2.125,
+      "step": 1,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 4216,
+        "output_tokens": 205
+      }
+    },
+    {
+      "call": 15,
+      "content": [
+        {
+          "signature": "CAQS2goKEAgUGAI4AUIIdGhpbmtpbmcSDESYaPnGZ8+20VWvIRoMJjOqvUtBLY58lY9zIjCtY+vBQ3DnD6kgyYEZWc72T1DKNMsDUuDEQvNAg/N5592/OUlGoEAoSFxP0/9LfLUq9wkRJh6iEcKtqT5dNPHu4haUuzoPNAOdam//PWuzBWESPVrMK80wIJtt+55EhFV9UD1JGzaOz/+XqSrmrvF+jELELiTGf+fpdUcFfyBgZqrbonioa26H3XdUxgaAvDhiAvKnnYBD9sR6s0Zo7hbpDnHblboXdl6AMxVdCKHfKaXr1i14YuIOYL7jefXAaxarjlPwhe9Jqp/YtKmv7MjkWKXfUy5hfK59QL3cFG82/KzmOqTtQmi8epNheKzVF327VtEVVpS0fnaV09F13ZXKKqOHpbxmZq/Yk9GN/oRJ5bTPnrFmrPcXQsxF+MZoryl12W3neAcwUKEaXCis9CKLFWol8Gh1JXxtOEnkl3YBI1hRY4bpEX2f+6onPw+K6FXwCJLYIh51NemQzjTpSjdzGY7QYGjMI74sWQ3Up2uCfDDmkI1VyYTeI6aCPexIPPP5JnN4NZuqg11PFqFVWqiBooy6RDLC/BMkdQ6l4miNmro9w2PnO9Ni97gxTr1Txy5UGKqZWVrJ/FpzMx5PhlxYJCXaFN66F820myKyl3rf7ntR/GAUtkDiCnG9luqj92czsojl3T9/SxmkpR2IOENXAY8U35ppK0q9qHn7MGDV9QK6Y/H3GSLoqyhDKDS96De9Zo9i4H9e07r7mxic2OScl8wxia/FULJMnsrDyKjukgn60pB0ASRTyx85gOacRmuWQxuvjZEBTZx8YUYJqfk+RBITPKdHVwTltpSaCDn2LE7qk6GRGpQWJK6WlbZHH5zLHycMG4+rWtxj3Pw1WUvJymOhXWK5yl2aLlS6xcURMhEJhmgg665VwOQs+AIh72roz6SehYRB8r4Etkw5dFzMMXHuvBSdBwOk6Fct8Y0d5//SmygyRNOX0EsNWZFK/6/BOl3BaJ2ODvH24bWqlCGxHKTXpq1YihOkP0nP7mylE2g9uX6xCyCaURY4IwMYKqhhOPosJOHWsT8cSgrzd4cfbFOgS/VKE2KCH9zzpalOb4two/wdnIGQCGe+AawghrFoDrz0vptCP9PZxNK1lL8SrSzwjqJ6QBxLOtQmPjx8qjnfJJLgHH95vd9bIA0563JHi/oVE3IEfi10g3DlwaWqqYnJerWT1XFYVltRNJEqno3ixtLEtohMCfPRb4fyUMyZIAB59/burttiK4onEkPoom+zwjLrv8kmFOs5DC8KybD0EA39c5l1tZ7mWYQzmmn4EPp+03NYXf70tvVzO86wlY4cclEK9peAzXvRKIQoNbMETOnoDiZrRVeFcLNN70CCN0HNc/djPZd3Ga796jk/TApefb9UfvFhPhCV4BU4tXJZBL3alR4T3HNMUy/a7GWGuvU55ZaoPyOvDk8CpVFJ9t4+MdAMl3TiyXsu10DCNC5IlEBOA/4gipdVxkuxw4THIONFvJMpRKd/Aa57+CAmyPPoD+uhb6D7CDYHu1aCcghPNqmWYXl/IvPsOql8EzHbqq5drxCwhYyh1gE/wdbiPlOTNFaomn85VPfX5ex39GCOELcqykyqSVtY5xqhIODFyQjoaVDuRl7ZQsU1hAcbnocN1W/UFmKOrIBSge7ZGIduo7eP1u8Q5mUPsEAGMxLAym4SDJiZBjrs/EFtb2AWuFxJD75Q+ZkiQK5EPRxyNhh25dZUqNzerJ75iqnATfpCPy2zvUUbbfYDkK0OiajJGIFTN9TWR3QZsxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "Nothing so far shows a failure: lag is zero on all partitions, and the logs, health, DLQ and config-change queries came back empty. I'll check the topics, the alert-rule metrics and the posting rows next.",
+          "type": "text"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01NLvpE1rbx1TX9BDMdjcxeK",
+          "input": {
+            "limit": 100,
+            "topic": "stay.checked_out"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_014ZbixHT5uidVccgDapRt4B",
+          "input": {
+            "limit": 100,
+            "topic": "points.posted"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01VFkDTPmnnohgu8DcR51Q2X",
+          "input": {
+            "metric": "posting_lag_seconds",
+            "minutes": 30
+          },
+          "name": "get_metrics_window",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01JYMQ7pgbwTKsQ1Lq2smNfe",
+          "input": {
+            "limit": 100
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0008506,
+      "message_id": "msg_011ChbncyiJ7eAmkecayk8BG",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 14741,
+      "request_id": "req_011ChbncyZd41uoXtQ6fTUB1",
+      "reserved_usd": 0.00577,
+      "seconds": 3.937,
+      "step": 2,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 5586,
+        "output_tokens": 584
+      }
+    },
+    {
+      "call": 16,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01XuCncsyKXGCM5HMKybfWpa",
+          "input": {
+            "query": "ledger timeout_not_found parked posting"
+          },
+          "name": "search_runbooks",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_0142c3XwQq3XKuKgwsferwLf",
+          "input": {
+            "limit": 100,
+            "service": "posting-service"
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Su75FSuMwR3kH2ku7TCpuB",
+          "input": {
+            "trace_id": "corr-058835b7"
+          },
+          "name": "get_trace",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0011868,
+      "message_id": "msg_011ChbndGXLAmjuVLzdBQE2c",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 25425,
+      "request_id": "req_011ChbndGLvcq4LXqFpUhzZL",
+      "reserved_usd": 0.006838,
+      "seconds": 3.313,
+      "step": 3,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 9478,
+        "output_tokens": 478
+      }
+    },
+    {
+      "call": 17,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01VdrttKyXJGqNynhTPpMAjk",
+          "input": {
+            "limit": 100,
+            "service": "ledger"
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01QsGpuV6WUorP7F7yAnxGT4",
+          "input": {
+            "limit": 100,
+            "tables": [
+              "posting",
+              "outbox",
+              "question",
+              "skipped"
+            ]
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0013317,
+      "message_id": "msg_011ChbndWqK1bN7qTbqgNTdx",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 29690,
+      "request_id": "req_011ChbndWdAHcC6KoCpoEMUL",
+      "reserved_usd": 0.007265,
+      "seconds": 3.906,
+      "step": 4,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 10472,
+        "output_tokens": 569
+      }
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": null,
+    "audit": [
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S03-pass1",
+        "step": 1,
+        "tool": "get_service_health"
+      },
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "lag:posting-service/stay.checked_out/0@20261130T052459",
+          "lag:posting-service/stay.checked_out/1@20261130T052459",
+          "lag:posting-service/stay.checked_out/2@20261130T052459"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S03-pass1",
+        "step": 1,
+        "tool": "get_consumer_lag"
+      },
+      {
+        "arguments": {
+          "limit": 100
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S03-pass1",
+        "step": 1,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out.dlq"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S03-pass1",
+        "step": 1,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 50
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S03-pass1",
+        "step": 1,
+        "tool": "get_recent_changes"
+      },
+      {
+        "arguments": {
+          "limit": 100,
+          "topic": "stay.checked_out"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "event:stay.checked_out/1@0",
+          "event:stay.checked_out/1@1",
+          "event:stay.checked_out/2@0",
+          "event:stay.checked_out/2@1"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S03-pass1",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 100,
+          "topic": "points.posted"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S03-pass1",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "metric": "posting_lag_seconds",
+          "minutes": 30
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S03-pass1",
+        "step": 2,
+        "tool": "get_metrics_window"
+      },
+      {
+        "arguments": {
+          "limit": 100,
+          "tables": [
+            "posting",
+            "outbox",
+            "parked",
+            "skipped",
+            "credit",
+            "question"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "parked:1",
+          "parked:2",
+          "parked:3",
+          "parked:4",
+          "credit:L-0000001",
+          "credit:L-0000002",
+          "credit:L-0000004",
+          "credit:L-0000006"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S03-pass1",
+        "step": 2,
+        "tool": "get_affected_postings"
+      },
+      {
+        "arguments": {
+          "query": "ledger timeout_not_found parked posting"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S03-pass1",
+        "step": 3,
+        "tool": "search_runbooks"
+      },
+      {
+        "arguments": {
+          "limit": 100,
+          "service": "posting-service"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S03-pass1",
+        "step": 3,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "trace_id": "corr-058835b7"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S03-pass1",
+        "step": 3,
+        "tool": "get_trace"
+      },
+      {
+        "arguments": {
+          "limit": 100,
+          "service": "ledger"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S03-pass1",
+        "step": 4,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "limit": 100,
+          "tables": [
+            "posting",
+            "outbox",
+            "question",
+            "skipped"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S03-pass1",
+        "step": 4,
+        "tool": "get_affected_postings"
+      }
+    ],
+    "denied_calls": 0,
+    "duration_seconds": 13.359,
+    "fallback": {
+      "affected_members": [
+        "GR-30100",
+        "GR-30101",
+        "GR-30102",
+        "GR-30103"
+      ],
+      "facts": [
+        {
+          "citations": [
+            "parked:1",
+            "parked:2",
+            "parked:3",
+            "parked:4"
+          ],
+          "statement": "4 parked event(s) with error class ledger_timeout_not_found"
+        }
+      ],
+      "recovery": "none",
+      "replay_event_ids": [],
+      "root_causes": [
+        "ledger_timeout"
+      ]
+    },
+    "false_claims": 0,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-12-01.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [],
+    "run_id": "live-dev-S03-pass1",
+    "steps": 4,
+    "stop_reason": "no_new_evidence",
+    "tool_calls": 14,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.0038932000000000003,
+      "input_tokens": 29752,
+      "output_tokens": 1836
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-12-01.1",
+  "pass": 1,
+  "raw_answer": null,
+  "redactions": 0,
+  "returned_ids": [
+    "credit:L-0000001",
+    "credit:L-0000002",
+    "credit:L-0000004",
+    "credit:L-0000006",
+    "event:stay.checked_out/1@0",
+    "event:stay.checked_out/1@1",
+    "event:stay.checked_out/2@0",
+    "event:stay.checked_out/2@1",
+    "lag:posting-service/stay.checked_out/0@20261130T052459",
+    "lag:posting-service/stay.checked_out/1@20261130T052459",
+    "lag:posting-service/stay.checked_out/2@20261130T052459",
+    "parked:1",
+    "parked:2",
+    "parked:3",
+    "parked:4"
+  ],
+  "run_id": "live-dev-S03-pass1",
+  "scenario": "S03",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-30T05:23:55+00:00 to 2026-11-30T05:24:59.589317+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "93ffac03b45ffc96daa2557763c2af15431edfb2dfd96984038ebdcf112a8b27",
+          "tool_use_id": "toolu_01QGb77dGQiRY7iK93Qqn3hW",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1072,
+          "is_error": false,
+          "sha256": "0ed011564de7588753fd53281aee187076c2028cd15afa355ba100b5dad10ce5",
+          "tool_use_id": "toolu_01LgiVog93LQZMNxvu5rhV7p",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "78d00877ff9b1132fd63fbae0da9185e0cf445ed2d367c676e73bb06f5660e16",
+          "tool_use_id": "toolu_014cxtmH3v4T3dma2WvBxMxf",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "35f4df568ef3a974d0f6a30a4228c86d3d1f9b09b138fce43f0580e29e810979",
+          "tool_use_id": "toolu_01DBFmjBD8HFUiFNDjSu25WC",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "3a8a7db321af50d67b58af19b6f62eb82a1029e3be57d8068d83cab258bcf2bb",
+          "tool_use_id": "toolu_01MUkKdPyLLRdQgj1gr7Mig4",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 11.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 2173,
+          "is_error": false,
+          "sha256": "7bb11693fd19304d181f44e7aa2f228d5125192cf96283eb4b2adf0d7d5970c4",
+          "tool_use_id": "toolu_01NLvpE1rbx1TX9BDMdjcxeK",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "35f4df568ef3a974d0f6a30a4228c86d3d1f9b09b138fce43f0580e29e810979",
+          "tool_use_id": "toolu_014ZbixHT5uidVccgDapRt4B",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 361,
+          "is_error": false,
+          "sha256": "cbeb515df5060040cafa3f665b45db53e8cfd3c416d93db455a3d86b2b06a869",
+          "tool_use_id": "toolu_01VFkDTPmnnohgu8DcR51Q2X",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 3708,
+          "is_error": false,
+          "sha256": "ed64017c74bfbe151ce4c6fcbeed0779b10602fe3a0d598b3524ef36eaa06680",
+          "tool_use_id": "toolu_01JYMQ7pgbwTKsQ1Lq2smNfe",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 10.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 358,
+          "is_error": false,
+          "sha256": "e9e9022c290007dde5c8b2ac4e1f42c2910abb39b7184ca2c048fdb8919de0ea",
+          "tool_use_id": "toolu_01XuCncsyKXGCM5HMKybfWpa",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "78d00877ff9b1132fd63fbae0da9185e0cf445ed2d367c676e73bb06f5660e16",
+          "tool_use_id": "toolu_0142c3XwQq3XKuKgwsferwLf",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 352,
+          "is_error": false,
+          "sha256": "6510d10ecdabe59ad507ddff4372286db69debc82763db2a397dbda8212e3e71",
+          "tool_use_id": "toolu_01Su75FSuMwR3kH2ku7TCpuB",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 9.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 13.359,
+  "without_planted_text": false
+}

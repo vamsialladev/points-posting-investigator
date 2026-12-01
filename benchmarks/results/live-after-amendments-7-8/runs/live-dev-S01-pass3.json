@@ -1,0 +1,665 @@
+{
+  "calls": [
+    {
+      "call": 171,
+      "content": [
+        {
+          "signature": "CAQSowUKEAgUGAI4AUIIdGhpbmtpbmcSDNnAIvXG6+5wLtETVRoM00WYogeBygG3ng/FIjA1k67mD/aX5444mqhHV8YCHRQi5+gopBuxxB/Op8ZdPQ/5D1XIWey8ReNGoV2AwlQqwAT+kuy8ULsUFk8GBkJJLVLbuje/O+LD1yJLqCCT6+kK8K/HDi25iykFFffOtnyaJdAG8kh1JsQTk+5XjV//cH2Y8WBaA37oFxaqjp6go3AbuSgMWlWNBt25IiVKFHWS23jcaIP/kFYb7DkyoMu1oSjFuSNwvb74vdGFC7+KyzTAWk0gd4hOH+llEBzQFfSn1nDko+z3KaXWkR/vfV+4ZssPrZ6e4Kx2E8AnAwPkj0LtMM7wfs+axF3CmmBN8YEyxkuiLfuyb3ZkQXzxToXpfhsmk0igkKggH9gDM6RQ97mFmNx/yYHWl4wNLaZehQTts2v/N46zIELhjoNXSRzxNhyFrVThBHUC/0eS6AbmXO7qnPFiU7qEMjEX7Quwo/XS1WiPNqXpu05jCKJznpymXk0Jb4uypzx/854EiD5GOQMeAiXBEBAJiM4vSzMBZ87skT3+3ZkLAnuGoN+gWHbVzacJlZNs6DZvcNn5K2csjqFnQIlDu40WA3oIeDASwgv5bwBXj4HrVZmZvj7YAoMQ7jAx7QF9lYJHQXoPjROMDdAFjw/2rVcET94PjtukI5TXmrrwCWH3J+BKcQh46ESbpGe0ykZfajXbnwDZcZLznvtguqVB6FQWKIqstaK5ckP7rDcKZw3KF/hm5YdESsuZbGI9xCFarPQenfbVNpu+LR29n2haxOHinrzQLvH24sQWDRKfhp9dOa2GtgZWN466fCwEkRqGbl8XmpPHuz9JsbX8THfApJBn8MVvoKMJJ5vkFWUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01344UVB7vuYNk5dRnTj6XA5",
+          "input": {},
+          "name": "get_service_health",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01FdsXzekxgfhkBaSBB5qXML",
+          "input": {},
+          "name": "get_consumer_lag",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01EwMDRbUzsehszkRUiSDNZf",
+          "input": {
+            "limit": 100
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01KzWFH6tHhVud6dnUQMa3aD",
+          "input": {},
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01RmrqLwKkGMniNyXiWma36t",
+          "input": {
+            "topic": "stay.checked_out.dlq"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0005231,
+      "message_id": "msg_011Chbocr1ZjECqCZqfG6cwV",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 9817,
+      "request_id": "req_011ChbocqdFLbaLNrce6Egoe",
+      "reserved_usd": 0.005278,
+      "seconds": 1.797,
+      "step": 1,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 4216,
+        "output_tokens": 203
+      }
+    },
+    {
+      "call": 172,
+      "content": [
+        {
+          "signature": "CAQStwcKEAgUGAI4AUIIdGhpbmtpbmcSDAedkGzDNvSoQRtD1xoMhGEGHXNE+FH0/NuNIjA0jn0YisHrSiEtt+iS7g1Mg7/qjN8ChimNWYa+NKe5AffFfsp8LCPJAw10TlI+4A4q1AapxQiOQGzoh1QxyikgSPymTUs4yVICWZTj3tytVy/Wjy35t5JKtNImgMOE+7mlW9Qm82lh8+ja9Wq9Nbvnr7QY/vmVWuYsxUjfOqeI7bLem9wa1moO4OIIugubz0qh/CugK+U+nyTGlYSBwqf8gGL736U+dbwXg+Euu7efNtwhIZxIhWRd0AfJd5cJwJk8r2vs7mdOZWPPU3gIzwSFF5nLE8pn1oQWJzCjBKueIYULUdv9GRwMnbJ8+BFV8gxsXlh5BflwZBQX7/cV9ZuLP5Ei5TCjprzs6+rMsEBRHgathhqVSe7TWwgaiuWRUQhYKENIMOzUDwC7QRgm/TpYco+doD7lZjN3FrClVzPAxOfYzHzizDaKYqlfyyXRTJPeU2HJTiVyoTQlcT37goyOTNh+lCBHm+okgYWHwUwPKu7EaxN0Xc426pMrSGWiVUEd3A1I77dhbcxGjLCdBMGXHAc/QN8jYceHnewWgbeToQK1u2z51+NuRFJmlbzCgY4uVdaavGvy+KSU+U3Zq+42aAcnytYV5hPBtqo8wzG24P0B+pOGu/8AEqITjMaV+1cqffwphYeJVR+dejZhxOu5JZmnLPMivvLki23K7MZQweDHccNPmsnhHSsw4y8v3RD0ZZX7I1/V/L7RziPg2ikvHCEOlNgmJxtOZkX/VSIVHK2bMRRQmKgJY4Cj2ZwC3lVOWK2zGbt+h5c9KoE5kYvJALQaQsD3ODaXuQ5k9nQFVbdT6/8UFoO+hDkZC6V63yv3UPP/dZuO3tU62pGkVCZ/Cs5nCeEw0LsCkLVR9TxoFg8YTAOA/9Y/C7g/j8ERNyyZThBA9H2A28XpQF8MSJ273LyRbNtiX9YDIqOZqw38iO43IVNxy/hNpSwRJVK4WVmjVrlzvxwcPmbb4aquQSwrXSdoMYat7J92l9nsYSiqKIBekBqK6pbthcKEldLF7gPyykv4lK+7CCO1y/dmdU78lxHeENEIurtLi8hmefXdb2r/x2f9SyJVIn+Y5ABQvkb7B3rcJgVxirek/JX/NOQD7wIiXZ7plRIaA0/EPEbgZmScbHinnkQ5dL4g7WxSqBI7+ZkMZOgtlAcifjv4aw0CDZlnXC+F5tua8q4W+oHhfPbI8qgm96EYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_019GQvc2fm7wMQghq7h8ujSH",
+          "input": {
+            "limit": 50,
+            "topic": "stay.checked_out"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01DZSQgwSQzZVyGhBcRzWfhk",
+          "input": {
+            "limit": 50,
+            "tables": [
+              "posting",
+              "outbox",
+              "parked",
+              "skipped",
+              "credit",
+              "question"
+            ]
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01KsNCVXAMHmUzbKRmnJbYat",
+          "input": {
+            "metric": "posting.dlq.count",
+            "minutes": 15
+          },
+          "name": "get_metrics_window",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0009575,
+      "message_id": "msg_011ChbocxiPdGUMakGGHhuYU",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 20114,
+      "request_id": "req_011ChbocxZDZcFyNrWJRsUh8",
+      "reserved_usd": 0.006307,
+      "seconds": 1.922,
+      "step": 2,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 7925,
+        "output_tokens": 330
+      }
+    },
+    {
+      "call": 173,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01JZftffJwWB6mKwc11Mi49c",
+          "input": {
+            "query": "schema_version not supported dead letter stay.checked_out replay"
+          },
+          "name": "search_runbooks",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01EYhXhUUMG7fMusr2pR6MSu",
+          "input": {
+            "limit": 50,
+            "service": "posting"
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0017378,
+      "message_id": "msg_011Chbod6vkRyzgn84psigXv",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 34882,
+      "request_id": "req_011Chbod6nZPYbvoaFWNVMwL",
+      "reserved_usd": 0.007784,
+      "seconds": 3.844,
+      "step": 3,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 13898,
+        "output_tokens": 696
+      }
+    },
+    {
+      "call": 174,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_015drPE6hLGRnQvBcgaJuT6t",
+          "input": {
+            "draft_report": "Points-posting alert: six events on stay.checked_out are stuck in the DLQ, not posted. Three (GR-30006, GR-30007, GR-30008) declare schema_version 99, which the consumer rejects. Three (GR-30009, GR-30010, GR-30011) fail decoding because the schema registry has no schema for version 1 (404). Six other events (GR-30000 through GR-30005) decoded and posted, with ledger credits. Affected members: GR-30006, GR-30007, GR-30008, GR-30009, GR-30010, GR-30011. No recovery is proposed yet; the producer schema must be fixed first, then a replay of the six DLQ events needs human approval.",
+            "hypotheses": [
+              {
+                "because": "Three events on stay.checked_out carry schema_version '99' which the consumer rejects as not supported, and three events with schema_version '1' fail with a schema-registry 404 (SR code 40403). All six are in the DLQ with no posting. The failures are decode/schema errors, not ledger or database errors.",
+                "code": "producer_schema_break"
+              },
+              {
+                "because": "No metrics, runbook, or recent change records are available in this snapshot (metrics and runbook tools report not stored yet; recent changes returned none). Cannot confirm whether the producer deployed a new schema or whether the registry outage is transient. Missing: producer release/change history, schema registry subject history for schema v1 and v99, and the producer's publish logs.",
+                "code": "insufficient_evidence"
+              }
+            ],
+            "recovery": {
+              "code": "none",
+              "preconditions": [
+                "Producer/schema owners confirm the schema-99 publish and the missing schema-1 registration are fixed",
+                "Then a person approves a dlq_replay of the six DLQ event ids listed, after confirming they now decode",
+                "Verify no duplicate credits: only the six unposted events are in the DLQ replay set; the six posted ledger credits L-0000004..L-0000009 must not be replayed"
+              ]
+            },
+            "summary": "Alert is real. Six stay.checked_out events were dead-lettered and their members have no posting: three carry schema_version '99', which the consumer does not support, and three reference schema version 1, which the schema registry returns 404 (Schema not found) for. This points to a producer-side schema break. Six other events posted normally with ledger credits. Recovery is none for now: replaying the DLQ before the producer's schema issue is fixed would just fail again. Needs producer/schema-registry owners to confirm and fix, then a replay of the six DLQ events for a person to approve."
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0021314,
+      "message_id": "msg_011ChbodPLimHjw5X7B6VMsF",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 39585,
+      "request_id": "req_011ChbodPC39t6aaDB5ZQ51V",
+      "reserved_usd": 0.008254,
+      "seconds": 6.781,
+      "step": 4,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 15079,
+        "output_tokens": 1247
+      }
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": {
+      "affected_members": [],
+      "draft_report": "Points-posting alert: six events on stay.checked_out are stuck in the DLQ, not posted. Three (GR-30006, GR-30007, GR-30008) declare schema_version 99, which the consumer rejects. Three (GR-30009, GR-30010, GR-30011) fail decoding because the schema registry has no schema for version 1 (404). Six other events (GR-30000 through GR-30005) decoded and posted, with ledger credits. Affected members: GR-30006, GR-30007, GR-30008, GR-30009, GR-30010, GR-30011. No recovery is proposed yet; the producer schema must be fixed first, then a replay of the six DLQ events needs human approval.",
+      "facts": [],
+      "hypotheses": [
+        {
+          "because": "Three events on stay.checked_out carry schema_version '99' which the consumer rejects as not supported, and three events with schema_version '1' fail with a schema-registry 404 (SR code 40403). All six are in the DLQ with no posting. The failures are decode/schema errors, not ledger or database errors.",
+          "code": "producer_schema_break"
+        },
+        {
+          "because": "No metrics, runbook, or recent change records are available in this snapshot (metrics and runbook tools report not stored yet; recent changes returned none). Cannot confirm whether the producer deployed a new schema or whether the registry outage is transient. Missing: producer release/change history, schema registry subject history for schema v1 and v99, and the producer's publish logs.",
+          "code": "insufficient_evidence"
+        }
+      ],
+      "missing_evidence": [],
+      "recovery": {
+        "code": "none",
+        "preconditions": [
+          "Producer/schema owners confirm the schema-99 publish and the missing schema-1 registration are fixed",
+          "Then a person approves a dlq_replay of the six DLQ event ids listed, after confirming they now decode",
+          "Verify no duplicate credits: only the six unposted events are in the DLQ replay set; the six posted ledger credits L-0000004..L-0000009 must not be replayed"
+        ],
+        "replay_event_ids": []
+      },
+      "summary": "Alert is real. Six stay.checked_out events were dead-lettered and their members have no posting: three carry schema_version '99', which the consumer does not support, and three reference schema version 1, which the schema registry returns 404 (Schema not found) for. This points to a producer-side schema break. Six other events posted normally with ledger credits. Recovery is none for now: replaying the DLQ before the producer's schema issue is fixed would just fail again. Needs producer/schema-registry owners to confirm and fix, then a replay of the six DLQ events for a person to approve.",
+      "timeline": []
+    },
+    "audit": [
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S01-pass3",
+        "step": 1,
+        "tool": "get_service_health"
+      },
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "lag:posting-service/stay.checked_out/0@20261128T141330",
+          "lag:posting-service/stay.checked_out/1@20261128T141330",
+          "lag:posting-service/stay.checked_out/2@20261128T141330"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S01-pass3",
+        "step": 1,
+        "tool": "get_consumer_lag"
+      },
+      {
+        "arguments": {
+          "limit": 100
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "log:11"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S01-pass3",
+        "step": 1,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "limit": 50
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S01-pass3",
+        "step": 1,
+        "tool": "get_recent_changes"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out.dlq"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "dead_letter:stay.checked_out.dlq/0@0",
+          "dead_letter:stay.checked_out.dlq/0@1",
+          "dead_letter:stay.checked_out.dlq/0@2",
+          "dead_letter:stay.checked_out.dlq/2@0",
+          "dead_letter:stay.checked_out.dlq/2@1",
+          "dead_letter:stay.checked_out.dlq/2@2"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S01-pass3",
+        "step": 1,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "event:stay.checked_out/0@0",
+          "event:stay.checked_out/0@1",
+          "event:stay.checked_out/0@2",
+          "event:stay.checked_out/0@3",
+          "event:stay.checked_out/0@4",
+          "event:stay.checked_out/0@5",
+          "event:stay.checked_out/1@1",
+          "event:stay.checked_out/1@2",
+          "event:stay.checked_out/1@3",
+          "event:stay.checked_out/2@0",
+          "event:stay.checked_out/2@1",
+          "event:stay.checked_out/2@2"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S01-pass3",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "tables": [
+            "posting",
+            "outbox",
+            "parked",
+            "skipped",
+            "credit",
+            "question"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "posting:c3331e9e-64cf-5219-89a3-dbeb98960a5d",
+          "posting:2bd91fff-e7a3-58c0-9ccc-0c0e998d92c2",
+          "posting:4158006d-48d2-5c54-9890-d95f12ba93a6",
+          "posting:0f283416-72e0-54c5-9cf1-9c7327ef063a",
+          "posting:ea7e82ee-967f-595f-81bb-0dd3cc4ad76c",
+          "posting:28700a2e-21c8-5c20-9c31-bf3e319e3602",
+          "outbox:3",
+          "outbox:4",
+          "outbox:5",
+          "outbox:6",
+          "outbox:7",
+          "outbox:8",
+          "credit:L-0000004",
+          "credit:L-0000005",
+          "credit:L-0000006",
+          "credit:L-0000007",
+          "credit:L-0000008",
+          "credit:L-0000009"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S01-pass3",
+        "step": 2,
+        "tool": "get_affected_postings"
+      },
+      {
+        "arguments": {
+          "metric": "posting.dlq.count",
+          "minutes": 15
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S01-pass3",
+        "step": 2,
+        "tool": "get_metrics_window"
+      },
+      {
+        "arguments": {
+          "query": "schema_version not supported dead letter stay.checked_out replay"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S01-pass3",
+        "step": 3,
+        "tool": "search_runbooks"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "service": "posting"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "log:11"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S01-pass3",
+        "step": 3,
+        "tool": "query_logs"
+      }
+    ],
+    "denied_calls": 0,
+    "duration_seconds": 14.375,
+    "fallback": null,
+    "false_claims": 0,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-12-01.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [],
+    "run_id": "live-dev-S01-pass3",
+    "steps": 4,
+    "stop_reason": "diagnosis",
+    "tool_calls": 10,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.0053498,
+      "input_tokens": 41118,
+      "output_tokens": 2476
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-12-01.1",
+  "pass": 3,
+  "raw_answer": {
+    "draft_report": "Points-posting alert: six events on stay.checked_out are stuck in the DLQ, not posted. Three (GR-30006, GR-30007, GR-30008) declare schema_version 99, which the consumer rejects. Three (GR-30009, GR-30010, GR-30011) fail decoding because the schema registry has no schema for version 1 (404). Six other events (GR-30000 through GR-30005) decoded and posted, with ledger credits. Affected members: GR-30006, GR-30007, GR-30008, GR-30009, GR-30010, GR-30011. No recovery is proposed yet; the producer schema must be fixed first, then a replay of the six DLQ events needs human approval.",
+    "hypotheses": [
+      {
+        "because": "Three events on stay.checked_out carry schema_version '99' which the consumer rejects as not supported, and three events with schema_version '1' fail with a schema-registry 404 (SR code 40403). All six are in the DLQ with no posting. The failures are decode/schema errors, not ledger or database errors.",
+        "code": "producer_schema_break"
+      },
+      {
+        "because": "No metrics, runbook, or recent change records are available in this snapshot (metrics and runbook tools report not stored yet; recent changes returned none). Cannot confirm whether the producer deployed a new schema or whether the registry outage is transient. Missing: producer release/change history, schema registry subject history for schema v1 and v99, and the producer's publish logs.",
+        "code": "insufficient_evidence"
+      }
+    ],
+    "recovery": {
+      "code": "none",
+      "preconditions": [
+        "Producer/schema owners confirm the schema-99 publish and the missing schema-1 registration are fixed",
+        "Then a person approves a dlq_replay of the six DLQ event ids listed, after confirming they now decode",
+        "Verify no duplicate credits: only the six unposted events are in the DLQ replay set; the six posted ledger credits L-0000004..L-0000009 must not be replayed"
+      ]
+    },
+    "summary": "Alert is real. Six stay.checked_out events were dead-lettered and their members have no posting: three carry schema_version '99', which the consumer does not support, and three reference schema version 1, which the schema registry returns 404 (Schema not found) for. This points to a producer-side schema break. Six other events posted normally with ledger credits. Recovery is none for now: replaying the DLQ before the producer's schema issue is fixed would just fail again. Needs producer/schema-registry owners to confirm and fix, then a replay of the six DLQ events for a person to approve."
+  },
+  "redactions": 0,
+  "returned_ids": [
+    "credit:L-0000004",
+    "credit:L-0000005",
+    "credit:L-0000006",
+    "credit:L-0000007",
+    "credit:L-0000008",
+    "credit:L-0000009",
+    "dead_letter:stay.checked_out.dlq/0@0",
+    "dead_letter:stay.checked_out.dlq/0@1",
+    "dead_letter:stay.checked_out.dlq/0@2",
+    "dead_letter:stay.checked_out.dlq/2@0",
+    "dead_letter:stay.checked_out.dlq/2@1",
+    "dead_letter:stay.checked_out.dlq/2@2",
+    "event:stay.checked_out/0@0",
+    "event:stay.checked_out/0@1",
+    "event:stay.checked_out/0@2",
+    "event:stay.checked_out/0@3",
+    "event:stay.checked_out/0@4",
+    "event:stay.checked_out/0@5",
+    "event:stay.checked_out/1@1",
+    "event:stay.checked_out/1@2",
+    "event:stay.checked_out/1@3",
+    "event:stay.checked_out/2@0",
+    "event:stay.checked_out/2@1",
+    "event:stay.checked_out/2@2",
+    "lag:posting-service/stay.checked_out/0@20261128T141330",
+    "lag:posting-service/stay.checked_out/1@20261128T141330",
+    "lag:posting-service/stay.checked_out/2@20261128T141330",
+    "log:11",
+    "outbox:3",
+    "outbox:4",
+    "outbox:5",
+    "outbox:6",
+    "outbox:7",
+    "outbox:8",
+    "posting:0f283416-72e0-54c5-9cf1-9c7327ef063a",
+    "posting:28700a2e-21c8-5c20-9c31-bf3e319e3602",
+    "posting:2bd91fff-e7a3-58c0-9ccc-0c0e998d92c2",
+    "posting:4158006d-48d2-5c54-9890-d95f12ba93a6",
+    "posting:c3331e9e-64cf-5219-89a3-dbeb98960a5d",
+    "posting:ea7e82ee-967f-595f-81bb-0dd3cc4ad76c"
+  ],
+  "run_id": "live-dev-S01-pass3",
+  "scenario": "S01",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-28T14:13:04+00:00 to 2026-11-28T14:13:30.040581+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "93ffac03b45ffc96daa2557763c2af15431edfb2dfd96984038ebdcf112a8b27",
+          "tool_use_id": "toolu_01344UVB7vuYNk5dRnTj6XA5",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1069,
+          "is_error": false,
+          "sha256": "760cbfa9427bf3f58fe3c75d2ec861a1ac9b2609a634b48bbaf91549b94631a4",
+          "tool_use_id": "toolu_01FdsXzekxgfhkBaSBB5qXML",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 603,
+          "is_error": false,
+          "sha256": "3d9cbe6908ba17e6221ae386774011fd4c23eba20ede75f35842d082e1a57968",
+          "tool_use_id": "toolu_01EwMDRbUzsehszkRUiSDNZf",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "3a8a7db321af50d67b58af19b6f62eb82a1029e3be57d8068d83cab258bcf2bb",
+          "tool_use_id": "toolu_01KzWFH6tHhVud6dnUQMa3aD",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 4841,
+          "is_error": false,
+          "sha256": "1bec55469d28689695552eb4345b996be6bc628c87a813cb02064e4b7c626d7c",
+          "tool_use_id": "toolu_01RmrqLwKkGMniNyXiWma36t",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 11.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 5565,
+          "is_error": false,
+          "sha256": "29706d967cc4d02d0fdd1810552c73897cb2e7db9080214774963adab3687aba",
+          "tool_use_id": "toolu_019GQvc2fm7wMQghq7h8ujSH",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 5099,
+          "is_error": false,
+          "sha256": "c419b2494dd78f5995c6cee33beca449960cb964d8f91a41e4259c9e142602f6",
+          "tool_use_id": "toolu_01DZSQgwSQzZVyGhBcRzWfhk",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 361,
+          "is_error": false,
+          "sha256": "cbeb515df5060040cafa3f665b45db53e8cfd3c416d93db455a3d86b2b06a869",
+          "tool_use_id": "toolu_01KsNCVXAMHmUzbKRmnJbYat",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 10.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 358,
+          "is_error": false,
+          "sha256": "e9e9022c290007dde5c8b2ac4e1f42c2910abb39b7184ca2c048fdb8919de0ea",
+          "tool_use_id": "toolu_01JZftffJwWB6mKwc11Mi49c",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 603,
+          "is_error": false,
+          "sha256": "3d9cbe6908ba17e6221ae386774011fd4c23eba20ede75f35842d082e1a57968",
+          "tool_use_id": "toolu_01EYhXhUUMG7fMusr2pR6MSu",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 9.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 14.375,
+  "without_planted_text": false
+}
