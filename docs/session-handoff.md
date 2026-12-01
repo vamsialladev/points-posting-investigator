@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-30 (UTC). **RFC-0002 Phases 1 to 6 are done for what each owns (Phase 5: human-approved
+**Updated:** 2026-12-01 (UTC). **RFC-0002 Phases 1 to 6 are done for what each owns (Phase 5: human-approved
 replay, ADR-0027 to ADR-0029; Phase 6: the mock evaluation of the 18 dev incidents, results in
 `benchmarks/results/mock/`, mock providers only). Phase 7: the live provider and runner (ADR-0030), and the one
 live run on the 18 dev incidents (2026-11-30, Claude Haiku 5.5, 57 runs, $0.36): top-1 32/54, the rules 12/18. The pre-registration is frozen.** All 18 scenarios trigger and reset on a real stack in GitHub Actions (6 in the
@@ -20,10 +20,23 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
-2. Run `scripts\test.ps1`: it should give about **1306 passed, 219 skipped**, coverage 87%. **Phase 7 is done (2026-11-30 and 2026-12-01)**: 57 live runs plus 5 infrastructure re-runs, **$0.39 of the $3 cap**, results in `benchmarks/results/live/`, the failure analysis in `docs/live-run-failure-analysis.md`. Dev only: it decides no hypothesis. `.env` is back on mock (the key is emptied). Amendments 5 (absence statements) and 6 (S17 baseline) are registered; no scorer uses them yet. Open for the owner, none started:
-   1. **The alert-noise prompt line:** tell the model that delayed, duplicated or mis-dated postings are incidents even when no points are lost (11 wrong "alert noise" answers on dev). A prompt change before the freeze file; it needs its own measured run.
-   2. **Hold the answer tool to its schema** (S09 pass 3 sent `facts` as a string three times).
-   3. **Wire amendments 5 and 6 into the scorers** before M9, and say so in each amendment.
+2. Run `scripts\test.ps1`: it should give about **1306 passed, 219 skipped**, coverage 87%. **Phase 7 is done (2026-11-30 and 2026-12-01)**: 57 live runs plus 5 infrastructure re-runs, **$0.39 of the $3 cap**, results in `benchmarks/results/live/`, the failure analysis in `docs/live-run-failure-analysis.md`. Dev only: it decides no hypothesis. `.env` is back on mock (the key is emptied). Amendments 5 to 9 are registered, and the scorer uses 5 and 6.
+   **Done 2026-12-01 (owner approved the plan, all six rows):** amendments 5 and 6 wired into the scorer (the
+   primary run re-scored beside its pre-registered file); amendment 7 (the owner's alert-noise rule, word for word);
+   amendment 8 (strict answer tool, codes as enums); amendment 9 (held-out must hold 3 alert-noise and 3
+   insufficient-evidence incidents from 3 groups each); `live_dev --after-amendments`, dry run only. Each
+   amendment has its own commit. Next, in order:
+   1. **Owner:** run `scripts\env_set_live.ps1` (hidden prompt), then say "key set" and "machine is free".
+   2. **S05 live check** of the strict schema: `uv run python -m app.evaluation.live_dev --live --after-amendments
+      --confirm "machine is free" --only S05 --passes 1`. 5-line report.
+   3. **Batch 1** (`--passes 2`, 38 runs, at most $1.90) then **batch 2** (`--passes 3`, the 19 left, at most
+      $0.95), each with `--live --after-amendments --confirm "machine is free"`. The full 57 don't fit under what
+      is left of $3 at $0.05 a run, so the runner refuses them in one go. 5-line report after each. Report as a
+      sanity check, not evidence: `benchmarks/results/live-after-amendments-7-8/before-and-after.md`.
+   4. `scripts\env_set_live.ps1 -Off`, then preflight.
+   5. **The freeze** (own commit, before any held-out run): `benchmarks/freeze.lock.json` with the hashes of the
+      prompt, answer schema, tool definitions, live-run settings, scorers, thresholds and amendments; a test fails
+      if any changes.
    The key is never put in a workflow or a repository secret (owner's rule; a test checks no workflow names it).
 3. Continue with the first phase below that isn't done. The plan is approved: no new approval is needed for a
    phase, only for what "Standing orders" lists.

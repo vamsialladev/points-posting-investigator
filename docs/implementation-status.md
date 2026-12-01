@@ -1,9 +1,12 @@
 # Implementation status
 
-- **Last updated:** 2026-11-30
-- **Where it stands (2026-11-30):** RFC-0002 Phases 1 to 6 are done. **Phase 7: the live provider and runner are
-  built and proved with a dry run (ADR-0030); the one live run is NOT RUN** and waits for the owner's key and
-  "machine is free". $0 spent of the $3 cap.
+- **Last updated:** 2026-12-01
+- **Where it stands (2026-12-01):** RFC-0002 Phases 1 to 7 are done. The one live run on the 18 dev incidents
+  happened on 2026-11-30 (top-1 32/54; the rules 12/18), plus 5 infrastructure re-runs: **$0.39 of the $3 cap**.
+  Amendments 5 to 9 are registered before M9, each in its own commit, and the scorer uses 5 and 6. The dev sanity
+  re-run after amendments 7 and 8 is built (`live_dev --after-amendments`, dry run only) and waits for the owner's
+  key and "machine is free". The freeze comes after it, before any held-out run.
+- **Earlier (2026-11-30):** Phase 7's live provider and runner were built and proved with a dry run (ADR-0030).
   - Phase 4: the investigator, its run records and GenAI spans. Phase 5: human-approved replay (ADR-0027 to
     ADR-0029). Phase 6: the mock evaluation of the 18 dev incidents (`benchmarks/results/mock/`).
   - Phase 7 build: `app/evaluation/live_provider.py`, `live_dev.py`, `spend.py`, `redact.py`; settings registered

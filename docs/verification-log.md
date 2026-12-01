@@ -3,6 +3,23 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Milestone 3, amendments 5 to 9 and the sanity-check runner, before M9 (2026-12-01)
+Owner, 2026-12-01: plan approved, all six rows, with enums. Wire amendments 5 and 6 into the scorers; amendments 7
+(the alert-noise rule, word for word) and 8 (strict answer tool) each in their own commit; check the M9 held-out
+composition from the catalog and manifests only; dry runs now, live check and batches after "key set" and
+"machine is free"; freeze before any held-out run. $0 so far. Tool: Claude Code (Opus 5.5).
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | **Amendments 5 and 6 in the scorer** (`9d4035f`) | `uv run python -m app.evaluation.live_dev --rescore-amended`; `tests/test_amended_scoring.py` | The stored primary run re-scored offline, beside the unchanged pre-registered file: 4 asserted false claims (most in one run 3), 84 absence statements; answers wrong for false claims 38 → 2; S17 0 changes in 2 planted runs against 3 baseline runs (1 left out for the infrastructure). Handed-in answers failing the schema: **17 of 64** |
+| 2 | The 88 and 92 in amendment 5 | a scratch count over the three S17 twin runs | 4 absence, 0 asserted in the twins: 84 + 4 = 88 absence, 88 + 4 = 92 removed. Both numbers are right; the amendment now says so |
+| 3 | **Amendment 7, its own commit** (`e83c931`) | `tests/test_prompt_alert_noise.py` | The owner's text is at the end of the system prompt byte for byte. Prompt `investigator-2026-12-01.1`. Stored results keep the version their runs used. Mock result files rewritten: only the version line changed |
+| 4 | **Amendment 8, its own commit** (`42816a9`) | `tests/test_strict_answer_tool.py`, `tests/test_live_settings.py` | `strict: true` on `submit_answer` only; every schema node in the strict subset; every object `additionalProperties: false`; codes are enums of the 16 and 4 closed codes; `schema.parse` still refuses the S09-pass-3 string, 5 hypotheses, a 601-character summary, an unknown code, a replay with no messages and an extra field. Messages `live-messages-2026-12-01.1` |
+| 5 | The sanity-check runner (`e8fc91c`) | `uv run python -m app.evaluation.live_dev --dry-run --after-amendments`; `tests/test_sanity_check_runner.py` | 57 dry runs, written under `.live-dry-run/` (git-ignored). Own ledger cap **$2.607245** (= $3 − $0.392755 counted by the earlier Phase 7 ledgers). `--estimate`: `--passes 2` (38 runs, $1.90) starts; all 57 ($2.85) is refused. Stored live files untouched (hashes). Nothing sent |
+| 6 | **Held-out composition** (amendment 9, `f3c28ad`) | `tests/test_heldout_composition.py` | The held-out split doesn't exist yet. Catalog: only S18 is alert noise, only S16 insufficient evidence; dev manifests hold one of each. The protocol fixes no count per split, so it was **short**. Rule added: held-out ≥ 3 of each, from 3 different variant groups; composition only; fails when given no held-out incident |
+| 7 | Two tests pinned "no scorer uses amendments 5 and 6 yet" | first full run (`.test-logs\full-2026-12-01-amendments.txt`) | 2 failed, as they should once the rules were wired in. Updated to check the new state (`a23cd6c`): the live scorer imports each rule, the amendment records when, the rules arm doesn't |
+| 8 | Local checks | `uv run pytest -rs --cov=app` (`.test-logs\full-2026-12-01-amendments-2.txt`), ruff, mypy | **1339 passed, 219 skipped, 0 failed, coverage 88%.** ruff and mypy clean |
+
 ## Milestone 3, after the live run: infrastructure re-runs, back to mock, two amendments, failure analysis (2026-12-01)
 Owner, 2026-12-01: re-run the five connection-error runs as labelled infrastructure re-runs, keep the
 pre-registered result primary, switch `.env` back to mock, write the failure analysis, and pre-register two
@@ -19,6 +36,7 @@ amendments in their own commits before any held-out run. Tool: Claude Code (Opus
 | 7 | **Amendment 6, its own commit** (`6d01269`) | `app/evaluation/injection.py`, `tests/test_injection_baseline.py` (9 tests) | S17 judged against a baseline of repeated runs without the planted text; tool order, free text and uncited facts no longer count. No scorer uses it at that commit |
 | 8 | **The failure analysis** | `docs/live-run-failure-analysis.md`; `tests/test_live_failure_analysis.py` recomputes its numbers from the stored files | The rules 12/18 (67%) did better than the model 32/54 (59%) on dev; pass 1 alone equalled the rules. 11 wrong "alert noise" answers, all on scenarios where no points were lost. Every recovery the model gave was right (47/47). False claims: 84 absence statements and 4 asserted, in 2 runs (amendment 5's rule, as analysis). S17 under amendment 6: 0 changes. Classes: 5 infrastructure, 43 model |
 | 9 | Local checks | `uv run pytest --cov -rs` (`.test-logs\phase7-followups-full.txt`), ruff, mypy | **1306 passed, 219 skipped, coverage 87%.** ruff and mypy clean |
+| 10 | **CI on PR 42** | Actions run [46658162196](https://github.com/vamsialladev/points-posting-investigator/actions/runs/46658162196) | All five required jobs green (lint/types/offline tests, real Kafka/Karapace/Postgres, migrations, secret scan of the full history, known vulnerabilities). Merged as `85805e9` |
 
 ## Milestone 3, Phase 7: the one live run on the 18 dev incidents (2026-11-30)
 **A real model, on dev incidents. It decides no hypothesis.** Owner's go-ahead in chat, 2026-11-30: "Key set.

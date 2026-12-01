@@ -205,6 +205,17 @@ All notable changes to this project are documented here. The format follows
   text.
 - `docs/live-run-failure-analysis.md`: the rules did better than the model on dev (12/18 against 32/54); the
   model called real incidents "alert noise" 11 times when no points were lost; every recovery it gave was right.
+- Amendments 5 and 6 are used by the scorer (`live_dev.build(amended=True)`). The stored primary run re-scored
+  offline beside its pre-registered result: 4 asserted false claims and 84 absence statements; S17 0 changes; 17
+  of 64 handed-in answers failed the schema.
+- Amendment 7: the owner's alert-noise rule at the end of the system prompt, word for word (prompt
+  `investigator-2026-12-01.1`).
+- Amendment 8: the answer tool is strict, with the root-cause and recovery codes as enums (messages
+  `live-messages-2026-12-01.1`). The validator in code still checks every limit.
+- Amendment 9 (`app/scenarios/composition.py`): the held-out split must hold at least 3 alert-noise and 3
+  insufficient-evidence incidents, each from 3 different variant groups. Checked from composition only.
+- `live_dev --after-amendments`: the sanity re-run on dev in its own folder, with its own ledger capped at what
+  Phase 7 left of $3, labelled NOT EVIDENCE, with a before-and-after table. Dry run only so far.
 
 ### Changed
 - **Every role of the desk and the replayer has its own password** (ADR-0028). Six variables replace
