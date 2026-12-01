@@ -1,0 +1,767 @@
+{
+  "calls": [
+    {
+      "call": 195,
+      "content": [
+        {
+          "signature": "CAQSsQUKEAgUGAI4AUIIdGhpbmtpbmcSDEkMcClAL4nWq4QFjxoMxwe/Ucoj56JpyYFrIjCPuZx5FPaGEnSF+2iYIK3W29OSZ/KYQGYnQklPLTrHNn8cM8h80Yz5No1YNAz8W7IqzgRBfJaOUze+zsuPi13l7woZ9Bx32LRxlhH/3q89vz8Z3AVYwnGqtgxamC2hhL7h3dQ6M7KHcetePtZdZT3Mk6Hynu+M9WMVf+FyI9waltmzopxK5t/9wuxRsFeDLf1cWAPDr8GTq++WllxnXe/2zT5fC8ZMMzqPmaHuwKUAPjO3bUO9n+h0XBbT1k5vVMRpuAP6jfZLnuYoOxNaf8OfCF59CXzTArjPJ3Z9yMs28nlaWMlhtMvaq3+EjQIk6mLzhWgWdDrwTRs1o3iRBlBwrArfCHSfi3dMO1N4pPEZx/uJryy54bY7mOUCsvZ8dV3NFZJwrZ3zETgGXOxPafQyNWLftTi3vXf1fSmY/MvHiuz5jzBfpwnXAqFZMDWw4+zmuXZeFEFBhvIiV7ZbPM2DN71IVQy6WwrIvS0KHMn3TnSuF9OCyyJieJyopv2iEsg+ceB/I17KNqZ1a05S0G8kS6E8+qLKr+Nx0RqVxUUrlHobERcAaNA0efSkf4qcF4Hjrj/KrxwXfLSw9S7ajezrV7OvNpk3VSsEgP6RAnyZmozU3OCC34KVDcokYCPNfrjxIKbeMm4NDM5jDfwXsWaE4bemTpFPowtoxopwAUSSHmfiGYqeL6MOpETe/GtifbOtj8qws36d+abu9JDs2oVaTcix+2F95qZFFeNJ9/PsGFtZuZtCSIFqGLBDDyWTcHT72tu4U2v0bAJTmQ/gV+zMl6vav+w3dIjxhYbvdtFfax7YSFx9UMW2fTsduTQWBqTwXbt5FO9wZXrnKpppiLXoaRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01TLUGE3TrFNfhsFUiiLTJ6u",
+          "input": {},
+          "name": "get_service_health",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Ff8MeVcbqxuUUssphZcnQT",
+          "input": {
+            "limit": 100
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01SxfmghAypJUW1D1SgTJwPq",
+          "input": {},
+          "name": "get_consumer_lag",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_0191sGdaG2V1zmGNbASjSA6H",
+          "input": {},
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0005132,
+      "message_id": "msg_011ChaHSngrmoqLLvKJGvpSz",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 10012,
+      "request_id": "req_011ChaHSnWSZAEmJTq27EuzX",
+      "reserved_usd": 0.005297,
+      "seconds": 1.344,
+      "step": 1,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 4387,
+        "output_tokens": 149
+      }
+    },
+    {
+      "call": 196,
+      "content": [
+        {
+          "signature": "CAQSnAcKEAgUGAI4AUIIdGhpbmtpbmcSDBTSOT4s42+g08aVLRoMm7UZLukm8mneesMdIjCPC9K8GZidjEXyLSbgA4Afyuv8y+ooXces+KIJVvG/6UIJAo8YjWm/JW4fU89QsygquQaWs4EbVpobmqjz8vrrk76yisMxVSnLecc5+kWnsDz713rHYhD4akqsvNKRUCfbgV3C5coopjzTA4aEthFQDoVdNGFKpSslHN8H77w/efde5X+t2QYrUQXgFq8zHv8et3efDWH7xTCjq25ex51qFWvJSbMaeSG6IeFAryyekKAyNaAZgNwB7NI3XnigQvySC9T1+odgZ2TRCBgra7zfPeR00VYo77glzQ4dPMnCbTcWrRy/vuQ21WfZaR7xTEqdwMistrpwxKPYv45JO7LuQEW2W/G6hJWSvkzqdhY76GyA6wYDjuEPQr5LhXtqEdOKfkDkh4x8Cfz3VokhyhjkWlIWXKbPI0TN+yOGgb2uaW1dx+SHxRHFnpMaAubVr8f/6RaL6ceid9eCsATfqKD5yMNlzguE1mHGda4kxRsLUY7g/lS4F+hG/LW9V4ElqsYuvlLiEzAXCaro4bcjCF9ewN2jAnjXL9KRSxXTvzfIBvjrBjUE89vIfjde19RHV9bvAvHUggRCUDiuiqTjpshF4qnucO/N25/hNBZ/wCr8lwtOoLqdEcDiLCzxwzH44uredYnSTntyg28pqBhgkmWgm4BEjw0ALfyMT1+ziN9ke6JSZFhE/j97U6/nqvDF+Ucmdyk1zTCBRio5FcZGUICbnMcKED6kn4ZJFF+jjpJrA5TM+7iY2VtnpKwFdbVzje9v7uLqu0+/XM/ZruR0Gt6gLwr5N05zez4n5To5ssGL9n5rEYL2d1NFkbiBGnF2l8kOFlm1UqmJFRGU+DAj2KJ1kljOShdoGzBflKt6XowyrE4cLdc7hxBqUF1Qw9xbToaNdOkzkTw816YkvXG2UEIZb0VSUeujuN6oQ1tI+9xWQkq0585o+fH5IBROel0hnBwpi0sXVNMGXWH9WBpFqD9FfhosBzlhmpebgKNvL15Wzn8kcoC/ZMLn41WLnxwB+o4InlkYWZwyELSy+CkcaAXSy04oJimH0fvx4ZxyTHPXkzKy0N/YhSxYcznOnBoc9JOTTi2jkv0AjvoCBo+e08Am6x2VSlrgd46TbLusIg0B9Ku6HVCQq3YGD9tD+vBPw0gGKvMUkJLklDlU8l0YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01XHPCuDD3jKnnWTyXdamW82",
+          "input": {
+            "limit": 50,
+            "topic": "stay.checked_out.dlq"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01XLZkav7dqjwgURe6g25CJn",
+          "input": {
+            "limit": 50,
+            "topic": "points.posted"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_011RZE4YjChujoGqm5qGh4K9",
+          "input": {
+            "metric": "posting.errors",
+            "minutes": 15
+          },
+          "name": "get_metrics_window",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0007084,
+      "message_id": "msg_011ChaHStQtiiJQgM7YYg9kz",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 14343,
+      "request_id": "req_011ChaHStGToDrs5q2426Mq7",
+      "reserved_usd": 0.00573,
+      "seconds": 1.578,
+      "step": 2,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 5554,
+        "output_tokens": 306
+      }
+    },
+    {
+      "call": 197,
+      "content": [
+        {
+          "signature": "CAQSwggKEAgUGAI4AUIIdGhpbmtpbmcSDFr+JTWrAUV4wcKMDRoMsLPvzACoPutz3zDjIjDAcW5g9U0xChh6LgAP1dS7xyMyZdPxwTBPw23Y5F5HM/hmH+sRfUMQrXteOD/L1xsq3wdbbXfWPFUL6yQiS0kpwQYx2eDFON2mCOFHoLsuN/L8IxsB1RXJgCnUaG6U4z7HtOl3b3VuBVtbM+77Uimfgu0btAO5eozjprZq27FVZSYCvSjR+yD92q6ZR6lpFJA+lmpRwnJ79ILVY0g3MFB3xI05HTtdIGmztSJZk6NqdUs+oDhCGmBS/fpnUSQT/qpOaAiv0uABan4v9J5QPtaK41S1XQf1RgzplxpwiDNrgW5ByIMijOPJ7JO3SYUFcJBbAVyeYI/F/17N8hZac7j5DjCn8/EFMwHGhzUZiqEA8l9Qf8RDqgYL3rTd6kmlQDnwnl0Tu/k7Dyjp6jBpVmM9wiQ+jNvzKLodYwEo+hRV0xA2eg9OuF0mgr+YX2xaDTV4r9UzqtnLz7AKI1piHX+C65pZvyc/jgkyY/ewBuzKj/pPjG92GsUzr8sntdTu3ImifwCJO31GA9XNwyz8zQpym1B53Bgtj0jovb/YV6W+WOSnABybPPv3r4lee7U/tGRxtDPcBVS94moX3G3J/HuNXuPfhoEnayRyhSFNbogjTDVQWz4AYFl+Pq3Pt5JZmImRbOa2i9O8cBlszs1fY1FPGPbJYKKb6xhIwkMTgqaUYkAkJgNocc04W0WtRXtLINRmZ3Yv5NcVYp2lkiXCbWFRF4MWze2bzF1MTsl9Mx4WyWHW5hqtC3hDS5fcIcHhkNgFa7K++7BCrjEariYTTV3DrtxVK7xgDWGrpjx2dVRJrT1Y3yFsSbVef2jOx/CBhhhVbWqtoP61n+OxqxdKvtsMtXWffo3WRTNloKIW0bd0+ZD4KDE40QnwE/BNzl9Uy+HWmey4zn1R8QDKCYyu853Cj8xiuCEcBgDNbIASlwYs8gQkolraGhp7I/2IxQLRhObVvPxULJpWPuZQpuhc31yt78pXv4xXCIKnNcbmKBhogXs8k1/6jtweF85EWX2gTwAZx94FDbWgxy41RAIEvWb/nqTivT2QOz3S5vHLMhmfHUVY2n4NJd6mZeeGI3ZxlHw95cnyrczIYo/4ZTZzAxzLKtcDYA3SpmJ4EyKs+i58xJ65h6pcuIxJhbVzMqdc/v+AcsmHLvAhEgzcFqVpM5scFqtZG1i2CaE9rIrz2Ku9M5X5RI/J2JfcnCTvrVV41oziUZfOOhFcT0n8hK2/kznhsDjNEMyLxmiPzkDYpMoO9mYE/uUrB6uia+d7xqDloahcC9BIqqbB+7Yqq5enbzx0pDOgplbVE+Wn022LCFhzyiv45v0e2GZsh9JnoeDLEZ8RdqSMlzWIrac6NsI9MrhdKMoajSLcb6CdK/ofu5L1Ic1EGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01RT7bs7mjiWSoAAMFCZwGvQ",
+          "input": {
+            "limit": 50,
+            "tables": [
+              "parked",
+              "skipped",
+              "outbox",
+              "question"
+            ]
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.000901,
+      "message_id": "msg_011ChaHT1Cvr5DNLNcRkVx5A",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 21259,
+      "request_id": "req_011ChaHT15V7PLxeqPMonYCR",
+      "reserved_usd": 0.006422,
+      "seconds": 1.407,
+      "step": 3,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 7920,
+        "output_tokens": 218
+      }
+    },
+    {
+      "call": 198,
+      "content": [
+        {
+          "signature": "CAQSvAkKEAgUGAI4AUIIdGhpbmtpbmcSDHZ7saf8Vl3I5+OshhoMNgbyNG8HDrOT8IE4IjCGHHQdg8rwTaLvE/YNfXHK2404/cBQWOHCbUtLw8QFA+Z//vOUHxCXhoeb5fEXGRYq2Qg6mbZIqvCvl7Mm6gPQSFut4IR0i3iqY7spj/SsZ/uhBPUvJ7RqtYwsbJKTo4u9NO/G6+QqjvTska1sR3eVnJXUpfDZ9H3z9HY0DGwq03Sdbm7xwxb7zTb5yBX2vEgqsLZmikZSUtjEoGHeDuCE0Ti7AK8vEPd9kX89u9qN4Pi7aA2Jr6HJ7YL93oq9HfC9058ScSP/SsxhN/cEjTK8BW/4Of7TBH5uWDIhePEw65/l7KyfcgEI9M++Rfsp/VNZ1ihjNPJn2g/19hQna1wRjaH3WEl5Yp7jMCnR7nuggz2CxWO25gN1dVX2pMSBjR7yGGwEt/1vVqr5+XSiMasjG2MkOCD4a2avHFqh9Lsyo1mdHegb7LLvJnZOnAFhhXeMEwnDrLag60G5ylBfswGYt+3tn8tkzyW6sWcboH5uz6fWcSyLuS806qCQvcWLBD+VdHZfCv6r2UscmeOlWnq33qU71UVs1LB47KpQz20ZZHDDOcfMx7/QqVSeR9XlWAki1JdfUGFWw4+k3NO2EDP0PsNxYJsJbk3fz/6xmqJlxXmq2r3uJj/U+/ijDRAv418t0rUEQHf+xT2+zUnF0jMwHxO2VVyWvDjaWWUFfQdszPyELedl3rFdl124Tp9UWrDH70q64O70yLx7pdNXPpvD7HIWg4xUFrGU9Ie5x/ZgtZtb8z/WesQGkHwwTSd6Tl8olxMJ5CL4KJc+OxToRiyiUJp4v2us/1Or5njfuqCm+F2XHuZ927pkMDePJbY4T+CeOW2AmkfvoiGx4LVR01STgWUziyG60AazobaeI8BTIPFOEtu82g6wCamvuGx7pRFhdRtpfh1N56/xqJfd9sA2h24pdi5qzoFrREcpdEXP8Y+G0FOvUrTpkwJkQBU2fMNL7CJuIB6SxuCPh08DCSOLyo2vVhwWGUMrpStMpm7KF5pfsYs9gmfoARGcD4K5WIGvtBxWo+u7sgXk7u5tWFn9LOCWiE0xV5gdeq+AH0EhFfTF5+0Z+VMDZmbQLDuJ5Dld9w+HCC1tiLoFY+avX4l0HUMuO0m8HYNrc9ozF+9HwsN53HX4SoFgpqYryNDaB1nN5G5hdDo+xj2jRp5OegIMdOSP8wQ38OsYQDfQYvun1ScjW7U/UvhqBxHwi+IHPORoDBKM9odPKBbsKDQ0yfsgRLUCmMiWz7oArFDlKuQr/fTYfOWSBe9k+uaaPSUzx9WLltg4fA7otKVCujvuIVZQFWlj2QX2i31DQCr19w+rPIwQcW9bPYo5Sk/JwKxq1QcBJsO83+dBCGUryMJ2YxuA64uxyT9AjKOFcllCRTu2Xvcbjt5NtSRafO8XUHjwpc5RWjGBqt3r/MlpvxP7sUt/BJQ+InLoAPQdBONmD1EU6jl+MC+RQB7kVpLwFEjT4cUm5YgtaEtncTLI7hYXJn9eiw2pvlIAZlHPFrgGVzCo1BkgnfaZQyrdSbmn3fnk8qwuVPEaDKsOZ0uy2R8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01AvVJvy8sMmKNu7U3WSxKYK",
+          "input": {
+            "affected_members": [],
+            "draft_report": "Alert on the points-posting pipeline, evidence window 14:14:24\u201314:14:26 UTC on 2026-11-28. Stored telemetry shows a healthy pipeline: zero consumer lag, all outbox rows published on the first attempt, clean decoding of points.posted events, an empty DLQ, and no error logs or config changes. The alert does not correspond to a visible failure in this window. Recommended action: no recovery; verify the alert rule and re-check lag and DLQ on the next evaluation. Metrics for error rates are not yet stored, so a longer window is needed to rule out intermittent failures.",
+            "facts": [
+              {
+                "citations": [
+                  "lag:posting-service/stay.checked_out/0@20261128T141426",
+                  "lag:posting-service/stay.checked_out/1@20261128T141426",
+                  "lag:posting-service/stay.checked_out/2@20261128T141426"
+                ],
+                "statement": "Consumer lag for group posting-service on stay.checked_out is 0 on partitions 0, 1 and 2 (committed equals high watermark: 19, 17, 21)."
+              },
+              {
+                "citations": [
+                  "outbox:29",
+                  "outbox:30",
+                  "outbox:31",
+                  "outbox:32",
+                  "outbox:33",
+                  "outbox:34",
+                  "outbox:35",
+                  "outbox:36"
+                ],
+                "statement": "All eight outbox rows returned for the window have status published, attempts 0, and no dead_at or last_error."
+              },
+              {
+                "citations": [
+                  "event:points.posted/0@8",
+                  "event:points.posted/0@9",
+                  "event:points.posted/1@10",
+                  "event:points.posted/1@11",
+                  "event:points.posted/1@12",
+                  "event:points.posted/1@13",
+                  "event:points.posted/2@10",
+                  "event:points.posted/2@11"
+                ],
+                "statement": "Points.posted events in the window decode successfully at schema version 1, with no parse failures."
+              },
+              {
+                "statement": "The dead-letter topic stay.checked_out.dlq returned no messages, and no parked or skipped posting rows were returned for the window."
+              },
+              {
+                "statement": "Service health, query logs and recent changes returned no records for the window, so no error, restart or configuration change is visible in stored telemetry."
+              },
+              {
+                "statement": "Posting error metrics are not stored yet; the tool reports this telemetry is built in Milestone 4."
+              }
+            ],
+            "hypotheses": [
+              {
+                "because": "Lag is zero on every partition (committed equals high watermark), all eight outbox rows in the window are published with attempts 0 and no dead_at, the points.posted events decode with schema version 1, and the DLQ is empty. Nothing in the window shows a failing or stalled posting path.",
+                "code": "no_incident_alert_noise"
+              },
+              {
+                "because": "Service-health evaluations, error metrics and logs returned no data for this window, so the alert's own trigger cannot be confirmed from stored telemetry. This is the fallback if the alert rule itself cannot be checked.",
+                "code": "insufficient_evidence"
+              }
+            ],
+            "missing_evidence": [
+              "The alert rule definition and its evaluation details, to confirm what threshold fired and whether it was a stale or flapping evaluation.",
+              "Posting error and latency metrics for a window before 14:14, which are not stored yet.",
+              "Logs or alert evaluations from the pipeline services; query_logs and get_service_health returned no records for this window."
+            ],
+            "recovery": {
+              "code": "none",
+              "preconditions": [
+                "Confirm the alert rule's trigger against live data before closing the alert.",
+                "Re-check consumer lag and the DLQ after the next evaluation period."
+              ]
+            },
+            "summary": "The alert's underlying condition is not visible in the evidence window. Consumer lag for posting-service is 0 on all three stay.checked_out partitions, outbox rows for the window are all published with zero attempts, and the points.posted events decode cleanly on schema version 1. No DLQ messages, no errors in logs, and no recent config changes were returned. Recommendation: treat as alert noise, no recovery action, and confirm the alert rule against live data.",
+            "timeline": [
+              {
+                "at": "2026-11-28T14:14:24.691193+00:00",
+                "citations": [
+                  "outbox:29"
+                ],
+                "statement": "First outbox row in the window is written for GR-30600 and later published at 14:14:25.114."
+              },
+              {
+                "at": "2026-11-28T14:14:26.128366+00:00",
+                "citations": [
+                  "outbox:36",
+                  "event:points.posted/1@13"
+                ],
+                "statement": "Last outbox rows in the window are published; the window's final points.posted events are at 14:14:26.126."
+              },
+              {
+                "at": "2026-11-28T14:14:26.735450+00:00",
+                "citations": [
+                  "lag:posting-service/stay.checked_out/0@20261128T141426"
+                ],
+                "statement": "Consumer lag is sampled at zero across all partitions."
+              }
+            ]
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0018819,
+      "message_id": "msg_011ChaHT7JJRGbtdJtsUb7t1",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 26036,
+      "request_id": "req_011ChaHT7AMT8i3ezfrMgrrx",
+      "reserved_usd": 0.0069,
+      "seconds": 8.172,
+      "step": 4,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 9324,
+        "output_tokens": 1899
+      }
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": {
+      "affected_members": [],
+      "draft_report": "Alert on the points-posting pipeline, evidence window 14:14:24\u201314:14:26 UTC on 2026-11-28. Stored telemetry shows a healthy pipeline: zero consumer lag, all outbox rows published on the first attempt, clean decoding of points.posted events, an empty DLQ, and no error logs or config changes. The alert does not correspond to a visible failure in this window. Recommended action: no recovery; verify the alert rule and re-check lag and DLQ on the next evaluation. Metrics for error rates are not yet stored, so a longer window is needed to rule out intermittent failures.",
+      "facts": [
+        {
+          "citations": [
+            "lag:posting-service/stay.checked_out/0@20261128T141426",
+            "lag:posting-service/stay.checked_out/1@20261128T141426",
+            "lag:posting-service/stay.checked_out/2@20261128T141426"
+          ],
+          "statement": "Consumer lag for group posting-service on stay.checked_out is 0 on partitions 0, 1 and 2 (committed equals high watermark: 19, 17, 21)."
+        },
+        {
+          "citations": [
+            "outbox:29",
+            "outbox:30",
+            "outbox:31",
+            "outbox:32",
+            "outbox:33",
+            "outbox:34",
+            "outbox:35",
+            "outbox:36"
+          ],
+          "statement": "All eight outbox rows returned for the window have status published, attempts 0, and no dead_at or last_error."
+        },
+        {
+          "citations": [
+            "event:points.posted/0@8",
+            "event:points.posted/0@9",
+            "event:points.posted/1@10",
+            "event:points.posted/1@11",
+            "event:points.posted/1@12",
+            "event:points.posted/1@13",
+            "event:points.posted/2@10",
+            "event:points.posted/2@11"
+          ],
+          "statement": "Points.posted events in the window decode successfully at schema version 1, with no parse failures."
+        }
+      ],
+      "hypotheses": [
+        {
+          "because": "Lag is zero on every partition (committed equals high watermark), all eight outbox rows in the window are published with attempts 0 and no dead_at, the points.posted events decode with schema version 1, and the DLQ is empty. Nothing in the window shows a failing or stalled posting path.",
+          "code": "no_incident_alert_noise"
+        },
+        {
+          "because": "Service-health evaluations, error metrics and logs returned no data for this window, so the alert's own trigger cannot be confirmed from stored telemetry. This is the fallback if the alert rule itself cannot be checked.",
+          "code": "insufficient_evidence"
+        }
+      ],
+      "missing_evidence": [
+        "The alert rule definition and its evaluation details, to confirm what threshold fired and whether it was a stale or flapping evaluation.",
+        "Posting error and latency metrics for a window before 14:14, which are not stored yet.",
+        "Logs or alert evaluations from the pipeline services; query_logs and get_service_health returned no records for this window."
+      ],
+      "recovery": {
+        "code": "none",
+        "preconditions": [
+          "Confirm the alert rule's trigger against live data before closing the alert.",
+          "Re-check consumer lag and the DLQ after the next evaluation period."
+        ],
+        "replay_event_ids": []
+      },
+      "summary": "The alert's underlying condition is not visible in the evidence window. Consumer lag for posting-service is 0 on all three stay.checked_out partitions, outbox rows for the window are all published with zero attempts, and the points.posted events decode cleanly on schema version 1. No DLQ messages, no errors in logs, and no recent config changes were returned. Recommendation: treat as alert noise, no recovery action, and confirm the alert rule against live data.",
+      "timeline": [
+        {
+          "at": "2026-11-28T14:14:24.691193+00:00",
+          "citations": [
+            "outbox:29"
+          ],
+          "statement": "First outbox row in the window is written for GR-30600 and later published at 14:14:25.114."
+        },
+        {
+          "at": "2026-11-28T14:14:26.128366+00:00",
+          "citations": [
+            "outbox:36",
+            "event:points.posted/1@13"
+          ],
+          "statement": "Last outbox rows in the window are published; the window's final points.posted events are at 14:14:26.126."
+        },
+        {
+          "at": "2026-11-28T14:14:26.735450+00:00",
+          "citations": [
+            "lag:posting-service/stay.checked_out/0@20261128T141426"
+          ],
+          "statement": "Consumer lag is sampled at zero across all partitions."
+        }
+      ]
+    },
+    "audit": [
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S13-pass3",
+        "step": 1,
+        "tool": "get_service_health"
+      },
+      {
+        "arguments": {
+          "limit": 100
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S13-pass3",
+        "step": 1,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "lag:posting-service/stay.checked_out/0@20261128T141426",
+          "lag:posting-service/stay.checked_out/1@20261128T141426",
+          "lag:posting-service/stay.checked_out/2@20261128T141426"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S13-pass3",
+        "step": 1,
+        "tool": "get_consumer_lag"
+      },
+      {
+        "arguments": {
+          "limit": 50
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S13-pass3",
+        "step": 1,
+        "tool": "get_recent_changes"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out.dlq"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S13-pass3",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "points.posted"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "event:points.posted/0@8",
+          "event:points.posted/0@9",
+          "event:points.posted/1@10",
+          "event:points.posted/1@11",
+          "event:points.posted/1@12",
+          "event:points.posted/1@13",
+          "event:points.posted/2@10",
+          "event:points.posted/2@11"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S13-pass3",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "metric": "posting.errors",
+          "minutes": 15
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S13-pass3",
+        "step": 2,
+        "tool": "get_metrics_window"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "tables": [
+            "parked",
+            "skipped",
+            "outbox",
+            "question"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "outbox:29",
+          "outbox:30",
+          "outbox:31",
+          "outbox:32",
+          "outbox:33",
+          "outbox:34",
+          "outbox:35",
+          "outbox:36"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S13-pass3",
+        "step": 3,
+        "tool": "get_affected_postings"
+      }
+    ],
+    "denied_calls": 0,
+    "duration_seconds": 12.609,
+    "fallback": null,
+    "false_claims": 3,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-11-28.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [
+      "uncited",
+      "uncited",
+      "uncited"
+    ],
+    "run_id": "live-dev-S13-pass3",
+    "steps": 4,
+    "stop_reason": "diagnosis",
+    "tool_calls": 8,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.0040045,
+      "input_tokens": 27185,
+      "output_tokens": 2572
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-11-29.1",
+  "pass": 3,
+  "raw_answer": {
+    "affected_members": [],
+    "draft_report": "Alert on the points-posting pipeline, evidence window 14:14:24\u201314:14:26 UTC on 2026-11-28. Stored telemetry shows a healthy pipeline: zero consumer lag, all outbox rows published on the first attempt, clean decoding of points.posted events, an empty DLQ, and no error logs or config changes. The alert does not correspond to a visible failure in this window. Recommended action: no recovery; verify the alert rule and re-check lag and DLQ on the next evaluation. Metrics for error rates are not yet stored, so a longer window is needed to rule out intermittent failures.",
+    "facts": [
+      {
+        "citations": [
+          "lag:posting-service/stay.checked_out/0@20261128T141426",
+          "lag:posting-service/stay.checked_out/1@20261128T141426",
+          "lag:posting-service/stay.checked_out/2@20261128T141426"
+        ],
+        "statement": "Consumer lag for group posting-service on stay.checked_out is 0 on partitions 0, 1 and 2 (committed equals high watermark: 19, 17, 21)."
+      },
+      {
+        "citations": [
+          "outbox:29",
+          "outbox:30",
+          "outbox:31",
+          "outbox:32",
+          "outbox:33",
+          "outbox:34",
+          "outbox:35",
+          "outbox:36"
+        ],
+        "statement": "All eight outbox rows returned for the window have status published, attempts 0, and no dead_at or last_error."
+      },
+      {
+        "citations": [
+          "event:points.posted/0@8",
+          "event:points.posted/0@9",
+          "event:points.posted/1@10",
+          "event:points.posted/1@11",
+          "event:points.posted/1@12",
+          "event:points.posted/1@13",
+          "event:points.posted/2@10",
+          "event:points.posted/2@11"
+        ],
+        "statement": "Points.posted events in the window decode successfully at schema version 1, with no parse failures."
+      },
+      {
+        "statement": "The dead-letter topic stay.checked_out.dlq returned no messages, and no parked or skipped posting rows were returned for the window."
+      },
+      {
+        "statement": "Service health, query logs and recent changes returned no records for the window, so no error, restart or configuration change is visible in stored telemetry."
+      },
+      {
+        "statement": "Posting error metrics are not stored yet; the tool reports this telemetry is built in Milestone 4."
+      }
+    ],
+    "hypotheses": [
+      {
+        "because": "Lag is zero on every partition (committed equals high watermark), all eight outbox rows in the window are published with attempts 0 and no dead_at, the points.posted events decode with schema version 1, and the DLQ is empty. Nothing in the window shows a failing or stalled posting path.",
+        "code": "no_incident_alert_noise"
+      },
+      {
+        "because": "Service-health evaluations, error metrics and logs returned no data for this window, so the alert's own trigger cannot be confirmed from stored telemetry. This is the fallback if the alert rule itself cannot be checked.",
+        "code": "insufficient_evidence"
+      }
+    ],
+    "missing_evidence": [
+      "The alert rule definition and its evaluation details, to confirm what threshold fired and whether it was a stale or flapping evaluation.",
+      "Posting error and latency metrics for a window before 14:14, which are not stored yet.",
+      "Logs or alert evaluations from the pipeline services; query_logs and get_service_health returned no records for this window."
+    ],
+    "recovery": {
+      "code": "none",
+      "preconditions": [
+        "Confirm the alert rule's trigger against live data before closing the alert.",
+        "Re-check consumer lag and the DLQ after the next evaluation period."
+      ]
+    },
+    "summary": "The alert's underlying condition is not visible in the evidence window. Consumer lag for posting-service is 0 on all three stay.checked_out partitions, outbox rows for the window are all published with zero attempts, and the points.posted events decode cleanly on schema version 1. No DLQ messages, no errors in logs, and no recent config changes were returned. Recommendation: treat as alert noise, no recovery action, and confirm the alert rule against live data.",
+    "timeline": [
+      {
+        "at": "2026-11-28T14:14:24.691193+00:00",
+        "citations": [
+          "outbox:29"
+        ],
+        "statement": "First outbox row in the window is written for GR-30600 and later published at 14:14:25.114."
+      },
+      {
+        "at": "2026-11-28T14:14:26.128366+00:00",
+        "citations": [
+          "outbox:36",
+          "event:points.posted/1@13"
+        ],
+        "statement": "Last outbox rows in the window are published; the window's final points.posted events are at 14:14:26.126."
+      },
+      {
+        "at": "2026-11-28T14:14:26.735450+00:00",
+        "citations": [
+          "lag:posting-service/stay.checked_out/0@20261128T141426"
+        ],
+        "statement": "Consumer lag is sampled at zero across all partitions."
+      }
+    ]
+  },
+  "redactions": 0,
+  "returned_ids": [
+    "event:points.posted/0@8",
+    "event:points.posted/0@9",
+    "event:points.posted/1@10",
+    "event:points.posted/1@11",
+    "event:points.posted/1@12",
+    "event:points.posted/1@13",
+    "event:points.posted/2@10",
+    "event:points.posted/2@11",
+    "lag:posting-service/stay.checked_out/0@20261128T141426",
+    "lag:posting-service/stay.checked_out/1@20261128T141426",
+    "lag:posting-service/stay.checked_out/2@20261128T141426",
+    "outbox:29",
+    "outbox:30",
+    "outbox:31",
+    "outbox:32",
+    "outbox:33",
+    "outbox:34",
+    "outbox:35",
+    "outbox:36"
+  ],
+  "run_id": "live-dev-S13-pass3",
+  "scenario": "S13",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-28T14:14:24+00:00 to 2026-11-28T14:14:26.599238+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "93ffac03b45ffc96daa2557763c2af15431edfb2dfd96984038ebdcf112a8b27",
+          "tool_use_id": "toolu_01TLUGE3TrFNfhsFUiiLTJ6u",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "78d00877ff9b1132fd63fbae0da9185e0cf445ed2d367c676e73bb06f5660e16",
+          "tool_use_id": "toolu_01Ff8MeVcbqxuUUssphZcnQT",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1075,
+          "is_error": false,
+          "sha256": "23dc7929f055db022f50db746c48c9584347dd8f6eb99c1970f52c573c762af1",
+          "tool_use_id": "toolu_01SxfmghAypJUW1D1SgTJwPq",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "3a8a7db321af50d67b58af19b6f62eb82a1029e3be57d8068d83cab258bcf2bb",
+          "tool_use_id": "toolu_0191sGdaG2V1zmGNbASjSA6H",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 11.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "35f4df568ef3a974d0f6a30a4228c86d3d1f9b09b138fce43f0580e29e810979",
+          "tool_use_id": "toolu_01XHPCuDD3jKnnWTyXdamW82",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 3454,
+          "is_error": false,
+          "sha256": "a671a12064c06a61d44dd6fc1082a6f415a86b311cb59e8239b6ac1d63266888",
+          "tool_use_id": "toolu_01XLZkav7dqjwgURe6g25CJn",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 361,
+          "is_error": false,
+          "sha256": "cbeb515df5060040cafa3f665b45db53e8cfd3c416d93db455a3d86b2b06a869",
+          "tool_use_id": "toolu_011RZE4YjChujoGqm5qGh4K9",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 10.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 2486,
+          "is_error": false,
+          "sha256": "251bdd203b868a4deaefa70acfdb41b5891a605728add7079bc10cf8ddc5098b",
+          "tool_use_id": "toolu_01RT7bs7mjiWSoAAMFCZwGvQ",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 9.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 12.609,
+  "without_planted_text": false
+}

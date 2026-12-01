@@ -1,9 +1,9 @@
 # Session handoff
 
-**Updated:** 2026-11-29 (UTC). **RFC-0002 Phases 1 to 6 are done for what each owns (Phase 5: human-approved
+**Updated:** 2026-11-30 (UTC). **RFC-0002 Phases 1 to 6 are done for what each owns (Phase 5: human-approved
 replay, ADR-0027 to ADR-0029; Phase 6: the mock evaluation of the 18 dev incidents, results in
-`benchmarks/results/mock/`, mock providers only). Phase 7: the live provider and runner are built and proved
-with a dry run (ADR-0030); the live run itself is NOT RUN and needs the owner's go-ahead. The pre-registration is frozen.** All 18 scenarios trigger and reset on a real stack in GitHub Actions (6 in the
+`benchmarks/results/mock/`, mock providers only). Phase 7: the live provider and runner (ADR-0030), and the one
+live run on the 18 dev incidents (2026-11-30, Claude Haiku 5.5, 57 runs, $0.36): top-1 32/54, the rules 12/18. The pre-registration is frozen.** All 18 scenarios trigger and reset on a real stack in GitHub Actions (6 in the
 required CI job, 12 in the "Scenario batch" workflow), Kafka asks every client for a login with a broker-enforced
 access list, evidence is read through read-only logins, and a minimal rules baseline answers the 18 dev incidents
 offline. Merged: PRs #11 to #21. **$0 spent** of the $3 live-run cap.
@@ -20,12 +20,11 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
-2. Run `scripts\test.ps1`: it should give **1259 passed, 219 skipped**, coverage 87% (after the Phase 7 build and amendment 4). Next piece: the Phase 7 live run itself. **It waits for the owner to confirm the key and say "machine is free".** Then, in this order:
-   1. `scripts\preflight.ps1 -Profile live-ai` must say READY (never open `.env`).
-   2. `uv run python -m app.evaluation.live_dev --live --confirm "machine is free" --only S05 --passes 1` (one run, under a cent). Check the stored run holds the full answer text and that `call-ledger.jsonl` matches the run's tokens and cost.
-   3. Rewrite the cost estimate in the verification log with the measured output tokens.
-   4. If clean: `uv run python -m app.evaluation.live_dev --live --confirm "machine is free"` (the other 56 runs; $2.85 at most, $3 cap in code).
-   5. Commit `benchmarks/results/live/` in a PR; change `test_no_live_result_is_committed_before_the_owners_go_ahead` to check the result; write the failure analysis.
+2. Run `scripts\test.ps1`: it should give about **1270 passed, 219 skipped**, coverage 87%. **The Phase 7 live run is done (2026-11-30)**: 57 runs, $0.36 of the $3 cap, results in `benchmarks/results/live/`, numbers in the verification log, "M3 Phase 7: the one live run". Dev only: it decides no hypothesis. Open for the owner, none started:
+   1. **Five runs had no answer because of `APIConnectionError`** (S13 to S17, pass 2). They are scored as "no answer", as the protocol says. Re-running only those five would cost about $0.03 and needs the owner's OK.
+   2. **Two findings about the measurement, not changed:** most of the 88 false claims are uncited statements of absence; and S17's comparison counts run-to-run variation as a behaviour change. Either change before M9 is an amendment.
+   3. **The failure analysis for the live run** (protocol section 7) is not written yet.
+   4. `.env` is still in live mode. `scripts\env_set_live.ps1 -Off` goes back to mock and empties the key.
    The key is never put in a workflow or a repository secret (owner's rule; a test checks no workflow names it).
 3. Continue with the first phase below that isn't done. The plan is approved: no new approval is needed for a
    phase, only for what "Standing orders" lists.

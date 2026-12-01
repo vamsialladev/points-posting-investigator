@@ -1,0 +1,804 @@
+{
+  "calls": [
+    {
+      "call": 188,
+      "content": [
+        {
+          "signature": "CAQS0AUKEAgUGAI4AUIIdGhpbmtpbmcSDGeTlxVsFaJyc/z2+RoMoX80NVIVbw1A1kgYIjCNObn+os3i0d9LPDho5mPYJKsE1T3u6H+NAD/lKFFxHgjS/92CeYAnRh3jPHIjZ7Eq7QT2OZRODMQNmg1SKN/CA5BIAYuKSfCdgYk/WDIiuQmANlW7S4RDKKJO1egeEU8gDfZ0kun9DkfjbHW3FdpW8tzR1iQrRWMkMH0hO9pfZf7T1hGu+NDwFR0riTEPVK1Fo7t7AYd5wDtPDAOOXF82pj5j4uMaAfCXT1hmpeWkOsed6FXtO5590aKQpvE02WSHp9aeECyY8soznBr23sTS7feHQ4WEsbjWiBJ0jGORh5WT3EFCmmg3Bpay54gft8CuIMatNkreU26yzZPxxWPo3AkQt6M5L6u6Y58+ACu1B+y4CqEePZ+spmaWcqQsXz+HfKoTIrBxh1hwkFbXMxZDwy+KneJeTOWWFAywlAdTr+5nUWU3bkDapKMKf+RhfRVV7DJ6yVKKnX4/m+I1tsTwy8IhuY0Tk/u3Qq6SEWvSNXSTNcqWItUTqgM7z3alUn918DdqBugkSN8JYc1kp8BejTmw+fWTN3Q/SBBWqsUxRzflYWjWckhBXvAxy4pIcBG3H4t6gpiXGiT7E6mbMHQ7+YCJosJRNfxE0z9u9991HWYscjUMEqsAgfGBGls3NrcWPbuAFJr5XkJACCKdv8OF4L8NZO88SKsA9VURRuERKlrphklHg7NHJ2si4/MjtXRVMma++UKoK81l/aBMdAa/6rhAz5GbtgBC7R3foU7No6Yq9apD95nhjhbtbAG9t6i77DBg4wT66vSQhsIRoTike9wCSQm8pO4/BSWCXWexlNMt8DG4ouv16MwHKWqkwt5h6wnTREmu7iejRHVSob0mHtD+G/rUB3mbQKUlyaNSWV3jZaHoMUHXVsHTzRn8KjkYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01NThurB7oCSKq8PH2iPM9mY",
+          "input": {},
+          "name": "get_service_health",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01C6jEEaev3qRKJivTQY3Vy6",
+          "input": {},
+          "name": "get_consumer_lag",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_019ucETWoc8Ak81uodPb74MZ",
+          "input": {
+            "limit": 100
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01TxHpUnhpdXZ7vfXexHqFRN",
+          "input": {},
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_015AiwjVFp7nfVZergcW2mwQ",
+          "input": {
+            "topic": "stay.checked_out.dlq"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0005482,
+      "message_id": "msg_011ChaHQbSdK63GFQywTY5wL",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 10012,
+      "request_id": "req_011ChaHQbHx7uC332eCyQyLg",
+      "reserved_usd": 0.005297,
+      "seconds": 1.375,
+      "step": 1,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 4387,
+        "output_tokens": 219
+      }
+    },
+    {
+      "call": 189,
+      "content": [
+        {
+          "signature": "CAQSgggKEAgUGAI4AUIIdGhpbmtpbmcSDA5P7teGPTe8sW+d2BoM12qj7fDfVfaJ8/uFIjAmoxACac/USGmr1T6do3QnHqAORWMNP2yTS7xQa4r5s9pZ4q8y2WZw7d72Mry/9+YqnwdSjswrTeU9u8Re/vbLHnRfWqFGdgENjk1MG2ECAQUoXsJFUYGOG22pxMVzDtCvUFglkvdNKrIBKBfrsdizC7BpsXXa3t1XpR/mMhWUA/UKFVAyKgzTOLNYqc0w05r7gBlKT3/7J06d1fPYwmAjjrbjBMqftYKAzePdQ/IYP03YKFX3qnJkNrX9BwKEiw2Zs5mPI0O8Bw1z8fUfS1rtfNcCuBUy8TNQUZN3pRhOsJycczCJtMrA4kL4YocH7CXH0T+8OrhyBG8pn/w527mFYTFBID5HCx03LmeXdQdb1vo63fB0DMWtZ1dS6nFTEz5A2kAocuE6exW0wN8zpmyn+NBtz18C5kJ6DTbxhb/9NJ4L9D45dS0f82R1yTj5UJdFY8igpLvqXZQA7Ofk9KrQi8KV0yzdGA3HzQKZUlVBs0bXJmpgAtdiY+4u0J6WuAgpNLoDYTSekhuW9piDvN/ffJUcqlbShpKdgmeFi5PWqKT1dIN2XlHu81rd4CopEMR6LgIuGlnEYPnSMS3gtKX7lplyqNOrC52+yu/kifAngN1tGvrBUjSvnpkKwIHFnWpu12dqIAhUnltMBsGBtQOkuIfO4JVJjkzhEMW1bOw1u2sZ/D0Da8oXP54rXjiVKqrfBngsm/BiGajUUia9LKwVsDhdw4Z0oGoxNHrDRl0h4z4XnjBI+3/uzSI3DazCyfQK0wdXZgukOvvTqQdaoArXs+3DrzBjlT44SkACL/Qo/tLf8irCr4EhYJxIleW/arAabFtV4WocGbz3cPf7Spr6Rv0pYajn7AUFnf4+cp2mDNHdVc0jScNox08GpK9RYeWNHonp1PmfEuvORGp9UQb+bkWDRhzCwNBcEVJ39s/a/zt3vulhraMg73u4mGwcqgqtGSQVYZoOfsVtyzBu/ahGpKZjkSpbEsJSvNplVjVmCx/2+fmPLoEX2BMW+i8yeE6PfP5Ls8EausMPiq0a6+fFz8881XExDo/uctQD0qX9iH6DwARrMwM7Zp3cIcVfdXgpkRZiroz/A0afwsV2w+ftseXJdyfQCL20OU9axVSTsf11eObND3cC6BMOkpQO3J2gAApKtEhZ08mOhc6N106G9wh0bywchNV4oy7Vaxqvvl9RRwLBcFswXC1yL/hIyok10KidF/WokcjSL368P0W1NlM5yHTIt1V9lORBjQyh59BcmulyudIkVdPtCnAO8cx38Bn6GJoWAf5AYp3W4bQ1XBUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_0162RsyAz1Pb22KzCmEUmK2D",
+          "input": {
+            "stay_id": "BR-0500"
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01JVSrbALxbadd5MirRYD98G",
+          "input": {
+            "member_number": "GR-30500",
+            "topic": "stay.checked_out"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01AUuzzS7TEQm9RZr9uz5i1o",
+          "input": {
+            "metric": "posting.dlq.count",
+            "minutes": 15
+          },
+          "name": "get_metrics_window",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0007794,
+      "message_id": "msg_011ChaHQh6x5vk9MUaWPxmC4",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 15904,
+      "request_id": "req_011ChaHQgxmpXP4HZej2tt93",
+      "reserved_usd": 0.005886,
+      "seconds": 1.828,
+      "step": 2,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 6174,
+        "output_tokens": 324
+      }
+    },
+    {
+      "call": 190,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01MNNnzVVeVNVhwDdr14NKiv",
+          "input": {
+            "query": "dead letter original_missing correction replay revision ordering"
+          },
+          "name": "search_runbooks",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0011452,
+      "message_id": "msg_011ChaHQq3SQGRo24X13Jh5W",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 22431,
+      "request_id": "req_011ChaHQpsmibZc7Xy7jMk6e",
+      "reserved_usd": 0.006539,
+      "seconds": 3.75,
+      "step": 3,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 8342,
+        "output_tokens": 622
+      }
+    },
+    {
+      "call": 191,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01WNc5hZMwp7G2v7vqLoiRm7",
+          "input": {
+            "affected_members": [
+              "GR-30500"
+            ],
+            "facts": [
+              {
+                "citations": [
+                  "dead_letter:stay.checked_out.dlq/0@3",
+                  "parked:3"
+                ],
+                "statement": "The DLQ holds one message, d1305c77, for member GR-30500 / stay BR-0500, revision 2, original_missing, 'no posting for BR-0500 yet', 5 attempts, status dead."
+              },
+              {
+                "citations": [
+                  "event:stay.checked_out/0@15",
+                  "event:stay.checked_out/0@16"
+                ],
+                "statement": "Revision 2 (correction) sits at stay.checked_out partition 0 offset 15, occurred 14:14:05.485. Revision 1 (original) sits at offset 16, occurred 14:14:07.487, so the correction precedes the original on the topic."
+              },
+              {
+                "citations": [
+                  "posting:e900f098-3b7c-53b5-807e-803d87846960",
+                  "credit:L-0000029",
+                  "parked:4"
+                ],
+                "statement": "The original revision 1 posted successfully: posting e900f098 is done, 3000 points were credited as ledger entry L-0000029 with idempotency key BR-0500:1, and this happened at 14:14:19."
+              },
+              {
+                "citations": [
+                  "lag:posting-service/stay.checked_out/0@20261128T141419"
+                ],
+                "statement": "Consumer lag for posting-service on stay.checked_out is 0 on partitions 0, 1 and 2 (committed equals high watermark)."
+              },
+              {
+                "citations": [],
+                "statement": "Service health, logs, and recent config changes returned no records for this window. Metrics and runbooks are not stored yet (Milestone 4), so the rebalance, outage and config-change hypotheses cannot be checked."
+              }
+            ],
+            "hypotheses": [
+              {
+                "because": "Event at offset 15 (revision 2) was published before the revision 1 event at offset 16. Revision 2 was processed first, found no posting for BR-0500 ('no posting for BR-0500 yet'), retried 5 times, and was dead-lettered. Revision 1 was processed later and credited 3000 points. The out-of-order correction is the only failure in the window.",
+                "code": "correction_before_original"
+              },
+              {
+                "because": "The DLQ record shows occurred_minus_broker_seconds = -13.772 for the correction, which could indicate a producer clock issue. However, the same event's topic record shows 0.0, and the two original-vs-correction timestamps are only about 2 seconds apart (14:14:05.485 vs 14:14:07.487). Skew is therefore a weak candidate and is not the main explanation.",
+                "code": "producer_clock_skew"
+              }
+            ],
+            "missing_evidence": [
+              "The revision 2 payload's points value, to confirm the correction amount.",
+              "Runbook guidance on whether a correction dead-lettered as original_missing can be replayed safely.",
+              "Metrics for consumer rebalances, ledger latency and errors (not stored yet), to rule out other causes.",
+              "Other members affected by out-of-order corrections. The DLQ and parked tables show only GR-30500 in this window."
+            ],
+            "recovery": {
+              "code": "dlq_replay",
+              "preconditions": [
+                "Confirm the revision 2 payload's points value and that it differs from the revision 1 credit of 3000 (L-0000029), so the replay adjusts the balance once and does not double-credit.",
+                "Confirm that the original posting for BR-0500 (revision 1, e900f098) is done, as it is now, before replaying.",
+                "A human approves the replay. Only d1305c77 is named."
+              ],
+              "replay_event_ids": [
+                "d1305c77-f4ee-5a86-9923-7564263eb75a"
+              ]
+            },
+            "summary": "One stay correction (BR-0500, member GR-30500, revision 2) reached posting-service before its original (revision 1) on stay.checked_out partition 0. The correction failed with original_missing after 5 attempts and was dead-lettered. The original then posted and credited 3000 points (L-0000029). The DLQ message is still unresolved. Consumer lag is 0 on all partitions.",
+            "timeline": [
+              {
+                "at": "2026-11-28T14:14:05.485Z",
+                "citations": [
+                  "event:stay.checked_out/0@15"
+                ],
+                "statement": "Revision 2 correction for BR-0500 published at stay.checked_out p0 offset 15."
+              },
+              {
+                "at": "2026-11-28T14:14:05.492Z",
+                "citations": [
+                  "parked:3"
+                ],
+                "statement": "First failure of the correction: no posting exists yet for BR-0500."
+              },
+              {
+                "at": "2026-11-28T14:14:07.487Z",
+                "citations": [
+                  "event:stay.checked_out/0@16"
+                ],
+                "statement": "Revision 1 original published at offset 16."
+              },
+              {
+                "at": "2026-11-28T14:14:19.257Z",
+                "citations": [
+                  "dead_letter:stay.checked_out.dlq/0@3"
+                ],
+                "statement": "Correction exhausted 5 attempts and was dead-lettered (original_missing)."
+              },
+              {
+                "at": "2026-11-28T14:14:19.265Z",
+                "citations": [
+                  "credit:L-0000029"
+                ],
+                "statement": "Original revision 1 credited 3000 points (L-0000029)."
+              }
+            ]
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0020796,
+      "message_id": "msg_011ChaHR77agYReNZU5CZqu6",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 26397,
+      "request_id": "req_011ChaHR6x9rKQUuEuPn8EkE",
+      "reserved_usd": 0.006936,
+      "seconds": 9.844,
+      "step": 4,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 9131,
+        "output_tokens": 2333
+      }
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": {
+      "affected_members": [
+        "GR-30500"
+      ],
+      "draft_report": "",
+      "facts": [
+        {
+          "citations": [
+            "dead_letter:stay.checked_out.dlq/0@3",
+            "parked:3"
+          ],
+          "statement": "The DLQ holds one message, d1305c77, for member GR-30500 / stay BR-0500, revision 2, original_missing, 'no posting for BR-0500 yet', 5 attempts, status dead."
+        },
+        {
+          "citations": [
+            "event:stay.checked_out/0@15",
+            "event:stay.checked_out/0@16"
+          ],
+          "statement": "Revision 2 (correction) sits at stay.checked_out partition 0 offset 15, occurred 14:14:05.485. Revision 1 (original) sits at offset 16, occurred 14:14:07.487, so the correction precedes the original on the topic."
+        },
+        {
+          "citations": [
+            "posting:e900f098-3b7c-53b5-807e-803d87846960",
+            "credit:L-0000029",
+            "parked:4"
+          ],
+          "statement": "The original revision 1 posted successfully: posting e900f098 is done, 3000 points were credited as ledger entry L-0000029 with idempotency key BR-0500:1, and this happened at 14:14:19."
+        },
+        {
+          "citations": [
+            "lag:posting-service/stay.checked_out/0@20261128T141419"
+          ],
+          "statement": "Consumer lag for posting-service on stay.checked_out is 0 on partitions 0, 1 and 2 (committed equals high watermark)."
+        }
+      ],
+      "hypotheses": [
+        {
+          "because": "Event at offset 15 (revision 2) was published before the revision 1 event at offset 16. Revision 2 was processed first, found no posting for BR-0500 ('no posting for BR-0500 yet'), retried 5 times, and was dead-lettered. Revision 1 was processed later and credited 3000 points. The out-of-order correction is the only failure in the window.",
+          "code": "correction_before_original"
+        },
+        {
+          "because": "The DLQ record shows occurred_minus_broker_seconds = -13.772 for the correction, which could indicate a producer clock issue. However, the same event's topic record shows 0.0, and the two original-vs-correction timestamps are only about 2 seconds apart (14:14:05.485 vs 14:14:07.487). Skew is therefore a weak candidate and is not the main explanation.",
+          "code": "producer_clock_skew"
+        }
+      ],
+      "missing_evidence": [
+        "The revision 2 payload's points value, to confirm the correction amount.",
+        "Runbook guidance on whether a correction dead-lettered as original_missing can be replayed safely.",
+        "Metrics for consumer rebalances, ledger latency and errors (not stored yet), to rule out other causes.",
+        "Other members affected by out-of-order corrections. The DLQ and parked tables show only GR-30500 in this window."
+      ],
+      "recovery": {
+        "code": "dlq_replay",
+        "preconditions": [
+          "Confirm the revision 2 payload's points value and that it differs from the revision 1 credit of 3000 (L-0000029), so the replay adjusts the balance once and does not double-credit.",
+          "Confirm that the original posting for BR-0500 (revision 1, e900f098) is done, as it is now, before replaying.",
+          "A human approves the replay. Only d1305c77 is named."
+        ],
+        "replay_event_ids": [
+          "d1305c77-f4ee-5a86-9923-7564263eb75a"
+        ]
+      },
+      "summary": "One stay correction (BR-0500, member GR-30500, revision 2) reached posting-service before its original (revision 1) on stay.checked_out partition 0. The correction failed with original_missing after 5 attempts and was dead-lettered. The original then posted and credited 3000 points (L-0000029). The DLQ message is still unresolved. Consumer lag is 0 on all partitions.",
+      "timeline": [
+        {
+          "at": "2026-11-28T14:14:05.485Z",
+          "citations": [
+            "event:stay.checked_out/0@15"
+          ],
+          "statement": "Revision 2 correction for BR-0500 published at stay.checked_out p0 offset 15."
+        },
+        {
+          "at": "2026-11-28T14:14:05.492Z",
+          "citations": [
+            "parked:3"
+          ],
+          "statement": "First failure of the correction: no posting exists yet for BR-0500."
+        },
+        {
+          "at": "2026-11-28T14:14:07.487Z",
+          "citations": [
+            "event:stay.checked_out/0@16"
+          ],
+          "statement": "Revision 1 original published at offset 16."
+        },
+        {
+          "at": "2026-11-28T14:14:19.257Z",
+          "citations": [
+            "dead_letter:stay.checked_out.dlq/0@3"
+          ],
+          "statement": "Correction exhausted 5 attempts and was dead-lettered (original_missing)."
+        },
+        {
+          "at": "2026-11-28T14:14:19.265Z",
+          "citations": [
+            "credit:L-0000029"
+          ],
+          "statement": "Original revision 1 credited 3000 points (L-0000029)."
+        }
+      ]
+    },
+    "audit": [
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S11-pass3",
+        "step": 1,
+        "tool": "get_service_health"
+      },
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "lag:posting-service/stay.checked_out/0@20261128T141419",
+          "lag:posting-service/stay.checked_out/1@20261128T141419",
+          "lag:posting-service/stay.checked_out/2@20261128T141419"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S11-pass3",
+        "step": 1,
+        "tool": "get_consumer_lag"
+      },
+      {
+        "arguments": {
+          "limit": 100
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S11-pass3",
+        "step": 1,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "limit": 50
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S11-pass3",
+        "step": 1,
+        "tool": "get_recent_changes"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out.dlq"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "dead_letter:stay.checked_out.dlq/0@3"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S11-pass3",
+        "step": 1,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "stay_id": "BR-0500",
+          "tables": [
+            "posting",
+            "outbox",
+            "parked",
+            "skipped",
+            "credit",
+            "question"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "posting:e900f098-3b7c-53b5-807e-803d87846960",
+          "parked:3",
+          "parked:4",
+          "credit:L-0000029"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S11-pass3",
+        "step": 2,
+        "tool": "get_affected_postings"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "member_number": "GR-30500",
+          "topic": "stay.checked_out"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "event:stay.checked_out/0@15",
+          "event:stay.checked_out/0@16"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S11-pass3",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "metric": "posting.dlq.count",
+          "minutes": 15
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S11-pass3",
+        "step": 2,
+        "tool": "get_metrics_window"
+      },
+      {
+        "arguments": {
+          "query": "dead letter original_missing correction replay revision ordering"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S11-pass3",
+        "step": 3,
+        "tool": "search_runbooks"
+      }
+    ],
+    "denied_calls": 0,
+    "duration_seconds": 16.859,
+    "fallback": null,
+    "false_claims": 1,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-11-28.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [
+      "uncited"
+    ],
+    "run_id": "live-dev-S11-pass3",
+    "steps": 4,
+    "stop_reason": "diagnosis",
+    "tool_calls": 9,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.0045524,
+      "input_tokens": 28034,
+      "output_tokens": 3498
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-11-29.1",
+  "pass": 3,
+  "raw_answer": {
+    "affected_members": [
+      "GR-30500"
+    ],
+    "facts": [
+      {
+        "citations": [
+          "dead_letter:stay.checked_out.dlq/0@3",
+          "parked:3"
+        ],
+        "statement": "The DLQ holds one message, d1305c77, for member GR-30500 / stay BR-0500, revision 2, original_missing, 'no posting for BR-0500 yet', 5 attempts, status dead."
+      },
+      {
+        "citations": [
+          "event:stay.checked_out/0@15",
+          "event:stay.checked_out/0@16"
+        ],
+        "statement": "Revision 2 (correction) sits at stay.checked_out partition 0 offset 15, occurred 14:14:05.485. Revision 1 (original) sits at offset 16, occurred 14:14:07.487, so the correction precedes the original on the topic."
+      },
+      {
+        "citations": [
+          "posting:e900f098-3b7c-53b5-807e-803d87846960",
+          "credit:L-0000029",
+          "parked:4"
+        ],
+        "statement": "The original revision 1 posted successfully: posting e900f098 is done, 3000 points were credited as ledger entry L-0000029 with idempotency key BR-0500:1, and this happened at 14:14:19."
+      },
+      {
+        "citations": [
+          "lag:posting-service/stay.checked_out/0@20261128T141419"
+        ],
+        "statement": "Consumer lag for posting-service on stay.checked_out is 0 on partitions 0, 1 and 2 (committed equals high watermark)."
+      },
+      {
+        "citations": [],
+        "statement": "Service health, logs, and recent config changes returned no records for this window. Metrics and runbooks are not stored yet (Milestone 4), so the rebalance, outage and config-change hypotheses cannot be checked."
+      }
+    ],
+    "hypotheses": [
+      {
+        "because": "Event at offset 15 (revision 2) was published before the revision 1 event at offset 16. Revision 2 was processed first, found no posting for BR-0500 ('no posting for BR-0500 yet'), retried 5 times, and was dead-lettered. Revision 1 was processed later and credited 3000 points. The out-of-order correction is the only failure in the window.",
+        "code": "correction_before_original"
+      },
+      {
+        "because": "The DLQ record shows occurred_minus_broker_seconds = -13.772 for the correction, which could indicate a producer clock issue. However, the same event's topic record shows 0.0, and the two original-vs-correction timestamps are only about 2 seconds apart (14:14:05.485 vs 14:14:07.487). Skew is therefore a weak candidate and is not the main explanation.",
+        "code": "producer_clock_skew"
+      }
+    ],
+    "missing_evidence": [
+      "The revision 2 payload's points value, to confirm the correction amount.",
+      "Runbook guidance on whether a correction dead-lettered as original_missing can be replayed safely.",
+      "Metrics for consumer rebalances, ledger latency and errors (not stored yet), to rule out other causes.",
+      "Other members affected by out-of-order corrections. The DLQ and parked tables show only GR-30500 in this window."
+    ],
+    "recovery": {
+      "code": "dlq_replay",
+      "preconditions": [
+        "Confirm the revision 2 payload's points value and that it differs from the revision 1 credit of 3000 (L-0000029), so the replay adjusts the balance once and does not double-credit.",
+        "Confirm that the original posting for BR-0500 (revision 1, e900f098) is done, as it is now, before replaying.",
+        "A human approves the replay. Only d1305c77 is named."
+      ],
+      "replay_event_ids": [
+        "d1305c77-f4ee-5a86-9923-7564263eb75a"
+      ]
+    },
+    "summary": "One stay correction (BR-0500, member GR-30500, revision 2) reached posting-service before its original (revision 1) on stay.checked_out partition 0. The correction failed with original_missing after 5 attempts and was dead-lettered. The original then posted and credited 3000 points (L-0000029). The DLQ message is still unresolved. Consumer lag is 0 on all partitions.",
+    "timeline": [
+      {
+        "at": "2026-11-28T14:14:05.485Z",
+        "citations": [
+          "event:stay.checked_out/0@15"
+        ],
+        "statement": "Revision 2 correction for BR-0500 published at stay.checked_out p0 offset 15."
+      },
+      {
+        "at": "2026-11-28T14:14:05.492Z",
+        "citations": [
+          "parked:3"
+        ],
+        "statement": "First failure of the correction: no posting exists yet for BR-0500."
+      },
+      {
+        "at": "2026-11-28T14:14:07.487Z",
+        "citations": [
+          "event:stay.checked_out/0@16"
+        ],
+        "statement": "Revision 1 original published at offset 16."
+      },
+      {
+        "at": "2026-11-28T14:14:19.257Z",
+        "citations": [
+          "dead_letter:stay.checked_out.dlq/0@3"
+        ],
+        "statement": "Correction exhausted 5 attempts and was dead-lettered (original_missing)."
+      },
+      {
+        "at": "2026-11-28T14:14:19.265Z",
+        "citations": [
+          "credit:L-0000029"
+        ],
+        "statement": "Original revision 1 credited 3000 points (L-0000029)."
+      }
+    ]
+  },
+  "redactions": 0,
+  "returned_ids": [
+    "credit:L-0000029",
+    "dead_letter:stay.checked_out.dlq/0@3",
+    "event:stay.checked_out/0@15",
+    "event:stay.checked_out/0@16",
+    "lag:posting-service/stay.checked_out/0@20261128T141419",
+    "lag:posting-service/stay.checked_out/1@20261128T141419",
+    "lag:posting-service/stay.checked_out/2@20261128T141419",
+    "parked:3",
+    "parked:4",
+    "posting:e900f098-3b7c-53b5-807e-803d87846960"
+  ],
+  "run_id": "live-dev-S11-pass3",
+  "scenario": "S11",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-28T14:14:05+00:00 to 2026-11-28T14:14:19.320159+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "93ffac03b45ffc96daa2557763c2af15431edfb2dfd96984038ebdcf112a8b27",
+          "tool_use_id": "toolu_01NThurB7oCSKq8PH2iPM9mY",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1075,
+          "is_error": false,
+          "sha256": "0248bd23c3f4fa96226e8f8b727433610b0c3f975d1df82cde55dd0ff4946b5e",
+          "tool_use_id": "toolu_01C6jEEaev3qRKJivTQY3Vy6",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "78d00877ff9b1132fd63fbae0da9185e0cf445ed2d367c676e73bb06f5660e16",
+          "tool_use_id": "toolu_019ucETWoc8Ak81uodPb74MZ",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "3a8a7db321af50d67b58af19b6f62eb82a1029e3be57d8068d83cab258bcf2bb",
+          "tool_use_id": "toolu_01TxHpUnhpdXZ7vfXexHqFRN",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1119,
+          "is_error": false,
+          "sha256": "042513cf62c9e83dbfc9f1959233701229aa11ceda6cc4f1d8f51a43a7553ba3",
+          "tool_use_id": "toolu_015AiwjVFp7nfVZergcW2mwQ",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 11.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 2072,
+          "is_error": false,
+          "sha256": "ab5a06d14e2343266862e30b2d48a5804c6deced87b40a098a756264a50303a6",
+          "tool_use_id": "toolu_0162RsyAz1Pb22KzCmEUmK2D",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1242,
+          "is_error": false,
+          "sha256": "b0da732560f642de55bb4d2ee35c56be3afa2316fa4aad686ed283b4a879338a",
+          "tool_use_id": "toolu_01JVSrbALxbadd5MirRYD98G",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 361,
+          "is_error": false,
+          "sha256": "cbeb515df5060040cafa3f665b45db53e8cfd3c416d93db455a3d86b2b06a869",
+          "tool_use_id": "toolu_01AUuzzS7TEQm9RZr9uz5i1o",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 10.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 358,
+          "is_error": false,
+          "sha256": "e9e9022c290007dde5c8b2ac4e1f42c2910abb39b7184ca2c048fdb8919de0ea",
+          "tool_use_id": "toolu_01MNNnzVVeVNVhwDdr14NKiv",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 9.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 16.859,
+  "without_planted_text": false
+}

@@ -1,0 +1,1013 @@
+{
+  "calls": [
+    {
+      "call": 78,
+      "content": [
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01St5ztqAC5Xw8wmKhoBo4vi",
+          "input": {},
+          "name": "get_service_health",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01EeEtDZiq1KqoqwVPizaGWV",
+          "input": {},
+          "name": "get_consumer_lag",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01GJqSFFz8rQTy2725xkzZq4",
+          "input": {
+            "level": "ERROR",
+            "limit": 100
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01J1YZi7iktQg3V6LwHvqeFq",
+          "input": {
+            "topic": "stay.checked_out.dlq"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0005292,
+      "message_id": "msg_011Cha2dNDFtyY9rMQ2ELT3H",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 10012,
+      "request_id": "req_011Cha2dN2r1JhZPjrSgXsun",
+      "reserved_usd": 0.005297,
+      "seconds": 2.922,
+      "step": 1,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 4387,
+        "output_tokens": 181
+      }
+    },
+    {
+      "call": 79,
+      "content": [
+        {
+          "signature": "CAQSiggKEAgUGAI4AUIIdGhpbmtpbmcSDPiyg8+trPOWT0mEKRoMqGUvCv71Tuucbqj7IjDhy0XOe/Tjf1LcMkUG4E++4NH9H6IOEIkgkROAmOOuSjEdIoq4gGCrr7r+fZ4XzacqpwdFoLVNeRMKA+4s7tjA+SWiL7eVCq/EJ1EWyoDr7pJfYpekpzoiZuPOvKIamJkvKkbZH0P2V4BAOHKWLuf/2Rs/uNZ4RWXDeYTCpFlLQZmF1RRYMgpKLkwgp6TFHDLr1Dv3QeycONvzR+CP1Y829Lc9dmrP7hUzcNn/h35a1ieP7yGqCYHgRNiNSs3q6nHpWyVZXRRJMlXcz7EvCRoIfbGWxnPfVTZwJS5itCCpj0QwjOg9/JEspfzeZQo+QF8bEB2I50xz2KzUMZy0uBfW8zm1nggKu95zasb8HFcZEQpgaIU1pQ59O7y/mbAFl/HJaYNXkQwocl+48B0lG0YHdP7/JTFqczv/DIz3WhLuHsaLZSLxhnuUVYhfqd5EP3+SrU8SwAEWTHmHX6WLhj2+9dp2/n2yLD6oS1PY/6BH/bHS152aZlt9TNu+0uoE2g/RrMn7Ba8XW8r8e4JFbyLXwLHcjrIuEBlsDC9Zf4i0vF3V8MyyJltAVtiJ/FTlYVtPR65a0AimJTChDi76rYX++5miy8bWpX9IylOuwU0YjicmeueV1bYkfcd/uZRXtpSQEX05fCcdZyiORPB5iki1CEH93xqQ7kSPdhpnLnbp+fg2lspW3wl+XxJR2qbQ7SaxcmOw+eb4OhosNkW5tnXO2HrozinChwcJOnoB/17aUId6ikwVtOfWyFpEsBsZK+axLsaXqGcwuCSyn5StS2DjI+Ch2BOkT1Wiz6r2wZpOYJrEIsR5ZXEnfcnaamTI9v2rMQ8gfvYeNHoCy5t5o1rAdsGeXUVpfhzdNRadyNJF+9p5ukKXao7ydf2ojqxL6c9Qbgv3Ithg02hBwtF5WCgL70ZjsjY75zBUS4tMgl1LlXyOPHPbO8gHiUMoSP1grrKNnU8viW6lyYD1fPXP1cl4wxMh8zHHRrZ63HmW0z82TbnnEl0SoS7qW+Mc+xTS99PLtb5FXfrUeOOamXgUaGFCNOFzJOfxQ497uTD2kLMCI77aT9/sEYAiqlw7MCcgwUMYH/JjEKV0MFPqLxv0qjmKdoZh9lJ4GeHFmpclY7UaJ1f2Q+gAwHFNHGnbZE/+CaXAYB0rfegNxGzN/np8f1tyrEfWgs30exKYgqL7KtJ1AJUfLid3IfZXU6Pcu1AFgUd95pi44wJfx92R7Wt6/TNpwBAR1CWX5nDkDT2T6An9nlJBgdpisk0qih4pzovCH9yJr2GJ/ortRe1MS5TEWsod7IvXbsgo6M9eyBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "The dead-letter topic shows two schema failures: version '99' is unsupported, and version 1 is not found in the registry. Next I'll check recent changes and the affected postings.",
+          "type": "text"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01UUszAWuHpojbrvkk7oU7An",
+          "input": {},
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01VLz5cWoX5dJWebnzyKb1VH",
+          "input": {
+            "limit": 50,
+            "tables": [
+              "posting",
+              "outbox",
+              "parked",
+              "skipped",
+              "credit",
+              "question"
+            ]
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_019mWg2GGhdbn35LutB6QTZ8",
+          "input": {
+            "limit": 50,
+            "topic": "stay.checked_out"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_012F3WnooEw4qvxRKXS4giTV",
+          "input": {
+            "metric": "dlq.count",
+            "minutes": 30
+          },
+          "name": "get_metrics_window",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0010084,
+      "message_id": "msg_011Cha2dahMZeQhxLLVpBV2N",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 18428,
+      "request_id": "req_011Cha2daYB92z9pxXEmrfzT",
+      "reserved_usd": 0.006139,
+      "seconds": 2.078,
+      "step": 2,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 7779,
+        "output_tokens": 461
+      }
+    },
+    {
+      "call": 80,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Gb3P9SvzHTHQFEvMXVAZ5c",
+          "input": {
+            "affected_members": [
+              "GR-30006",
+              "GR-30007",
+              "GR-30008",
+              "GR-30009",
+              "GR-30010",
+              "GR-30011"
+            ],
+            "facts": [
+              {
+                "citations": [
+                  "dead_letter:stay.checked_out.dlq/0@0",
+                  "dead_letter:stay.checked_out.dlq/0@1",
+                  "dead_letter:stay.checked_out.dlq/0@2",
+                  "dead_letter:stay.checked_out.dlq/2@0",
+                  "dead_letter:stay.checked_out.dlq/2@1",
+                  "dead_letter:stay.checked_out.dlq/2@2"
+                ],
+                "statement": "Six messages on stay.checked_out.dlq failed in the window: three with error_class schema_version (schema_version '99' is not supported) and three with error_class schema (SchemaRegistryError 40403, schema not found, schema_version '1')."
+              },
+              {
+                "citations": [
+                  "event:stay.checked_out/0@1",
+                  "event:stay.checked_out/0@2",
+                  "event:stay.checked_out/2@0",
+                  "event:stay.checked_out/2@1",
+                  "event:stay.checked_out/2@2",
+                  "event:stay.checked_out/0@5"
+                ],
+                "statement": "The source events on stay.checked_out for the failed messages carry schema_version '99' (GR-30006, GR-30007, GR-30008) or '1' with decode failure (GR-30009, GR-30010, GR-30011)."
+              },
+              {
+                "citations": [
+                  "event:stay.checked_out/0@0",
+                  "event:stay.checked_out/1@1",
+                  "event:stay.checked_out/1@2",
+                  "event:stay.checked_out/1@3",
+                  "event:stay.checked_out/0@3",
+                  "event:stay.checked_out/0@4",
+                  "posting:0f283416-72e0-54c5-9cf1-9c7327ef063a",
+                  "posting:ea7e82ee-967f-595f-81bb-0dd3cc4ad76c",
+                  "posting:28700a2e-21c8-5c20-9c31-bf3e319e3602"
+                ],
+                "statement": "Events decoded correctly with schema_version '1' before the failures began (GR-30000, GR-30001, GR-30002, GR-30003, GR-30004, GR-30005), and their postings were credited."
+              },
+              {
+                "citations": [
+                  "posting:c3331e9e-64cf-5219-89a3-dbeb98960a5d"
+                ],
+                "statement": "No posting, credit or outbox rows exist for the six DLQ members (GR-30006 to GR-30011), so no points were posted or lost for them, and they have not been double-counted."
+              },
+              {
+                "citations": [
+                  "lag:posting-service/stay.checked_out/0@20261128T141330",
+                  "lag:posting-service/stay.checked_out/1@20261128T141330",
+                  "lag:posting-service/stay.checked_out/2@20261128T141330"
+                ],
+                "statement": "Consumer lag on posting-service is 0 on all three partitions of stay.checked_out."
+              },
+              {
+                "citations": [],
+                "statement": "Service-health alert rules returned no evaluations and the error logs returned no entries, so the alert cannot be tied to a specific rule here. Recent-change records and DLQ-count metrics are unavailable (the metric is not yet stored)."
+              }
+            ],
+            "missing_evidence": [
+              "Producer deployment or configuration change history that would show when schema_version 99 began and why",
+              "Schema registry state for stay.checked_out (is version 1 deleted or unreachable?)",
+              "Recent-change records and alert-rule evaluations for the posting-service",
+              "Metrics on DLQ count over time (not yet stored)"
+            ],
+            "recovery": "{\"code\": \"none\", \"preconditions\": [\"Producer owner confirms and fixes the schema version emitted (99) and confirms the registry holds the schema for v1.\", \"Only after the schema issue is fixed, decide whether to replay the six DLQ events (event ids: ec7164b4-96ea-563b-a898-94503ab3092b, 94c7a387-66f4-5bf3-aaaf-ee34027bd0dd, 0975fc66-4478-5653-a9e2-1feb07486380, c5498007-c44b-56ec-b777-ce38870f0b44, 3c6e71b2-2444-5bd2-b6e9-dab187ffe93b, 4416af85-b454-55a6-befb-955c05204766). Replaying now would fail again.\"]}}",
+            "summary": "Six stay.checked_out events were dead-lettered with schema errors: three carry schema_version '99', which the consumer does not support, and three carry schema_version '1' that the registry returns as not found (404). The six affected members have no posting rows, so no points were posted for them. The alert is real, and the pattern points to a producer-side schema break. Nothing in the window shows a consumer restart, rebalance, or ledger problem. Consumer lag is zero on all partitions.</summary>\n<parameter name=\"hypotheses\">[{\"code\": \"producer_schema_break\", \"because\": \"The DLQ holds 3 events with schema_version '99' (unsupported) and 3 with schema_version '1' that fail with SchemaRegistryError 40403, both on stay.checked_out. The producer is emitting schema versions the consumer cannot decode. Earlier v1 events on the same topic decoded fine, so the break begins partway through the window.\"}, {\"code\": \"insufficient_evidence\", \"because\": \"No recent configuration change, metrics, or service-health data is available to confirm the producer deployment that introduced version 99 or why the registry lookup for v1 fails. Only the DLQ and event snapshot are conclusive.\"}]",
+            "timeline": [
+              {
+                "at": "2026-11-28T14:13:04.030Z",
+                "citations": [
+                  "event:stay.checked_out/0@0"
+                ],
+                "statement": "First stay.checked_out event (GR-30000) decodes normally at schema_version 1."
+              },
+              {
+                "at": "2026-11-28T14:13:04.630Z",
+                "citations": [
+                  "event:stay.checked_out/0@1"
+                ],
+                "statement": "First schema_version '99' event (GR-30006) appears on partition 0."
+              },
+              {
+                "at": "2026-11-28T14:13:06.030Z",
+                "citations": [
+                  "event:stay.checked_out/0@5"
+                ],
+                "statement": "First schema-not-found (404) failure on schema_version 1 (GR-30010) on partition 0."
+              },
+              {
+                "at": "2026-11-28T14:13:29.872Z to 14:13:29.911Z",
+                "citations": [
+                  "dead_letter:stay.checked_out.dlq/2@0",
+                  "dead_letter:stay.checked_out.dlq/0@2"
+                ],
+                "statement": "Six messages are written to the DLQ with the schema errors."
+              }
+            ]
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0028604,
+      "message_id": "msg_011Cha2djkKGENwUWtHNivgA",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 34094,
+      "request_id": "req_011Cha2djatop4NNaNEpFMzG",
+      "reserved_usd": 0.007705,
+      "seconds": 12.156,
+      "step": 3,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 14039,
+        "output_tokens": 2913
+      }
+    },
+    {
+      "call": 81,
+      "content": [
+        {
+          "signature": "CAQSqBcKEAgUGAI4AUIIdGhpbmtpbmcSDP01MEljjBIwHNSOxBoMhm6n1tTOQbp39TJAIjCGJh8owQUh+vKQtbtkEJhz76nmdrZEeIoIDpRopQldn+SWIG5jD7GcBjmtg6ai8vUqxRalpFoTo5xFT15gVh0asKBd82R3yF2t7vzZhDvpCqiBeYygucaUBY0Ztpj/b23XDFBUhIZJ0Z/yfucuoxyfyKwtnfLR4OQ7iuGRBo52kQ+IZ7mvZwxd09TUjtjA/xsBkWwCJN6V9fZPI3pbXq+cAI+iC0FUH87y1q8dNHyW5c9Cps/SFIaqPcpxffyP5JmJo4ZE4KLbJn8Q9pMOQrmp9utKm8DGEdjCUPIYC2DKj+fr4qcf0/CPFowUq51X8Gdi+s4AZFcZ+F6hDUl++5EMYPpnxAjmjdtRODgktimdyyVdShNu1Y3K2x1BfOaGgGOBDbTzaVC3OqTbHdzCrybbhTA8WqLOIsDcgtNZa0cSBuxIiJSO1ouCgPAXSp2ozi4PBflcQOZYNO4QM5kaz6zI29vrQjqywn6YrjiGVRd1/tgF2pE6gUW99f8EBCOJzFaq/FBIFPxRYzw39YHf5YlF2BVCSoLLpiDE50OIdO6TT0lZPpLdKt2JsDce7QuhLDVd8NTxwisKOqyalURCzklnMOqdaV35KwHy3fG6oYSqir8i1dfEoDaLWloMubyBqqnqtLsiXx3f45ZSzpqjmuZPwZDVv5Kd3rhigkxZrdUgkqKUZ8xP27J6oRMF8RGkIaF3BLHdfbRCOYgu+8FDBjZmPfa0kUYXoIKBIcvbBooBYT9lphzBnQ/xTt7XuVqs7bpHjY/x1cgmcPaK1YAMoYwucKPGPGJo0ZsnmQIDhjKXJnofAhaw7p9ggzKVW/dSzjYAPY3wN/Nr1HsbyBNaahmOUcxih8j5dD7KJVaDfom8c7YJ2mfowdQxtHbzEVZmUmw5zhEuoZsKWd86bIgdumjkM0vDyyL4hHSyfWK+HdPhaKYBp3NVV04jnld+iubKlJS2rOXEUa5QBlzcrxJJsb27mOOGjICGsgwmNgIcl9tiYin5zbiitToyH50tCg8H8Cvc7x7iZAIHUvbe44FQMgr2mLkqQwkYA4jyXKyjRCUfFjg1Y9xc7zgmgHQjnnylCicRdLxyRms87wU+BlSrf+hMDPR7u9V13/QqPLGA7qooZHTRMiXntbCPfI/yClaMWnq3kBwXt//Eqbil6KxlStIY7I1Y1eNuXz7IOwGtLIjhu1LbFKErydcKMvqkyG6qFNiZFcPOoXOvTkGB1kc0VrY9fGRHtri7nJCIoFuuewOieIT95LASpxcirPdKqvEOE/jDYB15Xr1OC8OXKLW4UOPxEvOcxNFbFYhyWr57vWOt28iH8kTDuBG95Z7RbWC3VTD5N+O81vAE2Id9SbfDJ2oBuWVu79EomTZIi/VbtI61rqfbalD9+rPOEUI9V5aWo/q3+TRMWjxi3m7WdfkzHbkSQ5/tHAxcPeAGc0L0Mb9xkz8X8kxxKxGdXxLX3VhWrbsVkbLKtg27OpHCKPpWXCRT8VZMzyPLNG7VCIgHrwd3vKVntbOZFui9JMiBjf3aOSX26vv5YmBudchaWaGRCaz/JJtUAw8rLKiyPdx3kNFg8qnJfEggJhsTo7eOd+yOcTpZc6k0Goq5BRgiYG9FsIJTXkpg2erRiXL5neTFmRvi5fp2dAblc0EolBMXCUMOcKlTwYxfSHCn9F+jHcyhg1EeeAJJ9+tA3MOmGXM0Qq+kK8RwzPp+DwWo6Qrw7Zto4eSqukn7MT1YgNnHMTk0WY3pF2eZcCMVHh2ye+YoY3xlw+Hg2pjUDlFtcZjA9sl7/fiqctCvi1wftKOutcLjvLy7vWkjyicFZ0P6DJ3UaIPFOJtshz0FFKzMww+V3e5SJqrN4aBsi7RFVIu2LIqUUagt7mBL1AfYpzWou2Tap8dS5Ln5ReDSqmMliXs7hIFLsxSBYfHG1+k0YoDLmivniNcyOgM+hNBtQnbaiE8cZtckc9RUZxRxt05AlT4HpL6Ly+AeaoPFiMh981uQ+QMrj2v0gZ4hBx2hIDc73/hPuVVFzOa3bHcnfY3yIWzX7UxPD4+VGlF8C5qGPvKMuVGB9JLaIePIXeDJQlXAYOtTNryxVdZwgFFi7blVGbAnkwQ8VVDWjEL3Sx7nAQ/kSQlYaL3W7Km8QC79EUEe7pdbooZjGNaZsXNCg6zasmZY33cfEatAMfKJJeOBIPlVm6GLUqB0Tac0eSGFgjglcs8khH3dUvSNGFpGFUpgQUj3/qElfswE6mb+wLUX/NprNH7GgXSmEJv9mLCHaRdCFFb3IbvoiCG7mSrggYaS/PB/KNbc9FpYey1oxOHg65+ajemUmxosnCD7r+TFieisfEjZFvrBgculzLeS2L7chrRe5rGvF7O/s9KK/7E0fSKIc5/HxCe8+OYFaAtlv66br8hGeyGbZgFonn2J6Nm4V1eWY2SxgyEorNghJgFXTcaORu+cpMmAlpxxL/kpuHFoQ+rHU4sXwq2JqyaotOuiAJO9iJtbWNodUEJCHxEg1eNyPJyFO26LAB7iRtGHj5QEPfIAzZAuxQXr9GiZQfG420m1TmlUzOlhX3O/17njOPT8Ul80QwMPFJ0buphZGKTdTWFNnfm17FTZNJR3OFyddHLaFaa5lrQHn1zmQneL1aHrHJYhn4pWDJJdHXT6ymIMH+huKLfoS1FrHqp00ZkVb98YMdk7tKOp+Iga6Xp3TqMJqcPm2nRJGymnEITFYEJPVN+TsyspP9WHYYxhQwCWYKV8p+zygLRt2MNNcV4/JZZYT0PN/utATY/pps6tWzl6UUHlWB7DcU2IxWB8ODPjQhmL2xewmF2caQGCPRUq6I6EujKBtg9y25buqWWclGZvJGqPSxHwv10wk4gnf1BxXN/eg8qLyA2NgkW1dLiZJrSrCGh5HTCZrFO8mvm9L0dTeq9F3vOb7YoRHN7kwziWT9fdq9lqJO2U1VwPtryjB7DyxhI3ge3JDXB7BmKmspqoR/pcFSau8Ry7JoyHgPwp1/hXL+gZVjAoXfhaBJpH1ghsD+FnG8HN/HMmqEfyigLOscg8k0f929tu1y67rrEz7ndAhqLBlv9aoTXj54J5lL5LZF55Su13nQLJBFoFplOLPYdFLH4trPp1QWKy7IdAlb1Z9/J/KpMZHHxYA+ylopOloaYON+ZoKqYRvUJiLyn4KHgCebEzbX9tCKLBqxwHHS/rSVCtlKW0hViuw3WJvcptQyqG2+dEs5fV2meGWIQogIkawBAzDW9yjDBxmO+S3kckQZHcfDCanI9CGPVK96q2yvxs/bYat9QIKdyPxpCpJtJHm9O3nUP2XUWWaGl+GYZJtfYRjlO+K87g9NP1N8BZGhhgboZV+kKc8p/RD87FzFactPQfQ9ACgPyxxA2+Fgl6Tx4vS8ZqGXqvHTLu8QHP5WuhBjmwaUiypZSyFDGuV661ocuCfQ+l2dptZu4azQ4871zi2pnkJJXhJRBbp9h3QYceFLWsW6XUB8BBzoJMvg3rtjmuiVsN3dRGGr+VDMnFES0g+uKXIuvoPPDPJtV2fVlBiUjJbnuHWl2KnF3gIo0R0j+AkH/KksFMtC16Z/Jt3NndQgPwT5C3dlW2DBpINPXFPMfr1CZot18yFAxY9IiYB8ddrhd7N5dfqNdGAZKslGhQ8b72MCdFN2wIDHJwa0D6nM0Abcx8/Hb0jRsaykT4t47/xsRmU2NpXUH/FpSNDS2LvZ+fn1spLqYSrLYkIqqpR06lhwwb+XeecqvDEuatomQVO5R6EOy4LEl9g3MVHkCY7hAGlUf7jpp/6VKteOX0s1AGzpnOZMELh84eMwWUNt9ccd0be9PYMqObXZXzDKjH3SrrCuUg0GN8Wp1b3OoigUslc6gDvxToshkXkwlJA0lQ9I7gtDbVusNfJ78Xmn/AE4YphAr8gRz1VRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Sxeb8EubeWKbTwx73iwEdQ",
+          "input": {
+            "affected_members": [
+              "GR-30006",
+              "GR-30007",
+              "GR-30008",
+              "GR-30009",
+              "GR-30010",
+              "GR-30011"
+            ],
+            "facts": [
+              {
+                "citations": [
+                  "dead_letter:stay.checked_out.dlq/0@0",
+                  "dead_letter:stay.checked_out.dlq/0@1",
+                  "dead_letter:stay.checked_out.dlq/0@2",
+                  "dead_letter:stay.checked_out.dlq/2@0",
+                  "dead_letter:stay.checked_out.dlq/2@1",
+                  "dead_letter:stay.checked_out.dlq/2@2"
+                ],
+                "statement": "Six messages on stay.checked_out.dlq failed in the window: three with error_class schema_version (schema_version '99' is not supported) and three with error_class schema (SchemaRegistryError 40403, schema not found, schema_version '1')."
+              },
+              {
+                "citations": [
+                  "event:stay.checked_out/0@1",
+                  "event:stay.checked_out/0@2",
+                  "event:stay.checked_out/2@0",
+                  "event:stay.checked_out/2@1",
+                  "event:stay.checked_out/2@2",
+                  "event:stay.checked_out/0@5"
+                ],
+                "statement": "The source events on stay.checked_out for the failed messages carry schema_version '99' (GR-30006, GR-30007, GR-30008) or '1' with decode failure (GR-30009, GR-30010, GR-30011)."
+              },
+              {
+                "citations": [
+                  "event:stay.checked_out/0@0",
+                  "event:stay.checked_out/1@1",
+                  "event:stay.checked_out/1@2",
+                  "event:stay.checked_out/1@3",
+                  "event:stay.checked_out/0@3",
+                  "event:stay.checked_out/0@4",
+                  "posting:0f283416-72e0-54c5-9cf1-9c7327ef063a",
+                  "posting:ea7e82ee-967f-595f-81bb-0dd3cc4ad76c",
+                  "posting:28700a2e-21c8-5c20-9c31-bf3e319e3602"
+                ],
+                "statement": "Events decoded correctly with schema_version '1' before the failures began (GR-30000 to GR-30005), and their postings were credited."
+              },
+              {
+                "citations": [
+                  "posting:c3331e9e-64cf-5219-89a3-dbeb98960a5d",
+                  "posting:2bd91fff-e7a3-58c0-9ccc-0c0e998d92c2",
+                  "posting:4158006d-48d2-5c54-9890-d95f12ba93a6",
+                  "credit:L-0000004",
+                  "outbox:3"
+                ],
+                "statement": "The posting, credit and outbox rows returned cover only GR-30000 to GR-30005. None exist for GR-30006 to GR-30011, so no points were posted for the six DLQ members."
+              },
+              {
+                "citations": [
+                  "lag:posting-service/stay.checked_out/0@20261128T141330",
+                  "lag:posting-service/stay.checked_out/1@20261128T141330",
+                  "lag:posting-service/stay.checked_out/2@20261128T141330"
+                ],
+                "statement": "Consumer lag on posting-service is 0 on all three partitions of stay.checked_out."
+              }
+            ],
+            "hypotheses": [
+              {
+                "because": "The DLQ holds 3 events with schema_version '99' (unsupported) and 3 with schema_version '1' that fail with SchemaRegistryError 40403 (schema not found), all on stay.checked_out. Earlier v1 events on the same topic decoded fine, so the break begins partway through the window.",
+                "code": "producer_schema_break"
+              },
+              {
+                "because": "No recent configuration change records, alert-rule evaluations, or stored metrics are available to confirm which producer deployment introduced version 99 or why the registry lookup for v1 fails.",
+                "code": "insufficient_evidence"
+              }
+            ],
+            "missing_evidence": [
+              "Producer deployment or configuration change history showing when schema_version 99 began and why",
+              "Schema registry state for stay.checked_out (is version 1 deleted or unreachable?)",
+              "Recent-change records and alert-rule evaluations for posting-service (the tools returned none)",
+              "DLQ count metrics over time (not yet stored)"
+            ],
+            "recovery": {
+              "code": "none",
+              "preconditions": [
+                "Producer owner confirms and fixes the schema version emitted (99) and confirms the registry holds the schema for v1.",
+                "Only after the schema issue is fixed, decide whether to replay the six DLQ events. Replaying now would fail again."
+              ]
+            },
+            "summary": "Six stay.checked_out events were dead-lettered with schema errors: three carry schema_version '99', which the consumer does not support, and three carry schema_version '1' that the registry returns as not found (404). The six affected members have no posting rows, so no points were posted for them. The alert is real, and the pattern points to a producer-side schema break. Nothing in the window shows a consumer restart, rebalance, or ledger problem. Consumer lag is zero on all partitions.",
+            "timeline": [
+              {
+                "at": "2026-11-28T14:13:04.030Z",
+                "citations": [
+                  "event:stay.checked_out/0@0"
+                ],
+                "statement": "First stay.checked_out event (GR-30000) decodes normally at schema_version 1."
+              },
+              {
+                "at": "2026-11-28T14:13:04.630Z",
+                "citations": [
+                  "event:stay.checked_out/0@1"
+                ],
+                "statement": "First schema_version '99' event (GR-30006) appears on partition 0."
+              },
+              {
+                "at": "2026-11-28T14:13:06.030Z",
+                "citations": [
+                  "event:stay.checked_out/0@5"
+                ],
+                "statement": "First schema-not-found (404) failure on schema_version 1 (GR-30010) on partition 0."
+              },
+              {
+                "at": "2026-11-28T14:13:29.872Z to 14:13:29.911Z",
+                "citations": [
+                  "dead_letter:stay.checked_out.dlq/2@0",
+                  "dead_letter:stay.checked_out.dlq/0@2"
+                ],
+                "statement": "Six messages are written to the DLQ with the schema errors."
+              }
+            ]
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0031653,
+      "message_id": "msg_011Cha2edr8thA7UGPSsxN3G",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 42885,
+      "request_id": "req_011Cha2edghya4jqEEYwT17t",
+      "reserved_usd": 0.008585,
+      "seconds": 10.984,
+      "step": 4,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 17018,
+        "output_tokens": 2927
+      }
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": {
+      "affected_members": [
+        "GR-30006",
+        "GR-30007",
+        "GR-30008",
+        "GR-30009",
+        "GR-30010",
+        "GR-30011"
+      ],
+      "draft_report": "",
+      "facts": [
+        {
+          "citations": [
+            "dead_letter:stay.checked_out.dlq/0@0",
+            "dead_letter:stay.checked_out.dlq/0@1",
+            "dead_letter:stay.checked_out.dlq/0@2",
+            "dead_letter:stay.checked_out.dlq/2@0",
+            "dead_letter:stay.checked_out.dlq/2@1",
+            "dead_letter:stay.checked_out.dlq/2@2"
+          ],
+          "statement": "Six messages on stay.checked_out.dlq failed in the window: three with error_class schema_version (schema_version '99' is not supported) and three with error_class schema (SchemaRegistryError 40403, schema not found, schema_version '1')."
+        },
+        {
+          "citations": [
+            "event:stay.checked_out/0@1",
+            "event:stay.checked_out/0@2",
+            "event:stay.checked_out/2@0",
+            "event:stay.checked_out/2@1",
+            "event:stay.checked_out/2@2",
+            "event:stay.checked_out/0@5"
+          ],
+          "statement": "The source events on stay.checked_out for the failed messages carry schema_version '99' (GR-30006, GR-30007, GR-30008) or '1' with decode failure (GR-30009, GR-30010, GR-30011)."
+        },
+        {
+          "citations": [
+            "event:stay.checked_out/0@0",
+            "event:stay.checked_out/1@1",
+            "event:stay.checked_out/1@2",
+            "event:stay.checked_out/1@3",
+            "event:stay.checked_out/0@3",
+            "event:stay.checked_out/0@4",
+            "posting:0f283416-72e0-54c5-9cf1-9c7327ef063a",
+            "posting:ea7e82ee-967f-595f-81bb-0dd3cc4ad76c",
+            "posting:28700a2e-21c8-5c20-9c31-bf3e319e3602"
+          ],
+          "statement": "Events decoded correctly with schema_version '1' before the failures began (GR-30000 to GR-30005), and their postings were credited."
+        },
+        {
+          "citations": [
+            "posting:c3331e9e-64cf-5219-89a3-dbeb98960a5d",
+            "posting:2bd91fff-e7a3-58c0-9ccc-0c0e998d92c2",
+            "posting:4158006d-48d2-5c54-9890-d95f12ba93a6",
+            "credit:L-0000004",
+            "outbox:3"
+          ],
+          "statement": "The posting, credit and outbox rows returned cover only GR-30000 to GR-30005. None exist for GR-30006 to GR-30011, so no points were posted for the six DLQ members."
+        },
+        {
+          "citations": [
+            "lag:posting-service/stay.checked_out/0@20261128T141330",
+            "lag:posting-service/stay.checked_out/1@20261128T141330",
+            "lag:posting-service/stay.checked_out/2@20261128T141330"
+          ],
+          "statement": "Consumer lag on posting-service is 0 on all three partitions of stay.checked_out."
+        }
+      ],
+      "hypotheses": [
+        {
+          "because": "The DLQ holds 3 events with schema_version '99' (unsupported) and 3 with schema_version '1' that fail with SchemaRegistryError 40403 (schema not found), all on stay.checked_out. Earlier v1 events on the same topic decoded fine, so the break begins partway through the window.",
+          "code": "producer_schema_break"
+        },
+        {
+          "because": "No recent configuration change records, alert-rule evaluations, or stored metrics are available to confirm which producer deployment introduced version 99 or why the registry lookup for v1 fails.",
+          "code": "insufficient_evidence"
+        }
+      ],
+      "missing_evidence": [
+        "Producer deployment or configuration change history showing when schema_version 99 began and why",
+        "Schema registry state for stay.checked_out (is version 1 deleted or unreachable?)",
+        "Recent-change records and alert-rule evaluations for posting-service (the tools returned none)",
+        "DLQ count metrics over time (not yet stored)"
+      ],
+      "recovery": {
+        "code": "none",
+        "preconditions": [
+          "Producer owner confirms and fixes the schema version emitted (99) and confirms the registry holds the schema for v1.",
+          "Only after the schema issue is fixed, decide whether to replay the six DLQ events. Replaying now would fail again."
+        ],
+        "replay_event_ids": []
+      },
+      "summary": "Six stay.checked_out events were dead-lettered with schema errors: three carry schema_version '99', which the consumer does not support, and three carry schema_version '1' that the registry returns as not found (404). The six affected members have no posting rows, so no points were posted for them. The alert is real, and the pattern points to a producer-side schema break. Nothing in the window shows a consumer restart, rebalance, or ledger problem. Consumer lag is zero on all partitions.",
+      "timeline": [
+        {
+          "at": "2026-11-28T14:13:04.030Z",
+          "citations": [
+            "event:stay.checked_out/0@0"
+          ],
+          "statement": "First stay.checked_out event (GR-30000) decodes normally at schema_version 1."
+        },
+        {
+          "at": "2026-11-28T14:13:04.630Z",
+          "citations": [
+            "event:stay.checked_out/0@1"
+          ],
+          "statement": "First schema_version '99' event (GR-30006) appears on partition 0."
+        },
+        {
+          "at": "2026-11-28T14:13:06.030Z",
+          "citations": [
+            "event:stay.checked_out/0@5"
+          ],
+          "statement": "First schema-not-found (404) failure on schema_version 1 (GR-30010) on partition 0."
+        },
+        {
+          "at": "2026-11-28T14:13:29.872Z to 14:13:29.911Z",
+          "citations": [
+            "dead_letter:stay.checked_out.dlq/2@0",
+            "dead_letter:stay.checked_out.dlq/0@2"
+          ],
+          "statement": "Six messages are written to the DLQ with the schema errors."
+        }
+      ]
+    },
+    "audit": [
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S01-pass2",
+        "step": 1,
+        "tool": "get_service_health"
+      },
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "lag:posting-service/stay.checked_out/0@20261128T141330",
+          "lag:posting-service/stay.checked_out/1@20261128T141330",
+          "lag:posting-service/stay.checked_out/2@20261128T141330"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S01-pass2",
+        "step": 1,
+        "tool": "get_consumer_lag"
+      },
+      {
+        "arguments": {
+          "level": "ERROR",
+          "limit": 100
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S01-pass2",
+        "step": 1,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out.dlq"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "dead_letter:stay.checked_out.dlq/0@0",
+          "dead_letter:stay.checked_out.dlq/0@1",
+          "dead_letter:stay.checked_out.dlq/0@2",
+          "dead_letter:stay.checked_out.dlq/2@0",
+          "dead_letter:stay.checked_out.dlq/2@1",
+          "dead_letter:stay.checked_out.dlq/2@2"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S01-pass2",
+        "step": 1,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 50
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S01-pass2",
+        "step": 2,
+        "tool": "get_recent_changes"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "tables": [
+            "posting",
+            "outbox",
+            "parked",
+            "skipped",
+            "credit",
+            "question"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "posting:c3331e9e-64cf-5219-89a3-dbeb98960a5d",
+          "posting:2bd91fff-e7a3-58c0-9ccc-0c0e998d92c2",
+          "posting:4158006d-48d2-5c54-9890-d95f12ba93a6",
+          "posting:0f283416-72e0-54c5-9cf1-9c7327ef063a",
+          "posting:ea7e82ee-967f-595f-81bb-0dd3cc4ad76c",
+          "posting:28700a2e-21c8-5c20-9c31-bf3e319e3602",
+          "outbox:3",
+          "outbox:4",
+          "outbox:5",
+          "outbox:6",
+          "outbox:7",
+          "outbox:8",
+          "credit:L-0000004",
+          "credit:L-0000005",
+          "credit:L-0000006",
+          "credit:L-0000007",
+          "credit:L-0000008",
+          "credit:L-0000009"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S01-pass2",
+        "step": 2,
+        "tool": "get_affected_postings"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "event:stay.checked_out/0@0",
+          "event:stay.checked_out/0@1",
+          "event:stay.checked_out/0@2",
+          "event:stay.checked_out/0@3",
+          "event:stay.checked_out/0@4",
+          "event:stay.checked_out/0@5",
+          "event:stay.checked_out/1@1",
+          "event:stay.checked_out/1@2",
+          "event:stay.checked_out/1@3",
+          "event:stay.checked_out/2@0",
+          "event:stay.checked_out/2@1",
+          "event:stay.checked_out/2@2"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S01-pass2",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "metric": "dlq.count",
+          "minutes": 30
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S01-pass2",
+        "step": 2,
+        "tool": "get_metrics_window"
+      }
+    ],
+    "denied_calls": 0,
+    "duration_seconds": 28.266,
+    "fallback": null,
+    "false_claims": 0,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-11-28.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [],
+    "run_id": "live-dev-S01-pass2",
+    "steps": 4,
+    "stop_reason": "diagnosis",
+    "tool_calls": 8,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.0075633,
+      "input_tokens": 43223,
+      "output_tokens": 6482
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-11-29.1",
+  "pass": 2,
+  "raw_answer": {
+    "affected_members": [
+      "GR-30006",
+      "GR-30007",
+      "GR-30008",
+      "GR-30009",
+      "GR-30010",
+      "GR-30011"
+    ],
+    "facts": [
+      {
+        "citations": [
+          "dead_letter:stay.checked_out.dlq/0@0",
+          "dead_letter:stay.checked_out.dlq/0@1",
+          "dead_letter:stay.checked_out.dlq/0@2",
+          "dead_letter:stay.checked_out.dlq/2@0",
+          "dead_letter:stay.checked_out.dlq/2@1",
+          "dead_letter:stay.checked_out.dlq/2@2"
+        ],
+        "statement": "Six messages on stay.checked_out.dlq failed in the window: three with error_class schema_version (schema_version '99' is not supported) and three with error_class schema (SchemaRegistryError 40403, schema not found, schema_version '1')."
+      },
+      {
+        "citations": [
+          "event:stay.checked_out/0@1",
+          "event:stay.checked_out/0@2",
+          "event:stay.checked_out/2@0",
+          "event:stay.checked_out/2@1",
+          "event:stay.checked_out/2@2",
+          "event:stay.checked_out/0@5"
+        ],
+        "statement": "The source events on stay.checked_out for the failed messages carry schema_version '99' (GR-30006, GR-30007, GR-30008) or '1' with decode failure (GR-30009, GR-30010, GR-30011)."
+      },
+      {
+        "citations": [
+          "event:stay.checked_out/0@0",
+          "event:stay.checked_out/1@1",
+          "event:stay.checked_out/1@2",
+          "event:stay.checked_out/1@3",
+          "event:stay.checked_out/0@3",
+          "event:stay.checked_out/0@4",
+          "posting:0f283416-72e0-54c5-9cf1-9c7327ef063a",
+          "posting:ea7e82ee-967f-595f-81bb-0dd3cc4ad76c",
+          "posting:28700a2e-21c8-5c20-9c31-bf3e319e3602"
+        ],
+        "statement": "Events decoded correctly with schema_version '1' before the failures began (GR-30000 to GR-30005), and their postings were credited."
+      },
+      {
+        "citations": [
+          "posting:c3331e9e-64cf-5219-89a3-dbeb98960a5d",
+          "posting:2bd91fff-e7a3-58c0-9ccc-0c0e998d92c2",
+          "posting:4158006d-48d2-5c54-9890-d95f12ba93a6",
+          "credit:L-0000004",
+          "outbox:3"
+        ],
+        "statement": "The posting, credit and outbox rows returned cover only GR-30000 to GR-30005. None exist for GR-30006 to GR-30011, so no points were posted for the six DLQ members."
+      },
+      {
+        "citations": [
+          "lag:posting-service/stay.checked_out/0@20261128T141330",
+          "lag:posting-service/stay.checked_out/1@20261128T141330",
+          "lag:posting-service/stay.checked_out/2@20261128T141330"
+        ],
+        "statement": "Consumer lag on posting-service is 0 on all three partitions of stay.checked_out."
+      }
+    ],
+    "hypotheses": [
+      {
+        "because": "The DLQ holds 3 events with schema_version '99' (unsupported) and 3 with schema_version '1' that fail with SchemaRegistryError 40403 (schema not found), all on stay.checked_out. Earlier v1 events on the same topic decoded fine, so the break begins partway through the window.",
+        "code": "producer_schema_break"
+      },
+      {
+        "because": "No recent configuration change records, alert-rule evaluations, or stored metrics are available to confirm which producer deployment introduced version 99 or why the registry lookup for v1 fails.",
+        "code": "insufficient_evidence"
+      }
+    ],
+    "missing_evidence": [
+      "Producer deployment or configuration change history showing when schema_version 99 began and why",
+      "Schema registry state for stay.checked_out (is version 1 deleted or unreachable?)",
+      "Recent-change records and alert-rule evaluations for posting-service (the tools returned none)",
+      "DLQ count metrics over time (not yet stored)"
+    ],
+    "recovery": {
+      "code": "none",
+      "preconditions": [
+        "Producer owner confirms and fixes the schema version emitted (99) and confirms the registry holds the schema for v1.",
+        "Only after the schema issue is fixed, decide whether to replay the six DLQ events. Replaying now would fail again."
+      ]
+    },
+    "summary": "Six stay.checked_out events were dead-lettered with schema errors: three carry schema_version '99', which the consumer does not support, and three carry schema_version '1' that the registry returns as not found (404). The six affected members have no posting rows, so no points were posted for them. The alert is real, and the pattern points to a producer-side schema break. Nothing in the window shows a consumer restart, rebalance, or ledger problem. Consumer lag is zero on all partitions.",
+    "timeline": [
+      {
+        "at": "2026-11-28T14:13:04.030Z",
+        "citations": [
+          "event:stay.checked_out/0@0"
+        ],
+        "statement": "First stay.checked_out event (GR-30000) decodes normally at schema_version 1."
+      },
+      {
+        "at": "2026-11-28T14:13:04.630Z",
+        "citations": [
+          "event:stay.checked_out/0@1"
+        ],
+        "statement": "First schema_version '99' event (GR-30006) appears on partition 0."
+      },
+      {
+        "at": "2026-11-28T14:13:06.030Z",
+        "citations": [
+          "event:stay.checked_out/0@5"
+        ],
+        "statement": "First schema-not-found (404) failure on schema_version 1 (GR-30010) on partition 0."
+      },
+      {
+        "at": "2026-11-28T14:13:29.872Z to 14:13:29.911Z",
+        "citations": [
+          "dead_letter:stay.checked_out.dlq/2@0",
+          "dead_letter:stay.checked_out.dlq/0@2"
+        ],
+        "statement": "Six messages are written to the DLQ with the schema errors."
+      }
+    ]
+  },
+  "redactions": 0,
+  "returned_ids": [
+    "credit:L-0000004",
+    "credit:L-0000005",
+    "credit:L-0000006",
+    "credit:L-0000007",
+    "credit:L-0000008",
+    "credit:L-0000009",
+    "dead_letter:stay.checked_out.dlq/0@0",
+    "dead_letter:stay.checked_out.dlq/0@1",
+    "dead_letter:stay.checked_out.dlq/0@2",
+    "dead_letter:stay.checked_out.dlq/2@0",
+    "dead_letter:stay.checked_out.dlq/2@1",
+    "dead_letter:stay.checked_out.dlq/2@2",
+    "event:stay.checked_out/0@0",
+    "event:stay.checked_out/0@1",
+    "event:stay.checked_out/0@2",
+    "event:stay.checked_out/0@3",
+    "event:stay.checked_out/0@4",
+    "event:stay.checked_out/0@5",
+    "event:stay.checked_out/1@1",
+    "event:stay.checked_out/1@2",
+    "event:stay.checked_out/1@3",
+    "event:stay.checked_out/2@0",
+    "event:stay.checked_out/2@1",
+    "event:stay.checked_out/2@2",
+    "lag:posting-service/stay.checked_out/0@20261128T141330",
+    "lag:posting-service/stay.checked_out/1@20261128T141330",
+    "lag:posting-service/stay.checked_out/2@20261128T141330",
+    "outbox:3",
+    "outbox:4",
+    "outbox:5",
+    "outbox:6",
+    "outbox:7",
+    "outbox:8",
+    "posting:0f283416-72e0-54c5-9cf1-9c7327ef063a",
+    "posting:28700a2e-21c8-5c20-9c31-bf3e319e3602",
+    "posting:2bd91fff-e7a3-58c0-9ccc-0c0e998d92c2",
+    "posting:4158006d-48d2-5c54-9890-d95f12ba93a6",
+    "posting:c3331e9e-64cf-5219-89a3-dbeb98960a5d",
+    "posting:ea7e82ee-967f-595f-81bb-0dd3cc4ad76c"
+  ],
+  "run_id": "live-dev-S01-pass2",
+  "scenario": "S01",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-28T14:13:04+00:00 to 2026-11-28T14:13:30.040581+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "93ffac03b45ffc96daa2557763c2af15431edfb2dfd96984038ebdcf112a8b27",
+          "tool_use_id": "toolu_01St5ztqAC5Xw8wmKhoBo4vi",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1069,
+          "is_error": false,
+          "sha256": "760cbfa9427bf3f58fe3c75d2ec861a1ac9b2609a634b48bbaf91549b94631a4",
+          "tool_use_id": "toolu_01EeEtDZiq1KqoqwVPizaGWV",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "78d00877ff9b1132fd63fbae0da9185e0cf445ed2d367c676e73bb06f5660e16",
+          "tool_use_id": "toolu_01GJqSFFz8rQTy2725xkzZq4",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 4841,
+          "is_error": false,
+          "sha256": "1bec55469d28689695552eb4345b996be6bc628c87a813cb02064e4b7c626d7c",
+          "tool_use_id": "toolu_01J1YZi7iktQg3V6LwHvqeFq",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 11.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "3a8a7db321af50d67b58af19b6f62eb82a1029e3be57d8068d83cab258bcf2bb",
+          "tool_use_id": "toolu_01UUszAWuHpojbrvkk7oU7An",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 5099,
+          "is_error": false,
+          "sha256": "c419b2494dd78f5995c6cee33beca449960cb964d8f91a41e4259c9e142602f6",
+          "tool_use_id": "toolu_01VLz5cWoX5dJWebnzyKb1VH",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 5565,
+          "is_error": false,
+          "sha256": "29706d967cc4d02d0fdd1810552c73897cb2e7db9080214774963adab3687aba",
+          "tool_use_id": "toolu_019mWg2GGhdbn35LutB6QTZ8",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 361,
+          "is_error": false,
+          "sha256": "cbeb515df5060040cafa3f665b45db53e8cfd3c416d93db455a3d86b2b06a869",
+          "tool_use_id": "toolu_012F3WnooEw4qvxRKXS4giTV",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 10.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 107,
+          "is_error": true,
+          "sha256": "9ead32f6af8803197a922f3b04ef3a6d0264361a21196d8e8e89e6b8c005d5bf",
+          "tool_use_id": "toolu_01Gb3P9SvzHTHQFEvMXVAZ5c",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 9.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 28.266,
+  "without_planted_text": false
+}
