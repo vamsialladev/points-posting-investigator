@@ -20,7 +20,16 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
-2. Run `scripts\test.ps1`: it should give about **1306 passed, 219 skipped**, coverage 87%. **Phase 7 is done (2026-11-30 and 2026-12-01)**: 57 live runs plus 5 infrastructure re-runs, **$0.39 of the $3 cap**, results in `benchmarks/results/live/`, the failure analysis in `docs/live-run-failure-analysis.md`. Dev only: it decides no hypothesis. `.env` is back on mock (the key is emptied). Amendments 5 to 9 are registered, and the scorer uses 5 and 6.
+2. Run `scripts\test.ps1`: it should give about **1351 passed, 219 skipped**, coverage 88%.
+   **Done later on 2026-12-01:** steps 1 to 5 below. The live sanity check (57 runs, $0.391722; Phase 7 in total
+   **$0.784477 of $3**) and the freeze (`71a7a23`, `benchmarks/freeze.lock.json`, `tests/test_freeze.py`) are on
+   branch `m3/phase7-sanity-check-and-freeze`; `.env` is back on mock. Before and after, NOT evidence:
+   alert-noise mistakes 11 → 4, shape errors in answers 14 → 0, but answers refused for length 6 → 35 (strict mode
+   hides `maxLength` from the model) and runs with no answer 2 → 8, connection losses left out; 10 pass-3 runs lost
+   to `APIConnectionError`. **Waiting on the owner:** keep amendment 8 as is and merge the freeze, or register an
+   amendment 10 (state the limits in the schema's descriptions), re-run the dev sanity check and write the lock
+   again in its own commit. No held-out run until that is decided.
+   Earlier text, kept as written: **Phase 7 is done (2026-11-30 and 2026-12-01)**: 57 live runs plus 5 infrastructure re-runs, **$0.39 of the $3 cap**, results in `benchmarks/results/live/`, the failure analysis in `docs/live-run-failure-analysis.md`. Dev only: it decides no hypothesis. `.env` is back on mock (the key is emptied). Amendments 5 to 9 are registered, and the scorer uses 5 and 6.
    **Done 2026-12-01 (owner approved the plan, all six rows):** amendments 5 and 6 wired into the scorer (the
    primary run re-scored beside its pre-registered file); amendment 7 (the owner's alert-noise rule, word for word);
    amendment 8 (strict answer tool, codes as enums); amendment 9 (held-out must hold 3 alert-noise and 3

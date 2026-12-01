@@ -216,6 +216,9 @@ All notable changes to this project are documented here. The format follows
   insufficient-evidence incidents, each from 3 different variant groups. Checked from composition only.
 - `live_dev --after-amendments`: the sanity re-run on dev in its own folder, with its own ledger capped at what
   Phase 7 left of $3, labelled NOT EVIDENCE, with a before-and-after table. Dry run only so far.
+- The live sanity check after amendments 7 and 8 (`benchmarks/results/live-after-amendments-7-8/`, 57 runs, $0.39,
+  NOT evidence).
+- The freeze before any held-out run: `benchmarks/freeze.lock.json`, `scripts/freeze_lock.py`, `tests/test_freeze.py`.
 
 ### Changed
 - **Every role of the desk and the replayer has its own password** (ADR-0028). Six variables replace
