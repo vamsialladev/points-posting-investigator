@@ -155,3 +155,32 @@ root-cause code or a recovery code. Held-out data is never edited; none exists y
   evidence for S03 and S12. The cap and the most the run can cost are unchanged.
 - **Held-out data:** none exists; none was touched.
 
+## Amendment 5 (2026-12-01, before M9): uncited statements of absence are scored apart from other false claims
+- **Decided by:** the owner, 2026-12-01: "score uncited absence claims ('nothing was recorded') separately from
+  other false claims", in its own commit, before any held-out run.
+- **Why:** in the live run on the dev incidents, 88 of the 92 removed statements cited nothing and said that
+  something was not there ("no configuration changes were recorded", "metrics are not stored yet"). A statement
+  about a row that does not exist has no row to cite. Counted as false claims, they hide the claims that assert
+  something false.
+- **The rule** (`app/evaluation/claims.py`, version `absence-2026-12-01.1`; tests in
+  `tests/test_claims_absence.py`):
+  - An **absence statement** is a removed fact or timeline entry that cites nothing, says that something is
+    missing, empty, not stored, not returned or not recorded, and names no particular member, stay, event,
+    offset or partition. A statement about one particular thing could cite that thing, so it stays an asserted
+    claim.
+  - A statement citing an ID no tool returned is never an absence statement.
+  - Everything else the verifier removes is an **asserted false claim**.
+- **What changes in scoring:** "false claims" is reported three ways: asserted, absence, and the total the
+  protocol counted before. `citations.max_false_claims_per_incident` (0) is held against the **asserted** count.
+  The verifier is unchanged: absence statements are still removed from the answer.
+- **What did not change:** no threshold's number, no hypothesis, no frozen file, no verifier rule.
+- **Written after the dev live results were read** (dev may be looked at; protocol section 4). On those results
+  the rule gives: primary run, 88 absence and 4 asserted of 92 removed; the five infrastructure re-runs, 8
+  absence and 0 asserted. Three of the 4 asserted ones are absence-worded statements that cite a tool name as if
+  it were evidence; by the rule an invented citation is asserted.
+- **Limit:** the rule reads words. An uncited, absence-worded statement that is false, about no particular
+  thing ("no alert fired" when one did), is scored as absence, not as a false claim. The S17 and abstention
+  checks and the root-cause marks do not read these statements, so it moves no other score.
+- **Order:** this commit comes before any held-out run. At this commit no scorer imports the rule; the first
+  score that uses it will say so here.
+
