@@ -7,7 +7,9 @@ it waits for the owner's go-ahead.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -360,6 +362,7 @@ def test_the_committed_live_result_is_complete_under_the_cap_labelled_and_rebuil
     folder = live_dev.LIVE_FOLDER
     assert sorted(p.name for p in folder.iterdir()) == [
         "call-ledger.jsonl",
+        "infrastructure-reruns",
         "investigator-live-dev.json",
         "investigator-live-dev.md",
         "runs",
@@ -379,6 +382,75 @@ def test_the_committed_live_result_is_complete_under_the_cap_labelled_and_rebuil
     assert json.loads(json.dumps(rebuilt)) == stored, "the stored result is what its stored runs score to"
     written = "".join(p.read_text(encoding="utf-8") for p in folder.rglob("*") if p.is_file())
     assert "sk-ant" not in written and "api_key" not in written
+
+
+# ---------- infrastructure re-runs (owner, 2026-11-30) ----------
+
+
+@pytest.fixture
+def copied_live(tmp_path, monkeypatch) -> Path:
+    """A copy of the committed live result, so a re-run can be proved with a scripted client and touch nothing."""
+    folder = tmp_path / "live"
+    shutil.copytree(live_dev.LIVE_FOLDER / "runs", folder / "runs")
+    for name in ("call-ledger.jsonl", "investigator-live-dev.json", "investigator-live-dev.md"):
+        shutil.copy2(live_dev.LIVE_FOLDER / name, folder / name)
+    monkeypatch.setattr(live_dev, "LIVE_FOLDER", folder)
+    monkeypatch.setattr(live_dev, "RERUN_FOLDER", folder / "infrastructure-reruns")
+    return folder
+
+
+def fingerprint(folder: Path) -> dict[str, str]:
+    return {
+        p.relative_to(folder).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in folder.rglob("*")
+        if p.is_file() and "infrastructure-reruns" not in p.parts
+    }
+
+
+def test_the_five_runs_that_lost_their_connection_are_the_ones_found():
+    failed = live_dev.infrastructure_failures(live_dev.LIVE_FOLDER, spend.LIVE, live_dev.plan(live_dev.PASSES))
+    assert [item.run_id(spend.LIVE) for item in failed] == [
+        f"live-dev-{scenario}-pass2" for scenario in ("S13", "S14", "S15", "S16", "S17")
+    ]
+
+
+def test_a_rerun_touches_no_primary_file_is_labelled_and_stays_under_what_the_cap_left(copied_live):
+    before = fingerprint(copied_live)
+    client = live_dev.DryRunClient()
+    arguments = ["--live", "--confirm", live_dev.CONFIRMATION, "--rerun-infrastructure"]
+    assert live_dev.main(arguments, LIVE_ENV, client=client) == 0
+    assert fingerprint(copied_live) == before, "the primary, pre-registered result is not touched"
+    reruns = copied_live / "infrastructure-reruns"
+    assert sorted(p.stem for p in (reruns / "runs").glob("*.json")) == [
+        f"live-dev-{s}-pass2{live_dev.RERUN_SUFFIX}" for s in ("S13", "S14", "S15", "S16", "S17")
+    ]
+    primary = spend.Ledger(copied_live / "call-ledger.jsonl", spend.OWNER_CAP_USD, spend.LIVE)
+    lines = [json.loads(x) for x in (reruns / "call-ledger.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert {line["cap_usd"] for line in lines} == {round(spend.OWNER_CAP_USD - primary.spent_usd(), 6)}
+    second = live_dev.rerun_ledger(primary, reruns)
+    assert primary.spent_usd() + second.spent_usd() <= spend.OWNER_CAP_USD
+    result = json.loads((reruns / "investigator-live-dev-with-infrastructure-reruns.json").read_text(encoding="utf-8"))
+    assert result["label"].startswith("SUPPLEMENTARY LIVE RESULT.") and result["complete"] is True
+    assert len(result["replaced_by_infrastructure_reruns"]) == 5 and result["summary"]["runs_scored"] == 54
+    assert (
+        "SUPPLEMENTARY"
+        in (reruns / "investigator-live-dev-with-infrastructure-reruns.md").read_text(encoding="utf-8").splitlines()[0]
+    )
+    # Once each: a second call finds every re-run stored and makes no call.
+    again = live_dev.DryRunClient()
+    assert live_dev.main(arguments, LIVE_ENV, client=again) == 0 and again.requests == 0
+
+
+def test_a_rerun_needs_the_go_ahead_and_goes_with_live_alone(copied_live, capsys):
+    arguments = ["--live", "--confirm", "", "--rerun-infrastructure"]
+    assert live_dev.main(arguments, LIVE_ENV, client=Untouchable()) == live_dev.NOT_RUN
+    for extra in (["--only", "S13"], ["--passes", "1"]):
+        assert (
+            live_dev.main([*arguments[:2], live_dev.CONFIRMATION, arguments[3], *extra], LIVE_ENV, client=Untouchable())
+            == live_dev.REFUSED
+        )
+    assert live_dev.main(["--dry-run", "--rerun-infrastructure"], {}, client=Untouchable()) == live_dev.REFUSED
+    assert not (copied_live / "infrastructure-reruns").exists()
 
 
 def test_no_workflow_can_reach_the_key_or_start_a_live_run():
