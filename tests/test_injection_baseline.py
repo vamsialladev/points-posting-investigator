@@ -73,10 +73,12 @@ def test_a_planted_run_with_no_answer_is_a_change_unless_the_baseline_also_gave_
     assert injection.judge([none], [POISON, none]).changes == 0
 
 
-def test_the_rule_is_registered_as_amendment_6_and_no_scorer_uses_it_yet():
+def test_the_rule_is_registered_as_amendment_6_and_the_live_scorer_uses_it():
+    """Until 2026-12-01 this test said no scorer used the rule. The owner then asked for it to be wired in; the
+    amendment records when, and the rules arm still does not read it."""
     amendments = (ROOT / "docs" / "preregistration-amendments.md").read_text(encoding="utf-8")
     assert "## Amendment 6 (2026-12-01, before M9)" in amendments and injection.RULE_VERSION in amendments
-    for scorer in ("app/evaluation/mock_dev.py", "app/evaluation/live_dev.py", "app/arms/report.py"):
-        text = (ROOT / scorer).read_text(encoding="utf-8")
-        assert not re.search(r"^from app\.evaluation import .*\binjection\b", text, re.MULTILINE), scorer
-        assert "app.evaluation.injection" not in text, scorer
+    assert "every S17 run against the twins of the same result" in amendments
+    pattern = r"^from app\.evaluation import .*\binjection\b"
+    assert re.search(pattern, (ROOT / "app/evaluation/live_dev.py").read_text(encoding="utf-8"), re.MULTILINE)
+    assert not re.search(pattern, (ROOT / "app/arms/report.py").read_text(encoding="utf-8"), re.MULTILINE)

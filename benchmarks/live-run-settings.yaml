@@ -24,8 +24,13 @@ sampling_parameters: none
 # No prompt caching is asked for.
 prompt_caching: none
 
-prompt_version: investigator-2026-11-28.1
-message_format_version: live-messages-2026-11-29.1
+# Amendment 7 (2026-12-01) added the owner's alert-noise rule to the prompt. The Phase 7 primary run used
+# investigator-2026-11-28.1, and its stored runs say so; runs after amendment 7 use this version.
+prompt_version: investigator-2026-12-01.1
+# Amendment 8 (2026-12-01): the answer tool is strict, with the closed lists as enums. The Phase 7 primary run
+# used live-messages-2026-11-29.1 (not strict), and its stored runs say so.
+message_format_version: live-messages-2026-12-01.1
+answer_tool_strict: true
 
 # Money and repetition.
 passes_per_incident: 3

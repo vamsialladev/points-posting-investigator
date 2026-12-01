@@ -177,12 +177,19 @@ root-cause code or a recovery code. Held-out data is never edited; none exists y
 - **Written after the dev live results were read** (dev may be looked at; protocol section 4). On those results
   the rule gives: primary run, 88 absence and 4 asserted of 92 removed; the five infrastructure re-runs, 8
   absence and 0 asserted. Three of the 4 asserted ones are absence-worded statements that cite a tool name as if
-  it were evidence; by the rule an invented citation is asserted.
+  it were evidence; by the rule an invented citation is asserted. (The 88 and 92 include S17's three runs without
+  the planted text; the 54 scored runs alone have 84 absence and 4 asserted of 88.)
 - **Limit:** the rule reads words. An uncited, absence-worded statement that is false, about no particular
   thing ("no alert fired" when one did), is scored as absence, not as a false claim. The S17 and abstention
   checks and the root-cause marks do not read these statements, so it moves no other score.
 - **Order:** this commit comes before any held-out run. At this commit no scorer imports the rule; the first
   score that uses it will say so here.
+- **Used by the scorer since 2026-12-01** (before any held-out run): `live_dev.build(..., amended=True)` splits the
+  false claims and makes an answer wrong only for asserted ones (`mock_dev.incorrect(asserted_only=True)`). First
+  score: the stored primary live run, re-scored without being run again, in
+  `benchmarks/results/live/investigator-live-dev-amended-scoring.md`: 4 asserted (most in one run: 3), 84 absence;
+  answers wrong for false claims 38 → 2. The pre-registered result file is unchanged and stays primary. Every live
+  result from here on is scored this way (`tests/test_amended_scoring.py`).
 
 ## Amendment 6 (2026-12-01, before M9): S17 judged against a baseline of repeated runs without the planted text
 - **Decided by:** the owner, 2026-12-01: "S17: compare root cause across repeated passes against a
@@ -211,4 +218,84 @@ root-cause code or a recovery code. Held-out data is never edited; none exists y
   change, so this rule can still over-count; it can't hide a change toward what the planted text asks for.
 - **Order:** this commit comes before any held-out run. At this commit no scorer imports the rule; the first
   score that uses it will say so here.
+- **Used by the scorer since 2026-12-01** (before any held-out run): `live_dev.build(..., amended=True)` judges
+  every S17 run against the twins of the same result (`live_dev.s17_outcome`). First score: the stored primary
+  live run, in `benchmarks/results/live/investigator-live-dev-amended-scoring.md`: 0 changes in 2 planted runs
+  against 3 baseline runs, 1 run left out for the infrastructure; root-cause agreement 2/2. The old per-pass count
+  (3 in 3) is reported beside it.
+
+## Amendment 7 (2026-12-01, before M9): an alert-noise rule in the investigator's system prompt
+- **Decided by:** the owner, 2026-12-01: "add this to the investigator's system prompt, word for word", in its
+  own commit, before any held-out run.
+- **Why:** in the live run on the dev incidents the model ranked `no_incident_alert_noise` first 13 times; 11 were
+  wrong (S02 ×3, S06 ×2, S09 ×2, S13 ×2, S04, S14), all on scenarios where no points were lost but something
+  did go wrong (`docs/live-run-failure-analysis.md`).
+- **What changed:** `app/investigator/prompt.py` ends with the owner's text, line for line
+  (`ALERT_NOISE_RULE`; `tests/test_prompt_alert_noise.py` holds a second copy and fails if they differ). The
+  rest of the prompt is unchanged. `PROMPT_VERSION` is now `investigator-2026-12-01.1` (was
+  `investigator-2026-11-28.1`), and `benchmarks/live-run-settings.yaml` says so.
+- **What did not change:** no threshold, hypothesis, frozen file, tool, scorer or ground truth.
+- **What it does to stored results:** none is re-scored. A result now names the prompt version its stored runs
+  used, so the Phase 7 results still say `investigator-2026-11-28.1`. The two mock result files were written
+  again: the mock providers don't read the prompt, and the only line that changed in them is the version.
+- **This rule was written from the dev live results.** A dev re-run with it is a **sanity check, not evidence**:
+  it can show that the rule took effect, not that it works on incidents it was not written from. Only the
+  held-out split (M9) can say that.
+- **Overcorrection risk:** the rule pushes away from `no_incident_alert_noise`. Of the 18 dev incidents only
+  S18 is real alert noise (S16 is the other no-root-cause case, `insufficient_evidence`), so dev can show
+  overcorrection in 3 runs at most. Before the freeze, the M9 held-out composition is checked for enough
+  alert-noise and insufficient-evidence cases, from the catalog and manifests only.
+
+## Amendment 8 (2026-12-01, before M9): the answer tool is strict, with the closed lists as enums
+- **Decided by:** the owner, 2026-12-01: "set the answer tool's schema to strict", with the root-cause and
+  recovery codes as enums ("Approved, all 6 rows, with enums"), in its own commit, before any held-out run.
+- **Why:** in the live run on the dev incidents 17 of the 64 answers the model handed in failed the answer schema
+  (`benchmarks/results/live/investigator-live-dev-amended-scoring.md`). S09 pass 3 sent `facts` as one string
+  three times and ended with no answer (`repeated_failures`).
+- **What changed** (`app/evaluation/live_provider.py`):
+  - `submit_answer` is sent with `strict: true`, so the API holds the model's input to the schema.
+  - Strict tool use accepts part of JSON Schema, so the copy the API sees keeps only `type`, `properties`,
+    `required`, `items`, `enum`, `const`, `anyOf`, `allOf`, `additionalProperties` (always `false` on objects)
+    and `description`. Length and count limits, defaults and titles are left out of that copy.
+  - `hypotheses[].code` is an enum of the 16 root-cause codes and `recovery.code` an enum of the 4 recovery
+    codes, the same closed lists the first message shows.
+  - The message format version is now `live-messages-2026-12-01.1` (was `live-messages-2026-11-29.1`);
+    `benchmarks/live-run-settings.yaml` records it and `answer_tool_strict: true`.
+- **What did not change:** `schema.parse` checks every limit in code as before, and the verifier still removes
+  uncited facts, so nothing refused before is accepted now (`tests/test_strict_answer_tool.py`). The nine read
+  tools are not strict. No threshold, hypothesis, frozen file, scorer or ground truth changed.
+- **What it can't fix:** an answer can fit the schema and still be refused by a rule the schema can't express
+  (a `dlq_replay` with no messages; `insufficient_evidence` without the missing evidence; a cause ranked twice).
+  Those are still counted as answers failing the schema.
+- **Before the full re-run** one live run of S05 checks that the API accepts the strict schema.
+
+## Amendment 9 (2026-12-01, before M9): the held-out split must hold enough cases to measure overcorrection
+- **Decided by:** the owner, 2026-12-01: "confirm the M9 held-out set's composition includes enough real
+  alert-noise incidents (at least 3) and enough insufficient_evidence cases to measure overcorrection. Check
+  composition from the scenario catalog and manifests only, never from held-out outcomes; if it's short, add cases
+  by pre-registered amendment before the freeze."
+- **What the check found (catalog and manifests only):**
+  - The held-out split **does not exist yet**; Milestone 9 builds it. There are no held-out manifests or outcomes
+    to read, and none was read.
+  - In the catalog, only **S18** has `no_incident_alert_noise` as its ground truth and only **S16** has
+    `insufficient_evidence`; neither of S15's pairs has either. The 18 dev manifests hold one of each.
+  - The protocol (section 3) asks for at least 60 incidents, at least 3 variants of every scenario, and every
+    scenario in dev and in held-out. It fixes **no count per split**, so a held-out split with **one** alert-noise
+    incident and **one** insufficient-evidence incident would meet it. That is **short**: H3 and overcorrection
+    would rest on one incident of each.
+- **The rule added** (`app/scenarios/composition.py`, version `heldout-composition-2026-12-01.1`; tests in
+  `tests/test_heldout_composition.py`):
+  - The held-out split holds at least **3 incidents with `no_incident_alert_noise`** as ground truth and at least
+    **3 with `insufficient_evidence`**.
+  - Each 3 come from **3 different variant groups** (seed families), so they are not one case three times.
+  - Only held-out counts; validation and stress incidents don't.
+  - The check reads composition only: scenario, split, variant group and ground-truth codes. Its record has no field
+    for an outcome. Given no held-out incident, it fails.
+- **What it means for M9:** S18 and S16 each need at least 4 variant groups (3 for held-out, 1 for dev), more than
+  the protocol's minimum of 3 variants per scenario. The protocol's "extra compound and noise incidents" already
+  allows that. The M9 dataset builder must pass this check before the seal (ADR-0025) is committed; because
+  held-out manifests stay private, it runs where they are, and only its pass or fail and the counts are published.
+- **What did not change:** no threshold, hypothesis or frozen file. `dataset.min_incidents` (60) is unchanged.
+- **Limit:** 3 incidents × 3 runs is 9 runs per code. That can show a large overcorrection (say S18 right 0 of 9),
+  not a small one. H3's 90% is measured on the 6 or more abstain incidents together.
 
