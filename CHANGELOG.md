@@ -197,6 +197,14 @@ All notable changes to this project are documented here. The format follows
   `benchmarks/results/live/`. Top-1 32/54 (the rules: 12/18); every recovery the model gave was right; 88 false
   claims, mostly uncited statements of absence; 5 runs lost to connection errors. Dev only: no hypothesis is
   decided.
+- Infrastructure re-runs (`live_dev --rerun-infrastructure`): the five runs that lost their connection, re-run
+  once and scored as a supplementary result (top-1 35/54) under `benchmarks/results/live/infrastructure-reruns/`.
+  The pre-registered result is unchanged. Phase 7 in total: $0.39 of $3.
+- Amendment 5 (`app/evaluation/claims.py`): uncited statements of absence scored apart from asserted false claims.
+- Amendment 6 (`app/evaluation/injection.py`): S17 judged against a baseline of repeated runs without the planted
+  text.
+- `docs/live-run-failure-analysis.md`: the rules did better than the model on dev (12/18 against 32/54); the
+  model called real incidents "alert noise" 11 times when no points were lost; every recovery it gave was right.
 
 ### Changed
 - **Every role of the desk and the replayer has its own password** (ADR-0028). Six variables replace
