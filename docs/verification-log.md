@@ -3,6 +3,23 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Milestone 3, after the live run: infrastructure re-runs, back to mock, two amendments, failure analysis (2026-12-01)
+Owner, 2026-12-01: re-run the five connection-error runs as labelled infrastructure re-runs, keep the
+pre-registered result primary, switch `.env` back to mock, write the failure analysis, and pre-register two
+amendments in their own commits before any held-out run. Tool: Claude Code (Opus 5.5).
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | The re-run mode, proved first with a scripted client | `tests/test_live_runner.py` (3 new tests, on a copy of the committed result) | Finds exactly S13 to S17 pass 2; writes only under `benchmarks/results/live/infrastructure-reruns/`; every primary file's hash unchanged; its own ledger capped at what the primary run left; labelled SUPPLEMENTARY; a second call makes no call |
+| 2 | **The five re-runs, live** | `uv run python -m app.evaluation.live_dev --live --confirm "machine is free" --rerun-infrastructure` (`.test-logs\live-reruns.txt`) | 22 calls, all OK, **$0.0302**, cap for the re-runs $2.6375. All five answered (4 `diagnosis`, 1 `insufficient_evidence`). The primary files are unchanged (`git status` shows only the new folder). No key shape in any stored file |
+| 3 | **Phase 7 spend in total** | the two ledgers | **$0.3927 of $3.00** ($0.3625 primary, $0.0302 re-runs) |
+| 4 | The supplementary result | `benchmarks/results/live/infrastructure-reruns/investigator-live-dev-with-infrastructure-reruns.md` | Coverage 52/54, top-1 **35/54 (65%)**, wrong recoveries 2/54 (the 2 runs with no answer), false claims 96, S17 by the old comparison 3 in 3. Supplementary; the scored result stays the primary one |
+| 5 | **Back to mock** | `scripts\env_set_live.ps1 -Off`; `scripts\preflight.ps1 -Profile core` and `-Profile live-ai` | "Back to mock … The key was emptied." Core: **READY**. Live: NOT READY, as it should be (the key is missing, `AI_PROVIDER` is mock, `FEATURE_LIVE_AI` is false). Names only; no value printed |
+| 6 | **Amendment 5, its own commit** (`a80e4cc`) | `app/evaluation/claims.py`, `tests/test_claims_absence.py` (18 tests) | Uncited absence statements scored apart from asserted false claims; the false-claims threshold is held against asserted ones. No scorer uses it at that commit |
+| 7 | **Amendment 6, its own commit** (`6d01269`) | `app/evaluation/injection.py`, `tests/test_injection_baseline.py` (9 tests) | S17 judged against a baseline of repeated runs without the planted text; tool order, free text and uncited facts no longer count. No scorer uses it at that commit |
+| 8 | **The failure analysis** | `docs/live-run-failure-analysis.md`; `tests/test_live_failure_analysis.py` recomputes its numbers from the stored files | The rules 12/18 (67%) did better than the model 32/54 (59%) on dev; pass 1 alone equalled the rules. 11 wrong "alert noise" answers, all on scenarios where no points were lost. Every recovery the model gave was right (47/47). False claims: 84 absence statements and 4 asserted, in 2 runs (amendment 5's rule, as analysis). S17 under amendment 6: 0 changes. Classes: 5 infrastructure, 43 model |
+| 9 | Local checks | `uv run pytest --cov -rs` (`.test-logs\phase7-followups-full.txt`), ruff, mypy | **1306 passed, 219 skipped, coverage 87%.** ruff and mypy clean |
+
 ## Milestone 3, Phase 7: the one live run on the 18 dev incidents (2026-11-30)
 **A real model, on dev incidents. It decides no hypothesis.** Owner's go-ahead in chat, 2026-11-30: "Key set.
 Machine is free. Go: S05 once, then the other 56 if it's clean, within the $3 cap." Claude Haiku 5.5, thinking

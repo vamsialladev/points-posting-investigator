@@ -20,11 +20,10 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
-2. Run `scripts\test.ps1`: it should give about **1270 passed, 219 skipped**, coverage 87%. **The Phase 7 live run is done (2026-11-30)**: 57 runs, $0.36 of the $3 cap, results in `benchmarks/results/live/`, numbers in the verification log, "M3 Phase 7: the one live run". Dev only: it decides no hypothesis. Open for the owner, none started:
-   1. **Five runs had no answer because of `APIConnectionError`** (S13 to S17, pass 2). They are scored as "no answer", as the protocol says. Re-running only those five would cost about $0.03 and needs the owner's OK.
-   2. **Two findings about the measurement, not changed:** most of the 88 false claims are uncited statements of absence; and S17's comparison counts run-to-run variation as a behaviour change. Either change before M9 is an amendment.
-   3. **The failure analysis for the live run** (protocol section 7) is not written yet.
-   4. `.env` is still in live mode. `scripts\env_set_live.ps1 -Off` goes back to mock and empties the key.
+2. Run `scripts\test.ps1`: it should give about **1306 passed, 219 skipped**, coverage 87%. **Phase 7 is done (2026-11-30 and 2026-12-01)**: 57 live runs plus 5 infrastructure re-runs, **$0.39 of the $3 cap**, results in `benchmarks/results/live/`, the failure analysis in `docs/live-run-failure-analysis.md`. Dev only: it decides no hypothesis. `.env` is back on mock (the key is emptied). Amendments 5 (absence statements) and 6 (S17 baseline) are registered; no scorer uses them yet. Open for the owner, none started:
+   1. **The alert-noise prompt line:** tell the model that delayed, duplicated or mis-dated postings are incidents even when no points are lost (11 wrong "alert noise" answers on dev). A prompt change before the freeze file; it needs its own measured run.
+   2. **Hold the answer tool to its schema** (S09 pass 3 sent `facts` as a string three times).
+   3. **Wire amendments 5 and 6 into the scorers** before M9, and say so in each amendment.
    The key is never put in a workflow or a repository secret (owner's rule; a test checks no workflow names it).
 3. Continue with the first phase below that isn't done. The plan is approved: no new approval is needed for a
    phase, only for what "Standing orders" lists.

@@ -79,9 +79,10 @@ class Planned:
     number: int  # which pass, from 1
     scenario: str
     twin: bool = False  # S17 with the planted text taken out (rubric step 6)
+    suffix: str = ""  # RERUN_SUFFIX for an infrastructure re-run
 
     def run_id(self, label: str) -> str:
-        return f"{label}-dev-{TWIN if self.twin else self.scenario}-pass{self.number}"
+        return f"{label}-dev-{TWIN if self.twin else self.scenario}-pass{self.number}{self.suffix}"
 
 
 def plan(passes: int, only: tuple[str, ...] = ()) -> list[Planned]:
@@ -314,14 +315,23 @@ def percentile(values: list[float], fraction: float) -> float | None:
     return ordered[max(0, math.ceil(fraction * len(ordered)) - 1)]
 
 
-def build(folder: Path, label: str, model: str, ledger: spend.Ledger, planned: list[Planned]) -> dict[str, Any]:
+def build(
+    folder: Path,
+    label: str,
+    model: str,
+    ledger: spend.Ledger,
+    planned: list[Planned],
+    locate: Callable[[Planned], Path] | None = None,
+) -> dict[str, Any]:
+    """Score every stored run of the plan. `locate` says where a planned run's file is; by default the folder's
+    own `runs/`. The supplementary result uses it to put an infrastructure re-run in place of the original."""
     arm = "C (investigator), live model" if label == spend.LIVE else "C (investigator), DRY RUN with a scripted client"
     rows: list[dict[str, Any]] = []
     twins: dict[int, loop.Investigation] = {}
     originals: dict[int, loop.Investigation] = {}
     not_run, redactions = [], 0
     for item in planned:
-        path = run_path(folder, item.run_id(label))
+        path = locate(item) if locate else run_path(folder, item.run_id(label))
         if not path.exists():
             not_run.append(item.run_id(label))
             continue
@@ -405,12 +415,20 @@ def build(folder: Path, label: str, model: str, ledger: spend.Ledger, planned: l
     }
 
 
+TITLES = {
+    LIVE_LABEL: "live run",
+    DRY_LABEL: "DRY RUN",
+}
+
+
 def markdown(result: dict[str, Any]) -> str:
+    title = TITLES.get(result["label"], "live run with infrastructure re-runs (SUPPLEMENTARY)")
     lines = [
-        "# The investigator on the 18 dev incidents: " + ("live run" if result["label"] == LIVE_LABEL else "DRY RUN"),
+        "# The investigator on the 18 dev incidents: " + title,
         "",
         f"**{result['label']}**",
         "",
+        *([f"{result['supplementary_note']}", ""] if result.get("supplementary_note") else []),
         f"{result['note']} Split: {result['split']}. Provider: `{result['provider']}`. Model: `{result['model']}`."
         f" Prompt `{result['prompt_version']}`, messages `{result['message_format_version']}`.",
         f"Complete: {'yes' if result['complete'] else 'NO: ' + str(len(result['not_run'])) + ' run(s) NOT RUN'}.",
@@ -449,11 +467,74 @@ def markdown(result: dict[str, Any]) -> str:
 
 def write_result(folder: Path, result: dict[str, Any], redactor: redact.Redactor) -> None:
     cleaned = redactor.clean(result)
-    stem = "investigator-live-dev" if result["label"] == LIVE_LABEL else "investigator-dry-run-dev"
+    stems = {LIVE_LABEL: "investigator-live-dev", DRY_LABEL: "investigator-dry-run-dev"}
+    stem = stems.get(result["label"], "investigator-live-dev-with-infrastructure-reruns")
     (folder / f"{stem}.json").write_text(
         json.dumps(cleaned, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
     )
     (folder / f"{stem}.md").write_text(markdown(cleaned), encoding="utf-8", newline="\n")
+
+
+# ---------- infrastructure re-runs (owner, 2026-11-30) ----------
+
+RERUN_FOLDER = LIVE_FOLDER / "infrastructure-reruns"
+RERUN_SUFFIX = "-infrastructure-rerun"
+# A run counts as an infrastructure failure only when it ended because the provider could not be reached and
+# every failed call in it failed with one of these: the request never got an answer from the model.
+INFRASTRUCTURE_ERRORS = ("APIConnectionError",)
+SUPPLEMENTARY_LABEL = (
+    "SUPPLEMENTARY LIVE RESULT. The primary result counts the runs that lost their connection as no answer, as"
+    " pre-registered. Here each of those runs is replaced by a labelled re-run. It decides no hypothesis."
+)
+
+
+def infrastructure_failures(folder: Path, label: str, planned: list[Planned]) -> list[Planned]:
+    """The planned runs whose stored run ended `provider_unavailable` because of connection errors only."""
+    found = []
+    for item in planned:
+        path = run_path(folder, item.run_id(label))
+        if not path.exists():
+            continue
+        stored = json.loads(path.read_text(encoding="utf-8"))
+        errors = [call["error"] for call in stored["calls"] if "error" in call]
+        if (
+            stored["investigation"]["stop_reason"] == "provider_unavailable"
+            and errors
+            and all(error in INFRASTRUCTURE_ERRORS for error in errors)
+        ):
+            found.append(item)
+    return found
+
+
+def rerun_ledger(primary: spend.Ledger, folder: Path) -> spend.Ledger:
+    """A separate ledger for the re-runs, so the primary result's files stay as they were, with a cap of what the
+    primary ledger left. Together the two can't pass the owner's cap."""
+    return spend.Ledger(folder / "call-ledger.jsonl", round(primary.cap_usd - primary.spent_usd(), 6), primary.label)
+
+
+def supplementary(
+    primary_folder: Path, rerun_folder: Path, model: str, primary: spend.Ledger, reruns: spend.Ledger
+) -> dict[str, Any]:
+    """The primary plan scored with every stored infrastructure re-run in place of the run it repeats."""
+    planned = plan(PASSES)
+    replaced = []
+
+    def locate(item: Planned) -> Path:
+        again = run_path(rerun_folder, replace(item, suffix=RERUN_SUFFIX).run_id(spend.LIVE))
+        if again.exists():
+            replaced.append(item.run_id(spend.LIVE))
+            return again
+        return run_path(primary_folder, item.run_id(spend.LIVE))
+
+    result = build(primary_folder, spend.LIVE, model, primary, planned, locate)
+    result["label"] = SUPPLEMENTARY_LABEL
+    result["supplementary_note"] = (
+        f"Replaced by an infrastructure re-run: {', '.join(replaced) or 'none'}. The primary, pre-registered result"
+        " is `benchmarks/results/live/investigator-live-dev.md`."
+    )
+    result["replaced_by_infrastructure_reruns"] = replaced
+    result["infrastructure_rerun_ledger"] = reruns.summary()
+    return result
 
 
 # ---------- the command ----------
@@ -470,6 +551,11 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, *,
     parser.add_argument("--passes", type=int, default=PASSES, help="runs per incident")
     parser.add_argument("--only", nargs="*", default=[], help="only these scenarios, e.g. S05 (a first small check)")
     parser.add_argument("--folder", type=Path, help="where a dry run writes (default: .live-dry-run/)")
+    parser.add_argument(
+        "--rerun-infrastructure",
+        action="store_true",
+        help="with --live: re-run only the runs that lost their connection, into infrastructure-reruns/",
+    )
     args = parser.parse_args(argv)
     if env is None:
         from dotenv import load_dotenv
@@ -490,6 +576,11 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, *,
     if args.folder and not args.dry_run:
         print("refused: --folder is for a dry run; live results have one place", file=sys.stderr)
         return REFUSED
+    if args.rerun_infrastructure:
+        if not args.live or args.only or args.passes != PASSES:
+            print("refused: --rerun-infrastructure goes with --live alone (no --only, no --passes)", file=sys.stderr)
+            return REFUSED
+        return rerun_infrastructure(args.confirm, args.cap_usd, env, client)
 
     # The estimate reads the live ledger (it writes nothing), so it shows what is really left under the cap.
     label = spend.DRY_RUN if args.dry_run else spend.LIVE
@@ -558,6 +649,56 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, *,
         print(outcome["stopped"], file=sys.stderr)
     print(json.dumps({"outcome": outcome | {"done": len(outcome["done"])}, "ledger": ledger.summary()}, indent=2))
     return 0 if result["complete"] else REFUSED
+
+
+def rerun_infrastructure(confirm: str, asked_cap: float, env: Mapping[str, str], client: Any) -> int:
+    """Re-run, once each, the stored live runs that ended on connection errors. The primary files are not touched:
+    the re-runs, their ledger and the supplementary result go under `infrastructure-reruns/`."""
+    problems = live_problems(env, confirm)
+    if problems:
+        print("NOT RUN: a live run needs the owner's go-ahead and these settings:", file=sys.stderr)
+        for problem in problems:
+            print(f"  - {problem}", file=sys.stderr)
+        return NOT_RUN
+    try:
+        total, per_run = caps(env, asked_cap)
+        primary = spend.Ledger(LIVE_FOLDER / "call-ledger.jsonl", total, spend.LIVE)
+        reruns = rerun_ledger(primary, RERUN_FOLDER)
+    except spend.LedgerProblem as untrusted:
+        print(f"refused: {untrusted}", file=sys.stderr)
+        return REFUSED
+    failed = infrastructure_failures(LIVE_FOLDER, spend.LIVE, plan(PASSES))
+    if not failed:
+        print("NOT RUN: no stored run ended on connection errors, so there is nothing to re-run", file=sys.stderr)
+        return NOT_RUN
+    again = [replace(item, suffix=RERUN_SUFFIX) for item in failed]
+    left = [item for item in again if not run_path(RERUN_FOLDER, item.run_id(spend.LIVE)).exists()]
+    refusal = start_problem(reruns, len(left), per_run)
+    if refusal:
+        print(refusal, file=sys.stderr)
+        return REFUSED
+    redactor = redact.from_env(env)
+    if client is None:
+        client = live.anthropic_client(env["ANTHROPIC_API_KEY"])
+    model = env["ANTHROPIC_MODEL"].strip()
+    print(f"infrastructure re-runs: {len(left)} to do: {', '.join(i.run_id(spend.LIVE) for i in left)}")
+    print(f"cap for the re-runs: ${reruns.cap_usd:.4f} (what the primary run left of ${total:.2f})")
+    outcome = execute(
+        again,
+        client=client,
+        model=model,
+        ledger=reruns,
+        folder=RERUN_FOLDER,
+        label=spend.LIVE,
+        per_run=per_run,
+        redactor=redactor,
+    )
+    result = supplementary(LIVE_FOLDER, RERUN_FOLDER, model, primary, reruns)
+    write_result(RERUN_FOLDER, result, redactor)
+    if outcome["stopped"]:
+        print(outcome["stopped"], file=sys.stderr)
+    print(json.dumps({"outcome": outcome | {"done": len(outcome["done"])}, "ledger": reruns.summary()}, indent=2))
+    return 0 if not outcome["not_run"] else REFUSED
 
 
 if __name__ == "__main__":
