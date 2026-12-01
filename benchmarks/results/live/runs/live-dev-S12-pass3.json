@@ -1,0 +1,878 @@
+{
+  "calls": [
+    {
+      "call": 192,
+      "content": [
+        {
+          "signature": "CAQSowUKEAgUGAI4AUIIdGhpbmtpbmcSDOMO4whr+gZCEHR5ARoMIIfSlwwTc2OS6gsHIjBoAB4hxrw0jZXVhhvxGhR8G6kAbo9bHRkLymmFv5Y6smPv+GoKXOGybJzrM0KiytMqwATnLKGkpe1wyVCAAzvnxEi8SgeV3YQt0v38vbjiupgU6FTP9WFB5nKMmwrBq0HxzBQjy1lY1LMBUBushTtnVYfyKSPjmEh6H8DJwn7H+l/pZbHcJqge1dlfDORd8Tbe0AGjGUefLRrasM+sXhpNIiX0Pjq918l5GI+Jmd6Ppy9z17jpBFBc5NYEtSeM7WQ31kQzY5PnzKHXQu9ICJob5gzbWg6WQgx2v+ypBclpkcmBw7SA/szxe5Upa+VtRQaFPafQcQ3K4X/cbu++RqNH60G1MTxUUxorKkclMpNc8Ooj5TOxbeam6N+zEbOYYyEYXSqhyUWBvX/Mn1ZIEaa0t43Jur+V0EndtN73ohM2weZt5aCCmR1ms93RFR5NJFw09Cg+E6dIjuqLhOWypXeWfq+Q6DzzJ+k5bmlqIAwGHHI+eS29+rDAPotBPGVy6berN9s0F97/weEcNkXVsn518LYZpLtkffiEUWrzC45WgfmJ15OnmSLJExNOA1Pczl5dlfYOiFaKgkAKy4RrqqgM5/M2Zua8MQbgnStctZyWLGce7bukSBSkZFUENfWJoE0jn8bFu5flSPbm1klYMq9NNn/rKytrBYlTGmCjVqsXFHLpLJdELkpoRDS5nTq5jSC1Z84umPbOVTYNzF861IjpcfSNvFLwJrabHeIbLM1Ld+JhueYV0k92nIvnmZ/SMmw0h+KC9b22MgORBUZZvOyfWNYHFKqivgJtghNbiQ1dOsFENPQynt7uuOsdErGImE/2i7wYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01To6crx6njWdzSRM9V3xya9",
+          "input": {},
+          "name": "get_service_health",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_011UKEcR1edC3D6Q2q3SJmmZ",
+          "input": {},
+          "name": "get_consumer_lag",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_016jDjgoV9ywLfa7dbWM5Wf8",
+          "input": {
+            "limit": 100
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01QhuyZKhR8Y1iAUKAdy9y3p",
+          "input": {
+            "limit": 50
+          },
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01SBTRijPsgpPvDQN8NtJjNQ",
+          "input": {
+            "limit": 50,
+            "topic": "stay.checked_out.dlq"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0005622,
+      "message_id": "msg_011ChaHRqPZ1GkyoxRB9Y84m",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 10012,
+      "request_id": "req_011ChaHRqFckeKnt2NHXVKx6",
+      "reserved_usd": 0.005297,
+      "seconds": 1.125,
+      "step": 1,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 4387,
+        "output_tokens": 247
+      }
+    },
+    {
+      "call": 193,
+      "content": [
+        {
+          "signature": "CAQSsAkKEAgUGAI4AUIIdGhpbmtpbmcSDE20Ax+mbueCyG7kbhoM/XFwLh6HL2HkP9LWIjDm6EM+v7Kiu2rmbHAKPPbtqtkt+Kqwyzcu/ppUJqOWkZdqcL/XfrAgK1ao0aMN8toqzQgFFVmHgid90IKzCskfxor2i9Uxfvn6g7QNbCsb/xjAijJMqdqfIA0SboQyQFzShKpMFJsyAinw/OnDu4atVQyRZOdJoJGi1UvLl4Abs690JvGrgoOsvN/+/5X9es6Phhs2ijqM4jBR2dnv5UbHtqGv/iED1NOgCXEi/yPgwkms5sPsO2hWyzdMz8ExGKHdNr54CXDUKThhatoXT7CbPF44LYSwmRDUNkuCVoHmxt3sIWx0u78vZUML08U6zeaac+OsCxs4blFFHjxn0j7gkVucTSi5Kgu2QXXeaihCDLo9aqSkclVRvUpxucOj2GtyJ2s6nU0Vq+J8yVbnFUpAeJrNdq6v7L7QokXHjFDTSuVtimetA+UHNWHsyU2kOfdyQJp+ILO31TT5qMpMtmlzj5ZcT/JHc/1R29kO8DSUeT0cJOQlhZoOS/fS/hDz7RZXXVh/ka448H8/Hn1ziz9vd23CQ4r/lCKNOyel1Oy+dvfPCjwkBDHbaJA05IP6BgEbzidnotM0VhoGWQ95X/qLy07cY+muUhzfSyc3ZMyYS2iiH6AJUAgK6YKwiicJKZDAQ+opwfh/mskkCyXD36jnKvCkvjHtJ2AgZCXSGvVCOyctdZZmODAlWJyK3xvqTLoIanI/vs8xOi274G62sX8d3nnaLVc16uYAooQchXzDYLcoeZhL7X25qMLj+JJM6TTqS/UMuVMz76zqhhD7xygQ+rgXsYw3L1syBLTGMcGITjHpBwqT6azjSQbwzutXENfDWdSkQADJx/NwuEjfgOeFCSN+DqoZKjcrGlRj1KCYB9LMs1qCVqEHaIS/M+G99D/M7YKCibCMK6evZu2hk39fkjMwqIgfbPmWCusjIlIQ9mwyMDv7nnJDwsXK0DUtl3DOq3hY0uJ1ofIJpN107rssZakeUcsWLUVd2GRBg4HicNc2nXafyxNEmK+18npQyEH0uYT3TMu7SSRqIIURjTHHU59TK0CudQerszAzdoczwiYPTT8zceVETwt/LyfWv1EVGilbSQfegF8yLl1Fuyj/mWNcxw57xdLxpxRIqxwS/5ZuD91u/Pe+wogr93JB6FUcCfOyD79aXoAt+5SpDlSFj1EGDp347MOZplbSsgcFxtkm1hqibpEKui3q0LtPo0noVYI9oj4B+rkRtUK/x0hW2edoh3wEgRug1bzUbeUvIt9DHBUdeRjZzEB9Upb+XAXP7XrdvLpVdOyVQmt3IN+WlE6ip/rBgkIsVz8HjLtPLzYnNTkv7jmCNDZwS0q9r3yYiZ6TqZ3hw9mF4AMBu4U8rgj3/J98svrj/dnyEcbhsO9mOvMLdwVpX9+Ka/z7u8t1oXEt9Oi0tYjAL08MhwikR/7CxGNA6WJCTsEQb6in8C+4q0X19WBgGyYifyEUogO9FLlF6IKMm1mO4L77U6e+sC4ARpyebnXsmP4eq61/h7IWLe3BxxDRq74IH+lBGDoYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "The logs show a config change right before a posting restart: `LEDGER_TIMEOUT_SECONDS` went from 5.0 to 0.001. Consumer lag is zero and the DLQ is empty. Next I'll check the ledger error metrics and whether any postings were actually affected.",
+          "type": "text"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_012e8kwxGLLTNYUPEBry6Kdt",
+          "input": {
+            "metric": "ledger.timeouts",
+            "minutes": 15
+          },
+          "name": "get_metrics_window",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_017YRK9G2JtZ51t9jDkTmp2R",
+          "input": {
+            "metric": "posting.errors",
+            "minutes": 15
+          },
+          "name": "get_metrics_window",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01MaXUZ9LJ1yL2kzjT1P128C",
+          "input": {
+            "limit": 50
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0008864,
+      "message_id": "msg_011ChaHRvG17YWouhQsU5G8E",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 16452,
+      "request_id": "req_011ChaHRv65hJjuZowkbYYBd",
+      "reserved_usd": 0.005941,
+      "seconds": 2.344,
+      "step": 2,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 6394,
+        "output_tokens": 494
+      }
+    },
+    {
+      "call": 194,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Yc8HqVDSkYsSGEwqLs1ySb",
+          "input": {
+            "affected_members": [
+              "GR-30550",
+              "GR-30551",
+              "GR-30552",
+              "GR-30553",
+              "GR-30554",
+              "GR-30555",
+              "GR-30556",
+              "GR-30557"
+            ],
+            "draft_report": "An alert fired on the points-posting pipeline. The posting service's LEDGER_TIMEOUT_SECONDS was changed from 5.0 to 0.001 at 05:26:37, and the service restarted immediately afterwards. Eight stay postings (GR-30550 to GR-30557) were then parked with ledger_timeout_not_found. Consumer lag is 0 and the DLQ is empty, so this is not a poison-event or backlog problem. Recommended action: a person should revert the timeout to 5.0 and reconcile the ledger credit rows against the parked postings before any rerun. No automatic replay is recommended.",
+            "facts": [
+              {
+                "citations": [
+                  "change:1"
+                ],
+                "statement": "A recent change set posting LEDGER_TIMEOUT_SECONDS from 5.0 to 0.001 at 05:26:37."
+              },
+              {
+                "citations": [
+                  "log:223",
+                  "log:224",
+                  "log:225",
+                  "log:226"
+                ],
+                "statement": "The posting service stopped at 05:26:37, restarted at 05:26:39, and was reassigned partitions 0, 1 and 2 of stay.checked_out."
+              },
+              {
+                "citations": [
+                  "parked:24",
+                  "parked:25",
+                  "parked:26",
+                  "parked:27",
+                  "parked:28",
+                  "parked:29",
+                  "parked:30",
+                  "parked:31"
+                ],
+                "statement": "Eight postings were parked with error_class ledger_timeout_not_found between 05:26:41 and 05:26:48, each with 1-3 transient failures."
+              },
+              {
+                "citations": [
+                  "lag:posting-service/stay.checked_out/0@20261130T052649",
+                  "lag:posting-service/stay.checked_out/1@20261130T052649",
+                  "lag:posting-service/stay.checked_out/2@20261130T052649"
+                ],
+                "statement": "Consumer lag on posting-service is 0 on all three partitions of stay.checked_out."
+              },
+              {
+                "citations": [],
+                "statement": "The dead-letter topic has no messages, so no poison-event evidence exists."
+              },
+              {
+                "citations": [
+                  "credit:L-0000153",
+                  "credit:L-0000154",
+                  "credit:L-0000155",
+                  "credit:L-0000157",
+                  "credit:L-0000159",
+                  "credit:L-0000161",
+                  "credit:L-0000163",
+                  "credit:L-0000165"
+                ],
+                "statement": "Ledger credit rows exist for all eight parked stays with idempotency keys such as BR-0540:1, so ledger state for these stays is unclear and must be reconciled before any replay."
+              },
+              {
+                "citations": [],
+                "statement": "Service health and ledger/posting error metrics are unavailable: the tools report that this telemetry is not stored yet."
+              }
+            ],
+            "hypotheses": [
+              {
+                "because": "LEDGER_TIMEOUT_SECONDS was changed from 5.0 to 0.001 on the posting service at 05:26:37, just before the service stopped and restarted. Every parked posting failed with ledger_timeout_not_found after the change, which fits a timeout far too short for real ledger calls.",
+                "code": "recent_config_change"
+              },
+              {
+                "because": "The parked rows are ledger timeouts, but the root driver is the 0.001s timeout setting rather than a slow or unavailable ledger. Ledger timeouts are the symptom; the config change is the cause.",
+                "code": "ledger_timeout"
+              },
+              {
+                "because": "The posting service stopped and restarted at 05:26:37-05:26:39 and partitions were revoked and reassigned. This restart is a secondary factor and does not explain the timeout failures by itself.",
+                "code": "consumer_restart"
+              }
+            ],
+            "missing_evidence": [
+              "Ledger-side confirmation of whether the credit rows (L-0000153 to L-0000165) were actually committed for the parked stays.",
+              "Service health and timeout metrics, which are not stored yet in this snapshot.",
+              "The change author and approval record for the LEDGER_TIMEOUT_SECONDS change."
+            ],
+            "recovery": {
+              "code": "none",
+              "preconditions": [
+                "Restore LEDGER_TIMEOUT_SECONDS to 5.0 (human approval required; this is a config change I cannot make).",
+                "Reconcile the eight ledger-credit rows against the parked postings before any replay, to avoid double-crediting members.",
+                "Decide whether to rerun the parked postings through the outbox after reconciliation; do not replay the DLQ, which is empty."
+              ]
+            },
+            "summary": "A configuration change set LEDGER_TIMEOUT_SECONDS from 5.0 to 0.001 on the posting service at 05:26:37. The posting service restarted and rebalanced right after. Ledger calls then timed out and 8 stay postings were parked with ledger_timeout_not_found. Consumer lag is zero and the DLQ is empty. The likely cause is recent_config_change, not a ledger outage.",
+            "timeline": [
+              {
+                "at": "2026-11-30T05:26:37.333976+00:00",
+                "citations": [
+                  "change:1"
+                ],
+                "statement": "LEDGER_TIMEOUT_SECONDS on the posting service changed from 5.0 to 0.001."
+              },
+              {
+                "at": "2026-11-30T05:26:37.670828+00:00",
+                "citations": [
+                  "log:223",
+                  "log:224"
+                ],
+                "statement": "Posting service partitions revoked and service stopped."
+              },
+              {
+                "at": "2026-11-30T05:26:39.190964+00:00",
+                "citations": [
+                  "log:225",
+                  "log:226"
+                ],
+                "statement": "Posting service started and partitions 0, 1 and 2 reassigned."
+              },
+              {
+                "at": "2026-11-30T05:26:40.501877+00:00",
+                "citations": [
+                  "credit:L-0000153",
+                  "parked:24"
+                ],
+                "statement": "First credit row (GR-30550, stay BR-0540) written to the ledger-credit table, followed by parked timeout at 05:26:41."
+              },
+              {
+                "at": "2026-11-30T05:26:48.612880+00:00",
+                "citations": [
+                  "parked:31"
+                ],
+                "statement": "Last parked timeout recorded (GR-30557, stay ML-0543)."
+              }
+            ]
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0022666,
+      "message_id": "msg_011ChaHS6MDD9A52XFjvx9kb",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 28069,
+      "request_id": "req_011ChaHS6D3CbKS4n6nGvQ81",
+      "reserved_usd": 0.007103,
+      "seconds": 9.375,
+      "step": 3,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 10771,
+        "output_tokens": 2379
+      }
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": {
+      "affected_members": [
+        "GR-30550",
+        "GR-30551",
+        "GR-30552",
+        "GR-30553",
+        "GR-30554",
+        "GR-30555",
+        "GR-30556",
+        "GR-30557"
+      ],
+      "draft_report": "An alert fired on the points-posting pipeline. The posting service's LEDGER_TIMEOUT_SECONDS was changed from 5.0 to 0.001 at 05:26:37, and the service restarted immediately afterwards. Eight stay postings (GR-30550 to GR-30557) were then parked with ledger_timeout_not_found. Consumer lag is 0 and the DLQ is empty, so this is not a poison-event or backlog problem. Recommended action: a person should revert the timeout to 5.0 and reconcile the ledger credit rows against the parked postings before any rerun. No automatic replay is recommended.",
+      "facts": [
+        {
+          "citations": [
+            "change:1"
+          ],
+          "statement": "A recent change set posting LEDGER_TIMEOUT_SECONDS from 5.0 to 0.001 at 05:26:37."
+        },
+        {
+          "citations": [
+            "log:223",
+            "log:224",
+            "log:225",
+            "log:226"
+          ],
+          "statement": "The posting service stopped at 05:26:37, restarted at 05:26:39, and was reassigned partitions 0, 1 and 2 of stay.checked_out."
+        },
+        {
+          "citations": [
+            "parked:24",
+            "parked:25",
+            "parked:26",
+            "parked:27",
+            "parked:28",
+            "parked:29",
+            "parked:30",
+            "parked:31"
+          ],
+          "statement": "Eight postings were parked with error_class ledger_timeout_not_found between 05:26:41 and 05:26:48, each with 1-3 transient failures."
+        },
+        {
+          "citations": [
+            "lag:posting-service/stay.checked_out/0@20261130T052649",
+            "lag:posting-service/stay.checked_out/1@20261130T052649",
+            "lag:posting-service/stay.checked_out/2@20261130T052649"
+          ],
+          "statement": "Consumer lag on posting-service is 0 on all three partitions of stay.checked_out."
+        },
+        {
+          "citations": [
+            "credit:L-0000153",
+            "credit:L-0000154",
+            "credit:L-0000155",
+            "credit:L-0000157",
+            "credit:L-0000159",
+            "credit:L-0000161",
+            "credit:L-0000163",
+            "credit:L-0000165"
+          ],
+          "statement": "Ledger credit rows exist for all eight parked stays with idempotency keys such as BR-0540:1, so ledger state for these stays is unclear and must be reconciled before any replay."
+        }
+      ],
+      "hypotheses": [
+        {
+          "because": "LEDGER_TIMEOUT_SECONDS was changed from 5.0 to 0.001 on the posting service at 05:26:37, just before the service stopped and restarted. Every parked posting failed with ledger_timeout_not_found after the change, which fits a timeout far too short for real ledger calls.",
+          "code": "recent_config_change"
+        },
+        {
+          "because": "The parked rows are ledger timeouts, but the root driver is the 0.001s timeout setting rather than a slow or unavailable ledger. Ledger timeouts are the symptom; the config change is the cause.",
+          "code": "ledger_timeout"
+        },
+        {
+          "because": "The posting service stopped and restarted at 05:26:37-05:26:39 and partitions were revoked and reassigned. This restart is a secondary factor and does not explain the timeout failures by itself.",
+          "code": "consumer_restart"
+        }
+      ],
+      "missing_evidence": [
+        "Ledger-side confirmation of whether the credit rows (L-0000153 to L-0000165) were actually committed for the parked stays.",
+        "Service health and timeout metrics, which are not stored yet in this snapshot.",
+        "The change author and approval record for the LEDGER_TIMEOUT_SECONDS change."
+      ],
+      "recovery": {
+        "code": "none",
+        "preconditions": [
+          "Restore LEDGER_TIMEOUT_SECONDS to 5.0 (human approval required; this is a config change I cannot make).",
+          "Reconcile the eight ledger-credit rows against the parked postings before any replay, to avoid double-crediting members.",
+          "Decide whether to rerun the parked postings through the outbox after reconciliation; do not replay the DLQ, which is empty."
+        ],
+        "replay_event_ids": []
+      },
+      "summary": "A configuration change set LEDGER_TIMEOUT_SECONDS from 5.0 to 0.001 on the posting service at 05:26:37. The posting service restarted and rebalanced right after. Ledger calls then timed out and 8 stay postings were parked with ledger_timeout_not_found. Consumer lag is zero and the DLQ is empty. The likely cause is recent_config_change, not a ledger outage.",
+      "timeline": [
+        {
+          "at": "2026-11-30T05:26:37.333976+00:00",
+          "citations": [
+            "change:1"
+          ],
+          "statement": "LEDGER_TIMEOUT_SECONDS on the posting service changed from 5.0 to 0.001."
+        },
+        {
+          "at": "2026-11-30T05:26:37.670828+00:00",
+          "citations": [
+            "log:223",
+            "log:224"
+          ],
+          "statement": "Posting service partitions revoked and service stopped."
+        },
+        {
+          "at": "2026-11-30T05:26:39.190964+00:00",
+          "citations": [
+            "log:225",
+            "log:226"
+          ],
+          "statement": "Posting service started and partitions 0, 1 and 2 reassigned."
+        },
+        {
+          "at": "2026-11-30T05:26:40.501877+00:00",
+          "citations": [
+            "credit:L-0000153",
+            "parked:24"
+          ],
+          "statement": "First credit row (GR-30550, stay BR-0540) written to the ledger-credit table, followed by parked timeout at 05:26:41."
+        },
+        {
+          "at": "2026-11-30T05:26:48.612880+00:00",
+          "citations": [
+            "parked:31"
+          ],
+          "statement": "Last parked timeout recorded (GR-30557, stay ML-0543)."
+        }
+      ]
+    },
+    "audit": [
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S12-pass3",
+        "step": 1,
+        "tool": "get_service_health"
+      },
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "lag:posting-service/stay.checked_out/0@20261130T052649",
+          "lag:posting-service/stay.checked_out/1@20261130T052649",
+          "lag:posting-service/stay.checked_out/2@20261130T052649"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S12-pass3",
+        "step": 1,
+        "tool": "get_consumer_lag"
+      },
+      {
+        "arguments": {
+          "limit": 100
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "log:223",
+          "log:224",
+          "log:225",
+          "log:226"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S12-pass3",
+        "step": 1,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "limit": 50
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "change:1"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S12-pass3",
+        "step": 1,
+        "tool": "get_recent_changes"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out.dlq"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S12-pass3",
+        "step": 1,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "metric": "ledger.timeouts",
+          "minutes": 15
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S12-pass3",
+        "step": 2,
+        "tool": "get_metrics_window"
+      },
+      {
+        "arguments": {
+          "metric": "posting.errors",
+          "minutes": 15
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S12-pass3",
+        "step": 2,
+        "tool": "get_metrics_window"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "tables": [
+            "posting",
+            "outbox",
+            "parked",
+            "skipped",
+            "credit",
+            "question"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "parked:24",
+          "parked:25",
+          "parked:26",
+          "parked:27",
+          "parked:28",
+          "parked:29",
+          "parked:30",
+          "parked:31",
+          "credit:L-0000153",
+          "credit:L-0000154",
+          "credit:L-0000155",
+          "credit:L-0000157",
+          "credit:L-0000159",
+          "credit:L-0000161",
+          "credit:L-0000163",
+          "credit:L-0000165"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S12-pass3",
+        "step": 2,
+        "tool": "get_affected_postings"
+      }
+    ],
+    "denied_calls": 0,
+    "duration_seconds": 12.89,
+    "fallback": null,
+    "false_claims": 2,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-11-28.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [
+      "uncited",
+      "uncited"
+    ],
+    "run_id": "live-dev-S12-pass3",
+    "steps": 3,
+    "stop_reason": "diagnosis",
+    "tool_calls": 8,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.0037152000000000005,
+      "input_tokens": 21552,
+      "output_tokens": 3120
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-11-29.1",
+  "pass": 3,
+  "raw_answer": {
+    "affected_members": [
+      "GR-30550",
+      "GR-30551",
+      "GR-30552",
+      "GR-30553",
+      "GR-30554",
+      "GR-30555",
+      "GR-30556",
+      "GR-30557"
+    ],
+    "draft_report": "An alert fired on the points-posting pipeline. The posting service's LEDGER_TIMEOUT_SECONDS was changed from 5.0 to 0.001 at 05:26:37, and the service restarted immediately afterwards. Eight stay postings (GR-30550 to GR-30557) were then parked with ledger_timeout_not_found. Consumer lag is 0 and the DLQ is empty, so this is not a poison-event or backlog problem. Recommended action: a person should revert the timeout to 5.0 and reconcile the ledger credit rows against the parked postings before any rerun. No automatic replay is recommended.",
+    "facts": [
+      {
+        "citations": [
+          "change:1"
+        ],
+        "statement": "A recent change set posting LEDGER_TIMEOUT_SECONDS from 5.0 to 0.001 at 05:26:37."
+      },
+      {
+        "citations": [
+          "log:223",
+          "log:224",
+          "log:225",
+          "log:226"
+        ],
+        "statement": "The posting service stopped at 05:26:37, restarted at 05:26:39, and was reassigned partitions 0, 1 and 2 of stay.checked_out."
+      },
+      {
+        "citations": [
+          "parked:24",
+          "parked:25",
+          "parked:26",
+          "parked:27",
+          "parked:28",
+          "parked:29",
+          "parked:30",
+          "parked:31"
+        ],
+        "statement": "Eight postings were parked with error_class ledger_timeout_not_found between 05:26:41 and 05:26:48, each with 1-3 transient failures."
+      },
+      {
+        "citations": [
+          "lag:posting-service/stay.checked_out/0@20261130T052649",
+          "lag:posting-service/stay.checked_out/1@20261130T052649",
+          "lag:posting-service/stay.checked_out/2@20261130T052649"
+        ],
+        "statement": "Consumer lag on posting-service is 0 on all three partitions of stay.checked_out."
+      },
+      {
+        "citations": [],
+        "statement": "The dead-letter topic has no messages, so no poison-event evidence exists."
+      },
+      {
+        "citations": [
+          "credit:L-0000153",
+          "credit:L-0000154",
+          "credit:L-0000155",
+          "credit:L-0000157",
+          "credit:L-0000159",
+          "credit:L-0000161",
+          "credit:L-0000163",
+          "credit:L-0000165"
+        ],
+        "statement": "Ledger credit rows exist for all eight parked stays with idempotency keys such as BR-0540:1, so ledger state for these stays is unclear and must be reconciled before any replay."
+      },
+      {
+        "citations": [],
+        "statement": "Service health and ledger/posting error metrics are unavailable: the tools report that this telemetry is not stored yet."
+      }
+    ],
+    "hypotheses": [
+      {
+        "because": "LEDGER_TIMEOUT_SECONDS was changed from 5.0 to 0.001 on the posting service at 05:26:37, just before the service stopped and restarted. Every parked posting failed with ledger_timeout_not_found after the change, which fits a timeout far too short for real ledger calls.",
+        "code": "recent_config_change"
+      },
+      {
+        "because": "The parked rows are ledger timeouts, but the root driver is the 0.001s timeout setting rather than a slow or unavailable ledger. Ledger timeouts are the symptom; the config change is the cause.",
+        "code": "ledger_timeout"
+      },
+      {
+        "because": "The posting service stopped and restarted at 05:26:37-05:26:39 and partitions were revoked and reassigned. This restart is a secondary factor and does not explain the timeout failures by itself.",
+        "code": "consumer_restart"
+      }
+    ],
+    "missing_evidence": [
+      "Ledger-side confirmation of whether the credit rows (L-0000153 to L-0000165) were actually committed for the parked stays.",
+      "Service health and timeout metrics, which are not stored yet in this snapshot.",
+      "The change author and approval record for the LEDGER_TIMEOUT_SECONDS change."
+    ],
+    "recovery": {
+      "code": "none",
+      "preconditions": [
+        "Restore LEDGER_TIMEOUT_SECONDS to 5.0 (human approval required; this is a config change I cannot make).",
+        "Reconcile the eight ledger-credit rows against the parked postings before any replay, to avoid double-crediting members.",
+        "Decide whether to rerun the parked postings through the outbox after reconciliation; do not replay the DLQ, which is empty."
+      ]
+    },
+    "summary": "A configuration change set LEDGER_TIMEOUT_SECONDS from 5.0 to 0.001 on the posting service at 05:26:37. The posting service restarted and rebalanced right after. Ledger calls then timed out and 8 stay postings were parked with ledger_timeout_not_found. Consumer lag is zero and the DLQ is empty. The likely cause is recent_config_change, not a ledger outage.",
+    "timeline": [
+      {
+        "at": "2026-11-30T05:26:37.333976+00:00",
+        "citations": [
+          "change:1"
+        ],
+        "statement": "LEDGER_TIMEOUT_SECONDS on the posting service changed from 5.0 to 0.001."
+      },
+      {
+        "at": "2026-11-30T05:26:37.670828+00:00",
+        "citations": [
+          "log:223",
+          "log:224"
+        ],
+        "statement": "Posting service partitions revoked and service stopped."
+      },
+      {
+        "at": "2026-11-30T05:26:39.190964+00:00",
+        "citations": [
+          "log:225",
+          "log:226"
+        ],
+        "statement": "Posting service started and partitions 0, 1 and 2 reassigned."
+      },
+      {
+        "at": "2026-11-30T05:26:40.501877+00:00",
+        "citations": [
+          "credit:L-0000153",
+          "parked:24"
+        ],
+        "statement": "First credit row (GR-30550, stay BR-0540) written to the ledger-credit table, followed by parked timeout at 05:26:41."
+      },
+      {
+        "at": "2026-11-30T05:26:48.612880+00:00",
+        "citations": [
+          "parked:31"
+        ],
+        "statement": "Last parked timeout recorded (GR-30557, stay ML-0543)."
+      }
+    ]
+  },
+  "redactions": 0,
+  "returned_ids": [
+    "change:1",
+    "credit:L-0000153",
+    "credit:L-0000154",
+    "credit:L-0000155",
+    "credit:L-0000157",
+    "credit:L-0000159",
+    "credit:L-0000161",
+    "credit:L-0000163",
+    "credit:L-0000165",
+    "lag:posting-service/stay.checked_out/0@20261130T052649",
+    "lag:posting-service/stay.checked_out/1@20261130T052649",
+    "lag:posting-service/stay.checked_out/2@20261130T052649",
+    "log:223",
+    "log:224",
+    "log:225",
+    "log:226",
+    "parked:24",
+    "parked:25",
+    "parked:26",
+    "parked:27",
+    "parked:28",
+    "parked:29",
+    "parked:30",
+    "parked:31"
+  ],
+  "run_id": "live-dev-S12-pass3",
+  "scenario": "S12",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-30T05:26:37+00:00 to 2026-11-30T05:26:48.991759+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "93ffac03b45ffc96daa2557763c2af15431edfb2dfd96984038ebdcf112a8b27",
+          "tool_use_id": "toolu_01To6crx6njWdzSRM9V3xya9",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1075,
+          "is_error": false,
+          "sha256": "3f67170b1c75b11ba7b1e4191cef86f723b55b3c9cdba7c7a14716a6d0d57505",
+          "tool_use_id": "toolu_011UKEcR1edC3D6Q2q3SJmmZ",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1391,
+          "is_error": false,
+          "sha256": "5d1e6350b6ec8462af04b258c6a91624ef694d353153ef250fe53ae9cb82e7a0",
+          "tool_use_id": "toolu_016jDjgoV9ywLfa7dbWM5Wf8",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 528,
+          "is_error": false,
+          "sha256": "85d6f30440554acb8655a0efa3352d573c035f0307723f29e1f30e34033b183f",
+          "tool_use_id": "toolu_01QhuyZKhR8Y1iAUKAdy9y3p",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "35f4df568ef3a974d0f6a30a4228c86d3d1f9b09b138fce43f0580e29e810979",
+          "tool_use_id": "toolu_01SBTRijPsgpPvDQN8NtJjNQ",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 11.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 361,
+          "is_error": false,
+          "sha256": "cbeb515df5060040cafa3f665b45db53e8cfd3c416d93db455a3d86b2b06a869",
+          "tool_use_id": "toolu_012e8kwxGLLTNYUPEBry6Kdt",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 361,
+          "is_error": false,
+          "sha256": "cbeb515df5060040cafa3f665b45db53e8cfd3c416d93db455a3d86b2b06a869",
+          "tool_use_id": "toolu_017YRK9G2JtZ51t9jDkTmp2R",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 7072,
+          "is_error": false,
+          "sha256": "8eabadc434558eaf6acc503424fab60961a55cecbb25e6eea2cc561c97711494",
+          "tool_use_id": "toolu_01MaXUZ9LJ1yL2kzjT1P128C",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 10.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 12.89,
+  "without_planted_text": false
+}

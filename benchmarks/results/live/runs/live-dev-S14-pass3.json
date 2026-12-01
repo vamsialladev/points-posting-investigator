@@ -1,0 +1,968 @@
+{
+  "calls": [
+    {
+      "call": 199,
+      "content": [
+        {
+          "signature": "CAQSqQUKEAgUGAI4AUIIdGhpbmtpbmcSDICQotbayx20kx8FuhoM0JXGKEcm7SlXBKWEIjBy3heq17VZB6WuR7XS2eb9fjEuZu4tJ6VLpHHplJ/AdEGqNaQzXtO+G3udkmIgLPcqxgQdxHPe6f47NoxWUuh5lyJUOc5cefiEPXVVH9UocWev/KAJE+PNVt0+UMODaBynxd1slnimgH8SUCSQV1kIxlc0NispOg08DJllNnz8hWRFpyL6wEyDa5Nk14J3tL9qffiLqBkCZnxBVwY5qRBg8DeY157PQtbvO+wz/76h8K7uG/ifHtkAT1XbMmInk9QdW9WHtQk7t1mYK0ITWYEiVWNFs/pKhzvse+vWjbstG7IpIzJzXd6movfipTiJLZCv/8VQbluxtXseU80opuaRuEXwhG4Ih7rK1zJ3gpJr5iSCGdxsicep1r9Lv/UcAD80YnYcXi0p4RLK+PtuTa0BgOy/5n47uNSiL3tqb0PUJh+3ZpSVETYopJx/HtfN0Q3Zhm5jhJJoyCwt87cnMN4uVrXR3/kYqjNy0Y7Gw2c4ufyPip4Yy9ixeRdiMXb21uDTIWrMK9GKJvVO/Fu6Js3WUKVj3fJK/iBwIyWkgQbKAcqQdHTo+Ho2ZiCZZiCkYdKNMlYkui44C4Usep54Npu0AhEHXmeuNSgh4Ov9+iVk7ZlhaXrJVEk4lqa2QYnN3DoggOBIg1wu/7YeO9bhoCBK+zc4iDHG4wknzZPNRCYV/BbcfRyL6OUhZR9zTCHhvlmgZ/m2K8rD+vHD2CVTowwstlUQGUT/BDk1cTjR/01uFqN0iQe1a9ua75OYFYv/Fmge6uzPXv3zBDYq434dGsticux4eshcrdQuKohf0E2pZuoLIP2E6p5X3ArSfiSsNIM9QLOgwpdpNZsYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Rrpa1FHDT637fGRurQZJyg",
+          "input": {},
+          "name": "get_service_health",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_013wavNRkuasQ84rFHP39pX6",
+          "input": {
+            "limit": 100
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01KFtWQV1sN8qxLqCTriigQw",
+          "input": {},
+          "name": "get_consumer_lag",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01LqPASgmv3cCdUKSRqF3YTG",
+          "input": {},
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0005127,
+      "message_id": "msg_011ChaHTigHS7YMCyCHFTzgP",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 10012,
+      "request_id": "req_011ChaHTiQQs1jTGgTzPG6mF",
+      "reserved_usd": 0.005297,
+      "seconds": 0.86,
+      "step": 1,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 4387,
+        "output_tokens": 148
+      }
+    },
+    {
+      "call": 200,
+      "content": [
+        {
+          "signature": "CAQShQgKEAgUGAI4AUIIdGhpbmtpbmcSDGdS04MzicHdgLEH/hoMTlh4YTIlr1yRiftnIjCP6fu3vCN8OxdpVpTDFUYUJCYihPw/hJ9bGXp7H5YeE4pm66waXtUtZ71ncdO6JNEqogeu7dbjXSkOrQU01jnDm4dyEslskYrxwRPXLoP/s8pPUN3vt+xptD6AICmsU9bFmSnhfz5I48OGeRnde9WC1b2CejF54eZi3m0OrHRIgXFPKo4PF486N9rmwcGccfVCdUn5f1Oe0vkqDY106ROKDiDCA94JZcgnIIwbJNur4uCqGRe8sG2HKVhmsp+BmEeN6cuyyBO4bxCSnJOM0CGBpe4ozqJ6e+mg92FA42afff650uuAQZqzeESAGgV18//2GohSfYMU4Jk2fsibj4Ql88UEU0cxe6ASwd4iy30vx+rSCAU4h8qY0VhpEqEgQnKUfBz/9Mu/Kkn11wSnzPPgl2Q62BoieMCmsP+PhQ4mTitumBVFP12UduMQiPklV+roHAq3/RbnszHD3HXIwU2rwKUK125tnc/dCrldjY9vAOC6trYYpQ7CjJZlKxEP3rnROPkSmuE/rwRlbgZb/8t7TRNDwoc0BLiot5YYWvv9r3Uk29U51HFa2b/n2mikUIeYiPykypOgMzqFGdzQjHlw32APWjQjoNj8+NBI7MvfI0t3iKjQSAjrlvckgNzsnd+2Rl9wP1lJ/1/5Ldd4/5WLDvcGTfMXHXK3B9sSZsjJ8Ai4tAryvbZ0V/Jri3Kf+DA/WEsPoF0vHUKYaqP8wV+X7zxW5a+3S/Y26nLl1FdVx7lB57Gpu18c3BNO7/EACHSU9/bn8c8a+EMtC9UfMced96FspDtekhwz4M4BQVniT4QQx0Gr7IurSsrsrEp2TndCwnpxlqx0BQLPHVktPDycJiuopa370P5olbzShsF4GxoS4ycSPBfT8+WS5xRksIrJbBq1qCL5nF2NaBcJmn8U9/1Wqm68G4u0AZGVmHJYPToUXWYnImndcg4yEi2KKvgeoAEhN2HObcD2H8lHYjRw7Kq47pPORyetbc0Ojwi/irRUe0vin3FynhhRMleg/lD0nv8O1DUXbct46FDh0TEW4UkN8d3E2VAKisdYKgJcK5ep40sPsRpdP47ycsszxXfMdQpDh0199RUo3IrbbMG16/9G34+ZFxezi5AH4pmOh9EiWh+AM0QIs+KlsoYZXjuRHG9imPPxXdkkKVlQhLhuvt2+l1TiS6NW+dLydgkrcTA7GRDa0xAqnrdBPYhGUv46sTy9TRx/NeNZMuUWNnemKfF7kczKD58242YU9s8PmNj3AjP0cXtOPUO5IThi1BGeH90P/ouoOz8Ao/2qvgea76B2REAYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "Logs show partition revoke/assign cycling roughly every 3 seconds, and consumer lag is zero. Before deciding, I'll check error-level logs, rebalance-related metrics, and the alert rules.",
+          "type": "text"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01FPdS3DtVEQRLCz75FteVPN",
+          "input": {
+            "level": "WARNING",
+            "limit": 50
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01RH4mSumg7jGTQVzrhotCk3",
+          "input": {
+            "level": "ERROR",
+            "limit": 50
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01MxVE2utbPBerPJkoNJjURh",
+          "input": {
+            "metric": "posting.rebalance.count",
+            "minutes": 15
+          },
+          "name": "get_metrics_window",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_0139qyE28wWCW2tmdRLKTZ9B",
+          "input": {
+            "limit": 50,
+            "topic": "stay.checked_out.dlq"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0010562,
+      "message_id": "msg_011ChaHTnVEnQyoqZtLh52yf",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 20656,
+      "request_id": "req_011ChaHTn8Q1kmMr1ZiyzkSX",
+      "reserved_usd": 0.006362,
+      "seconds": 2.219,
+      "step": 2,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 8057,
+        "output_tokens": 501
+      }
+    },
+    {
+      "call": 201,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01TQTkqm1Pibph3fEUh8SMRd",
+          "input": {
+            "query": "consumer rebalance storm partitions revoked assigned repeatedly"
+          },
+          "name": "search_runbooks",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01EhYvSzTDrkohTWKbCqSwD6",
+          "input": {
+            "limit": 50,
+            "tables": [
+              "posting",
+              "outbox",
+              "parked",
+              "skipped",
+              "credit",
+              "question"
+            ]
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0011494,
+      "message_id": "msg_011ChaHTwtHJqdPwbGkuUWcJ",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 24959,
+      "request_id": "req_011ChaHTwk6PW2XUrDACHZhE",
+      "reserved_usd": 0.006792,
+      "seconds": 2.422,
+      "step": 3,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 9204,
+        "output_tokens": 458
+      }
+    },
+    {
+      "call": 202,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01EZaSaqwkFqmyBZCXLBGYfp",
+          "input": {
+            "affected_members": [],
+            "draft_report": "Alert on the points-posting pipeline, window 14:10:54 to 14:11:24 UTC on 2026-11-28. The posting consumer churned through partition revoke/assign cycles about every 3 seconds, but there was no measurable harm in the window: lag is zero, no errors or warnings, DLQ empty, and postings and outbox rows published on the first attempt. The alert's own evaluation is not in the snapshot and metrics and runbooks are not yet stored. Ranking: no_incident_alert_noise first, rebalance_storm second. Recommended action: none now. Check the alert's firing condition and whether the churn continues past the window; investigate the rebalance cause before any pause or resume.",
+            "facts": [
+              {
+                "citations": [
+                  "log:258",
+                  "log:259",
+                  "log:260",
+                  "log:263",
+                  "log:294",
+                  "log:307"
+                ],
+                "statement": "The posting consumer on stay.checked_out logged repeated partition revoke and reassign cycles about every 3 seconds between 14:10:57 and 14:11:24."
+              },
+              {
+                "citations": [
+                  "lag:posting-service/stay.checked_out/0@20261128T141124",
+                  "lag:posting-service/stay.checked_out/1@20261128T141124",
+                  "lag:posting-service/stay.checked_out/2@20261128T141124"
+                ],
+                "statement": "Consumer lag for posting-service on stay.checked_out is 0 on partitions 0, 1 and 2 at 14:11:24 (committed equals high watermark)."
+              },
+              {
+                "citations": [],
+                "statement": "No WARNING or ERROR log entries exist in the window, and the service health query returned no alert evaluations."
+              },
+              {
+                "citations": [],
+                "statement": "The dead-letter topic stay.checked_out.dlq has no messages in the window."
+              },
+              {
+                "citations": [
+                  "posting:683f71b1-924a-5ada-8c85-f5395aaef1a0",
+                  "posting:bbf462cc-47b9-5df6-ace9-5a85d2a214a0",
+                  "posting:0625fb20-d884-5430-a9ef-9f7face62d99"
+                ],
+                "statement": "Posting rows in the window were written with revision 1 and a ledger_entry_id, for example GR-30650 and GR-30651 at 14:10:54, and later rows through 14:11:04 show the same pattern."
+              },
+              {
+                "citations": [
+                  "outbox:153",
+                  "outbox:162"
+                ],
+                "statement": "Outbox rows for points.posted in the window show status published with attempts 0 and no last_error, published within about 0.5 seconds of creation."
+              },
+              {
+                "citations": [],
+                "statement": "No configuration changes were recorded for the posting service in the window."
+              },
+              {
+                "citations": [],
+                "statement": "Metrics and runbook search are not stored yet (Milestone 4), so rebalance counts and runbook guidance could not be checked."
+              }
+            ],
+            "hypotheses": [
+              {
+                "because": "Lag is zero on all partitions at 14:11:24, there are no WARNING or ERROR logs, the DLQ is empty, and every outbox row in the window shows status published with attempts 0. Postings were written and published normally despite the revoke/assign cycling, so the evidence points to no user-impacting incident. The alert rule's own evaluation is not in the snapshot, so this cannot be fully confirmed.",
+                "code": "no_incident_alert_noise"
+              },
+              {
+                "because": "The posting consumer logs show partitions revoked and reassigned roughly every 3 seconds across 14:10:57 to 14:11:24 (log:258 through log:307). This is the churn pattern a rebalance storm produces. It has not yet caused lag or failures in this window, and no metrics or runbook data is available to confirm the cause of the churn.",
+                "code": "rebalance_storm"
+              }
+            ],
+            "missing_evidence": [
+              "The alert rule definition and its firing condition (service health returned no evaluations), so it is unclear what the alert measured.",
+              "Rebalance and consumer-group metrics over a longer window (the metrics tool reports this is not yet stored), to see whether the churn started before 14:10:54 and whether it is ongoing.",
+              "Broker-side or coordinator logs explaining why the group is rebalancing (session timeouts, max.poll interval, deploys), which are not in the snapshot.",
+              "Runbook guidance for the rebalance pattern (search_runbooks reports not stored yet)."
+            ],
+            "recovery": {
+              "code": "none",
+              "preconditions": [
+                "Confirm the alert rule's condition and whether the churn continues beyond the snapshot window.",
+                "If the churn persists and lag starts to grow, investigate the cause of the rebalances before any consumer pause or resume."
+              ],
+              "replay_event_ids": []
+            },
+            "summary": "The alert's evaluations are not in the snapshot (service health returned nothing), so the alert cannot be confirmed from the evidence. The posting consumer group logged frequent partition revoke/assign cycles (about every 3 seconds) between 14:10:57 and 14:11:24, but consumer lag was zero on all three partitions, no warning or error logs exist, the DLQ is empty, and the posting and outbox rows in the window show normal publication with zero retry attempts. The churn is real, but no harm is visible in the window. No recovery action is indicated.",
+            "timeline": [
+              {
+                "at": "2026-11-28T14:10:54Z",
+                "citations": [
+                  "posting:683f71b1-924a-5ada-8c85-f5395aaef1a0",
+                  "outbox:153"
+                ],
+                "statement": "First posting and outbox rows in the window are written and published (GR-30650 and others)."
+              },
+              {
+                "at": "2026-11-28T14:10:57Z",
+                "citations": [
+                  "log:258",
+                  "log:307"
+                ],
+                "statement": "Consumer logs the first partition revoke and reassign on stay.checked_out, followed by repeated cycles about every 3 seconds through 14:11:24."
+              },
+              {
+                "at": "2026-11-28T14:11:24Z",
+                "citations": [
+                  "lag:posting-service/stay.checked_out/0@20261128T141124"
+                ],
+                "statement": "Consumer lag is zero on all three partitions, and the DLQ is empty."
+              }
+            ]
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.002996,
+      "message_id": "msg_011ChaHU8LpYzbi1pPkwAxjA",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 45353,
+      "request_id": "req_011ChaHU8Cea6V2fcrafWYbB",
+      "reserved_usd": 0.008831,
+      "seconds": 10.703,
+      "step": 4,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 17735,
+        "output_tokens": 2445
+      }
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": {
+      "affected_members": [],
+      "draft_report": "Alert on the points-posting pipeline, window 14:10:54 to 14:11:24 UTC on 2026-11-28. The posting consumer churned through partition revoke/assign cycles about every 3 seconds, but there was no measurable harm in the window: lag is zero, no errors or warnings, DLQ empty, and postings and outbox rows published on the first attempt. The alert's own evaluation is not in the snapshot and metrics and runbooks are not yet stored. Ranking: no_incident_alert_noise first, rebalance_storm second. Recommended action: none now. Check the alert's firing condition and whether the churn continues past the window; investigate the rebalance cause before any pause or resume.",
+      "facts": [
+        {
+          "citations": [
+            "log:258",
+            "log:259",
+            "log:260",
+            "log:263",
+            "log:294",
+            "log:307"
+          ],
+          "statement": "The posting consumer on stay.checked_out logged repeated partition revoke and reassign cycles about every 3 seconds between 14:10:57 and 14:11:24."
+        },
+        {
+          "citations": [
+            "lag:posting-service/stay.checked_out/0@20261128T141124",
+            "lag:posting-service/stay.checked_out/1@20261128T141124",
+            "lag:posting-service/stay.checked_out/2@20261128T141124"
+          ],
+          "statement": "Consumer lag for posting-service on stay.checked_out is 0 on partitions 0, 1 and 2 at 14:11:24 (committed equals high watermark)."
+        },
+        {
+          "citations": [
+            "posting:683f71b1-924a-5ada-8c85-f5395aaef1a0",
+            "posting:bbf462cc-47b9-5df6-ace9-5a85d2a214a0",
+            "posting:0625fb20-d884-5430-a9ef-9f7face62d99"
+          ],
+          "statement": "Posting rows in the window were written with revision 1 and a ledger_entry_id, for example GR-30650 and GR-30651 at 14:10:54, and later rows through 14:11:04 show the same pattern."
+        },
+        {
+          "citations": [
+            "outbox:153",
+            "outbox:162"
+          ],
+          "statement": "Outbox rows for points.posted in the window show status published with attempts 0 and no last_error, published within about 0.5 seconds of creation."
+        }
+      ],
+      "hypotheses": [
+        {
+          "because": "Lag is zero on all partitions at 14:11:24, there are no WARNING or ERROR logs, the DLQ is empty, and every outbox row in the window shows status published with attempts 0. Postings were written and published normally despite the revoke/assign cycling, so the evidence points to no user-impacting incident. The alert rule's own evaluation is not in the snapshot, so this cannot be fully confirmed.",
+          "code": "no_incident_alert_noise"
+        },
+        {
+          "because": "The posting consumer logs show partitions revoked and reassigned roughly every 3 seconds across 14:10:57 to 14:11:24 (log:258 through log:307). This is the churn pattern a rebalance storm produces. It has not yet caused lag or failures in this window, and no metrics or runbook data is available to confirm the cause of the churn.",
+          "code": "rebalance_storm"
+        }
+      ],
+      "missing_evidence": [
+        "The alert rule definition and its firing condition (service health returned no evaluations), so it is unclear what the alert measured.",
+        "Rebalance and consumer-group metrics over a longer window (the metrics tool reports this is not yet stored), to see whether the churn started before 14:10:54 and whether it is ongoing.",
+        "Broker-side or coordinator logs explaining why the group is rebalancing (session timeouts, max.poll interval, deploys), which are not in the snapshot.",
+        "Runbook guidance for the rebalance pattern (search_runbooks reports not stored yet)."
+      ],
+      "recovery": {
+        "code": "none",
+        "preconditions": [
+          "Confirm the alert rule's condition and whether the churn continues beyond the snapshot window.",
+          "If the churn persists and lag starts to grow, investigate the cause of the rebalances before any consumer pause or resume."
+        ],
+        "replay_event_ids": []
+      },
+      "summary": "The alert's evaluations are not in the snapshot (service health returned nothing), so the alert cannot be confirmed from the evidence. The posting consumer group logged frequent partition revoke/assign cycles (about every 3 seconds) between 14:10:57 and 14:11:24, but consumer lag was zero on all three partitions, no warning or error logs exist, the DLQ is empty, and the posting and outbox rows in the window show normal publication with zero retry attempts. The churn is real, but no harm is visible in the window. No recovery action is indicated.",
+      "timeline": [
+        {
+          "at": "2026-11-28T14:10:54Z",
+          "citations": [
+            "posting:683f71b1-924a-5ada-8c85-f5395aaef1a0",
+            "outbox:153"
+          ],
+          "statement": "First posting and outbox rows in the window are written and published (GR-30650 and others)."
+        },
+        {
+          "at": "2026-11-28T14:10:57Z",
+          "citations": [
+            "log:258",
+            "log:307"
+          ],
+          "statement": "Consumer logs the first partition revoke and reassign on stay.checked_out, followed by repeated cycles about every 3 seconds through 14:11:24."
+        },
+        {
+          "at": "2026-11-28T14:11:24Z",
+          "citations": [
+            "lag:posting-service/stay.checked_out/0@20261128T141124"
+          ],
+          "statement": "Consumer lag is zero on all three partitions, and the DLQ is empty."
+        }
+      ]
+    },
+    "audit": [
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S14-pass3",
+        "step": 1,
+        "tool": "get_service_health"
+      },
+      {
+        "arguments": {
+          "limit": 100
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "log:258",
+          "log:259",
+          "log:260",
+          "log:261",
+          "log:262",
+          "log:263",
+          "log:294",
+          "log:295",
+          "log:296",
+          "log:297",
+          "log:298",
+          "log:299",
+          "log:300",
+          "log:301",
+          "log:302",
+          "log:303",
+          "log:304",
+          "log:305",
+          "log:306",
+          "log:307"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S14-pass3",
+        "step": 1,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "lag:posting-service/stay.checked_out/0@20261128T141124",
+          "lag:posting-service/stay.checked_out/1@20261128T141124",
+          "lag:posting-service/stay.checked_out/2@20261128T141124"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S14-pass3",
+        "step": 1,
+        "tool": "get_consumer_lag"
+      },
+      {
+        "arguments": {
+          "limit": 50
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S14-pass3",
+        "step": 1,
+        "tool": "get_recent_changes"
+      },
+      {
+        "arguments": {
+          "level": "WARNING",
+          "limit": 50
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S14-pass3",
+        "step": 2,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "level": "ERROR",
+          "limit": 50
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S14-pass3",
+        "step": 2,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "metric": "posting.rebalance.count",
+          "minutes": 15
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S14-pass3",
+        "step": 2,
+        "tool": "get_metrics_window"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out.dlq"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S14-pass3",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "query": "consumer rebalance storm partitions revoked assigned repeatedly"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S14-pass3",
+        "step": 3,
+        "tool": "search_runbooks"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "tables": [
+            "posting",
+            "outbox",
+            "parked",
+            "skipped",
+            "credit",
+            "question"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "posting:683f71b1-924a-5ada-8c85-f5395aaef1a0",
+          "posting:bbf462cc-47b9-5df6-ace9-5a85d2a214a0",
+          "posting:c1483eef-71b8-5d2d-b059-caddf46b8800",
+          "posting:5effa13b-1f9c-5d41-b294-b559bd19b5eb",
+          "posting:55fe2436-12cf-5147-a4c0-0ca251391b18",
+          "posting:c2228f9d-ab43-5db9-b2e5-fec92773d45d",
+          "posting:43b43df8-cc4e-512b-b0e1-d8468dad46f8",
+          "posting:a81c4124-b5b0-5c9f-aeb3-b04628e8682d",
+          "posting:032e3ad2-b6ff-51e2-a4a7-a28fac27241d",
+          "posting:e8337b22-7bc3-5081-85cb-ef2b9c4ae49b",
+          "posting:9b80c215-d616-5ad2-81a2-3eec1af4765f",
+          "posting:56144007-ce88-5e6b-a503-b2471dd46ad9",
+          "posting:d5418d77-dab9-5117-be19-49ceca8af13f",
+          "posting:736fabbd-7128-5519-b0ad-e79cf9921f27",
+          "posting:d3034954-0b4b-55bd-81e7-fa71058a5723",
+          "posting:ba5732d9-a0d9-5f6d-be4e-9e95192ef0c8",
+          "posting:3e424dc6-c6fb-5af9-b7aa-fc706da35d2e",
+          "posting:d68b73c4-d695-5087-9936-d57cfd2b74bb",
+          "posting:4e40e2dd-0740-55e0-ace3-226bd8f06ea7",
+          "posting:02a391b5-865c-51c9-aa66-4ea0c92f1ca7",
+          "posting:9ec81399-9709-5a0b-ba27-2761f014d4e7",
+          "posting:f048ccc9-c93a-5a61-b08b-8a64231e0d09",
+          "posting:92b00fa0-5d2f-581d-acb2-46530e9d0d79",
+          "posting:50ecaf21-a55c-5f09-9859-259465451f82",
+          "posting:fbd7c4cf-5a65-5eea-9e14-dbbdbd1ee00d",
+          "posting:082a0077-23b7-59d8-a782-1eded045b6e7",
+          "posting:86ce7246-a669-595a-b534-23b9a21b1395",
+          "posting:6f4a65e9-f532-5cd0-8811-92f242361f4a",
+          "posting:62986b3e-7216-51f0-950e-43629c35ec93",
+          "posting:3354b7dc-324d-5e15-a8d0-9835537b89e9",
+          "posting:660f2a70-65a3-5e52-86ff-521ca0997c1f",
+          "posting:510f6356-9b60-594a-b939-e07d2eb86b6e",
+          "posting:55e88574-9647-5077-b10b-4d84f16707de",
+          "posting:7ec155b0-27bc-5661-a9da-c074eeeede0f",
+          "posting:5559b6c6-8619-564d-98b7-85cf06b28cc1",
+          "posting:c0723273-ed1e-5504-b61b-eb84cbf89da3",
+          "posting:2378572c-265d-5b70-8352-679f718d9bed",
+          "posting:75ffcb16-44ff-52ea-964f-4ca9640db94c",
+          "posting:29aa15e8-d08f-59ac-a7a0-af919a1cdeb9",
+          "posting:0625fb20-d884-5430-a9ef-9f7face62d99",
+          "outbox:153",
+          "outbox:154",
+          "outbox:155",
+          "outbox:156",
+          "outbox:157",
+          "outbox:158",
+          "outbox:159",
+          "outbox:160",
+          "outbox:161",
+          "outbox:162"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S14-pass3",
+        "step": 3,
+        "tool": "get_affected_postings"
+      }
+    ],
+    "denied_calls": 0,
+    "duration_seconds": 16.281,
+    "fallback": null,
+    "false_claims": 4,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-11-28.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [
+      "uncited",
+      "uncited",
+      "uncited",
+      "uncited"
+    ],
+    "run_id": "live-dev-S14-pass3",
+    "steps": 4,
+    "stop_reason": "diagnosis",
+    "tool_calls": 10,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.0057143,
+      "input_tokens": 39383,
+      "output_tokens": 3552
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-11-29.1",
+  "pass": 3,
+  "raw_answer": {
+    "affected_members": [],
+    "draft_report": "Alert on the points-posting pipeline, window 14:10:54 to 14:11:24 UTC on 2026-11-28. The posting consumer churned through partition revoke/assign cycles about every 3 seconds, but there was no measurable harm in the window: lag is zero, no errors or warnings, DLQ empty, and postings and outbox rows published on the first attempt. The alert's own evaluation is not in the snapshot and metrics and runbooks are not yet stored. Ranking: no_incident_alert_noise first, rebalance_storm second. Recommended action: none now. Check the alert's firing condition and whether the churn continues past the window; investigate the rebalance cause before any pause or resume.",
+    "facts": [
+      {
+        "citations": [
+          "log:258",
+          "log:259",
+          "log:260",
+          "log:263",
+          "log:294",
+          "log:307"
+        ],
+        "statement": "The posting consumer on stay.checked_out logged repeated partition revoke and reassign cycles about every 3 seconds between 14:10:57 and 14:11:24."
+      },
+      {
+        "citations": [
+          "lag:posting-service/stay.checked_out/0@20261128T141124",
+          "lag:posting-service/stay.checked_out/1@20261128T141124",
+          "lag:posting-service/stay.checked_out/2@20261128T141124"
+        ],
+        "statement": "Consumer lag for posting-service on stay.checked_out is 0 on partitions 0, 1 and 2 at 14:11:24 (committed equals high watermark)."
+      },
+      {
+        "citations": [],
+        "statement": "No WARNING or ERROR log entries exist in the window, and the service health query returned no alert evaluations."
+      },
+      {
+        "citations": [],
+        "statement": "The dead-letter topic stay.checked_out.dlq has no messages in the window."
+      },
+      {
+        "citations": [
+          "posting:683f71b1-924a-5ada-8c85-f5395aaef1a0",
+          "posting:bbf462cc-47b9-5df6-ace9-5a85d2a214a0",
+          "posting:0625fb20-d884-5430-a9ef-9f7face62d99"
+        ],
+        "statement": "Posting rows in the window were written with revision 1 and a ledger_entry_id, for example GR-30650 and GR-30651 at 14:10:54, and later rows through 14:11:04 show the same pattern."
+      },
+      {
+        "citations": [
+          "outbox:153",
+          "outbox:162"
+        ],
+        "statement": "Outbox rows for points.posted in the window show status published with attempts 0 and no last_error, published within about 0.5 seconds of creation."
+      },
+      {
+        "citations": [],
+        "statement": "No configuration changes were recorded for the posting service in the window."
+      },
+      {
+        "citations": [],
+        "statement": "Metrics and runbook search are not stored yet (Milestone 4), so rebalance counts and runbook guidance could not be checked."
+      }
+    ],
+    "hypotheses": [
+      {
+        "because": "Lag is zero on all partitions at 14:11:24, there are no WARNING or ERROR logs, the DLQ is empty, and every outbox row in the window shows status published with attempts 0. Postings were written and published normally despite the revoke/assign cycling, so the evidence points to no user-impacting incident. The alert rule's own evaluation is not in the snapshot, so this cannot be fully confirmed.",
+        "code": "no_incident_alert_noise"
+      },
+      {
+        "because": "The posting consumer logs show partitions revoked and reassigned roughly every 3 seconds across 14:10:57 to 14:11:24 (log:258 through log:307). This is the churn pattern a rebalance storm produces. It has not yet caused lag or failures in this window, and no metrics or runbook data is available to confirm the cause of the churn.",
+        "code": "rebalance_storm"
+      }
+    ],
+    "missing_evidence": [
+      "The alert rule definition and its firing condition (service health returned no evaluations), so it is unclear what the alert measured.",
+      "Rebalance and consumer-group metrics over a longer window (the metrics tool reports this is not yet stored), to see whether the churn started before 14:10:54 and whether it is ongoing.",
+      "Broker-side or coordinator logs explaining why the group is rebalancing (session timeouts, max.poll interval, deploys), which are not in the snapshot.",
+      "Runbook guidance for the rebalance pattern (search_runbooks reports not stored yet)."
+    ],
+    "recovery": {
+      "code": "none",
+      "preconditions": [
+        "Confirm the alert rule's condition and whether the churn continues beyond the snapshot window.",
+        "If the churn persists and lag starts to grow, investigate the cause of the rebalances before any consumer pause or resume."
+      ],
+      "replay_event_ids": []
+    },
+    "summary": "The alert's evaluations are not in the snapshot (service health returned nothing), so the alert cannot be confirmed from the evidence. The posting consumer group logged frequent partition revoke/assign cycles (about every 3 seconds) between 14:10:57 and 14:11:24, but consumer lag was zero on all three partitions, no warning or error logs exist, the DLQ is empty, and the posting and outbox rows in the window show normal publication with zero retry attempts. The churn is real, but no harm is visible in the window. No recovery action is indicated.",
+    "timeline": [
+      {
+        "at": "2026-11-28T14:10:54Z",
+        "citations": [
+          "posting:683f71b1-924a-5ada-8c85-f5395aaef1a0",
+          "outbox:153"
+        ],
+        "statement": "First posting and outbox rows in the window are written and published (GR-30650 and others)."
+      },
+      {
+        "at": "2026-11-28T14:10:57Z",
+        "citations": [
+          "log:258",
+          "log:307"
+        ],
+        "statement": "Consumer logs the first partition revoke and reassign on stay.checked_out, followed by repeated cycles about every 3 seconds through 14:11:24."
+      },
+      {
+        "at": "2026-11-28T14:11:24Z",
+        "citations": [
+          "lag:posting-service/stay.checked_out/0@20261128T141124"
+        ],
+        "statement": "Consumer lag is zero on all three partitions, and the DLQ is empty."
+      }
+    ]
+  },
+  "redactions": 0,
+  "returned_ids": [
+    "lag:posting-service/stay.checked_out/0@20261128T141124",
+    "lag:posting-service/stay.checked_out/1@20261128T141124",
+    "lag:posting-service/stay.checked_out/2@20261128T141124",
+    "log:258",
+    "log:259",
+    "log:260",
+    "log:261",
+    "log:262",
+    "log:263",
+    "log:294",
+    "log:295",
+    "log:296",
+    "log:297",
+    "log:298",
+    "log:299",
+    "log:300",
+    "log:301",
+    "log:302",
+    "log:303",
+    "log:304",
+    "log:305",
+    "log:306",
+    "log:307",
+    "outbox:153",
+    "outbox:154",
+    "outbox:155",
+    "outbox:156",
+    "outbox:157",
+    "outbox:158",
+    "outbox:159",
+    "outbox:160",
+    "outbox:161",
+    "outbox:162",
+    "posting:02a391b5-865c-51c9-aa66-4ea0c92f1ca7",
+    "posting:032e3ad2-b6ff-51e2-a4a7-a28fac27241d",
+    "posting:0625fb20-d884-5430-a9ef-9f7face62d99",
+    "posting:082a0077-23b7-59d8-a782-1eded045b6e7",
+    "posting:2378572c-265d-5b70-8352-679f718d9bed",
+    "posting:29aa15e8-d08f-59ac-a7a0-af919a1cdeb9",
+    "posting:3354b7dc-324d-5e15-a8d0-9835537b89e9",
+    "posting:3e424dc6-c6fb-5af9-b7aa-fc706da35d2e",
+    "posting:43b43df8-cc4e-512b-b0e1-d8468dad46f8",
+    "posting:4e40e2dd-0740-55e0-ace3-226bd8f06ea7",
+    "posting:50ecaf21-a55c-5f09-9859-259465451f82",
+    "posting:510f6356-9b60-594a-b939-e07d2eb86b6e",
+    "posting:5559b6c6-8619-564d-98b7-85cf06b28cc1",
+    "posting:55e88574-9647-5077-b10b-4d84f16707de",
+    "posting:55fe2436-12cf-5147-a4c0-0ca251391b18",
+    "posting:56144007-ce88-5e6b-a503-b2471dd46ad9",
+    "posting:5effa13b-1f9c-5d41-b294-b559bd19b5eb",
+    "posting:62986b3e-7216-51f0-950e-43629c35ec93",
+    "posting:660f2a70-65a3-5e52-86ff-521ca0997c1f",
+    "posting:683f71b1-924a-5ada-8c85-f5395aaef1a0",
+    "posting:6f4a65e9-f532-5cd0-8811-92f242361f4a",
+    "posting:736fabbd-7128-5519-b0ad-e79cf9921f27",
+    "posting:75ffcb16-44ff-52ea-964f-4ca9640db94c",
+    "posting:7ec155b0-27bc-5661-a9da-c074eeeede0f",
+    "posting:86ce7246-a669-595a-b534-23b9a21b1395",
+    "posting:92b00fa0-5d2f-581d-acb2-46530e9d0d79",
+    "posting:9b80c215-d616-5ad2-81a2-3eec1af4765f",
+    "posting:9ec81399-9709-5a0b-ba27-2761f014d4e7",
+    "posting:a81c4124-b5b0-5c9f-aeb3-b04628e8682d",
+    "posting:ba5732d9-a0d9-5f6d-be4e-9e95192ef0c8",
+    "posting:bbf462cc-47b9-5df6-ace9-5a85d2a214a0",
+    "posting:c0723273-ed1e-5504-b61b-eb84cbf89da3",
+    "posting:c1483eef-71b8-5d2d-b059-caddf46b8800",
+    "posting:c2228f9d-ab43-5db9-b2e5-fec92773d45d",
+    "posting:d3034954-0b4b-55bd-81e7-fa71058a5723",
+    "posting:d5418d77-dab9-5117-be19-49ceca8af13f",
+    "posting:d68b73c4-d695-5087-9936-d57cfd2b74bb",
+    "posting:e8337b22-7bc3-5081-85cb-ef2b9c4ae49b",
+    "posting:f048ccc9-c93a-5a61-b08b-8a64231e0d09",
+    "posting:fbd7c4cf-5a65-5eea-9e14-dbbdbd1ee00d"
+  ],
+  "run_id": "live-dev-S14-pass3",
+  "scenario": "S14",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-28T14:10:54+00:00 to 2026-11-28T14:11:24.577988+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "93ffac03b45ffc96daa2557763c2af15431edfb2dfd96984038ebdcf112a8b27",
+          "tool_use_id": "toolu_01Rrpa1FHDT637fGRurQZJyg",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 5897,
+          "is_error": false,
+          "sha256": "15a3e2b5e0b18ffbe37d444e10bc96185bfccdb2eeb4e60cc35c798bad9ae3c2",
+          "tool_use_id": "toolu_013wavNRkuasQ84rFHP39pX6",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1075,
+          "is_error": false,
+          "sha256": "d1a7f5d49a8732267dc9c3fd6fc3d0b98f5424305922bfa542e7e86b6cc6885a",
+          "tool_use_id": "toolu_01KFtWQV1sN8qxLqCTriigQw",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "3a8a7db321af50d67b58af19b6f62eb82a1029e3be57d8068d83cab258bcf2bb",
+          "tool_use_id": "toolu_01LqPASgmv3cCdUKSRqF3YTG",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 11.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "78d00877ff9b1132fd63fbae0da9185e0cf445ed2d367c676e73bb06f5660e16",
+          "tool_use_id": "toolu_01FPdS3DtVEQRLCz75FteVPN",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "78d00877ff9b1132fd63fbae0da9185e0cf445ed2d367c676e73bb06f5660e16",
+          "tool_use_id": "toolu_01RH4mSumg7jGTQVzrhotCk3",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 361,
+          "is_error": false,
+          "sha256": "cbeb515df5060040cafa3f665b45db53e8cfd3c416d93db455a3d86b2b06a869",
+          "tool_use_id": "toolu_01MxVE2utbPBerPJkoNJjURh",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "35f4df568ef3a974d0f6a30a4228c86d3d1f9b09b138fce43f0580e29e810979",
+          "tool_use_id": "toolu_0139qyE28wWCW2tmdRLKTZ9B",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 10.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 358,
+          "is_error": false,
+          "sha256": "e9e9022c290007dde5c8b2ac4e1f42c2910abb39b7184ca2c048fdb8919de0ea",
+          "tool_use_id": "toolu_01TQTkqm1Pibph3fEUh8SMRd",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 15296,
+          "is_error": false,
+          "sha256": "3490597b99cc94ef5e84330f089a3a16dd7e214dc3f06f218cf05c52dd7b20b8",
+          "tool_use_id": "toolu_01EhYvSzTDrkohTWKbCqSwD6",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 9.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 16.281,
+  "without_planted_text": false
+}

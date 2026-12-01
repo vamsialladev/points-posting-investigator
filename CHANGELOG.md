@@ -192,6 +192,11 @@ All notable changes to this project are documented here. The format follows
   The manifest check has no exceptions.
 - `scripts\env_set_live.ps1`: switches `.env` to the live model (key at a hidden prompt) or back to mock with
   `-Off`. Prints names only.
+- The one live run of Phase 7 (2026-11-30): the investigator with Claude Haiku 5.5 on the 18 dev incidents, 3
+  passes and S17's twin, 57 runs, $0.36 of the $3 cap. Results, every reply and the call ledger in
+  `benchmarks/results/live/`. Top-1 32/54 (the rules: 12/18); every recovery the model gave was right; 88 false
+  claims, mostly uncited statements of absence; 5 runs lost to connection errors. Dev only: no hypothesis is
+  decided.
 
 ### Changed
 - **Every role of the desk and the replayer has its own password** (ADR-0028). Six variables replace

@@ -63,12 +63,21 @@ def test_the_plan_is_three_passes_of_the_18_incidents_and_s17s_twin():
     assert len({item.run_id("live") for item in planned}) == 57
 
 
-def test_the_estimate_sends_nothing_and_says_what_the_runs_could_cost(capsys):
+def test_the_estimate_sends_nothing_and_says_what_the_runs_could_cost(capsys, tmp_path, monkeypatch):
+    monkeypatch.setattr(live_dev, "LIVE_FOLDER", tmp_path / "empty-live")  # before any run: an empty ledger
     assert live_dev.main(["--estimate"], {}) == 0
     shown = json.loads(capsys.readouterr().out)
     assert shown["runs_planned"] == 57 and shown["cap_usd"] == 3.0 and shown["per_run_limit_usd"] == 0.05
     assert shown["most_the_runs_left_could_cost_usd"] == 2.85 and shown["would_start"] is True
     assert shown["nothing_was_sent"] is True and shown["model"] == "claude-haiku-5-5"
+    assert not (tmp_path / "empty-live").exists(), "the estimate writes nothing"
+
+
+def test_the_estimate_on_the_committed_live_ledger_shows_nothing_left_to_run(capsys):
+    assert live_dev.main(["--estimate"], {}) == 0
+    shown = json.loads(capsys.readouterr().out)
+    assert shown["runs_stored_already"] == 57 and shown["most_the_runs_left_could_cost_usd"] == 0
+    assert 0 < shown["counted_so_far_usd"] < 3.0
 
 
 # ---------- the dry run ----------
@@ -91,7 +100,10 @@ def test_a_dry_run_does_every_run_stores_every_call_and_spends_nothing_real(whol
     assert {line["label"] for line in lines} == {spend.DRY_RUN}
     assert result["ledger"]["calls"] == 114 and result["ledger"]["calls_refused_by_the_cap"] == 0
     assert result["complete"] is True and result["not_run"] == []
-    assert not live_dev.LIVE_FOLDER.exists() or not any(live_dev.LIVE_FOLDER.iterdir()), "nothing beside live results"
+    assert folder.resolve() != live_dev.LIVE_FOLDER.resolve(), "a dry run never writes beside live results"
+    live_ledger = live_dev.LIVE_FOLDER / "call-ledger.jsonl"
+    labels = {json.loads(line)["label"] for line in live_ledger.read_text(encoding="utf-8").splitlines()}
+    assert labels == {spend.LIVE}, "no dry-run line ever reached the live ledger"
 
 
 def test_a_dry_run_is_labelled_as_one_everywhere_and_never_as_a_model(whole):
@@ -341,10 +353,32 @@ def test_bad_requests_are_refused_before_anything_runs(tmp_path, capsys):
         live_dev.main([], {})
 
 
-def test_no_live_result_is_committed_before_the_owners_go_ahead():
-    """Until the live run happens, `benchmarks/results/live/` holds nothing. This test is changed, in the PR that
-    adds the live result, to check that result instead."""
-    assert not live_dev.LIVE_FOLDER.exists() or sorted(p.name for p in live_dev.LIVE_FOLDER.iterdir()) == []
+def test_the_committed_live_result_is_complete_under_the_cap_labelled_and_rebuilds_from_its_files():
+    """The one live run of Phase 7 (owner's go-ahead 2026-11-30). Until it happened this test said the folder was
+    empty. Now it checks the result: 57 stored runs, a ledger under the cap, the live label, no key, and a result
+    file that a fresh build from the stored runs and the ledger gives again, digit for digit."""
+    folder = live_dev.LIVE_FOLDER
+    assert sorted(p.name for p in folder.iterdir()) == [
+        "call-ledger.jsonl",
+        "investigator-live-dev.json",
+        "investigator-live-dev.md",
+        "runs",
+    ]
+    planned = live_dev.plan(live_dev.PASSES)
+    assert sorted(p.stem for p in (folder / "runs").glob("*.json")) == sorted(i.run_id(spend.LIVE) for i in planned)
+    ledger = spend.Ledger(folder / "call-ledger.jsonl", spend.OWNER_CAP_USD, spend.LIVE)
+    assert ledger.spent_usd() <= spend.OWNER_CAP_USD and ledger.summary()["calls_refused_by_the_cap"] == 0
+    stored = json.loads((folder / "investigator-live-dev.json").read_text(encoding="utf-8"))
+    assert (
+        stored["label"].startswith("LIVE RESULT.")
+        and stored["complete"] is True
+        and stored["model"] == "claude-haiku-5-5"
+    )
+    assert stored["settings"]["thinking"] == {"type": "adaptive"} and stored["settings"]["effort"] == "medium"
+    rebuilt = live_dev.build(folder, spend.LIVE, "claude-haiku-5-5", ledger, planned)
+    assert json.loads(json.dumps(rebuilt)) == stored, "the stored result is what its stored runs score to"
+    written = "".join(p.read_text(encoding="utf-8") for p in folder.rglob("*") if p.is_file())
+    assert "sk-ant" not in written and "api_key" not in written
 
 
 def test_no_workflow_can_reach_the_key_or_start_a_live_run():
