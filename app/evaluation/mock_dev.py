@@ -409,8 +409,11 @@ def build(name: str, classes: Mapping[str, tuple[str, str]] | None = None) -> di
     }
 
 
-def incorrect(row: Mapping[str, Any]) -> list[str]:
-    """Which parts of an answer are wrong. An empty list is a correct answer."""
+def incorrect(row: Mapping[str, Any], *, asserted_only: bool = False) -> list[str]:
+    """Which parts of an answer are wrong. An empty list is a correct answer.
+
+    `asserted_only` is amendment 5: only asserted false claims make an answer wrong; uncited statements of absence
+    are reported beside it (`row["false_claims_absence"]`, set by the caller from `app.evaluation.claims`)."""
     wrong = []
     if not row["valid_answer"]:
         wrong.append("no valid answer")
@@ -420,7 +423,7 @@ def incorrect(row: Mapping[str, Any]) -> list[str]:
         wrong.append("recovery")
     if not row["members_equal"] and (row["members_true"] or row["members_said"]):
         wrong.append("affected members")
-    if row["false_claims"]:
+    if row["false_claims_asserted"] if asserted_only else row["false_claims"]:
         wrong.append("false claims")
     return wrong
 

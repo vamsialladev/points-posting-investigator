@@ -363,6 +363,8 @@ def test_the_committed_live_result_is_complete_under_the_cap_labelled_and_rebuil
     assert sorted(p.name for p in folder.iterdir()) == [
         "call-ledger.jsonl",
         "infrastructure-reruns",
+        "investigator-live-dev-amended-scoring.json",  # amendments 5 and 6, beside the pre-registered score
+        "investigator-live-dev-amended-scoring.md",
         "investigator-live-dev.json",
         "investigator-live-dev.md",
         "runs",
