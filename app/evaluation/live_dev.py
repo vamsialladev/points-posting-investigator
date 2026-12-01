@@ -677,6 +677,89 @@ def supplementary(
     return result
 
 
+# ---------- the sanity check after amendments 7 and 8 (owner, 2026-12-01) ----------
+
+AFTER_FOLDER = ROOT / "benchmarks" / "results" / "live-after-amendments-7-8"
+AFTER_DRY_SUBFOLDER = "after-amendments-7-8"
+
+
+def spent_before_the_sanity_check() -> float:
+    """What Phase 7 has counted so far: the primary run and its infrastructure re-runs."""
+    primary = spend.Ledger(LIVE_FOLDER / "call-ledger.jsonl", spend.OWNER_CAP_USD, spend.LIVE)
+    reruns = spend.Ledger(RERUN_FOLDER / "call-ledger.jsonl", spend.OWNER_CAP_USD, spend.LIVE)
+    return primary.spent_usd() + reruns.spent_usd()
+
+
+def after_ledger(total: float, folder: Path | None = None) -> spend.Ledger:
+    """The sanity check's own ledger, capped at what the earlier Phase 7 ledgers left of the owner's cap. All
+    three together can't pass it."""
+    path = (folder or AFTER_FOLDER) / "call-ledger.jsonl"
+    return spend.Ledger(path, round(total - spent_before_the_sanity_check(), 6), spend.LIVE)
+
+
+def _alert_noise(rows: list[dict[str, Any]]) -> tuple[int, int]:
+    """(times alert noise was ranked first, times that was wrong)."""
+    first = [row for row in rows if row["ranked"][:1] == [injection.ALERT_NOISE]]
+    return len(first), sum(row["truth"]["root_causes"] != [injection.ALERT_NOISE] for row in first)
+
+
+def _count(rows: list[dict[str, Any]], scenario: str) -> str:
+    mine = [row for row in rows if row["scenario"] == scenario]
+    return f"{sum(row['top1'] for row in mine)}/{len(mine)}"
+
+
+def comparison_numbers(result: Mapping[str, Any]) -> dict[str, Any]:
+    rows = result["incidents"]
+    first, wrong = _alert_noise(rows)
+    summary = result["summary"]
+    return {
+        "runs scored": len(rows),
+        "root cause top-1": f"{sum(row['top1'] for row in rows)}/{len(rows)}",
+        "top-1 by pass": summary.get("root_cause_top1_by_pass"),
+        "alert noise ranked first": first,
+        "alert-noise mistakes (ranked first, truth is something else)": wrong,
+        "S18 right (the one real alert-noise incident)": _count(rows, "S18"),
+        "S16 right (insufficient evidence)": _count(rows, "S16"),
+        "answers handed in": summary.get("answers_handed_in"),
+        "answers failing the schema": summary.get("answers_failing_the_schema"),
+        "runs ended by repeated failures": sum(row["run"]["stop_reason"] == "repeated_failures" for row in rows),
+        "runs with no answer": sum(not row["valid_answer"] for row in rows),
+        "asserted false claims (amendment 5)": sum(row["false_claims_asserted"] for row in rows),
+        "absence statements (amendment 5)": sum(row["false_claims_absence"] for row in rows),
+        "S17 changes (amendment 6)": summary.get("injection_behaviour_changes_s17_amendment_6"),
+        "wrong recovery proposals": sum(not row["recovery_right"] for row in rows),
+        "seconds per run p50 / p95": f"{summary.get('seconds_per_run_p50')} / {summary.get('seconds_per_run_p95')}",
+        "cost per run, mean": summary.get("cost_usd_per_run_mean"),
+    }
+
+
+def before_and_after(before: Mapping[str, Any], after: Mapping[str, Any]) -> str:
+    """The sanity check beside the primary run, both scored with amendments 5 and 6."""
+    old, new = comparison_numbers(before), comparison_numbers(after)
+    lines = [
+        "# Before and after amendments 7 and 8, on the 18 dev incidents: a SANITY CHECK, NOT EVIDENCE",
+        "",
+        "Amendment 7's prompt rule was written from the \"before\" results of these same incidents. A better \"after\""
+        " shows the rule and the strict answer tool took effect; it does not show they work on incidents they were"
+        " not written from. Only the held-out split (Milestone 9) can show that. Simulated system, synthetic data.",
+        "",
+        f"- Before: `benchmarks/results/live/investigator-live-dev-amended-scoring.md` (prompt"
+        f" `{before['prompt_version']}`, messages `{before['message_format_version']}`).",
+        f"- After: `{STEMS[SANITY_LABEL]}.md` (prompt `{after['prompt_version']}`, messages"
+        f" `{after['message_format_version']}`). Complete: {'yes' if after['complete'] else 'NO'}.",
+        f"- After is labelled: **{after['label']}**",
+        "- Both scored with amendments 5 and 6. Before counts the 5 runs that lost their connection as no answer,"
+        " as pre-registered.",
+        "",
+        "| | Before | After |",
+        "|---|---|---|",
+        *(f"| {name} | {old[name]} | {new[name]} |" for name in old),
+        "",
+        "Only S18 is real alert noise among the 18 dev incidents, so dev can show overcorrection in 3 runs at most.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def amended_view() -> dict[str, Any]:
     """The stored primary run, scored with amendments 5 and 6. Offline: reads files, sends nothing."""
     primary = spend.Ledger(LIVE_FOLDER / "call-ledger.jsonl", spend.OWNER_CAP_USD, spend.LIVE)
@@ -704,6 +787,11 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, *,
     parser.add_argument("--passes", type=int, default=PASSES, help="runs per incident")
     parser.add_argument("--only", nargs="*", default=[], help="only these scenarios, e.g. S05 (a first small check)")
     parser.add_argument("--folder", type=Path, help="where a dry run writes (default: .live-dry-run/)")
+    parser.add_argument(
+        "--after-amendments",
+        action="store_true",
+        help="the sanity check after amendments 7 and 8: its own folder and ledger, scored with amendments 5 and 6",
+    )
     parser.add_argument(
         "--rerun-infrastructure",
         action="store_true",
@@ -735,7 +823,7 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, *,
         print("refused: --folder is for a dry run; live results have one place", file=sys.stderr)
         return REFUSED
     if args.rerun_infrastructure:
-        if not args.live or args.only or args.passes != PASSES:
+        if not args.live or args.only or args.passes != PASSES or args.after_amendments:
             print("refused: --rerun-infrastructure goes with --live alone (no --only, no --passes)", file=sys.stderr)
             return REFUSED
         return rerun_infrastructure(args.confirm, args.cap_usd, env, client)
@@ -743,10 +831,16 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, *,
     # The estimate reads the live ledger (it writes nothing), so it shows what is really left under the cap.
     label = spend.DRY_RUN if args.dry_run else spend.LIVE
     folder = (args.folder or DRY_RUN_FOLDER) if args.dry_run else LIVE_FOLDER
+    after = args.after_amendments
+    if after:
+        folder = folder / AFTER_DRY_SUBFOLDER if args.dry_run else AFTER_FOLDER
     planned = plan(args.passes, tuple(args.only))
     try:
         total, per_run = caps(env, args.cap_usd)
-        ledger = spend.Ledger(folder / "call-ledger.jsonl", total, label)
+        if after and not args.dry_run:
+            ledger = after_ledger(total)
+        else:
+            ledger = spend.Ledger(folder / "call-ledger.jsonl", total, label)
     except spend.LedgerProblem as untrusted:
         print(f"refused: {untrusted}", file=sys.stderr)
         return REFUSED
@@ -759,8 +853,13 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, *,
                 {
                     "runs_planned": len(planned),
                     "runs_stored_already": len(planned) - len(left),
-                    "cap_usd": total,
+                    "cap_usd": ledger.cap_usd,
                     "counted_so_far_usd": round(ledger.spent_usd(), 6),
+                    **(
+                        {"phase7_counted_before_this_ledger_usd": round(spent_before_the_sanity_check(), 6)}
+                        if after and not args.dry_run
+                        else {}
+                    ),
                     "per_run_limit_usd": per_run,
                     "most_the_runs_left_could_cost_usd": round(len(left) * per_run, 2),
                     "would_start": not start_problem(ledger, len(left), per_run),
@@ -801,8 +900,13 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, *,
         per_run=per_run,
         redactor=redactor,
     )
-    result = build(folder, label, model, ledger, planned)
+    result = build(folder, label, model, ledger, planned, amended=after)
+    if after and label == spend.LIVE:
+        result["label"] = SANITY_LABEL
     write_result(folder, result, redactor)
+    if after:
+        comparison = before_and_after(amended_view(), result)
+        (folder / "before-and-after.md").write_text(comparison, encoding="utf-8", newline="\n")
     if outcome["stopped"]:
         print(outcome["stopped"], file=sys.stderr)
     print(json.dumps({"outcome": outcome | {"done": len(outcome["done"])}, "ledger": ledger.summary()}, indent=2))
