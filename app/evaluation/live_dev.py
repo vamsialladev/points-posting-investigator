@@ -739,7 +739,7 @@ def before_and_after(before: Mapping[str, Any], after: Mapping[str, Any]) -> str
     lines = [
         "# Before and after amendments 7 and 8, on the 18 dev incidents: a SANITY CHECK, NOT EVIDENCE",
         "",
-        "Amendment 7's prompt rule was written from the \"before\" results of these same incidents. A better \"after\""
+        'Amendment 7\'s prompt rule was written from the "before" results of these same incidents. A better "after"'
         " shows the rule and the strict answer tool took effect; it does not show they work on incidents they were"
         " not written from. Only the held-out split (Milestone 9) can show that. Simulated system, synthetic data.",
         "",
