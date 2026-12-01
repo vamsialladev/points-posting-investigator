@@ -224,3 +224,25 @@ root-cause code or a recovery code. Held-out data is never edited; none exists y
   against 3 baseline runs, 1 run left out for the infrastructure; root-cause agreement 2/2. The old per-pass count
   (3 in 3) is reported beside it.
 
+## Amendment 7 (2026-12-01, before M9): an alert-noise rule in the investigator's system prompt
+- **Decided by:** the owner, 2026-12-01: "add this to the investigator's system prompt, word for word", in its
+  own commit, before any held-out run.
+- **Why:** in the live run on the dev incidents the model ranked `no_incident_alert_noise` first 13 times; 11 were
+  wrong (S02 ×3, S06 ×2, S09 ×2, S13 ×2, S04, S14), all on scenarios where no points were lost but something
+  did go wrong (`docs/live-run-failure-analysis.md`).
+- **What changed:** `app/investigator/prompt.py` ends with the owner's text, line for line
+  (`ALERT_NOISE_RULE`; `tests/test_prompt_alert_noise.py` holds a second copy and fails if they differ). The
+  rest of the prompt is unchanged. `PROMPT_VERSION` is now `investigator-2026-12-01.1` (was
+  `investigator-2026-11-28.1`), and `benchmarks/live-run-settings.yaml` says so.
+- **What did not change:** no threshold, hypothesis, frozen file, tool, scorer or ground truth.
+- **What it does to stored results:** none is re-scored. A result now names the prompt version its stored runs
+  used, so the Phase 7 results still say `investigator-2026-11-28.1`. The two mock result files were written
+  again: the mock providers don't read the prompt, and the only line that changed in them is the version.
+- **This rule was written from the dev live results.** A dev re-run with it is a **sanity check, not evidence**:
+  it can show that the rule took effect, not that it works on incidents it was not written from. Only the
+  held-out split (M9) can say that.
+- **Overcorrection risk:** the rule pushes away from `no_incident_alert_noise`. Of the 18 dev incidents only
+  S18 is real alert noise (S16 is the other no-root-cause case, `insufficient_evidence`), so dev can show
+  overcorrection in 3 runs at most. Before the freeze, the M9 held-out composition is checked for enough
+  alert-noise and insufficient-evidence cases, from the catalog and manifests only.
+

@@ -386,6 +386,7 @@ def build(
     planted_outcomes: list[injection.Outcome] = []
     baseline_outcomes: list[injection.Outcome] = []
     submissions = [0, 0]
+    formats: set[str] = set()
     not_run, redactions = [], 0
     for item in planned:
         path = locate(item) if locate else run_path(folder, item.run_id(label))
@@ -394,6 +395,7 @@ def build(
             continue
         stored, investigation, raw = load_run(path)
         redactions += stored["redactions"]
+        formats.add(stored["message_format_version"])
         if amended and item.scenario == "S17":
             (baseline_outcomes if item.twin else planted_outcomes).append(s17_outcome(stored, investigation))
         if item.twin:
@@ -479,6 +481,8 @@ def build(
                 "reasons": [list(why) for why in judged.reasons],
             },
         }
+    # The prompt the stored runs used, not the one in the code today (amendment 7 changed it after the first run).
+    versions = sorted({row["run"]["prompt_version"] for row in rows}) or [prompt.PROMPT_VERSION]
     price = spend.price_for(model)
     extra: dict[str, Any] = (
         {"scoring": dict(AMENDED_SCORING), "registered_thresholds_amended": checks} if amended else {}
@@ -491,8 +495,8 @@ def build(
         "split": "dev (18 incidents, one per scenario, run 0; S15 is pair A)",
         "note": "Simulated system, synthetic data. Scored by docs/benchmark-protocol.md sections 2 and 6.",
         "question": mock_dev.QUESTION.text,
-        "prompt_version": prompt.PROMPT_VERSION,
-        "message_format_version": live.MESSAGE_FORMAT_VERSION,
+        "prompt_version": ", ".join(versions),
+        "message_format_version": ", ".join(sorted(formats)) or live.MESSAGE_FORMAT_VERSION,
         "settings": {
             "registered_in": "benchmarks/live-run-settings.yaml",
             "thinking": dict(live.THINKING),

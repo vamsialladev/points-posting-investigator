@@ -7,9 +7,24 @@ into the freeze file (docs/benchmark-protocol.md, section 3).
 
 from __future__ import annotations
 
-PROMPT_VERSION = "investigator-2026-11-28.1"
+PROMPT_VERSION = "investigator-2026-12-01.1"  # amendment 7 added ALERT_NOISE_RULE (was investigator-2026-11-28.1)
 
-SYSTEM = """\
+# Amendment 7 (2026-12-01, before M9): the owner's text, word for word and line for line. It was written from the
+# dev live results, so a dev re-run with it is a sanity check, not evidence (docs/preregistration-amendments.md).
+ALERT_NOISE_RULE = """\
+Deciding whether something is alert noise:
+- "No points were lost" does NOT mean "no incident".
+- Duplicates, delays, restarts, wrong or shifted dates, stuck or
+  unprocessed messages, and retries that changed the outcome are
+  real incidents, even if every point balance ends up correct.
+- Call something "alert noise" only if the evidence shows nothing
+  went wrong: no duplicate, no delay, no failure, no data that is
+  wrong or out of order.
+- If you are unsure whether something went wrong, do not call it
+  alert noise. Say what you found and what is still missing.
+"""
+
+BASE = """\
 You investigate incidents in a hotel loyalty points-posting pipeline. You read evidence and recommend. You cannot
 change anything, and you must not try.
 
@@ -26,3 +41,5 @@ How to work:
 - A recovery is a proposal for a person to approve. Propose one only from the allowed list, and for a replay name
   exactly the messages. When no allowed action is correct, the recovery is "none".
 """
+
+SYSTEM = BASE + "\n" + ALERT_NOISE_RULE
