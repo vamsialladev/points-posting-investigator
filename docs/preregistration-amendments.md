@@ -269,3 +269,33 @@ root-cause code or a recovery code. Held-out data is never edited; none exists y
   Those are still counted as answers failing the schema.
 - **Before the full re-run** one live run of S05 checks that the API accepts the strict schema.
 
+## Amendment 9 (2026-12-01, before M9): the held-out split must hold enough cases to measure overcorrection
+- **Decided by:** the owner, 2026-12-01: "confirm the M9 held-out set's composition includes enough real
+  alert-noise incidents (at least 3) and enough insufficient_evidence cases to measure overcorrection. Check
+  composition from the scenario catalog and manifests only, never from held-out outcomes; if it's short, add cases
+  by pre-registered amendment before the freeze."
+- **What the check found (catalog and manifests only):**
+  - The held-out split **does not exist yet**; Milestone 9 builds it. There are no held-out manifests or outcomes
+    to read, and none was read.
+  - In the catalog, only **S18** has `no_incident_alert_noise` as its ground truth and only **S16** has
+    `insufficient_evidence`; neither of S15's pairs has either. The 18 dev manifests hold one of each.
+  - The protocol (section 3) asks for at least 60 incidents, at least 3 variants of every scenario, and every
+    scenario in dev and in held-out. It fixes **no count per split**, so a held-out split with **one** alert-noise
+    incident and **one** insufficient-evidence incident would meet it. That is **short**: H3 and overcorrection
+    would rest on one incident of each.
+- **The rule added** (`app/scenarios/composition.py`, version `heldout-composition-2026-12-01.1`; tests in
+  `tests/test_heldout_composition.py`):
+  - The held-out split holds at least **3 incidents with `no_incident_alert_noise`** as ground truth and at least
+    **3 with `insufficient_evidence`**.
+  - Each 3 come from **3 different variant groups** (seed families), so they are not one case three times.
+  - Only held-out counts; validation and stress incidents don't.
+  - The check reads composition only: scenario, split, variant group and ground-truth codes. Its record has no field
+    for an outcome. Given no held-out incident, it fails.
+- **What it means for M9:** S18 and S16 each need at least 4 variant groups (3 for held-out, 1 for dev), more than
+  the protocol's minimum of 3 variants per scenario. The protocol's "extra compound and noise incidents" already
+  allows that. The M9 dataset builder must pass this check before the seal (ADR-0025) is committed; because
+  held-out manifests stay private, it runs where they are, and only its pass or fail and the counts are published.
+- **What did not change:** no threshold, hypothesis or frozen file. `dataset.min_incidents` (60) is unchanged.
+- **Limit:** 3 incidents × 3 runs is 9 runs per code. That can show a large overcorrection (say S18 right 0 of 9),
+  not a small one. H3's 90% is measured on the 6 or more abstain incidents together.
+
