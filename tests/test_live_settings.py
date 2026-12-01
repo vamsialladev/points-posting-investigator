@@ -25,6 +25,7 @@ def test_the_code_sends_exactly_the_registered_settings():
     assert SETTINGS["model"] == live_dev.APPROVED_MODEL and SETTINGS["provider"] == live.LiveProvider.name
     assert SETTINGS["prompt_version"] == prompt.PROMPT_VERSION
     assert SETTINGS["message_format_version"] == live.MESSAGE_FORMAT_VERSION
+    assert SETTINGS["answer_tool_strict"] is live.ANSWER_TOOL_STRICT is live.answer_tool()["strict"] is True
     assert SETTINGS["passes_per_incident"] == live_dev.PASSES
     assert SETTINGS["per_run_limit_usd"] == loop.Budget().max_cost_usd
     assert SETTINGS["total_cap_usd"] == spend.OWNER_CAP_USD

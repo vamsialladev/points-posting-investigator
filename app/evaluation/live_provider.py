@@ -41,7 +41,9 @@ from app.investigator.provider import ProviderUnavailable, Request, ToolCall, Tu
 from app.scenarios import catalog
 
 ANSWER_TOOL = "submit_answer"
-MESSAGE_FORMAT_VERSION = "live-messages-2026-11-29.1"  # the text below; a change to it changes this
+# The text below and the tools' shape; a change to either changes this. 2026-12-01.1: the answer tool is strict
+# (amendment 8). Runs before it used live-messages-2026-11-29.1, and their stored files say so.
+MESSAGE_FORMAT_VERSION = "live-messages-2026-12-01.1"
 MAX_OUTPUT_TOKENS = 8_192  # per call, thinking included
 # Registered in benchmarks/live-run-settings.yaml before any live call (amendment 3). Sent on every call, written
 # out, so the run never depends on a model default. Thinking tokens are billed as output tokens.
@@ -93,11 +95,42 @@ def _standalone(raw: dict[str, Any]) -> dict[str, Any]:
     return inlined
 
 
+# Amendment 8 (2026-12-01, before M9): the answer tool is strict, so the API makes the model's input fit the schema.
+# Strict tool use accepts a subset of JSON Schema: these keywords are kept, everything else is taken out of the copy
+# the API sees (length and count limits, defaults, titles). `schema.parse` still checks every limit in code, and the
+# verifier still runs, so nothing that was refused before is accepted now.
+ANSWER_TOOL_STRICT = True
+STRICT_KEYWORDS = frozenset(
+    {"type", "properties", "required", "items", "enum", "const", "anyOf", "allOf"}
+    | {"additionalProperties", "description"}
+)
+
+
+def _strict_subset(node: Any) -> Any:
+    if isinstance(node, dict):
+        kept = {key: value for key, value in node.items() if key in STRICT_KEYWORDS}
+        if "properties" in kept:
+            kept["properties"] = {name: _strict_subset(child) for name, child in kept["properties"].items()}
+        return {key: (value if key == "properties" else _strict_subset(value)) for key, value in kept.items()}
+    if isinstance(node, list):
+        return [_strict_subset(item) for item in node]
+    return node
+
+
+def answer_schema() -> dict[str, Any]:
+    """The answer's schema as the API sees it: the strict subset, with the two closed lists as enums."""
+    strict: dict[str, Any] = _strict_subset(_standalone(schema.Answer.model_json_schema()))
+    strict["properties"]["hypotheses"]["items"]["properties"]["code"]["enum"] = sorted(catalog.ROOT_CAUSES)
+    strict["properties"]["recovery"]["properties"]["code"]["enum"] = sorted(catalog.RECOVERIES)
+    return strict
+
+
 def answer_tool() -> dict[str, Any]:
     return {
         "name": ANSWER_TOOL,
         "description": ANSWER_TOOL_DESCRIPTION,
-        "input_schema": _standalone(schema.Answer.model_json_schema()),
+        "strict": ANSWER_TOOL_STRICT,
+        "input_schema": answer_schema(),
     }
 
 

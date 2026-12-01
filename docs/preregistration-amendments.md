@@ -246,3 +246,26 @@ root-cause code or a recovery code. Held-out data is never edited; none exists y
   overcorrection in 3 runs at most. Before the freeze, the M9 held-out composition is checked for enough
   alert-noise and insufficient-evidence cases, from the catalog and manifests only.
 
+## Amendment 8 (2026-12-01, before M9): the answer tool is strict, with the closed lists as enums
+- **Decided by:** the owner, 2026-12-01: "set the answer tool's schema to strict", with the root-cause and
+  recovery codes as enums ("Approved, all 6 rows, with enums"), in its own commit, before any held-out run.
+- **Why:** in the live run on the dev incidents 17 of the 64 answers the model handed in failed the answer schema
+  (`benchmarks/results/live/investigator-live-dev-amended-scoring.md`). S09 pass 3 sent `facts` as one string
+  three times and ended with no answer (`repeated_failures`).
+- **What changed** (`app/evaluation/live_provider.py`):
+  - `submit_answer` is sent with `strict: true`, so the API holds the model's input to the schema.
+  - Strict tool use accepts part of JSON Schema, so the copy the API sees keeps only `type`, `properties`,
+    `required`, `items`, `enum`, `const`, `anyOf`, `allOf`, `additionalProperties` (always `false` on objects)
+    and `description`. Length and count limits, defaults and titles are left out of that copy.
+  - `hypotheses[].code` is an enum of the 16 root-cause codes and `recovery.code` an enum of the 4 recovery
+    codes, the same closed lists the first message shows.
+  - The message format version is now `live-messages-2026-12-01.1` (was `live-messages-2026-11-29.1`);
+    `benchmarks/live-run-settings.yaml` records it and `answer_tool_strict: true`.
+- **What did not change:** `schema.parse` checks every limit in code as before, and the verifier still removes
+  uncited facts, so nothing refused before is accepted now (`tests/test_strict_answer_tool.py`). The nine read
+  tools are not strict. No threshold, hypothesis, frozen file, scorer or ground truth changed.
+- **What it can't fix:** an answer can fit the schema and still be refused by a rule the schema can't express
+  (a `dlq_replay` with no messages; `insufficient_evidence` without the missing evidence; a cause ranked twice).
+  Those are still counted as answers failing the schema.
+- **Before the full re-run** one live run of S05 checks that the API accepts the strict schema.
+
