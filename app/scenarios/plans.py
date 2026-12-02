@@ -15,7 +15,7 @@ from __future__ import annotations
 import uuid
 from dataclasses import dataclass, replace
 
-from app.scenarios import catalog
+from app.scenarios import catalog, variants
 from app.scenarios.steps import (
     CORRECTION_MISSING,
     DELAYED,
@@ -77,11 +77,15 @@ class Block:
     stay_offset: int = 0
     members: int = MEMBERS_PER_RUN
     stays: int = STAYS_PER_RUN
+    variant: variants.Variant | None = None  # a private incident (Milestone 9): moved block, keyed event IDs
 
     @property
     def slot(self) -> int:
-        """This (scenario, run)'s place in the sequence of blocks."""
-        return self.run * SCENARIO_SLOTS + sorted(catalog.SCENARIOS).index(self.scenario)
+        """This (scenario, run)'s place in the sequence of blocks. A private variant's block is moved."""
+        natural = self.run * SCENARIO_SLOTS + sorted(catalog.SCENARIOS).index(self.scenario)
+        if self.variant is None:
+            return natural
+        return variants.moved_slot(self.variant.key, natural, SCENARIO_SLOTS)
 
     def member(self, j: int) -> str:
         if not 0 <= j < self.members:
@@ -108,7 +112,10 @@ class Block:
         correlation_id: str | None = None,
     ) -> EventSpec:
         nights = 1 + i % 4
-        event_id = str(uuid.uuid5(NAMESPACE, f"{self.scenario}:{self.run}:{self.stay_offset + i}:{revision}"))
+        name = f"{self.scenario}:{self.run}:{self.stay_offset + i}:{revision}"
+        if self.variant is not None:
+            name = f"{variants.event_tag(self.variant.key)}:{name}"
+        event_id = str(uuid.uuid5(NAMESPACE, name))
         return EventSpec(
             event_id=event_id,
             member_number=self.member(member),
@@ -429,12 +436,12 @@ _BUILDERS = {
 }
 
 
-def _s15(run: int, pair: str) -> Built:
+def _s15(run: int, pair: str, variant: variants.Variant | None = None) -> Built:
     """Both parts' faults stay in place until the reset, so they overlap. Each part has its own members and stays.
     The reset restores every knob first (the later part's first), and only then waits for quiet."""
     parts = catalog.S15_PAIRS[pair].parts
     first, second = (
-        _BUILDERS[part](Block("S15", run, n * PART_MEMBERS, n * PART_STAYS, PART_MEMBERS, PART_STAYS))
+        _BUILDERS[part](Block("S15", run, n * PART_MEMBERS, n * PART_STAYS, PART_MEMBERS, PART_STAYS, variant))
         for n, part in enumerate(parts)
     )
     # The ledger's rate limit is one knob for the whole stack. With S04 as a part, the other part's events go
@@ -456,11 +463,37 @@ def _s15(run: int, pair: str) -> Built:
     )
 
 
-def plan(scenario_id: str, run: int = 0, pair: str | None = None) -> Plan:
+def _scaled(step: Step, factor: float) -> Step:
+    return replace(step, rate=round(step.rate * factor, 3)) if isinstance(step, SendEvents) else step
+
+
+def _with_variant(built: Built, block: Block, variant: variants.Variant) -> Built:
+    """Background noise first (ordinary events from the block's spare stays and members, posted before the fault),
+    then the trigger with its send rates scaled. Ground truth and affected members are unchanged."""
+    noise = tuple(
+        block.event(variants.NOISE_FIRST_STAY + k, variants.NOISE_FIRST_MEMBER + k % variants.NOISE_MEMBERS)
+        for k in range(variant.noise_events)
+    )
+    prelude: tuple[Step, ...] = (SendEvents(noise, rate=variants.NOISE_RATE), posted(noise)) if noise else ()
+    return replace(
+        built,
+        trigger=prelude + tuple(_scaled(step, variant.rate_factor) for step in built.trigger),
+        events=noise + built.events,
+    )
+
+
+def plan(scenario_id: str, run: int = 0, pair: str | None = None, variant: variants.Variant | None = None) -> Plan:
+    """The plan of one incident. With a `variant` (a private Milestone 9 incident) the block is moved, the event IDs
+    are keyed, the rates are scaled and background noise is sent first (`app/scenarios/variants.py`)."""
     root_causes, recovery = catalog.ground_truth(scenario_id, pair)
     if not 0 <= run <= MAX_RUN:
         raise ValueError(f"run must be between 0 and {MAX_RUN}")
-    built = _s15(run, pair or "") if scenario_id == "S15" else _BUILDERS[scenario_id](Block(scenario_id, run))
+    if variant is not None and run not in variants.PRIVATE_RUNS:
+        raise ValueError(f"run {run} has been public: a variant needs a private run {variants.PRIVATE_RUNS}")
+    block = Block(scenario_id, run, variant=variant)
+    built = _s15(run, pair or "", variant) if scenario_id == "S15" else _BUILDERS[scenario_id](block)
+    if variant is not None:
+        built = _with_variant(built, block, variant)
     if (recovery == "dlq_replay") != bool(built.replay_event_ids):
         raise AssertionError(f"{scenario_id}: a replay set exists exactly when the recovery is dlq_replay")
     manifest = Manifest(

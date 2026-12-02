@@ -106,8 +106,9 @@ def block_members(manifest: steps.Manifest) -> set[str]:
     return {block.member(j) for j in range(block.members)}
 
 
-def compare(manifest: steps.Manifest, snapshot: Snapshot) -> list[str]:
-    """Every way the snapshot disagrees with the manifest. An empty list means they agree."""
+def compare(manifest: steps.Manifest, snapshot: Snapshot, members: set[str] | None = None) -> list[str]:
+    """Every way the snapshot disagrees with the manifest. An empty list means they agree. `members` is the
+    incident's block when it was moved (a private Milestone 9 variant); by default the public block."""
     problems: list[str] = []
     if snapshot.truncated:
         problems.append(f"a read was cut short ({', '.join(snapshot.truncated)}): the snapshot is not the whole window")
@@ -136,7 +137,7 @@ def compare(manifest: steps.Manifest, snapshot: Snapshot) -> list[str]:
     if missing:
         problems.append(f"{len(missing)} event(s) the trigger sent are on no topic in the window: {_some(missing)}")
 
-    strangers = _members(snapshot.items) - block_members(manifest)
+    strangers = _members(snapshot.items) - (block_members(manifest) if members is None else members)
     if strangers:
         problems.append(f"member(s) from outside this incident's block are in the snapshot: {_some(strangers)}")
     return problems
