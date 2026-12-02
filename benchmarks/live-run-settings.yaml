@@ -29,7 +29,9 @@ prompt_caching: none
 prompt_version: investigator-2026-12-01.1
 # Amendment 8 (2026-12-01): the answer tool is strict, with the closed lists as enums. The Phase 7 primary run
 # used live-messages-2026-11-29.1 (not strict), and its stored runs say so.
-message_format_version: live-messages-2026-12-01.1
+# Amendment 10 (2026-12-01): every limit and cross-field rule of the answer is also in its descriptions. Runs
+# between amendments 8 and 10 used live-messages-2026-12-01.1.
+message_format_version: live-messages-2026-12-01.2
 answer_tool_strict: true
 
 # Money and repetition.
@@ -38,3 +40,8 @@ per_run_limit_usd: 0.05
 total_cap_usd: 3.00
 sdk_retries: 0
 request_timeout_seconds: 90
+# Amendment 10 (2026-12-01): a call that got no reply is tried again by the runner (never by the SDK), at most 3
+# times, after these waits. Every attempt is reserved in the ledger first. A reply that came back is never resent.
+transient_retries: 3
+retry_wait_seconds: [2.0, 4.0, 8.0]
+retry_on: [APIConnectionError, APITimeoutError]

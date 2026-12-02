@@ -219,6 +219,9 @@ All notable changes to this project are documented here. The format follows
 - The live sanity check after amendments 7 and 8 (`benchmarks/results/live-after-amendments-7-8/`, 57 runs, $0.39,
   NOT evidence).
 - The freeze before any held-out run: `benchmarks/freeze.lock.json`, `scripts/freeze_lock.py`, `tests/test_freeze.py`.
+- Amendment 10: the strict answer tool states every length and count limit and the four cross-field rules in its
+  descriptions (messages `live-messages-2026-12-01.2`); calls that got no reply are retried up to 3 times; the
+  sanity runner takes `--after-amendments 10` and `--rerun-connection-losses`. Frozen again after it.
 
 ### Changed
 - **Every role of the desk and the replayer has its own password** (ADR-0028). Six variables replace
@@ -230,6 +233,7 @@ All notable changes to this project are documented here. The format follows
 - The ledger `members` table moves to v2 (ADR-0019).
 
 ### Fixed
+- The live runner's first line printed the owner's $3 as the cap while it enforced a lower one (2026-12-01).
 - `synthetic_events` could give two members the same stay ID, so the second stay was refused as a duplicate (PR-C).
 - The checkout producer could lose an event silently: `send()` returned before Kafka answered, and `flush()` only
   checked the queue. Every send now has a delivery callback, and `flush()` raises `DeliveryFailed` for any error or

@@ -20,7 +20,17 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
-2. Run `scripts\test.ps1`: it should give about **1351 passed, 219 skipped**, coverage 88%.
+2. Run `scripts\test.ps1`: it should give about **1375 passed, 219 skipped**, coverage 88%.
+   **Amendment 10 (2026-12-01, owner approved):** limits and cross-field rules in the answer tool's descriptions,
+   transient-error retries (3, after 2/4/8 s), `--rerun-connection-losses`, the printed cap fixed; frozen again
+   (`5bb214b`). Next, in order:
+   1. **Owner:** `scripts\env_set_live.ps1`, then "key set" and "machine is free".
+   2. `uv run python -m app.evaluation.live_dev --live --after-amendments 10 --confirm "machine is free" --passes 2`
+      (38 runs, at most $1.90 of the $2.215524 left), then `--passes 3` (19, at most $0.95, if what is left still
+      allows: the runner refuses otherwise), then `--rerun-connection-losses` if any run was lost. 5-line report;
+      label "sanity check, not evidence"; `benchmarks/results/live-after-amendment-10/before-and-after.md`.
+   3. `scripts\env_set_live.ps1 -Off`; preflight. Commit the results; `scripts/freeze_lock.py` must still match.
+   Earlier on 2026-12-01, kept as written:
    **Done later on 2026-12-01:** steps 1 to 5 below. The live sanity check (57 runs, $0.391722; Phase 7 in total
    **$0.784477 of $3**) and the freeze (`71a7a23`, `benchmarks/freeze.lock.json`, `tests/test_freeze.py`) are on
    branch `m3/phase7-sanity-check-and-freeze`; `.env` is back on mock. Before and after, NOT evidence:
