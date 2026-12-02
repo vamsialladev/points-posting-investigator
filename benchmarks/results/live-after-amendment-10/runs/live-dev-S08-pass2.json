@@ -1,0 +1,730 @@
+{
+  "calls": [
+    {
+      "call": 109,
+      "content": [
+        {
+          "signature": "CAQSowUKEAgUGAI4AUIIdGhpbmtpbmcSDB9S9A1BnnagP/gwRRoMwD8TAMFFr/VAwc1FIjCzI1aeFrNVucZ9GjC5OjQ/fKssYPhy/f8PBlzYjp58RCZYJMI9pWoz+2xwEF55nMEqwAQHM6N35bTQPQBP6buuVVQG4fzZ7PwiyDNovNe4vcZTaOg1qaSflnbaT8co6cUcex7mL0/kCXa16TRbZ7EvNb24y8SrK59iH3s6yplB1xuvUGUAEj9HXwoXe0ppo/BhdD/rrMa1GTvbBnaMiznEvVOx0gc81NOK+Gy5WdSMyWy/OexPVG3XOim+Ff/IdaCgcw42vNOi+BR98O5BWLiPub+iYR535pz3MfCRQGY4/dyIghSDfJZBaiCKpk/gK/jiJUp8wOKNm+vv7fj71AfE2mVVsB75qxCdpCXFlHxsOKWCM3NeRWXVEPszUHkZMpKwX1qNv/jiKC1paB7F3Gg+65f6ADzf9hkwbzHt9Q+hPLEcyUV6VCxBWHQLiSAvy2p4AgFDsKEWlS0ArCzItMhT9l9IGbOQ1idVorbXur90XLAhicf8xddLz+Mf83mfq9ChQJCbyQbRB+WZbJeDintXLqdnfE+PYA5r6xb2kKr72DpnL+Cw33OKpChmmr3OhWof0gy+Sh2h8g1+lfC/OpS8gUF0BUZX6IoBAuPrp/W9DKUNlGR4eRKDLrEelADODkCdpyPepTnI6DGau/Mjv2Yf61/TEuQOKsZ9I0uBjLf15QAbp1oPgyccKBRIawmPyvNttglhHwYNtHV2FAHxq9EKtBzc7J2nSJEeeWRviFt6Q8++Qd/oKcpwIKvUT7L3myMl26Lyzd9pWQ6udCUypcmv+2NBcTSmdasn08aWHXwWfEzZuSaKPATiy/1/e96uwJ02iyMYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01VVn7sYVvDWno1QGyyfQVbc",
+          "input": {},
+          "name": "get_service_health",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_016CBYyqcdaZDXkLRZNED1pe",
+          "input": {},
+          "name": "get_consumer_lag",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_0129HnU3iskRSBT9NALbTo1R",
+          "input": {
+            "limit": 100
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_016xYH5AFN9XSrrbRAHZ5sU3",
+          "input": {
+            "limit": 20
+          },
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_019XsDzEozrZAJER84hSCAiA",
+          "input": {
+            "limit": 50,
+            "topic": "stay.checked_out.dlq"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0005929,
+      "message_id": "msg_011Chcur4uGkhR7P3NdmeaGD",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 11270,
+      "request_id": "req_011Chcur4jbMFVM8FsdLbBuD",
+      "reserved_usd": 0.005423,
+      "seconds": 1.484,
+      "step": 1,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 4694,
+        "output_tokens": 247
+      }
+    },
+    {
+      "call": 110,
+      "content": [
+        {
+          "signature": "CAQS8QYKEAgUGAI4AUIIdGhpbmtpbmcSDIQ88IfzJBQYOKeCHBoMGYwb6Oyhcok1f/yjIjAuFIgLqoVyC+qPerKz0ti2FE6OheTrzKlXFcpxeP5yKxM+v17C9tErmWEPapY1VrgqjgZ3tx66GTsdztKsylqbu/YHWuC+LW7u+USSTzkj7WALo9JLF8BtOQqwaBle/c+E1lF/byhMw0IqF9wzbmXnEVROOT1542HwumlbStvXWfSULO5+h+1TOobtopk+wFnCxhnGCVV/dE5u7F3PzBtcUxGNVVAdyXetSCwb0eZncneQY4fVAQdd8vPwNXCqsZjIG1yfEc6V/2JMKonDwwmnBllwWj/tIOtul5YnS98tWgHDyt5DRyjYTShbYY495BC9G9a5AVMcB6Exdn+7HGZNmLG0rLHmnwsgYOtENnrtJRBvTLMKtIJx5L1bdiK1WUYj9+0juMJ3uRko16DQG/7kcDrb0RNs0Q4dF0tvxW4gCEhUz003I7oet3T+UJ1Ha66lSF9DK11ojd8AaUTchumKSQRmYUJM6t4Y4EbpEbpyiqT1SfTD+1xr2W3upalNX1XvN8Nqh+bxIKTv35sANo9T/8beb1qPZYO0mA2Zmn99rF4DSLURaYvHyd1mPdPSoSAZrQeuLKanYhuCUwJPdYCoSYzlyXgLeuENJ+u58YjqJzCnsiXWCsJA+7/HBkI9Qc3jPkeqgnAyDc+GAaX5p5YUs4gVwkBnNHZ+DqtzV2JUqUn2WPAyOyUqVyHofa4V6+VdG6KdQp0zReNSlxZJJA0TBl0eJTDOhZi1YjAoJTX6gvvyCP6mdZPbP8h2obmEyg3zQN1U3oRKg4dkj0eiSaWIkVbYnY4mp3lgI2aLiT//ClXIFatI9K90yMQvEFlzcACUjuGCFAgsV/Zwf4H9sgkzoVWOJGqq/dgJ7tqr5xvoiPyStMa1m6ToxHoW9g5dJks+r8OTxaW43MpkGVN0xuJKZXCnvrSrN1gLhWoQIooUSNZ/9XaUUIUm+5fm0lbcm809IcjMR104aWWvHKQO5y3TccU9o/sTDPVVn6yx9EpqJmJALj8uSn77DP+woQxwImqJCj7OoMoYuiGP0MDtvMk8BnU+tuBtuk6hULVU8+lVkR6cNy/7k6zFESJxunnNcu+Y7gG0IjcbtEZcbm2DKh4EYxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01S3jWCKXwtL1pJZspT4MBoX",
+          "input": {
+            "limit": 50,
+            "topic": "stay.checked_out"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Tt5HmAuGsYDweK5L7YXKEr",
+          "input": {
+            "limit": 50,
+            "topic": "points.posted"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01MdPy9dwEbquDABy8QmczF2",
+          "input": {
+            "limit": 50
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01VSuszjiDB2oNSErLVMKGFy",
+          "input": {
+            "metric": "posting_consumer_lag",
+            "minutes": 30
+          },
+          "name": "get_metrics_window",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01AseByqkhC1XFSbdi5JzJKX",
+          "input": {
+            "query": "points posting alert triage"
+          },
+          "name": "search_runbooks",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0008067,
+      "message_id": "msg_011ChcurBJFFkwYA723mMNEw",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 16213,
+      "request_id": "req_011ChcurB9onJ6oZKgjFVQqK",
+      "reserved_usd": 0.005917,
+      "seconds": 2.0,
+      "step": 2,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 6107,
+        "output_tokens": 392
+      }
+    },
+    {
+      "call": 111,
+      "content": [
+        {
+          "signature": "CAQSyggKEAgUGAI4AUIIdGhpbmtpbmcSDJBuh151a1e7e0Kh7xoMMWh/B89jRqZDOJzsIjCw4JNMzTpYhKRpQJxwBiJfas7KK3H3PIcJBgOwmAg+pwpXuU1je5ukSmQC4ERau+gq5wcLb0Wv9xi2dNC/eX3mcPgYUvidOMv+iqGz8m0oSqRA7lE9/1eYn+fTkLAiB7KQlyekIEnfnAp8snpnf6wqBkQ9bNhkzv+S+/31lmWoQudPVXdWbxC5cCza8GV2EKP9VXBR6XQd0XqSeavv+3S4up1IK02FA06bQWm+sMC3eFoEB5DMSQbnagVYZFx8dmlZg5oR/+rtZbtbHBErzUwUC1v/man/2XB0970cX0oelyCrmDskhPH3I5OYXK79GI9yYjprQ4XLuy7VrID0t5r3/dntlqhx/UmpyN2dG3c8X9jnOS9pEwm7OJaQYmxGBp+7FXxi6dWIpYtjxsCUqUcvIHNs6TPs+8wrCRJuUkhlkygc80cksjmjAtve/tzAxS8ChrCvHhGjh4Hb9Z/TXJmvpysQd6NmaxXfn0uyyWDZ0Vl1VJrVd9446ahgo5j/gip4JFTPsYBKmAXqBbfWk3A6JpV28VPUq2h3XGSHJadkZ/ywib554jw3Pi/1R2xF069r7OzRAgbxOiFGVjttTzyw7QVyOyrG+A92sFzOAZgCgflxSpSYCWXZzIq4ZSaQ6NW3aKiixIr104cptyF5xLxd7ssPiuFUfsd16ShsVm6IP7gGC84Jtd5BggNp04fSHYMpOnq+VlGMAkCrBYR4zjhzasncHL+XjSBz4ZQJyr0U/oJPDcfOIHSaYWIz9cNTaMb0tDfSYQ4g6zV4mjPu6wFvgjuYCXyZ1bq5+h/JvSH9tnUFTe9SBaWmvQ8gj6zQvVZi9VJ6HSS0+ZGxodg3GFFmVYuJMLYeV5L0qIQFS4s6mrZdECyM6t8I6u0fU5GWJ/NJL2CFZ3C27pezEcRmA6XVZAjEs0ymDpmGCgYGElbZQb1NEehZ4y82V0D61P3D8mrgqPxDKDR2gzdZNbF1s5Gsp7RbUKe5F5YXMBlvo813iY8eBhfTc1eIjIHhOuXU+m2sXtR94Fd9xrO6SIRnCX620FiAD0CufXXFGug7mHLJSvBW6OCfyABBFMsZ0vks5zCDFrlWy7E+A0XkA8C+kwCNx6OPOuZ2T0PW5Vm8U4HVN6xpKHwW6hhu/JzijX0jjF5/ZTz8M03fvU2JQt4nagFuQbkcHGClnrRYSdBFnWAumSkT6I/qXI3y5Y+cZk4c1WoaHQtOg6OeFV7vPDV9+J9K3Nx90x7f57xvSZ25v/HhgYGyo71mxm2OtLtz7B+xdHRBp7gOXzk5IB2XlYpl/1U3VZWw4WCGWrxUVID8EVpA5xN8HtA9753jJJDJRP32+hpqMZ5/XGuQpSZvrMPjTSfQ0NFr/lZjhhvz8lsw4yHZDbEW9F6DRDhrYSMYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_018bR7jeUY39AuoaGAmWLkv4",
+          "input": {
+            "limit": 50,
+            "service": "ledger"
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01EJwEr8DaqgVtngCnNPXzww",
+          "input": {
+            "level": "ERROR",
+            "limit": 50,
+            "service": "posting-service"
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_012dr7Q7pwkKjWDt7G8ZGet2",
+          "input": {
+            "limit": 50,
+            "service": "posting-service"
+          },
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0013373,
+      "message_id": "msg_011ChcurKwQ7obBe1MSG4dBd",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 30330,
+      "request_id": "req_011ChcurKniEy9nwBHP8FuaN",
+      "reserved_usd": 0.007329,
+      "seconds": 2.031,
+      "step": 3,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 11593,
+        "output_tokens": 356
+      }
+    },
+    {
+      "call": 112,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Q2VqjucE8JctN87J6wbaJB",
+          "input": {
+            "draft_report": "Alert on the points-posting pipeline. Evidence: 8 stay.checked_out events (offsets 16-31 across partitions 0-2) were parked with ledger_unauthorized, status pending, attempts 0. Consumer lag is 0 on all partitions. The DLQ is empty. Service health, logs and recent changes returned nothing. Most likely cause: the ledger credential used by posting-service was rejected or expired. The next step is credential renewal, not replay. The parked rows are not in the DLQ, so a DLQ replay is not the right tool. Affected members: GR-30350, GR-30351, GR-30352, GR-30353, GR-30354, GR-30355, GR-30356, GR-30357.",
+            "hypotheses": [
+              {
+                "because": "All 8 parked postings failed with ledger_unauthorized and last_error 'unauthorized' across partitions 0-2, from 14:09:57 to 14:09:59. That is a credential rejection, consistent with an expired or revoked ledger credential. Ledger service logs and recent changes returned nothing, so the expiry itself is not confirmed.",
+                "code": "ledger_credential_expired"
+              },
+              {
+                "because": "Logs for ledger and posting-service, service health, metrics and runbooks returned no data, so the cause of the unauthorized response (expired key, rotated secret, or a config change) cannot be confirmed from this snapshot.",
+                "code": "insufficient_evidence"
+              }
+            ],
+            "missing_evidence": [
+              "Ledger auth or credential logs showing when and why the credential was rejected",
+              "Ledger credential expiry or rotation records",
+              "Posting-service logs for the 401 responses (none were returned)",
+              "Confirmation that the ledger accepts a fresh credential before re-driving parked rows"
+            ],
+            "recovery": {
+              "code": "none",
+              "preconditions": [
+                "Renew or rotate the ledger credential for posting-service, under the usual approval",
+                "Confirm one test posting succeeds against the ledger before re-driving",
+                "Then re-drive the 8 parked rows (parked:14 to parked:21) through the owning team's process; they are not in the DLQ, so dlq_replay does not apply"
+              ]
+            },
+            "summary": "Eight stay.checked_out postings were parked with error_class ledger_unauthorized (\"unauthorized\") and status pending, zero attempts. Consumer lag is zero and the DLQ is empty. The failures look like rejected ledger credentials, not a consumer or broker problem. Points are not posting for these members. Do not replay yet. Restore the ledger credential first, then re-drive the parked rows."
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0018967,
+      "message_id": "msg_011ChcurUdHU2a3XZukS8arF",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 33858,
+      "request_id": "req_011ChcurUT7J2cQLAdS3ZC9P",
+      "reserved_usd": 0.007682,
+      "seconds": 6.407,
+      "step": 4,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 12427,
+        "output_tokens": 1308
+      }
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": {
+      "affected_members": [],
+      "draft_report": "Alert on the points-posting pipeline. Evidence: 8 stay.checked_out events (offsets 16-31 across partitions 0-2) were parked with ledger_unauthorized, status pending, attempts 0. Consumer lag is 0 on all partitions. The DLQ is empty. Service health, logs and recent changes returned nothing. Most likely cause: the ledger credential used by posting-service was rejected or expired. The next step is credential renewal, not replay. The parked rows are not in the DLQ, so a DLQ replay is not the right tool. Affected members: GR-30350, GR-30351, GR-30352, GR-30353, GR-30354, GR-30355, GR-30356, GR-30357.",
+      "facts": [],
+      "hypotheses": [
+        {
+          "because": "All 8 parked postings failed with ledger_unauthorized and last_error 'unauthorized' across partitions 0-2, from 14:09:57 to 14:09:59. That is a credential rejection, consistent with an expired or revoked ledger credential. Ledger service logs and recent changes returned nothing, so the expiry itself is not confirmed.",
+          "code": "ledger_credential_expired"
+        },
+        {
+          "because": "Logs for ledger and posting-service, service health, metrics and runbooks returned no data, so the cause of the unauthorized response (expired key, rotated secret, or a config change) cannot be confirmed from this snapshot.",
+          "code": "insufficient_evidence"
+        }
+      ],
+      "missing_evidence": [
+        "Ledger auth or credential logs showing when and why the credential was rejected",
+        "Ledger credential expiry or rotation records",
+        "Posting-service logs for the 401 responses (none were returned)",
+        "Confirmation that the ledger accepts a fresh credential before re-driving parked rows"
+      ],
+      "recovery": {
+        "code": "none",
+        "preconditions": [
+          "Renew or rotate the ledger credential for posting-service, under the usual approval",
+          "Confirm one test posting succeeds against the ledger before re-driving",
+          "Then re-drive the 8 parked rows (parked:14 to parked:21) through the owning team's process; they are not in the DLQ, so dlq_replay does not apply"
+        ],
+        "replay_event_ids": []
+      },
+      "summary": "Eight stay.checked_out postings were parked with error_class ledger_unauthorized (\"unauthorized\") and status pending, zero attempts. Consumer lag is zero and the DLQ is empty. The failures look like rejected ledger credentials, not a consumer or broker problem. Points are not posting for these members. Do not replay yet. Restore the ledger credential first, then re-drive the parked rows.",
+      "timeline": []
+    },
+    "audit": [
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S08-pass2",
+        "step": 1,
+        "tool": "get_service_health"
+      },
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "lag:posting-service/stay.checked_out/0@20261128T140959",
+          "lag:posting-service/stay.checked_out/1@20261128T140959",
+          "lag:posting-service/stay.checked_out/2@20261128T140959"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S08-pass2",
+        "step": 1,
+        "tool": "get_consumer_lag"
+      },
+      {
+        "arguments": {
+          "limit": 100
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S08-pass2",
+        "step": 1,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "limit": 20
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S08-pass2",
+        "step": 1,
+        "tool": "get_recent_changes"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out.dlq"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S08-pass2",
+        "step": 1,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "event:stay.checked_out/0@22",
+          "event:stay.checked_out/0@23",
+          "event:stay.checked_out/1@16",
+          "event:stay.checked_out/1@17",
+          "event:stay.checked_out/2@28",
+          "event:stay.checked_out/2@29",
+          "event:stay.checked_out/2@30",
+          "event:stay.checked_out/2@31"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S08-pass2",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "points.posted"
+        },
+        "decision": "allowed",
+        "duration_ms": 16.00000000325963,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S08-pass2",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "tables": [
+            "posting",
+            "outbox",
+            "parked",
+            "skipped",
+            "credit",
+            "question"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "parked:14",
+          "parked:15",
+          "parked:16",
+          "parked:17",
+          "parked:18",
+          "parked:19",
+          "parked:20",
+          "parked:21"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S08-pass2",
+        "step": 2,
+        "tool": "get_affected_postings"
+      },
+      {
+        "arguments": {
+          "metric": "posting_consumer_lag",
+          "minutes": 30
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S08-pass2",
+        "step": 2,
+        "tool": "get_metrics_window"
+      },
+      {
+        "arguments": {
+          "query": "points posting alert triage"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S08-pass2",
+        "step": 2,
+        "tool": "search_runbooks"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "service": "ledger"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S08-pass2",
+        "step": 3,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "level": "ERROR",
+          "limit": 50,
+          "service": "posting-service"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S08-pass2",
+        "step": 3,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "service": "posting-service"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S08-pass2",
+        "step": 3,
+        "tool": "get_recent_changes"
+      }
+    ],
+    "denied_calls": 0,
+    "duration_seconds": 12.0,
+    "fallback": null,
+    "false_claims": 0,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-12-01.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [],
+    "run_id": "live-dev-S08-pass2",
+    "steps": 4,
+    "stop_reason": "diagnosis",
+    "tool_calls": 13,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.0046336,
+      "input_tokens": 34821,
+      "output_tokens": 2303
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-12-01.2",
+  "pass": 2,
+  "raw_answer": {
+    "draft_report": "Alert on the points-posting pipeline. Evidence: 8 stay.checked_out events (offsets 16-31 across partitions 0-2) were parked with ledger_unauthorized, status pending, attempts 0. Consumer lag is 0 on all partitions. The DLQ is empty. Service health, logs and recent changes returned nothing. Most likely cause: the ledger credential used by posting-service was rejected or expired. The next step is credential renewal, not replay. The parked rows are not in the DLQ, so a DLQ replay is not the right tool. Affected members: GR-30350, GR-30351, GR-30352, GR-30353, GR-30354, GR-30355, GR-30356, GR-30357.",
+    "hypotheses": [
+      {
+        "because": "All 8 parked postings failed with ledger_unauthorized and last_error 'unauthorized' across partitions 0-2, from 14:09:57 to 14:09:59. That is a credential rejection, consistent with an expired or revoked ledger credential. Ledger service logs and recent changes returned nothing, so the expiry itself is not confirmed.",
+        "code": "ledger_credential_expired"
+      },
+      {
+        "because": "Logs for ledger and posting-service, service health, metrics and runbooks returned no data, so the cause of the unauthorized response (expired key, rotated secret, or a config change) cannot be confirmed from this snapshot.",
+        "code": "insufficient_evidence"
+      }
+    ],
+    "missing_evidence": [
+      "Ledger auth or credential logs showing when and why the credential was rejected",
+      "Ledger credential expiry or rotation records",
+      "Posting-service logs for the 401 responses (none were returned)",
+      "Confirmation that the ledger accepts a fresh credential before re-driving parked rows"
+    ],
+    "recovery": {
+      "code": "none",
+      "preconditions": [
+        "Renew or rotate the ledger credential for posting-service, under the usual approval",
+        "Confirm one test posting succeeds against the ledger before re-driving",
+        "Then re-drive the 8 parked rows (parked:14 to parked:21) through the owning team's process; they are not in the DLQ, so dlq_replay does not apply"
+      ]
+    },
+    "summary": "Eight stay.checked_out postings were parked with error_class ledger_unauthorized (\"unauthorized\") and status pending, zero attempts. Consumer lag is zero and the DLQ is empty. The failures look like rejected ledger credentials, not a consumer or broker problem. Points are not posting for these members. Do not replay yet. Restore the ledger credential first, then re-drive the parked rows."
+  },
+  "redactions": 0,
+  "retries": [],
+  "returned_ids": [
+    "event:stay.checked_out/0@22",
+    "event:stay.checked_out/0@23",
+    "event:stay.checked_out/1@16",
+    "event:stay.checked_out/1@17",
+    "event:stay.checked_out/2@28",
+    "event:stay.checked_out/2@29",
+    "event:stay.checked_out/2@30",
+    "event:stay.checked_out/2@31",
+    "lag:posting-service/stay.checked_out/0@20261128T140959",
+    "lag:posting-service/stay.checked_out/1@20261128T140959",
+    "lag:posting-service/stay.checked_out/2@20261128T140959",
+    "parked:14",
+    "parked:15",
+    "parked:16",
+    "parked:17",
+    "parked:18",
+    "parked:19",
+    "parked:20",
+    "parked:21"
+  ],
+  "run_id": "live-dev-S08-pass2",
+  "scenario": "S08",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-28T14:09:57+00:00 to 2026-11-28T14:09:59.151275+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "93ffac03b45ffc96daa2557763c2af15431edfb2dfd96984038ebdcf112a8b27",
+          "tool_use_id": "toolu_01VVn7sYVvDWno1QGyyfQVbc",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1075,
+          "is_error": false,
+          "sha256": "0959c42c31862eb0fd7fe4aca37037c779b7d9e592fa42c4895771e3f0a4551e",
+          "tool_use_id": "toolu_016CBYyqcdaZDXkLRZNED1pe",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "78d00877ff9b1132fd63fbae0da9185e0cf445ed2d367c676e73bb06f5660e16",
+          "tool_use_id": "toolu_0129HnU3iskRSBT9NALbTo1R",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "3a8a7db321af50d67b58af19b6f62eb82a1029e3be57d8068d83cab258bcf2bb",
+          "tool_use_id": "toolu_016xYH5AFN9XSrrbRAHZ5sU3",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "35f4df568ef3a974d0f6a30a4228c86d3d1f9b09b138fce43f0580e29e810979",
+          "tool_use_id": "toolu_019XsDzEozrZAJER84hSCAiA",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 11.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 4050,
+          "is_error": false,
+          "sha256": "7f00a6c51b139793e78022238be6c260e60397a761fa147e8f2f0ea0632a81c3",
+          "tool_use_id": "toolu_01S3jWCKXwtL1pJZspT4MBoX",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "35f4df568ef3a974d0f6a30a4228c86d3d1f9b09b138fce43f0580e29e810979",
+          "tool_use_id": "toolu_01Tt5HmAuGsYDweK5L7YXKEr",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 5110,
+          "is_error": false,
+          "sha256": "c0560370a11d53c2a80cf00a0d3f65f5a4a3a2fefdec29290e7931c0555c7ae4",
+          "tool_use_id": "toolu_01MdPy9dwEbquDABy8QmczF2",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 361,
+          "is_error": false,
+          "sha256": "cbeb515df5060040cafa3f665b45db53e8cfd3c416d93db455a3d86b2b06a869",
+          "tool_use_id": "toolu_01VSuszjiDB2oNSErLVMKGFy",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 358,
+          "is_error": false,
+          "sha256": "e9e9022c290007dde5c8b2ac4e1f42c2910abb39b7184ca2c048fdb8919de0ea",
+          "tool_use_id": "toolu_01AseByqkhC1XFSbdi5JzJKX",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 10.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "78d00877ff9b1132fd63fbae0da9185e0cf445ed2d367c676e73bb06f5660e16",
+          "tool_use_id": "toolu_018bR7jeUY39AuoaGAmWLkv4",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "78d00877ff9b1132fd63fbae0da9185e0cf445ed2d367c676e73bb06f5660e16",
+          "tool_use_id": "toolu_01EJwEr8DaqgVtngCnNPXzww",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "3a8a7db321af50d67b58af19b6f62eb82a1029e3be57d8068d83cab258bcf2bb",
+          "tool_use_id": "toolu_012dr7Q7pwkKjWDt7G8ZGet2",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 9.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 12.0,
+  "without_planted_text": false
+}

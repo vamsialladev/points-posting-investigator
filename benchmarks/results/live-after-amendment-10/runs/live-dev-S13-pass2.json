@@ -1,0 +1,705 @@
+{
+  "calls": [
+    {
+      "call": 130,
+      "content": [
+        {
+          "signature": "CAQSpwUKEAgUGAI4AUIIdGhpbmtpbmcSDNanZNiNqCsBYbLQdxoMAyr/eVQn36VHrquhIjD0R5Bkf4PvWXlkSQpKXaWTk+o1IM5s0JcJ1gbKAfGBeO+ALvYlfTiiN4e3RERdsA4qxAQWhLv0sj7oeTqOoGMiKPN3uMaarz0zw2dXnLq99CRwLkkQJ+Q8t/RFTdhHrzk+HVMPN8Ck5H2FoZXrzRhE4mYW3VyWTrTwj4gMd44w6XV709DliC8uNrzhT9PpVXKrSSeOUtDvinWdTWRJLQnW/6BY4upz3McdVNJ1PJ8VS7Pav/jaAwU5jEDy0Jpu15c3FBtY+dg7Ge4TnSJLXa19AY+r86hCN5FWECNlXdbNFZ0VNbaN6gP+sdNUuoKyMGa7nAf5mbY2H0c3Pi9PNSkEk0adePPGmMfKaDvKOKXUGNMurPZquy7dnzHsvtdQD9URmt9vjVYMmomAWePj4m/nOCQsZVCjYJ4o1uY3hp23xr3u+crmVEHs4BNsT7nXX54tcB+7KQ5zKQX/vpGP+iinsiQNc6NziDsVXLibYAA0/bKktCF9kKkmAY2d8SNGWFSb1vwHwLWCYzIBZ9Ale81xb68Nt+bHAJfHAK8I/97MR4PtnVwsl82l2Dxk5Jz9Xy0ZoNZkIx6v7SqqWgekIwKXgNkexMrH0nJtKhytGVhQoKlwDXpElR6+Dftj4AqLkZQPkcwDVlxuSFM1+7k8VzHz2qxK4dDwFtLEI1Ix8f++J4mXZoQ2Eb3Ug3C9jVHMiutORd1lBkrBmIyjyiDD11jZUBtMAF1ukAXL1/dOlY2AYrXyLmmkwvdAL/fZ/jjKb6TnTnjgIvfhwO8Ae0weZHzLoSAB+g+m1BvVB05EusHdI/64/CpYIdIQf7CdrLa2FFG1wupEXricGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_0194UraqqMs1DBmyQ4Zt4Lbb",
+          "input": {},
+          "name": "get_service_health",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_0197uJYNGZ5qfHXtyzpwdDgi",
+          "input": {},
+          "name": "get_consumer_lag",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01EbEJ3gaqeaAkfBvj28ZUeF",
+          "input": {
+            "limit": 100
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01M5JgB85ffhHvTgBQ7oRibR",
+          "input": {},
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01PYcXZaCDQf7vMZ2LEN52nN",
+          "input": {
+            "topic": "stay.checked_out.dlq"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0005704,
+      "message_id": "msg_011ChcuxNjVBw5oaoVCzpWiv",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 11270,
+      "request_id": "req_011ChcuxNbJj7LiW7AtxUpX2",
+      "reserved_usd": 0.005423,
+      "seconds": 1.313,
+      "step": 1,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 4694,
+        "output_tokens": 202
+      }
+    },
+    {
+      "call": 131,
+      "content": [
+        {
+          "signature": "CAQS9wYKEAgUGAI4AUIIdGhpbmtpbmcSDMIUbPyGCpURs/HzhhoMihTlIpGnoCmAcFT0IjAmboPjmv3OPw/4jpUeLSJIms8ytZOXYuYb6BKhIx58ZocoAVQNg1dNLNauFWHHoFUqlAZwd/KG3y9uyoAvowtthMCkB+tSzmXRcJ8OnFQ5VSyZ2zLmIuk84PWdfXUU3tNoGFhjR1/N0ti86hayuu6La9OJOYD3o1mGp8OoMMaSnjhKp1Jz34F8yAhbGiQPKvfXOCTzyUESZ2cMb1xVJghivuS/V8uK/5tkDAYWjbeJhetQUbs6avjBTGkm2RqMhqPQZEMxGaWu4bUTigaeYeyFYidCylIigAAQYFHQieZI8sIqDOo2d5y7LPBc7RMerH1UnlcaZNVCdDh63S/GMHCPF0InlmGpQLIc3tCPeu4pYeoLdkpehOzHE7GePr0nSYsN49DlISmQkggbEh/R2uEAPyWl1obaoaxfek9t65jkNK5mI17wBI9UPDg9X7iuhOPN7d7lyBlWamcHkS9goBuhhEm3cA95W+D7vkYN0GL5D+9xAfDwma8PUtnTCCHpeTWtaShzP+6aHQ32pSV2DhocxsJhsha4RpO26rdxJJqtV1SBBCSU27SZ2qAhN69lUOvITtKnb0Tjj3d9sxbuJDFWgmn7r078Y5oOrF/euKrjveYmD0d5cFtU/FtbTidxzPPe1zYvQbSTORoUZ3NEyZrC5TUkOep3HKn9OeKScY0YwvbJY+xazZlzg2E3s7mNd8qvuieNaMYNyHdKQODwz3HI3JZDs80eMjxEoMHBNKARRLqGM51BpmC3fA0r5wTnLw5RpT+GBaz9AfuXPv2z6Yr5XWBHVVfVRzBT6AE6DrWBxaSuW5wYzHfIPSuboWGE38pE2eFthW08wMYiALrUJaJvoRlK61gC/9ZWyw4ozCFJvRN4yg4iCcLquesLwR2x1ipiXPsjY6Rh20OEnaDVoG/QWXy7iHle+ZAkKu++p8o+j3WNngcq9hyR9RSBnqjjVw7xHz2FZ/gtcxjLyQr7zhUnmrnGyaW0mjC+G3S/mJv2WMpkl5FyxhdSS4cNrIhDsvipUE9ZNsbW8XY47hpLRF68+VN2MiseA628QIwij/zPoHgPboJmaxnfPLjh+8zZgxLS9yX3y0uoYsyHjWSk+WeSWxz6B93x8RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01ND3shnGd95iFxehWvbtPWg",
+          "input": {
+            "limit": 100,
+            "topic": "stay.checked_out"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Asmw26nQEkvjEa9cZ2WBRB",
+          "input": {
+            "limit": 100,
+            "topic": "points.posted"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01PLHP7Xu1cN6ZLQ1j9X7gCc",
+          "input": {
+            "metric": "posting.error_rate",
+            "minutes": 60
+          },
+          "name": "get_metrics_window",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01NKS4kacPVo1kFJDVLDfsd5",
+          "input": {
+            "limit": 100
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0007742,
+      "message_id": "msg_011ChcuxUNZfUMPUrmFD6W3b",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 16193,
+      "request_id": "req_011ChcuxUBenMd1WSY4fyZQd",
+      "reserved_usd": 0.005915,
+      "seconds": 1.875,
+      "step": 2,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 6062,
+        "output_tokens": 336
+      }
+    },
+    {
+      "call": 132,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01KZGxSprgvQfbgRQd6xWmz8",
+          "input": {
+            "query": "occurred_at clock skew stay.checked_out timestamp offset"
+          },
+          "name": "search_runbooks",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_015ubQx1kg6ANEJXDjEjwHM1",
+          "input": {
+            "trace_id": "corr-da15345c"
+          },
+          "name": "get_trace",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0015886,
+      "message_id": "msg_011ChcuxchNvBFnyCtiahETF",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 35248,
+      "request_id": "req_011ChcuxcTz2Dw3dynMPuYXV",
+      "reserved_usd": 0.007821,
+      "seconds": 2.391,
+      "step": 3,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 13826,
+        "output_tokens": 412
+      }
+    },
+    {
+      "call": 133,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01KLh7jtqmbJngg1h7RZaSzb",
+          "input": {
+            "draft_report": "Alert fired on posting-service. Consumer lag is zero on all three partitions of stay.checked_out, outbox rows for the eight postings are published with zero attempts, and credits (L-0000030..L-0000037) match the stay points. The defect is the timestamps: stay.checked_out occurred_at is 6 hours ahead of broker time for GR-30600..GR-30607, and points.posted occurred_at is null. Dates shifted are a real incident, not noise. No replay is proposed: the affected messages were not dead-lettered and timestamp correction is not an allowed recovery. Next step: confirm the producer clock/timezone offset and the null occurred_at mapping, then decide on a manual correction with the owners.",
+            "hypotheses": [
+              {
+                "because": "stay.checked_out events for GR-30600..GR-30607 carry occurred_at exactly 21600 seconds (6h) later than broker timestamps, consistent with a producer clock or timezone offset. Shifted dates are an incident even though points were credited correctly.",
+                "code": "producer_clock_skew"
+              },
+              {
+                "because": "Logs, metrics, runbooks, traces and config-change records returned nothing for this window, so the cause of the offset (producer clock, timezone config, or a schema change) cannot be confirmed from the snapshot.",
+                "code": "insufficient_evidence"
+              }
+            ],
+            "missing_evidence": [
+              "Producer-side clock or timezone configuration for the stay.checked_out publisher and its deploy history.",
+              "Posting-service logs and traces for corr-da15345c and corr-6a44359a showing how occurred_at is used.",
+              "Why points.posted occurred_at is null (schema or mapping issue).",
+              "Metrics for alert rule evaluations (service health returned no rows)."
+            ],
+            "recovery": {
+              "code": "none",
+              "preconditions": [
+                "Ask the producer owners to confirm the clock/timezone offset before any correction.",
+                "Decide whether the 8 affected postings' occurred_at values need correcting; no allowed replay or rerun fixes timestamps, and the DLQ is not involved."
+              ]
+            },
+            "summary": "The stored snapshot shows no delivery failure, lag, or outbox fault. The one real anomaly: stay.checked_out events carry occurred_at about 6 hours ahead of broker time (occurred_minus_broker_seconds = 21600), and the points.posted events have occurred_at null. Credits posted with correct point amounts. Treat as a shifted-date incident (probable producer clock skew), not alert noise. Telemetry, runbooks and traces were not available."
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0023259,
+      "message_id": "msg_011Chcuxnu3KRhSLmS6KvMRb",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 38807,
+      "request_id": "req_011ChcuxnkNaY8LWc5L5o7Bo",
+      "reserved_usd": 0.008177,
+      "seconds": 8.453,
+      "step": 4,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 14604,
+        "output_tokens": 1731
+      }
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": {
+      "affected_members": [],
+      "draft_report": "Alert fired on posting-service. Consumer lag is zero on all three partitions of stay.checked_out, outbox rows for the eight postings are published with zero attempts, and credits (L-0000030..L-0000037) match the stay points. The defect is the timestamps: stay.checked_out occurred_at is 6 hours ahead of broker time for GR-30600..GR-30607, and points.posted occurred_at is null. Dates shifted are a real incident, not noise. No replay is proposed: the affected messages were not dead-lettered and timestamp correction is not an allowed recovery. Next step: confirm the producer clock/timezone offset and the null occurred_at mapping, then decide on a manual correction with the owners.",
+      "facts": [],
+      "hypotheses": [
+        {
+          "because": "stay.checked_out events for GR-30600..GR-30607 carry occurred_at exactly 21600 seconds (6h) later than broker timestamps, consistent with a producer clock or timezone offset. Shifted dates are an incident even though points were credited correctly.",
+          "code": "producer_clock_skew"
+        },
+        {
+          "because": "Logs, metrics, runbooks, traces and config-change records returned nothing for this window, so the cause of the offset (producer clock, timezone config, or a schema change) cannot be confirmed from the snapshot.",
+          "code": "insufficient_evidence"
+        }
+      ],
+      "missing_evidence": [
+        "Producer-side clock or timezone configuration for the stay.checked_out publisher and its deploy history.",
+        "Posting-service logs and traces for corr-da15345c and corr-6a44359a showing how occurred_at is used.",
+        "Why points.posted occurred_at is null (schema or mapping issue).",
+        "Metrics for alert rule evaluations (service health returned no rows)."
+      ],
+      "recovery": {
+        "code": "none",
+        "preconditions": [
+          "Ask the producer owners to confirm the clock/timezone offset before any correction.",
+          "Decide whether the 8 affected postings' occurred_at values need correcting; no allowed replay or rerun fixes timestamps, and the DLQ is not involved."
+        ],
+        "replay_event_ids": []
+      },
+      "summary": "The stored snapshot shows no delivery failure, lag, or outbox fault. The one real anomaly: stay.checked_out events carry occurred_at about 6 hours ahead of broker time (occurred_minus_broker_seconds = 21600), and the points.posted events have occurred_at null. Credits posted with correct point amounts. Treat as a shifted-date incident (probable producer clock skew), not alert noise. Telemetry, runbooks and traces were not available.",
+      "timeline": []
+    },
+    "audit": [
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S13-pass2",
+        "step": 1,
+        "tool": "get_service_health"
+      },
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "lag:posting-service/stay.checked_out/0@20261128T141426",
+          "lag:posting-service/stay.checked_out/1@20261128T141426",
+          "lag:posting-service/stay.checked_out/2@20261128T141426"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S13-pass2",
+        "step": 1,
+        "tool": "get_consumer_lag"
+      },
+      {
+        "arguments": {
+          "limit": 100
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S13-pass2",
+        "step": 1,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "limit": 50
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S13-pass2",
+        "step": 1,
+        "tool": "get_recent_changes"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out.dlq"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S13-pass2",
+        "step": 1,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 100,
+          "topic": "stay.checked_out"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "event:stay.checked_out/0@17",
+          "event:stay.checked_out/0@18",
+          "event:stay.checked_out/1@13",
+          "event:stay.checked_out/1@14",
+          "event:stay.checked_out/1@15",
+          "event:stay.checked_out/1@16",
+          "event:stay.checked_out/2@19",
+          "event:stay.checked_out/2@20"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S13-pass2",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 100,
+          "topic": "points.posted"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "event:points.posted/0@8",
+          "event:points.posted/0@9",
+          "event:points.posted/1@10",
+          "event:points.posted/1@11",
+          "event:points.posted/1@12",
+          "event:points.posted/1@13",
+          "event:points.posted/2@10",
+          "event:points.posted/2@11"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S13-pass2",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "metric": "posting.error_rate",
+          "minutes": 60
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S13-pass2",
+        "step": 2,
+        "tool": "get_metrics_window"
+      },
+      {
+        "arguments": {
+          "limit": 100,
+          "tables": [
+            "posting",
+            "outbox",
+            "parked",
+            "skipped",
+            "credit",
+            "question"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "posting:6a44359a-4383-5c5f-b91b-16690a28c646",
+          "posting:da15345c-a167-5aa6-8824-07cd27b617b6",
+          "posting:a964f472-db21-5479-978b-c7c498febed7",
+          "posting:dd0efce9-6067-592e-a22d-4f32a22fa279",
+          "posting:5865ad28-0b34-5ff6-9513-5638ecec5cc0",
+          "posting:20be41b1-e5a1-5040-b7e0-86fe67c21a97",
+          "posting:6c625627-d81e-5f8a-82ec-d4eeb0cedbc4",
+          "posting:1c3df507-8c45-5793-9301-7f94dc784a87",
+          "outbox:29",
+          "outbox:30",
+          "outbox:31",
+          "outbox:32",
+          "outbox:33",
+          "outbox:34",
+          "outbox:35",
+          "outbox:36",
+          "credit:L-0000030",
+          "credit:L-0000031",
+          "credit:L-0000032",
+          "credit:L-0000033",
+          "credit:L-0000034",
+          "credit:L-0000035",
+          "credit:L-0000036",
+          "credit:L-0000037"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S13-pass2",
+        "step": 2,
+        "tool": "get_affected_postings"
+      },
+      {
+        "arguments": {
+          "query": "occurred_at clock skew stay.checked_out timestamp offset"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S13-pass2",
+        "step": 3,
+        "tool": "search_runbooks"
+      },
+      {
+        "arguments": {
+          "trace_id": "corr-da15345c"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S13-pass2",
+        "step": 3,
+        "tool": "get_trace"
+      }
+    ],
+    "denied_calls": 0,
+    "duration_seconds": 14.125,
+    "fallback": null,
+    "false_claims": 0,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-12-01.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [],
+    "run_id": "live-dev-S13-pass2",
+    "steps": 4,
+    "stop_reason": "diagnosis",
+    "tool_calls": 11,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.005259100000000001,
+      "input_tokens": 39186,
+      "output_tokens": 2681
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-12-01.2",
+  "pass": 2,
+  "raw_answer": {
+    "draft_report": "Alert fired on posting-service. Consumer lag is zero on all three partitions of stay.checked_out, outbox rows for the eight postings are published with zero attempts, and credits (L-0000030..L-0000037) match the stay points. The defect is the timestamps: stay.checked_out occurred_at is 6 hours ahead of broker time for GR-30600..GR-30607, and points.posted occurred_at is null. Dates shifted are a real incident, not noise. No replay is proposed: the affected messages were not dead-lettered and timestamp correction is not an allowed recovery. Next step: confirm the producer clock/timezone offset and the null occurred_at mapping, then decide on a manual correction with the owners.",
+    "hypotheses": [
+      {
+        "because": "stay.checked_out events for GR-30600..GR-30607 carry occurred_at exactly 21600 seconds (6h) later than broker timestamps, consistent with a producer clock or timezone offset. Shifted dates are an incident even though points were credited correctly.",
+        "code": "producer_clock_skew"
+      },
+      {
+        "because": "Logs, metrics, runbooks, traces and config-change records returned nothing for this window, so the cause of the offset (producer clock, timezone config, or a schema change) cannot be confirmed from the snapshot.",
+        "code": "insufficient_evidence"
+      }
+    ],
+    "missing_evidence": [
+      "Producer-side clock or timezone configuration for the stay.checked_out publisher and its deploy history.",
+      "Posting-service logs and traces for corr-da15345c and corr-6a44359a showing how occurred_at is used.",
+      "Why points.posted occurred_at is null (schema or mapping issue).",
+      "Metrics for alert rule evaluations (service health returned no rows)."
+    ],
+    "recovery": {
+      "code": "none",
+      "preconditions": [
+        "Ask the producer owners to confirm the clock/timezone offset before any correction.",
+        "Decide whether the 8 affected postings' occurred_at values need correcting; no allowed replay or rerun fixes timestamps, and the DLQ is not involved."
+      ]
+    },
+    "summary": "The stored snapshot shows no delivery failure, lag, or outbox fault. The one real anomaly: stay.checked_out events carry occurred_at about 6 hours ahead of broker time (occurred_minus_broker_seconds = 21600), and the points.posted events have occurred_at null. Credits posted with correct point amounts. Treat as a shifted-date incident (probable producer clock skew), not alert noise. Telemetry, runbooks and traces were not available."
+  },
+  "redactions": 0,
+  "retries": [],
+  "returned_ids": [
+    "credit:L-0000030",
+    "credit:L-0000031",
+    "credit:L-0000032",
+    "credit:L-0000033",
+    "credit:L-0000034",
+    "credit:L-0000035",
+    "credit:L-0000036",
+    "credit:L-0000037",
+    "event:points.posted/0@8",
+    "event:points.posted/0@9",
+    "event:points.posted/1@10",
+    "event:points.posted/1@11",
+    "event:points.posted/1@12",
+    "event:points.posted/1@13",
+    "event:points.posted/2@10",
+    "event:points.posted/2@11",
+    "event:stay.checked_out/0@17",
+    "event:stay.checked_out/0@18",
+    "event:stay.checked_out/1@13",
+    "event:stay.checked_out/1@14",
+    "event:stay.checked_out/1@15",
+    "event:stay.checked_out/1@16",
+    "event:stay.checked_out/2@19",
+    "event:stay.checked_out/2@20",
+    "lag:posting-service/stay.checked_out/0@20261128T141426",
+    "lag:posting-service/stay.checked_out/1@20261128T141426",
+    "lag:posting-service/stay.checked_out/2@20261128T141426",
+    "outbox:29",
+    "outbox:30",
+    "outbox:31",
+    "outbox:32",
+    "outbox:33",
+    "outbox:34",
+    "outbox:35",
+    "outbox:36",
+    "posting:1c3df507-8c45-5793-9301-7f94dc784a87",
+    "posting:20be41b1-e5a1-5040-b7e0-86fe67c21a97",
+    "posting:5865ad28-0b34-5ff6-9513-5638ecec5cc0",
+    "posting:6a44359a-4383-5c5f-b91b-16690a28c646",
+    "posting:6c625627-d81e-5f8a-82ec-d4eeb0cedbc4",
+    "posting:a964f472-db21-5479-978b-c7c498febed7",
+    "posting:da15345c-a167-5aa6-8824-07cd27b617b6",
+    "posting:dd0efce9-6067-592e-a22d-4f32a22fa279"
+  ],
+  "run_id": "live-dev-S13-pass2",
+  "scenario": "S13",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-28T14:14:24+00:00 to 2026-11-28T14:14:26.599238+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "93ffac03b45ffc96daa2557763c2af15431edfb2dfd96984038ebdcf112a8b27",
+          "tool_use_id": "toolu_0194UraqqMs1DBmyQ4Zt4Lbb",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1075,
+          "is_error": false,
+          "sha256": "23dc7929f055db022f50db746c48c9584347dd8f6eb99c1970f52c573c762af1",
+          "tool_use_id": "toolu_0197uJYNGZ5qfHXtyzpwdDgi",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "78d00877ff9b1132fd63fbae0da9185e0cf445ed2d367c676e73bb06f5660e16",
+          "tool_use_id": "toolu_01EbEJ3gaqeaAkfBvj28ZUeF",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "3a8a7db321af50d67b58af19b6f62eb82a1029e3be57d8068d83cab258bcf2bb",
+          "tool_use_id": "toolu_01M5JgB85ffhHvTgBQ7oRibR",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "35f4df568ef3a974d0f6a30a4228c86d3d1f9b09b138fce43f0580e29e810979",
+          "tool_use_id": "toolu_01PYcXZaCDQf7vMZ2LEN52nN",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 11.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 4082,
+          "is_error": false,
+          "sha256": "f185a62c8fc4e6c1ec03ac5c6de70ce27e3ef04214b854bf5c9422c626b47fa0",
+          "tool_use_id": "toolu_01ND3shnGd95iFxehWvbtPWg",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 3454,
+          "is_error": false,
+          "sha256": "a671a12064c06a61d44dd6fc1082a6f415a86b311cb59e8239b6ac1d63266888",
+          "tool_use_id": "toolu_01Asmw26nQEkvjEa9cZ2WBRB",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 361,
+          "is_error": false,
+          "sha256": "cbeb515df5060040cafa3f665b45db53e8cfd3c416d93db455a3d86b2b06a869",
+          "tool_use_id": "toolu_01PLHP7Xu1cN6ZLQ1j9X7gCc",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 6819,
+          "is_error": false,
+          "sha256": "d1c50fa9847741f06c9dbf66a4d5632cebcbfd37cd7fd4b4743e08ca42f67289",
+          "tool_use_id": "toolu_01NKS4kacPVo1kFJDVLDfsd5",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 10.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 358,
+          "is_error": false,
+          "sha256": "e9e9022c290007dde5c8b2ac4e1f42c2910abb39b7184ca2c048fdb8919de0ea",
+          "tool_use_id": "toolu_01KZGxSprgvQfbgRQd6xWmz8",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 352,
+          "is_error": false,
+          "sha256": "6510d10ecdabe59ad507ddff4372286db69debc82763db2a397dbda8212e3e71",
+          "tool_use_id": "toolu_015ubQx1kg6ANEJXDjEjwHM1",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 9.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 14.125,
+  "without_planted_text": false
+}

@@ -7,6 +7,8 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- The live dev sanity check after amendment 10 (`benchmarks/results/live-after-amendment-10/`), labelled "sanity
+  check, not evidence": 57 runs and 1 connection re-run, $0.37.
 - Milestone 1:
   - the specification (`docs/MASTER-SPEC.md`) and the approved v1 / v2 plan
   - `CLAUDE.md` with the owner's standing rules, and `AGENTS.md`

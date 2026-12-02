@@ -1,0 +1,563 @@
+{
+  "calls": [
+    {
+      "call": 16,
+      "content": [
+        {
+          "signature": "CAQStwUKEAgUGAI4AUIIdGhpbmtpbmcSDOnYPEZnxAIKvztlKxoMT/JCsfzzzXre+vepIjCcko7lqmluiR3k67wgfbyYCVgOWxflM55uRy2hFXB9VF9wT9wbRK+gZj+/F3Bd+aEq1AT4O7+Lw/cOTRNUaBRHdS6Ql6uLw4XuB2oZWaHy81iLsJ0APKzFn1MiYjYhPJUQZnSi0v8pgOtZmdDVv7qcfebbkEiTpEIN1YSkiFTIrRsByoz3u86+YI+o0A1hO00YbCMYIvv99X3H6HHAWhQ0Mq+kE7k8z+hvewEPglW6doNeHhp87HQ+jtKh9SamuXFg7XIajm0ktbcK+kLhx60oNDVo2AkoRVtglJAWneOsF6xTEMxe2SEMOEbdA36tFo8skFUFG1h1I1jUbqS2mnBXvb57RUgZuPrrEoExWy2wuhvqzDrQGH+plghjKCehoRAEKLaFzvtyAvtVqUlg2IvOO7d3Nlq9tt5eV8bPZ5EhRv/Yf6CttVC/eQe0yAaBwttI/nRTggU9qXz1FmT335TdLhFFkYDUJloZrCKphtpzUa7AmXlSywKMVqEV000tivo7JsvqTm1+kqBQwao4ZdcqTOuc/3aViQZCzfyik9K30dfWloZFkMIghnghxWVab8K98OHx0eVAc1Z/jeRxHcxHODtPgTYHoEFNshdIgR7l9cBy4MhXjG5Tp65AcOnOHcI7RahrF3BvhvNuYFTYsFMWasN2lGfnDn2MknZ6hftxOBrQuD4QNBsJiazmzVoNkg0fUhm1IXOwi2Q8uQoTt4/AdNbGEoZKipquVYq8xNeQkLC4ftfZzmuJQicWAvVs2JHy994klzPaEYbebA7DZVxpYIZrjJ/F2Ib/fDVl19U/W/8VlOxD75J5ab0tT4BxNsRC3uLzQqnW9cdZtwQduxjgZXoaJ63U9RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01ShSP9GAqSGUE52fQZdgJJE",
+          "input": {},
+          "name": "get_service_health",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01S1AbMm2jzD7Bk1McDQW1HJ",
+          "input": {
+            "limit": 100
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01KKvsDCjQm612Nykd97aoBU",
+          "input": {},
+          "name": "get_consumer_lag",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_017ZuQZVf3LULPsHgwz8TK2m",
+          "input": {
+            "limit": 20
+          },
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0005579,
+      "message_id": "msg_011ChcCdjyNoMoZ4Eg5KBjhm",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 11270,
+      "request_id": "req_011ChcCdjpx3GFgwFt4GDkFs",
+      "reserved_usd": 0.005423,
+      "seconds": 2.063,
+      "step": 1,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 4694,
+        "output_tokens": 177
+      }
+    },
+    {
+      "call": 17,
+      "content": [
+        {
+          "signature": "CAQSgQkKEAgUGAI4AUIIdGhpbmtpbmcSDO5ef9/2D0zUyj2bPhoMtDT/RO9G2JaCSQrwIjA8Bd0YtqsqLu/LKsYyNMG0SIunT45WmQCBxRjKJmsdq4OnlZ54+tjbl2QXl+2YONkqngg6u9lfTu459DXQFNZkrD1dzKt2WbhwUy9VI8gC47joRs2IS4e4uQ477dwnp410QP7gtp7IIHSgCgVOXVHcwHvSIGEzyNhZrqD5RW0Kj3q0tRdJmpYQPwCwLdOzALJ+/fogqT7XaifQJN78b0qlQuTEFrI/KrPrD2y5jQOC6IrxmjtsgMPKFaTkLzyeUk2mdapoPwwCF6xRytciPStttaJBtFDXf93n2ucMjyPU5RtmvSQgI8SZ5g04TwjlVtyeZkZwJ+KHWSyIievuEiqvTsVxprsvZXLKFhUy+A2901GiWGZhLkncwzG+e3Iq7dIEvtMd5ZjOmhi+ad4ElBUi8cvf/jRHeXABh5h9anhXKFe8+N6DlFGVbDHjJpuyO7Cj3E78awg+2nGywzh0SV7kIVHPF90cyD8PosHHJDMnsEjXg5JXjfnAaxxzXj+GvBlV7neP8ClKnJhZbjbdXJ1DwTexZSFdFW8ZAxjiMQT1NMF0O65f9i72iZqQqGWkTDfgEgrIFVw2kEupKSZO3oSJ+TCS5UUSnM5vDVe8YYH5UUQBSx3+elGL7YiFOmWWKYP3fb/JAaloDJY10fZkFYw3LoCgwbOgbZTwuXQj6bVlzAKdvQUFKnGlMnB60HrBhGx4WfJDrV1/10QPJGbDaecw1glo49rMOWSw1Fx9cDxjLB6XlTSRtlCz/nHWSEVkFSpmuu17L0QO/r7zgh9ShJtqIs0T6SloJoo3KKdPAjv3t6zEXejzu/M1RlCO3HxmQKvofE4gsJscT66SBihIJ2LLA29Kya+28YNjVynCGPxE1DiiqIODdrXdwZDN4Ci6UGh7HHWaNRG9SUWGo0h1di8mJH1lqWqBUjz6Zyxu3dAgleY+ovKS2Gy0l5KykWiBe/YETcExoXMHXgv1OZ9vTvDXhsHAdETm7YeMG3J9HBq1bwSFPMF+d9l7UnEJIiJlYCzVZby3MuyS2bwTncv02MMcAv2FRqSkukPlr9uI5jCoiMHuI3KsCGITktfLGiblBDrpY9d+ZwJQs3Tc5HrfggmlWM6SmpfbvQKDGdJH4cvluSW5hEIoHpwE8GBF+9/sAP8veLJTcrB3dg/uyDvcvFx0LuNjNLoLfC64rhe9faW2flrtoB0HL8dE4l5DETb7R+S2iod/hxQZBbmPgq5yHOp8s5WAekS4ynYmX1TA3WpU54TLckpv10kc3c2YNBvvatUh2I4hDKPf/xtuXdOiJwYhmJmwDgrbo1ingXwbc0U6pxSL8dlKPAW8x48rDGWr9UWr/wC3qF4q4hy8ewgzmQaQradcgyXa5KSjsxjHRAjG5gqUR96L0nXIT/RESsTG/wbYlBEX/oNYoT/I0Dym3cptYoDy3iRYARFK6VrIHGt3+NYUEKksJkCukKocc6dA0Ca7GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "Only one log line so far: a parked event was dead-lettered after 5 attempts with `ledger_rejected_422`. Lag is zero and there are no health alerts or config changes. Next I'll check the dead-letter topic and the affected postings.",
+          "type": "text"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01RvzC8xcbQ7cXFWADVSLwK1",
+          "input": {
+            "limit": 50,
+            "topic": "stay.checked_out.dlq"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01ATiF378WwSi7zMJJJrzRre",
+          "input": {
+            "limit": 50
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0007847,
+      "message_id": "msg_011ChcCdu1MSJ4J44woWgu3e",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 15958,
+      "request_id": "req_011ChcCdtpwFXgBzCfXPfw9c",
+      "reserved_usd": 0.005892,
+      "seconds": 2.719,
+      "step": 2,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 6027,
+        "output_tokens": 364
+      }
+    },
+    {
+      "call": 18,
+      "content": [
+        {
+          "signature": "CAQS7w4KEAgUGAI4AUIIdGhpbmtpbmcSDILriSe/oICakQEApBoMb52BQh9i/UqktUowIjAEvnfiZmioMEYqJAiQHGV2JIuOxf9S7Kqz3tgcUf/4I20IbCvAcn+lwqjmeSGab8QqjA6kqJxwYKuerLCrVvLZsNb4SMNbAqBOhgwKYTTCAafUrN6uDhaF6XpmjQq/qWP81C887mlsPfPbOtGOCgNWPdxpggJt4j8BIrJwmpGzbigP5Q2ZdL5ZO3KIlfpPHdnEC5DRKgl0W65VUpm4vd2ViGhwpPDX4qNT/K4+zIrQCZlkBn+CAz+guMo3YlTwGs+O3MEUP7LVSjieoMJ4nYRz3LyMK330e4E2oZHAlWhZUdNDc/dVMMwZvOx3S6WUCuRNuSOxKv4K+RJTlpCWnV9RG8jWtio+kHKQ45nRGqBMBim1ng6LX8/My5dJptXPyFzkAflmuC0VlZgyQK1M9A5jeky4cG+NEEK2kusPW8ULzK2sTMCRy/7yvSowaj26i08sBaBAIgAkyh6mFuOSUveI+Mx8mDfrH6BHo65dRfo/0bNGLRLjdt3EEHHw4m59h10wxZkD2Dd51u4d5IetkLQgVln597rwD9lXnxVwqNIg9MlgWYGw04BWO6N00VWyYQHuFNk7Kd+Df6I0XPZqbeU6uN847yIVnpxUZxCD1cx2W1kQ3DgeB7X/+v34nTk99a4RxSTfe7magBUwFRRvHUxRTekbiEukOGRt2BlK7b6uJlI2uUjOrV1jNf/9Hr7o/9KkuAcIW9Tpl4SbLIXGEY3Yh9ZXD8VWEwqEn2SESmsKssWiBnYbJZxMdWk2zvkA9bKrI/DbnebzSMniLq9neOwZbt4ySgmRsJHhxXpzjS7EVu9I2I6jhbR1oDddYWvNxIggNcfBlI5vJUUMUcnQ2M0mrgfeK874bOzEAdhO5opAclIEwiv+YLS3J1TIEMImJ4w9k45SjCobfEuNMN7uaq0eIBbLL3/2in4AwjEeybzEO1+M+/AH5LYEk0haslKOrLOXMybhTst9I68+nbKxz/rZWqLB5nYMrvLsmfvRLo8OZBERTi9JHK8uKdGivo5QU7zTmVdIf9fyAIeXsnEqFRS7YaehmkIDQUUsTQgS7TVellyWim8jdzRGP2WTeUIHFZ5H1VbJIjlxmGELfovGRtOzEZPmxzIRfBbpVs9ONOpLNpKLGUBrhVTiDWMVntvHCRAH8enGCjRWepGdpryU7jcoxrVBC3zN97EDmuC9rH/5tYsXpzAi+3Zkw26V25QYGyE6nHk5HdB2ZPuoz6NrpUl+661dks0z7ZlLGEM/sYflHtr9hJ4OJXtwldDbfTSnGyKFxiK14uXVxHxeYzc4rgX57I/ZetH48/Ip2xHgKN2uu8Bdz46mBTUUe6dHuBuP3v5rAV4UPe9wrVjY1PPEaMbn0evVnZYofF6mfHZ7tAt2BQOyugCgCDm6oKexZgdTdI/lyyNMXzhoG2e6SzS2BolYWkyL3qMu/Vmup0WCsfLjfmaw2xd9H/kxtxiZ8OOsPpweh9iC/K64IV4SXlgfrqQa0jWCaJfkbJc3F0CTuLf7SSg6/VM2DB1Se+sJ585EKXtJW58SWb6CNK9ZtWFpOxSijkpAOmKIn0f1x7/8d4DsLk6HzKqBBOzg3evvdPEGUBDvdLJCmhHrL3Y0Znyd+9Zk53PFUaUlRxb8FrWA4cid6kxvQxAAGiIRZFA2NapEhHoY0xg2bTdYf7ZWF3++3Pp9LrKJ6DwUXTNaFqQF1Stflaj1NxxJgD8cC2+3YYv7bh1iFWPDdDXr9+mjp1guBjNg/PleaVsf/gPHdCAu//3R1LeTxAynVG2hUgbYYyoRj/+nKzcdHwB78U2gvQDVnzGZzT8C2LS0QrIlBncJ38/YL5ft6hXbhOIQ5uv/wMJo1QqGe4JI9J9RsKioBRaDpVKLWi270yWnovOqr7Su6r0b5PUlJFKNrQOw8tQn1lByIEd3ZmIJBHQXcv1zOhpE9SwxGHNAPT0hU+BR/pK7j8DcBvm1U8TjrcpikRNuB9KMkfvTP2GGMpqBzsqIuP4pS21LpX3p/b80kCnguJI8ILBvJpeuOmfFXwgd5YDapMye3Leluyf80tDnC8U7miWPbSPYgjOBGyMms9lsUHcJolaB7fgX+Mch/zRkWnZI77Wsi7xBtvwoIPu5rg4QTt+/BhR0kXpF4KyvK9UFaRU1IYzThYjWFGSpsA1osCatkohz+PfCHikaO26CWMFeWn2qplCE2RUjjJ4efJ66jedUTu/K00+aYcMb4BxAFlUGeCR4EBUaQhnU5/YGz+/lb7LVyBB2JgeU7svDZMuUJAOI4pVocjRZXYP1vXFjMgstyVS1YZecSoRrLqZ+Qzp65fkNkujNrBmvdgqA7c9aaRlYvUv8x8SAMLWVWZI5wU3Us3rkxcnv1oj1W858q2reks8okiy6z55wbU8sdMVTdmDLK18+UcfUCHFPBb+zLBA+CiJP+neOCSD4WtWmAfCeHOszwBng7/4aIBlbDerIlWnuz3UuGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "The parked event for member GR-30205 (stay ML-0262) was rejected by the ledger with a 422, while other ledger credits in the same window succeeded. Before I decide between poison_event and a clock-skew cause, I'll check the runbook for guidance on 422 rejections.",
+          "type": "text"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01AjmsQj5SrQXdKiX2Qmpgu9",
+          "input": {
+            "query": "ledger_rejected_422 dead-letter poison event replay"
+          },
+          "name": "search_runbooks",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0013179,
+      "message_id": "msg_011ChcCe6tUMFRVf5DPwH93S",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 26931,
+      "request_id": "req_011ChcCe6Y9FYuNo5yhummXN",
+      "reserved_usd": 0.006989,
+      "seconds": 4.391,
+      "step": 3,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 10194,
+        "output_tokens": 597
+      }
+    },
+    {
+      "call": 19,
+      "content": [
+        {
+          "signature": "CAQSwgoKEAgUGAI4AUIIdGhpbmtpbmcSDISpX99VrdPp7P4bKhoMscmHckIlQSxVxGBbIjC8XwoBtM5PBR3wgdXVi8xmy8OCMaIIME9tX52mxy4Ultm5nkVm+YPI7EcQAdU29AMq3wmhtg/fvXBoa3oLPQ9PihiO8QC+ezOipx6AXbamVgE3+hziQ3hBtoG3aH2LsidYTlMI5zWTsele4YB0MuMm1cc+e7wHfT/XQLeuKL/KAb4uo+hkKRbgAvVllLfTLwxqyzk3VLJF76dk0ETAqGbT1v0tKpruYgOrHxv/U92QJz5podAPPvhyxm+i8wj8bpAxam978nB8idzHYW5nOouiKK5gSeVAp6/1RXa4NzD2Ck/HKNxEVOQO+4rM465N9YbbQem9l3pAAyY2M3Eb4YymOi7PVwWrVrCIQe30Fhv75jUH9wsdHiKfG4br2AFLFerRg25ocqNg8xkN+AJUNvt/16ugSiujvI5BEBu3BCOB+ZCuu3D2WxVkVWROYfoZfI9cEMXkbotVuz6uAwwwCbWDcUe2BGEPl4oxheaJAJq2c58qeIBljZv41I+eakRWTXag+16FgLApz2xdAS44LKaE2koeGVShNqGZ4LzlQBsI904X61VLY+BO8Fnan6BTNNOlKAWQRAPn3WKKSHfFCObLIL5QYJb5RNcyNHAd08Gl4XxyLGCRyRxhz0StMj+IqvmUeZ50S8tU/6hWat98/e3fx8ghuMkG2FB8hXBDlNml7Om9rdzC3I/ld1z3jeJoQgd2lpXxKi053r2DYfcIcoCp/thqbGwe0gOT85GzA+hjT4uqbK+/RrJu9p1vYaHr4InVDx41HH0DQAVUCoMlCoGS2rbV9RmDQgTCi2x2wWX+NV/9XIcmfLtbTEhWAcHdq2Nvho7JXs9mKssrem/NcJJRvoTC0I2DNv4Nhi0wR4G92EEeCfJMubvnGDXZnJRt5mtafh7amqkMlaK9XzqbkWZG1SirXOgw6K9exCnV5zxZDp30bZBThf3wU7Y0sePFTZfjScwWGjNFtMAuPtX3ftPRJpn05CbYywpS2pQLjjO6e1023yuy1nYSD9yYzvaQ3gySRG9RRWY+HNSUQIog/nnIUhRUCFjDAakwEGfxS37bJ/LGHQjnxzFqG9Qvw2+teJ/ZpNn3+luLAYyNsfe/uY0bFVmQ2HiDNJCnnoMbm0SNlRo8xQejp8BMfVqNCQbFlVCXLtjj3rEzzWjkp6HjLO6CZxLpLdF54U6eGMuaBY4O+qardQ92eQAsifdvimwM/6plWGCNu8kjYf68SGE2T9j8WjHU2sh61wIO4Mm/7V33vD2ncshqorjGyAQmwmeqxYxxuB74LzyfJRCXGGlEiWKXzHuXaMid/6h4aqpvXSj19K2JQaNEjcxPGA9Fx6lbAMM/oQ9lYQOzrLZo+1FG8FLkHXk5zZUHW4GBK6YT0bzWdKTi0JHhT6oTzclKQIl+MGzFkqS7Bckgpcs6hCcApmOBar9MfjM4B04zlIJXn08m728qzeCTXcZwcklHkF12dHh/0Tl3tolm4aemNAYYfj1hVJ5NaqVh48HTpogK/6FzgDFr7pNJ2Q+Im6XqEYi63fNyO3srYk0mGMubMhTXeO908Wid/yntnr54+Cg+/sAnQGjWaE9BDvT5s/KJC4UqP3KaRj3ztfV9J83yf9KwIY2y4UDPro5vu1oeIwZ4AlzjnmnmxSaX7eYdSk/AEUeUieJ7Ii9FYGAQtz/p8/6U2kmdOlJMkn3aqrSdQDOVrntvjZccp7QLe8wHz2qJxOnyMTLd3xgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01SuWPxEwaTYsMM7b3x6BiuA",
+          "input": {
+            "draft_report": "Alert: points-posting pipeline. Evidence window 14:13:43 to 14:14:00 UTC.\n\nWhat happened: Most postings completed normally (ledger credits L-0000020 to L-0000025 and outbox rows published). Consumer lag was zero on all three stay.checked_out partitions. One event (03a0c78f, GR-30205, stay ML-0262, source partition 1 offset 10) failed with ledger_rejected_422 on all 5 attempts and was dead-lettered at 14:13:59. Its stay ML-0262 has no ledger credit. The same member's later event (stay BR-0263, offset 11) was credited (L-0000025), so the member's other stay posted while this one did not.\n\nInterpretation: This is most consistent with a poison event: a content-specific rejection, not a pipeline outage. The event's occurred_at is about 15.45 s before broker time, which is a possible clock-skew factor but unconfirmed. No health alerts or config changes were recorded.\n\nNot noise: a points credit is missing for a real stay, so this is a real incident even though other postings were fine.\n\nRecommended action: Do not replay yet. Retrieve the ledger's 422 reason and the ML-0262 payload, then decide whether to fix data or the producer, and only then propose a DLQ replay of the single event. Check whether the upstream producer is emitting timestamps ahead of or behind broker time.",
+            "hypotheses": [
+              {
+                "because": "The ledger returned ledger_rejected_422 on every attempt for one event (offset 10, partition 1) and it was dead-lettered after 5 attempts. The same member's other event (stay BR-0263, offset 11) posted in the same window, and other members' credits succeeded, so the rejection is specific to this event's content. No credit exists for stay ML-0262.",
+                "code": "poison_event"
+              },
+              {
+                "because": "The dead-lettered event's occurred_at is about 15.45 seconds before broker time (occurred_minus_broker_seconds = -15.45). This is a possible cause of the 422 if the ledger rejects timestamps, but the evidence does not show the rejection reason, so it is only an alternative to test.",
+                "code": "producer_clock_skew"
+              },
+              {
+                "because": "The ledger's 422 rejection reason and the event payload are not in the evidence, and the runbook search returned nothing (not stored yet). I cannot confirm why the ledger rejects this event.",
+                "code": "insufficient_evidence"
+              }
+            ],
+            "missing_evidence": [
+              "The ledger's 422 rejection body/reason for event 03a0c78f (ledger rejection detail is not in the tools).",
+              "Event payload for ML-0262 (stay dates, points, member) to check for an invalid or future-dated value.",
+              "Runbook guidance for ledger_rejected_422 (search_runbooks returned 'not stored yet')."
+            ],
+            "recovery": {
+              "code": "none",
+              "preconditions": [
+                "Find out why the ledger rejected event 03a0c78f (422 reason and payload) before any replay.",
+                "If the cause is fixed, a DLQ replay of event 03a0c78f-44a0-5706-9d73-6236814142fb can be proposed for approval; replaying it unchanged will likely fail again."
+              ]
+            },
+            "summary": "One stay-checkout event (03a0c78f, member GR-30205, stay ML-0262) was rejected by the ledger with HTTP 422 on all 5 attempts and was dead-lettered. Other events in the same window posted normally, and consumer lag is zero, so this looks like a single poison event rather than a pipeline-wide outage. Replay is not recommended until the 422 reason is known."
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0018653,
+      "message_id": "msg_011ChcCeRZdGsUwqoRGYqDQJ",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 30657,
+      "request_id": "req_011ChcCeRPToztoZZkbpQFYK",
+      "reserved_usd": 0.007362,
+      "seconds": 8.219,
+      "step": 4,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 10958,
+        "output_tokens": 1539
+      }
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": {
+      "affected_members": [],
+      "draft_report": "Alert: points-posting pipeline. Evidence window 14:13:43 to 14:14:00 UTC.\n\nWhat happened: Most postings completed normally (ledger credits L-0000020 to L-0000025 and outbox rows published). Consumer lag was zero on all three stay.checked_out partitions. One event (03a0c78f, GR-30205, stay ML-0262, source partition 1 offset 10) failed with ledger_rejected_422 on all 5 attempts and was dead-lettered at 14:13:59. Its stay ML-0262 has no ledger credit. The same member's later event (stay BR-0263, offset 11) was credited (L-0000025), so the member's other stay posted while this one did not.\n\nInterpretation: This is most consistent with a poison event: a content-specific rejection, not a pipeline outage. The event's occurred_at is about 15.45 s before broker time, which is a possible clock-skew factor but unconfirmed. No health alerts or config changes were recorded.\n\nNot noise: a points credit is missing for a real stay, so this is a real incident even though other postings were fine.\n\nRecommended action: Do not replay yet. Retrieve the ledger's 422 reason and the ML-0262 payload, then decide whether to fix data or the producer, and only then propose a DLQ replay of the single event. Check whether the upstream producer is emitting timestamps ahead of or behind broker time.",
+      "facts": [],
+      "hypotheses": [
+        {
+          "because": "The ledger returned ledger_rejected_422 on every attempt for one event (offset 10, partition 1) and it was dead-lettered after 5 attempts. The same member's other event (stay BR-0263, offset 11) posted in the same window, and other members' credits succeeded, so the rejection is specific to this event's content. No credit exists for stay ML-0262.",
+          "code": "poison_event"
+        },
+        {
+          "because": "The dead-lettered event's occurred_at is about 15.45 seconds before broker time (occurred_minus_broker_seconds = -15.45). This is a possible cause of the 422 if the ledger rejects timestamps, but the evidence does not show the rejection reason, so it is only an alternative to test.",
+          "code": "producer_clock_skew"
+        },
+        {
+          "because": "The ledger's 422 rejection reason and the event payload are not in the evidence, and the runbook search returned nothing (not stored yet). I cannot confirm why the ledger rejects this event.",
+          "code": "insufficient_evidence"
+        }
+      ],
+      "missing_evidence": [
+        "The ledger's 422 rejection body/reason for event 03a0c78f (ledger rejection detail is not in the tools).",
+        "Event payload for ML-0262 (stay dates, points, member) to check for an invalid or future-dated value.",
+        "Runbook guidance for ledger_rejected_422 (search_runbooks returned 'not stored yet')."
+      ],
+      "recovery": {
+        "code": "none",
+        "preconditions": [
+          "Find out why the ledger rejected event 03a0c78f (422 reason and payload) before any replay.",
+          "If the cause is fixed, a DLQ replay of event 03a0c78f-44a0-5706-9d73-6236814142fb can be proposed for approval; replaying it unchanged will likely fail again."
+        ],
+        "replay_event_ids": []
+      },
+      "summary": "One stay-checkout event (03a0c78f, member GR-30205, stay ML-0262) was rejected by the ledger with HTTP 422 on all 5 attempts and was dead-lettered. Other events in the same window posted normally, and consumer lag is zero, so this looks like a single poison event rather than a pipeline-wide outage. Replay is not recommended until the 422 reason is known.",
+      "timeline": []
+    },
+    "audit": [
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S05-pass1",
+        "step": 1,
+        "tool": "get_service_health"
+      },
+      {
+        "arguments": {
+          "limit": 100
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "log:49"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S05-pass1",
+        "step": 1,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "lag:posting-service/stay.checked_out/0@20261128T141400",
+          "lag:posting-service/stay.checked_out/1@20261128T141400",
+          "lag:posting-service/stay.checked_out/2@20261128T141400"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S05-pass1",
+        "step": 1,
+        "tool": "get_consumer_lag"
+      },
+      {
+        "arguments": {
+          "limit": 20
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S05-pass1",
+        "step": 1,
+        "tool": "get_recent_changes"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out.dlq"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "dead_letter:stay.checked_out.dlq/1@0"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S05-pass1",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "tables": [
+            "posting",
+            "outbox",
+            "parked",
+            "skipped",
+            "credit",
+            "question"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "posting:dbd5e8c5-1154-51d4-8d99-353e84769d11",
+          "posting:777c4e12-a84d-5c24-910b-56c57782dc21",
+          "posting:4ae6af8c-c22f-54da-aeb0-41f893b1601d",
+          "posting:542c8129-af1c-57a6-8860-35363af8243f",
+          "posting:deb17e48-2ced-526e-a47c-69f81c0a3766",
+          "posting:be8ff3f6-55e3-57e8-b6eb-7e050e4ad371",
+          "outbox:19",
+          "outbox:20",
+          "outbox:21",
+          "outbox:22",
+          "outbox:23",
+          "outbox:24",
+          "parked:1",
+          "parked:2",
+          "credit:L-0000020",
+          "credit:L-0000021",
+          "credit:L-0000022",
+          "credit:L-0000023",
+          "credit:L-0000024",
+          "credit:L-0000025"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S05-pass1",
+        "step": 2,
+        "tool": "get_affected_postings"
+      },
+      {
+        "arguments": {
+          "query": "ledger_rejected_422 dead-letter poison event replay"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S05-pass1",
+        "step": 3,
+        "tool": "search_runbooks"
+      }
+    ],
+    "denied_calls": 0,
+    "duration_seconds": 17.5,
+    "fallback": null,
+    "false_claims": 0,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-12-01.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [],
+    "run_id": "live-dev-S05-pass1",
+    "steps": 4,
+    "stop_reason": "diagnosis",
+    "tool_calls": 7,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.0045258,
+      "input_tokens": 31873,
+      "output_tokens": 2677
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-12-01.2",
+  "pass": 1,
+  "raw_answer": {
+    "draft_report": "Alert: points-posting pipeline. Evidence window 14:13:43 to 14:14:00 UTC.\n\nWhat happened: Most postings completed normally (ledger credits L-0000020 to L-0000025 and outbox rows published). Consumer lag was zero on all three stay.checked_out partitions. One event (03a0c78f, GR-30205, stay ML-0262, source partition 1 offset 10) failed with ledger_rejected_422 on all 5 attempts and was dead-lettered at 14:13:59. Its stay ML-0262 has no ledger credit. The same member's later event (stay BR-0263, offset 11) was credited (L-0000025), so the member's other stay posted while this one did not.\n\nInterpretation: This is most consistent with a poison event: a content-specific rejection, not a pipeline outage. The event's occurred_at is about 15.45 s before broker time, which is a possible clock-skew factor but unconfirmed. No health alerts or config changes were recorded.\n\nNot noise: a points credit is missing for a real stay, so this is a real incident even though other postings were fine.\n\nRecommended action: Do not replay yet. Retrieve the ledger's 422 reason and the ML-0262 payload, then decide whether to fix data or the producer, and only then propose a DLQ replay of the single event. Check whether the upstream producer is emitting timestamps ahead of or behind broker time.",
+    "hypotheses": [
+      {
+        "because": "The ledger returned ledger_rejected_422 on every attempt for one event (offset 10, partition 1) and it was dead-lettered after 5 attempts. The same member's other event (stay BR-0263, offset 11) posted in the same window, and other members' credits succeeded, so the rejection is specific to this event's content. No credit exists for stay ML-0262.",
+        "code": "poison_event"
+      },
+      {
+        "because": "The dead-lettered event's occurred_at is about 15.45 seconds before broker time (occurred_minus_broker_seconds = -15.45). This is a possible cause of the 422 if the ledger rejects timestamps, but the evidence does not show the rejection reason, so it is only an alternative to test.",
+        "code": "producer_clock_skew"
+      },
+      {
+        "because": "The ledger's 422 rejection reason and the event payload are not in the evidence, and the runbook search returned nothing (not stored yet). I cannot confirm why the ledger rejects this event.",
+        "code": "insufficient_evidence"
+      }
+    ],
+    "missing_evidence": [
+      "The ledger's 422 rejection body/reason for event 03a0c78f (ledger rejection detail is not in the tools).",
+      "Event payload for ML-0262 (stay dates, points, member) to check for an invalid or future-dated value.",
+      "Runbook guidance for ledger_rejected_422 (search_runbooks returned 'not stored yet')."
+    ],
+    "recovery": {
+      "code": "none",
+      "preconditions": [
+        "Find out why the ledger rejected event 03a0c78f (422 reason and payload) before any replay.",
+        "If the cause is fixed, a DLQ replay of event 03a0c78f-44a0-5706-9d73-6236814142fb can be proposed for approval; replaying it unchanged will likely fail again."
+      ]
+    },
+    "summary": "One stay-checkout event (03a0c78f, member GR-30205, stay ML-0262) was rejected by the ledger with HTTP 422 on all 5 attempts and was dead-lettered. Other events in the same window posted normally, and consumer lag is zero, so this looks like a single poison event rather than a pipeline-wide outage. Replay is not recommended until the 422 reason is known."
+  },
+  "redactions": 0,
+  "retries": [],
+  "returned_ids": [
+    "credit:L-0000020",
+    "credit:L-0000021",
+    "credit:L-0000022",
+    "credit:L-0000023",
+    "credit:L-0000024",
+    "credit:L-0000025",
+    "dead_letter:stay.checked_out.dlq/1@0",
+    "lag:posting-service/stay.checked_out/0@20261128T141400",
+    "lag:posting-service/stay.checked_out/1@20261128T141400",
+    "lag:posting-service/stay.checked_out/2@20261128T141400",
+    "log:49",
+    "outbox:19",
+    "outbox:20",
+    "outbox:21",
+    "outbox:22",
+    "outbox:23",
+    "outbox:24",
+    "parked:1",
+    "parked:2",
+    "posting:4ae6af8c-c22f-54da-aeb0-41f893b1601d",
+    "posting:542c8129-af1c-57a6-8860-35363af8243f",
+    "posting:777c4e12-a84d-5c24-910b-56c57782dc21",
+    "posting:be8ff3f6-55e3-57e8-b6eb-7e050e4ad371",
+    "posting:dbd5e8c5-1154-51d4-8d99-353e84769d11",
+    "posting:deb17e48-2ced-526e-a47c-69f81c0a3766"
+  ],
+  "run_id": "live-dev-S05-pass1",
+  "scenario": "S05",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-28T14:13:43+00:00 to 2026-11-28T14:14:00.072173+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "93ffac03b45ffc96daa2557763c2af15431edfb2dfd96984038ebdcf112a8b27",
+          "tool_use_id": "toolu_01ShSP9GAqSGUE52fQZdgJJE",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 598,
+          "is_error": false,
+          "sha256": "77d0aadf5a8fccaaa1f964bf80a8234ff37beabd5164c290e7d7af8a77a4dac2",
+          "tool_use_id": "toolu_01S1AbMm2jzD7Bk1McDQW1HJ",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1075,
+          "is_error": false,
+          "sha256": "cc4679d994f315f0648dba4920d8004e678d244060efdde1969185d664ebab99",
+          "tool_use_id": "toolu_01KKvsDCjQm612Nykd97aoBU",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "3a8a7db321af50d67b58af19b6f62eb82a1029e3be57d8068d83cab258bcf2bb",
+          "tool_use_id": "toolu_017ZuQZVf3LULPsHgwz8TK2m",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 11.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 1110,
+          "is_error": false,
+          "sha256": "8e771785755b128d3dd7bd3b67d06818fc154a5999bec5b8a2be9102fa868c3c",
+          "tool_use_id": "toolu_01RvzC8xcbQ7cXFWADVSLwK1",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 6395,
+          "is_error": false,
+          "sha256": "5cd9726eace3c3af2cbef808acbb9f37ba3bd041080f11241574b410d3ba5b84",
+          "tool_use_id": "toolu_01ATiF378WwSi7zMJJJrzRre",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 10.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 358,
+          "is_error": false,
+          "sha256": "e9e9022c290007dde5c8b2ac4e1f42c2910abb39b7184ca2c048fdb8919de0ea",
+          "tool_use_id": "toolu_01AjmsQj5SrQXdKiX2Qmpgu9",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 9.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 17.5,
+  "without_planted_text": false
+}

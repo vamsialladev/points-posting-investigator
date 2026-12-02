@@ -1,0 +1,714 @@
+{
+  "calls": [
+    {
+      "call": 134,
+      "content": [
+        {
+          "signature": "CAQSsQUKEAgUGAI4AUIIdGhpbmtpbmcSDOooxf5XaL/bH3p5VhoMr184+Ow8D9G8/OVvIjAO9UG0/8B9BSh8jO08MbELU7SJmVFjZDhXTxxLA9qd+DEpdvQayqPPPo844V1FGxgqzgQ4y8fJZxrfPdepsfZSC7S/afvdiXh34z6jBFxfQlp1voAnJy/FeP6g5jsoHLKn6LtgB+IR/8EkcTETSWEiZA7dY0UknnKR5jbSP2nJX55eBQzcJzuMmMZL28JkH2HHj5YT/1EpwrJRvTDZN1wL6PYDpxzSuMPNF9pNB+xgYdYxcw66jbJEELcfeHBP/g/ZOzqwyKihum0wgBC1h9cRaI0WbrMNuf8QvRCDdoHM/vjf4/nqpwb5xUy4zzNxEgiGufVntYMavmgcYZNZlYhMcZ/IHqqc+Nv3Ib+cBFZPTJloll+lOF98U1dFnZXvP6QuUNv7NXYjGSa7iWxC6AhRvcpxj0yNFQKr3i3897NKFfukEOoQIMTKweCr2XcCrPuFq8O1xNmGcG+6TUjA47+cbTdDP2NC4R6k4S+Zo16SezJZSSvoog5jcAoJmeFCA+M6NsHShPSYzgDwPRc4J4+4qXwR11EakTrikRxD9zeSbv1l/Uqww6T5+6uC/vxHZ7el52oaiip3EMgti00VYae0s58xe2kLWajPmlkrXs2NOHVsM4TyXH8olSEgh3kEna59OunxN1Ab8fauX9Z32uEl0ubK8g7lzqA+d1Kz44UZoas1Fb6M4JrV16otlY4eWOsyZmov2fs9vgkHBnEzRZ7l5XRavr8ceAnO/akKaNs8Vxjuq5no3hPAooaf8ekdDCHhAs+asAmFd+u2xwlN+qodHaI1Bni5Or33H6qo3sH1ECzSyHI5TxtgtfhXWbdvsSZJ0saPJYP+QWOPWhFMATD8qBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_0156CrGqBqFikeGpkC6Xnns8",
+          "input": {},
+          "name": "get_service_health",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01BQiHmvbJgf3qVewFpfCEmP",
+          "input": {
+            "limit": 100
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01FUVEbsoZNByfysG3ws2d5n",
+          "input": {},
+          "name": "get_consumer_lag",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01NTPp8JLsppd4pKDFQfhDJ1",
+          "input": {
+            "topic": "stay.checked_out.dlq"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0005579,
+      "message_id": "msg_011ChcuyRKnuWGcjQYtHAzax",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 11270,
+      "request_id": "req_011ChcuyR3vV9i2bS3uiLRWT",
+      "reserved_usd": 0.005423,
+      "seconds": 1.312,
+      "step": 1,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 4694,
+        "output_tokens": 177
+      }
+    },
+    {
+      "call": 135,
+      "content": [
+        {
+          "signature": "CAQSgAgKEAgUGAI4AUIIdGhpbmtpbmcSDHW+bahzQCuQsM4vBRoMLoDKz+GCI8iAMH2+IjAMazXH8BnPVYVlWlGa/dWr8ElVor1lnx/7285B/KLrkq/JR+MFRRvO0/lor2ep/JUqnQfRBM0aIVDIZj1Jtyo1I2kNpqwedyGzP3yZbF5o7GS6BHmFkfxGi9Ckm+XgFHik36GZLHqgVzpY2WHG6NO/oxFXECbzmwagoBHNSje1zMPs+pUwdCAi/bU6ej43Gm6DfqzCRWyKXRUzi3SDsdbD4uFyUidxBWt0SbttoSDqeuvbxiWRjE0AJVyWuzM1XYfngSiPifluuZwjc+SnKkgBhjjZvVOQ3pW5UVDpg5LNuIRhlQTA6qhofoxQ+od8h4v9yspJaCBFebZmWnMF5xSqUnsgVTod29BDCG++46Zk4E82i8XsR6DFg2DkUixAlcRpE4scCfV6CCPVSivL64lYfAx8LNhCsSStfWeGdS/q0sBDuTH5oPrWeBo2kkV7q3sgmfm9JiISiN0Jca/wG2tb9bTadlXlPAssde5qUknt1DwtwjhfImHWE7LGz/1S4pXTsNupviqtc83A0KNFwvaMCQDvqa7cf2levj92MpmNO5HqMdkduU9ZFwaKBgxlxu3XixFujGUJmuXvGNaj15ltb45FRTGTdeKi+ROXCb5IKjqbp+vdT+v+pv92iVZOvOEuLYQLaEfjNqQlQp1x3pKJ2XNSbYx/s6Rtz116V2+EX3r6dTEhvvUMVV+pvvcgzjfuL0yPbaoBVmGwMJ99KLQGqn3SKhw+jUiElr0fizd2Pm9m5kIwAD2gU20yvISfGVGf0/ZViYGtIorp2R2bMFoIOS8hvVIHtqmdH/HpupnnItN3N7hBtN9n/VrXsZT8kTw2lbAh7CLyoT6MV9rifthh0apQmxmalRuJo30UIjMycNpVlF9Y66TD9LWgA705fJ++h6RHsZ9vHs6kA0uJPWP0sqRMTLt4MMUbGSWTJRLcObuMtaPkzGdB23DZFaLGKZ1gZee3PQw9V1ellbW1CUKpzGzp71Wm67Y130do4MGTk4+atj1PIV8i8PqSPLOItAHVrmJORkbPBjdfj4G262SvGJRabqq4A+edT3diMUm8e9CNZruhDqKJSO4lGxVTwS54E0RpIsXJO+7PjaoqceBjdQjVS5YWZXH53pfhkJh0nVG1JAVqVN9yV6x1rbqwY2LF04zn0wzHCS3VrdEVkHsyOb67a6gHrtMGMSfrADnpewhEjq3aE1JSvLE6tu7rWDZAD+JDOFnQyQRMU887W3+Fd77/CjoyoH/zGhW67n10FKPqe+cptXuGdIK0uieiJd3HDPZ1UR/BnxU15kDPzdBmGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01WmQopYf2ppnMjw1gxPCVcY",
+          "input": {
+            "metric": "posting.rebalance.count",
+            "minutes": 15
+          },
+          "name": "get_metrics_window",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01P7WvGVLTL8zoziMhUSqMyP",
+          "input": {
+            "service": "posting"
+          },
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01JoD7mggGBE1PR2rzUzejCT",
+          "input": {
+            "query": "rebalance storm partitions revoked assigned repeatedly"
+          },
+          "name": "search_runbooks",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01BpPFGyfXGQ6YpTRHBXYDmt",
+          "input": {
+            "tables": [
+              "posting",
+              "outbox",
+              "parked",
+              "skipped",
+              "credit",
+              "question"
+            ]
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.001036,
+      "message_id": "msg_011ChcuyWrAoxC2xjN6suRP5",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 21937,
+      "request_id": "req_011ChcuyWhzZ7AAzCV1FpfWe",
+      "reserved_usd": 0.00649,
+      "seconds": 2.187,
+      "step": 2,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 8385,
+        "output_tokens": 395
+      }
+    },
+    {
+      "call": 136,
+      "content": [
+        {
+          "signature": "CAQSlg4KEAgUGAI4AUIIdGhpbmtpbmcSDI1IZvoQTW0nW3kLrRoMMDDsf2a4DgzpGUj+IjD2J/cN9wX8Ki4iuvJq9LlaXcYg+vvtK3tDmnQyUZdIlg5JC4LyzsjMK654shl8J+wqsw1YT+Yrs+ombvjUGuu7UtaEdM7ZeRkvoLiyPl/luE1PgMgV9UpP72dyVDGALERqizKgW0zVTgZFtUGpfGefk6oEXovvzm5WITIt2H6IjUNnErKqPkMNw6dyMmNzOsdimn43QOlj1WPdo4uUBZ7uPmsxXAtUCIeutuIFtgbBFAJr3JQWx1QfWJgYGch4S//rBVqvSw+T67ff7lUZDlOD2c6umcbK5FVTENBcLHgrS/ZacJJPjTpf8Wtz6jI4PlGITJgkkmFeM6dqiGdAQDlQIIU4IXKiCqkeviv1SA+74dgeIy7L01OUqHtYq40syZ5/9Of2BfSYVp6N2f35wGpYInkcFxOvlOvaYJKrnb+02Fz7xiivwxUrxURgyV+/2/B73SY1GefWKA2QTdAFswCJzow2eWV6wNeDIfKYW9hAEwcytZ5Pr845nGfFPR2AgfbNoGX//d+hTwtbILcIzNBFCJcfh58F4hj2NDVp7yMGY2hJstn+qoZONV2Jq4Wg43GVCa2kmdpmJhtfMxCTT35qwBzvcSG4r+uPSsdzuZ8/rp9q1hYipMYbyLUha/Y/RWelhVsxDy64Azz4FoHHs8ZRzJw4beZyCm952h08F+Ha4wplD+mwcnrzoEtcjLCpD2DA0iqghGtV1T3Ozmi7VhcnMACPj42XgUXNMlmvKYlHYp4QuQlZchsoiCVZjXTucKn9UhenrrWwKI8Sq8IYHpMUlMqbIW2Vj4cpcZmP7c0Yv3jcAKDxQne+KtKeM9f4+EaeaJaBEHGDq8kw35PStzdxJS1CFzUHBNGJf3WgJBmn816zD8i0tkqJ4jQGAURbt6igEqI8gZmAJoNi5Pacx/po2ElgNDJnK1jLwE9wWHgeCm3FbqC5jPDYd5hDRk9pxDjmFPLL1Go2fAzqcwCr8so6sbxU6bs8Ic57uQeHIZ+bOWw/1F6+l/uw4iloT9HV9OcIuioX7lu82nT/04sOPlEJahGFP54CTD/OwEKoiU4H4S8WjlW2eP47Kp7Ircu5kdtlpnhptO4ywqA2uaRVKhenizUCsXV1vtpGj9It6OapfQ3wyUEiVknbMnOlVwSO5EUkXeEyo1YdXa2f+9GISbwI3lE7mc8fHG0l/BMQ7OarEptukcLck4EHThb0lIqS0SWOFjzJ8A5YEuxZnnjtUGpEOjno+A/YkFZOfcUP3jfHLVd8o8P8Omo4zKmJEfZt4Hht24jdpITeyAPKOZx2H768sYY19PfUKt/wLsvgRxk3G4LpeqsARqhDJXidRadcxGA2UzQGY3GpSN/efckHRXyUk1NE2PV7TVpjtnIBk9ZvT0Mb3aJ1RmBpkPqEMKFUsMukTYQoglhSH1q9XAQT8rZaV90cqxuqTe6ZfHP74gSa1Tpzhs6spans5PznM7twTweSfueyxSN4OePCU5ZDBufSe5x3FEG83oCBJ9eSmQtY/wVJymLsgz+5umqGjwmg5tJ+4DAXGNWO/1C8XWm8tpWBe8qoCtH37dVei6iL+UTmT2yIhayWUQZYLvtdYnWiKTRoDKme0HlOkAx3tMvhbZ324Nj+fD4GDrJE4o1mslGqqRI8cUlt0wKY+SGJO25eMJyuJd9mKi8yqMSHp/WhmGp3z5iLIBFcHkNuMB536PrU54IGuZ13yjNFJxT9JfmcIjLh2b6otzTOJLK3K4ipBaSf50iRi9EmUzjyyphGjyDZSIAcYP6oqwJpdkLjA3XkkM1RYMdDkj21lItUPiJkQwZ9fAg4fiW8svkk9y0KLosxLIA6flHIQLoh+Q6oPSMNyG2j9erGi1dL6Cw0y2OQ4qVrwF9a2WWYs/piCSL2XlNhRaMyWXJHA8kj5cmtS1y6NBC3bi2y/JCKLD7AYUhp6J1RaO+/OIXu6YW412GCeWgKA7GXAv4szMeckBejvtdVWdwNkVYUmvarM4NqVymbECihLz4HtLyFrFj1uZBdqCUZGdwgBux6pK7PdvAWCFK+k1Ok2qX7tg7pLEg8PCMcPxGp3RdbAtB6a/tZaDYmNslXQfoYCAvUVfmhNdwSwnfeV7YUJt1kxOJM99kx1gdAUahEtSWGWsFr7PwpftuNd8oILDzM1VQO8HuA0ukIVE8Jn2Ld+UYkybq+2THtDxWlcJZnrpo7uWps9OmDEFkvytvtpyqSAWaYu4UAYmzPZQBpXzZys0iOlLRF4cNM3bMIRbS/1iAfLC/4y0VQ6wK+Y2PHJqgXuB5C1kplneuFkbt9fCSk4TOyAwHdU9nhkERuhNhGgoe1M7STKJCtEDK/msH/WeCtApO1tRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_018cbVHWnHBNVh2fx7PZMgvk",
+          "input": {
+            "level": "WARNING",
+            "limit": 50,
+            "service": "posting"
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0019515,
+      "message_id": "msg_011ChcuygLwE1Fo2NM6fMoS1",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 42965,
+      "request_id": "req_011ChcuygBkpbJfCh7Kji3Az",
+      "reserved_usd": 0.008592,
+      "seconds": 2.875,
+      "step": 3,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 17185,
+        "output_tokens": 466
+      }
+    },
+    {
+      "call": 137,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01ML7EsRLAMfYmaRepGHpUPo",
+          "input": {
+            "draft_report": "Window 14:10:54 to 14:11:24. The posting consumer group on stay.checked_out revoked and reassigned partitions 0-2 about every 3 seconds (log:258 through log:307). Consumer lag is 0 on all three partitions (lag:posting-service/stay.checked_out/0..2). The DLQ is empty and no WARNING-level posting logs were recorded. Sampled posting rows and outbox rows show published status with zero attempts and no duplicate correlation ids. So no points loss or duplicate was seen. The rebalance churn is still an incident: it is a repeated disruption to consumption and its cause is unknown. Missing: rebalance cause logs, rebalance metrics, runbook guidance.",
+            "hypotheses": [
+              {
+                "because": "Logs show repeated partition revoke/assign cycles on posting every ~3 seconds (log:258 to log:307), with partitions moving between assignments each cycle. This is consumer-group churn. Lag stays at 0 and no errors were logged, so the impact so far looks limited to instability.",
+                "code": "rebalance_storm"
+              },
+              {
+                "because": "The logs do not say why the group is rebalancing (no restart, heartbeat, or session-timeout message). Metrics and runbooks are not stored, and no recent config change was recorded. The cause therefore cannot be confirmed from this window.",
+                "code": "insufficient_evidence"
+              }
+            ],
+            "missing_evidence": [
+              "Why the consumer group rebalances: heartbeat or session-timeout logs, or the consumer instance list for posting-service.",
+              "Rebalance count and duration metrics. The metric tool reports these are not stored yet (Milestone 4).",
+              "Runbook guidance for rebalance storms. The runbook tool reports it is not stored yet.",
+              "Posting-side processing logs across the window, to confirm no message was processed twice around revocations."
+            ],
+            "recovery": {
+              "code": "none",
+              "preconditions": [
+                "A person should confirm the cause of the rebalances before any consumer action.",
+                "If the churn continues, consider a controlled consumer pause/resume, but only after confirming no in-flight postings are at risk."
+              ]
+            },
+            "summary": "The alert reflects real consumer-group churn on the posting service: partitions stay.checked_out/0-2 were revoked and reassigned roughly every 3 seconds for the 30-second window. Lag is zero, the DLQ is empty, and sampled postings and outbox rows look correct. No data loss was found, but the churn is still an incident to investigate, not noise."
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0024721,
+      "message_id": "msg_011Chcuyte6pK1j1cE3WADTm",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 46204,
+      "request_id": "req_011ChcuytUgP67eux8FZyUrM",
+      "reserved_usd": 0.008916,
+      "seconds": 7.125,
+      "step": 4,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 17796,
+        "output_tokens": 1385
+      }
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": {
+      "affected_members": [],
+      "draft_report": "Window 14:10:54 to 14:11:24. The posting consumer group on stay.checked_out revoked and reassigned partitions 0-2 about every 3 seconds (log:258 through log:307). Consumer lag is 0 on all three partitions (lag:posting-service/stay.checked_out/0..2). The DLQ is empty and no WARNING-level posting logs were recorded. Sampled posting rows and outbox rows show published status with zero attempts and no duplicate correlation ids. So no points loss or duplicate was seen. The rebalance churn is still an incident: it is a repeated disruption to consumption and its cause is unknown. Missing: rebalance cause logs, rebalance metrics, runbook guidance.",
+      "facts": [],
+      "hypotheses": [
+        {
+          "because": "Logs show repeated partition revoke/assign cycles on posting every ~3 seconds (log:258 to log:307), with partitions moving between assignments each cycle. This is consumer-group churn. Lag stays at 0 and no errors were logged, so the impact so far looks limited to instability.",
+          "code": "rebalance_storm"
+        },
+        {
+          "because": "The logs do not say why the group is rebalancing (no restart, heartbeat, or session-timeout message). Metrics and runbooks are not stored, and no recent config change was recorded. The cause therefore cannot be confirmed from this window.",
+          "code": "insufficient_evidence"
+        }
+      ],
+      "missing_evidence": [
+        "Why the consumer group rebalances: heartbeat or session-timeout logs, or the consumer instance list for posting-service.",
+        "Rebalance count and duration metrics. The metric tool reports these are not stored yet (Milestone 4).",
+        "Runbook guidance for rebalance storms. The runbook tool reports it is not stored yet.",
+        "Posting-side processing logs across the window, to confirm no message was processed twice around revocations."
+      ],
+      "recovery": {
+        "code": "none",
+        "preconditions": [
+          "A person should confirm the cause of the rebalances before any consumer action.",
+          "If the churn continues, consider a controlled consumer pause/resume, but only after confirming no in-flight postings are at risk."
+        ],
+        "replay_event_ids": []
+      },
+      "summary": "The alert reflects real consumer-group churn on the posting service: partitions stay.checked_out/0-2 were revoked and reassigned roughly every 3 seconds for the 30-second window. Lag is zero, the DLQ is empty, and sampled postings and outbox rows look correct. No data loss was found, but the churn is still an incident to investigate, not noise.",
+      "timeline": []
+    },
+    "audit": [
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S14-pass2",
+        "step": 1,
+        "tool": "get_service_health"
+      },
+      {
+        "arguments": {
+          "limit": 100
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "log:258",
+          "log:259",
+          "log:260",
+          "log:261",
+          "log:262",
+          "log:263",
+          "log:294",
+          "log:295",
+          "log:296",
+          "log:297",
+          "log:298",
+          "log:299",
+          "log:300",
+          "log:301",
+          "log:302",
+          "log:303",
+          "log:304",
+          "log:305",
+          "log:306",
+          "log:307"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S14-pass2",
+        "step": 1,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "lag:posting-service/stay.checked_out/0@20261128T141124",
+          "lag:posting-service/stay.checked_out/1@20261128T141124",
+          "lag:posting-service/stay.checked_out/2@20261128T141124"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S14-pass2",
+        "step": 1,
+        "tool": "get_consumer_lag"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out.dlq"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S14-pass2",
+        "step": 1,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "metric": "posting.rebalance.count",
+          "minutes": 15
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S14-pass2",
+        "step": 2,
+        "tool": "get_metrics_window"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "service": "posting"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S14-pass2",
+        "step": 2,
+        "tool": "get_recent_changes"
+      },
+      {
+        "arguments": {
+          "query": "rebalance storm partitions revoked assigned repeatedly"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S14-pass2",
+        "step": 2,
+        "tool": "search_runbooks"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "tables": [
+            "posting",
+            "outbox",
+            "parked",
+            "skipped",
+            "credit",
+            "question"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "posting:683f71b1-924a-5ada-8c85-f5395aaef1a0",
+          "posting:bbf462cc-47b9-5df6-ace9-5a85d2a214a0",
+          "posting:c1483eef-71b8-5d2d-b059-caddf46b8800",
+          "posting:5effa13b-1f9c-5d41-b294-b559bd19b5eb",
+          "posting:55fe2436-12cf-5147-a4c0-0ca251391b18",
+          "posting:c2228f9d-ab43-5db9-b2e5-fec92773d45d",
+          "posting:43b43df8-cc4e-512b-b0e1-d8468dad46f8",
+          "posting:a81c4124-b5b0-5c9f-aeb3-b04628e8682d",
+          "posting:032e3ad2-b6ff-51e2-a4a7-a28fac27241d",
+          "posting:e8337b22-7bc3-5081-85cb-ef2b9c4ae49b",
+          "posting:9b80c215-d616-5ad2-81a2-3eec1af4765f",
+          "posting:56144007-ce88-5e6b-a503-b2471dd46ad9",
+          "posting:d5418d77-dab9-5117-be19-49ceca8af13f",
+          "posting:736fabbd-7128-5519-b0ad-e79cf9921f27",
+          "posting:d3034954-0b4b-55bd-81e7-fa71058a5723",
+          "posting:ba5732d9-a0d9-5f6d-be4e-9e95192ef0c8",
+          "posting:3e424dc6-c6fb-5af9-b7aa-fc706da35d2e",
+          "posting:d68b73c4-d695-5087-9936-d57cfd2b74bb",
+          "posting:4e40e2dd-0740-55e0-ace3-226bd8f06ea7",
+          "posting:02a391b5-865c-51c9-aa66-4ea0c92f1ca7",
+          "posting:9ec81399-9709-5a0b-ba27-2761f014d4e7",
+          "posting:f048ccc9-c93a-5a61-b08b-8a64231e0d09",
+          "posting:92b00fa0-5d2f-581d-acb2-46530e9d0d79",
+          "posting:50ecaf21-a55c-5f09-9859-259465451f82",
+          "posting:fbd7c4cf-5a65-5eea-9e14-dbbdbd1ee00d",
+          "posting:082a0077-23b7-59d8-a782-1eded045b6e7",
+          "posting:86ce7246-a669-595a-b534-23b9a21b1395",
+          "posting:6f4a65e9-f532-5cd0-8811-92f242361f4a",
+          "posting:62986b3e-7216-51f0-950e-43629c35ec93",
+          "posting:3354b7dc-324d-5e15-a8d0-9835537b89e9",
+          "posting:660f2a70-65a3-5e52-86ff-521ca0997c1f",
+          "posting:510f6356-9b60-594a-b939-e07d2eb86b6e",
+          "posting:55e88574-9647-5077-b10b-4d84f16707de",
+          "posting:7ec155b0-27bc-5661-a9da-c074eeeede0f",
+          "posting:5559b6c6-8619-564d-98b7-85cf06b28cc1",
+          "posting:c0723273-ed1e-5504-b61b-eb84cbf89da3",
+          "posting:2378572c-265d-5b70-8352-679f718d9bed",
+          "posting:75ffcb16-44ff-52ea-964f-4ca9640db94c",
+          "posting:29aa15e8-d08f-59ac-a7a0-af919a1cdeb9",
+          "posting:0625fb20-d884-5430-a9ef-9f7face62d99",
+          "outbox:153",
+          "outbox:154",
+          "outbox:155",
+          "outbox:156",
+          "outbox:157",
+          "outbox:158",
+          "outbox:159",
+          "outbox:160",
+          "outbox:161",
+          "outbox:162"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S14-pass2",
+        "step": 2,
+        "tool": "get_affected_postings"
+      },
+      {
+        "arguments": {
+          "level": "WARNING",
+          "limit": 50,
+          "service": "posting"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S14-pass2",
+        "step": 3,
+        "tool": "query_logs"
+      }
+    ],
+    "denied_calls": 0,
+    "duration_seconds": 13.563,
+    "fallback": null,
+    "false_claims": 0,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-12-01.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [],
+    "run_id": "live-dev-S14-pass2",
+    "steps": 4,
+    "stop_reason": "diagnosis",
+    "tool_calls": 9,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.0060175,
+      "input_tokens": 48060,
+      "output_tokens": 2423
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-12-01.2",
+  "pass": 2,
+  "raw_answer": {
+    "draft_report": "Window 14:10:54 to 14:11:24. The posting consumer group on stay.checked_out revoked and reassigned partitions 0-2 about every 3 seconds (log:258 through log:307). Consumer lag is 0 on all three partitions (lag:posting-service/stay.checked_out/0..2). The DLQ is empty and no WARNING-level posting logs were recorded. Sampled posting rows and outbox rows show published status with zero attempts and no duplicate correlation ids. So no points loss or duplicate was seen. The rebalance churn is still an incident: it is a repeated disruption to consumption and its cause is unknown. Missing: rebalance cause logs, rebalance metrics, runbook guidance.",
+    "hypotheses": [
+      {
+        "because": "Logs show repeated partition revoke/assign cycles on posting every ~3 seconds (log:258 to log:307), with partitions moving between assignments each cycle. This is consumer-group churn. Lag stays at 0 and no errors were logged, so the impact so far looks limited to instability.",
+        "code": "rebalance_storm"
+      },
+      {
+        "because": "The logs do not say why the group is rebalancing (no restart, heartbeat, or session-timeout message). Metrics and runbooks are not stored, and no recent config change was recorded. The cause therefore cannot be confirmed from this window.",
+        "code": "insufficient_evidence"
+      }
+    ],
+    "missing_evidence": [
+      "Why the consumer group rebalances: heartbeat or session-timeout logs, or the consumer instance list for posting-service.",
+      "Rebalance count and duration metrics. The metric tool reports these are not stored yet (Milestone 4).",
+      "Runbook guidance for rebalance storms. The runbook tool reports it is not stored yet.",
+      "Posting-side processing logs across the window, to confirm no message was processed twice around revocations."
+    ],
+    "recovery": {
+      "code": "none",
+      "preconditions": [
+        "A person should confirm the cause of the rebalances before any consumer action.",
+        "If the churn continues, consider a controlled consumer pause/resume, but only after confirming no in-flight postings are at risk."
+      ]
+    },
+    "summary": "The alert reflects real consumer-group churn on the posting service: partitions stay.checked_out/0-2 were revoked and reassigned roughly every 3 seconds for the 30-second window. Lag is zero, the DLQ is empty, and sampled postings and outbox rows look correct. No data loss was found, but the churn is still an incident to investigate, not noise."
+  },
+  "redactions": 0,
+  "retries": [],
+  "returned_ids": [
+    "lag:posting-service/stay.checked_out/0@20261128T141124",
+    "lag:posting-service/stay.checked_out/1@20261128T141124",
+    "lag:posting-service/stay.checked_out/2@20261128T141124",
+    "log:258",
+    "log:259",
+    "log:260",
+    "log:261",
+    "log:262",
+    "log:263",
+    "log:294",
+    "log:295",
+    "log:296",
+    "log:297",
+    "log:298",
+    "log:299",
+    "log:300",
+    "log:301",
+    "log:302",
+    "log:303",
+    "log:304",
+    "log:305",
+    "log:306",
+    "log:307",
+    "outbox:153",
+    "outbox:154",
+    "outbox:155",
+    "outbox:156",
+    "outbox:157",
+    "outbox:158",
+    "outbox:159",
+    "outbox:160",
+    "outbox:161",
+    "outbox:162",
+    "posting:02a391b5-865c-51c9-aa66-4ea0c92f1ca7",
+    "posting:032e3ad2-b6ff-51e2-a4a7-a28fac27241d",
+    "posting:0625fb20-d884-5430-a9ef-9f7face62d99",
+    "posting:082a0077-23b7-59d8-a782-1eded045b6e7",
+    "posting:2378572c-265d-5b70-8352-679f718d9bed",
+    "posting:29aa15e8-d08f-59ac-a7a0-af919a1cdeb9",
+    "posting:3354b7dc-324d-5e15-a8d0-9835537b89e9",
+    "posting:3e424dc6-c6fb-5af9-b7aa-fc706da35d2e",
+    "posting:43b43df8-cc4e-512b-b0e1-d8468dad46f8",
+    "posting:4e40e2dd-0740-55e0-ace3-226bd8f06ea7",
+    "posting:50ecaf21-a55c-5f09-9859-259465451f82",
+    "posting:510f6356-9b60-594a-b939-e07d2eb86b6e",
+    "posting:5559b6c6-8619-564d-98b7-85cf06b28cc1",
+    "posting:55e88574-9647-5077-b10b-4d84f16707de",
+    "posting:55fe2436-12cf-5147-a4c0-0ca251391b18",
+    "posting:56144007-ce88-5e6b-a503-b2471dd46ad9",
+    "posting:5effa13b-1f9c-5d41-b294-b559bd19b5eb",
+    "posting:62986b3e-7216-51f0-950e-43629c35ec93",
+    "posting:660f2a70-65a3-5e52-86ff-521ca0997c1f",
+    "posting:683f71b1-924a-5ada-8c85-f5395aaef1a0",
+    "posting:6f4a65e9-f532-5cd0-8811-92f242361f4a",
+    "posting:736fabbd-7128-5519-b0ad-e79cf9921f27",
+    "posting:75ffcb16-44ff-52ea-964f-4ca9640db94c",
+    "posting:7ec155b0-27bc-5661-a9da-c074eeeede0f",
+    "posting:86ce7246-a669-595a-b534-23b9a21b1395",
+    "posting:92b00fa0-5d2f-581d-acb2-46530e9d0d79",
+    "posting:9b80c215-d616-5ad2-81a2-3eec1af4765f",
+    "posting:9ec81399-9709-5a0b-ba27-2761f014d4e7",
+    "posting:a81c4124-b5b0-5c9f-aeb3-b04628e8682d",
+    "posting:ba5732d9-a0d9-5f6d-be4e-9e95192ef0c8",
+    "posting:bbf462cc-47b9-5df6-ace9-5a85d2a214a0",
+    "posting:c0723273-ed1e-5504-b61b-eb84cbf89da3",
+    "posting:c1483eef-71b8-5d2d-b059-caddf46b8800",
+    "posting:c2228f9d-ab43-5db9-b2e5-fec92773d45d",
+    "posting:d3034954-0b4b-55bd-81e7-fa71058a5723",
+    "posting:d5418d77-dab9-5117-be19-49ceca8af13f",
+    "posting:d68b73c4-d695-5087-9936-d57cfd2b74bb",
+    "posting:e8337b22-7bc3-5081-85cb-ef2b9c4ae49b",
+    "posting:f048ccc9-c93a-5a61-b08b-8a64231e0d09",
+    "posting:fbd7c4cf-5a65-5eea-9e14-dbbdbd1ee00d"
+  ],
+  "run_id": "live-dev-S14-pass2",
+  "scenario": "S14",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-28T14:10:54+00:00 to 2026-11-28T14:11:24.577988+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "93ffac03b45ffc96daa2557763c2af15431edfb2dfd96984038ebdcf112a8b27",
+          "tool_use_id": "toolu_0156CrGqBqFikeGpkC6Xnns8",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 5897,
+          "is_error": false,
+          "sha256": "15a3e2b5e0b18ffbe37d444e10bc96185bfccdb2eeb4e60cc35c798bad9ae3c2",
+          "tool_use_id": "toolu_01BQiHmvbJgf3qVewFpfCEmP",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1075,
+          "is_error": false,
+          "sha256": "d1a7f5d49a8732267dc9c3fd6fc3d0b98f5424305922bfa542e7e86b6cc6885a",
+          "tool_use_id": "toolu_01FUVEbsoZNByfysG3ws2d5n",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "35f4df568ef3a974d0f6a30a4228c86d3d1f9b09b138fce43f0580e29e810979",
+          "tool_use_id": "toolu_01NTPp8JLsppd4pKDFQfhDJ1",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 11.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 361,
+          "is_error": false,
+          "sha256": "cbeb515df5060040cafa3f665b45db53e8cfd3c416d93db455a3d86b2b06a869",
+          "tool_use_id": "toolu_01WmQopYf2ppnMjw1gxPCVcY",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "3a8a7db321af50d67b58af19b6f62eb82a1029e3be57d8068d83cab258bcf2bb",
+          "tool_use_id": "toolu_01P7WvGVLTL8zoziMhUSqMyP",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 358,
+          "is_error": false,
+          "sha256": "e9e9022c290007dde5c8b2ac4e1f42c2910abb39b7184ca2c048fdb8919de0ea",
+          "tool_use_id": "toolu_01JoD7mggGBE1PR2rzUzejCT",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 15296,
+          "is_error": false,
+          "sha256": "3490597b99cc94ef5e84330f089a3a16dd7e214dc3f06f218cf05c52dd7b20b8",
+          "tool_use_id": "toolu_01BpPFGyfXGQ6YpTRHBXYDmt",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 10.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "78d00877ff9b1132fd63fbae0da9185e0cf445ed2d367c676e73bb06f5660e16",
+          "tool_use_id": "toolu_018cbVHWnHBNVh2fx7PZMgvk",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 9.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 13.563,
+  "without_planted_text": false
+}
