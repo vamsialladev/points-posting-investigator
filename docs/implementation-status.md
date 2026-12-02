@@ -6,6 +6,9 @@
   Amendments 5 to 9 are registered before M9, each in its own commit, and the scorer uses 5 and 6. The dev sanity
   re-run after amendments 7 and 8 is built (`live_dev --after-amendments`, dry run only) and waits for the owner's
   key and "machine is free". The freeze comes after it, before any held-out run.
+- **Later on 2026-12-01:** the sanity re-run is done (57 runs, $0.39; Phase 7 in total **$0.78 of $3**; NOT
+  evidence) and the freeze is committed (`benchmarks/freeze.lock.json`). The freeze waits on the owner's decision
+  about amendment 8's side effect (answers refused for length 6 → 35) before it merges.
 - **Earlier (2026-11-30):** Phase 7's live provider and runner were built and proved with a dry run (ADR-0030).
   - Phase 4: the investigator, its run records and GenAI spans. Phase 5: human-approved replay (ADR-0027 to
     ADR-0029). Phase 6: the mock evaluation of the 18 dev incidents (`benchmarks/results/mock/`).

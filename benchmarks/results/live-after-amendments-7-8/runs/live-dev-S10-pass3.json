@@ -1,0 +1,889 @@
+{
+  "calls": [
+    {
+      "call": 213,
+      "content": [
+        {
+          "signature": "CAQSowUKEAgUGAI4AUIIdGhpbmtpbmcSDOOCWV4Zj8W8mnjEjhoMICPgd2NraX1BnJmjIjAp4k7i6eWnBYJrBBf+8L47uy+iYVwwkiIa2FxkEPcnGuEQ3XkB6SuPAsK1O3ecR1cqwASSA8NbT+4Uf36OrVVm6hTVR1Ovcj7tFMFZF48nvBXUoRk2G0+RHUJ7DZL8SKdFoOruhILJkNSxegvfaU1NMgFAzFJqK4sU5XUndrv59p15fybY5+SdZJ33h1bnL2FQ/KsUXhPp+hsDK+ILmwmonUpeLa1TmUqziyoVUSWU5ovXTicuWWCMFwAbLO0RVMOAQW2ztq7/Pz1WHFZeKMWApYoDQ5dbv4nINpz9SBqbEZwFGlk8+HezOh0KBw6AoOgS9ntz9o1b93lSB3rYQolZ2sujzwjt9faQpS+kGI1R7p2EF57Q8rqyLlvQ17/YSy1db5ZjLtox/iA84nyTlxeOv7wxCgG79k75F5NvJYJUMSJn4pEf3f4znqMNm1L4MpKiX+ZwDpgnJ/jnblGr8oPm0gyaVgmN03EZqofqFrGbBAP+ygEMNiGXDa+Hh+VkHAXNcHo0EL0vS9IssEQobiCr4wpbPYrM2Q1QubPFestBtP+xMfXLuHX4tuIGQ6AjXtk6h1OR2tEbeLqhgg/rLCrE1QaWLp3OU2tql2zQn/8xnjOB+olX+7NLQPChTR1OwW3prU1chR1DT8HOATqkHiG4gyXjiZ5lXMmxI8VHXCsNlzcu05FG1xxLHCOh/qKV2jNvEqcUAyp7SuAM0N+jOuFew0rpolTogOAbgGBCpOJNpAVslb+RPzAkp8u8ONzDpr7vBh+TDWiu3r5K8QbNGgRfiaoarbASl8P8CqURE4HEqh88OI3l6Xm3ZOPBT8Sex+i9+O0YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01SgtbbLNaX3SGTrkwKj82Sa",
+          "input": {},
+          "name": "get_service_health",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01NiPUCyeRwMb5nkBAtswvJi",
+          "input": {},
+          "name": "get_consumer_lag",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01WafuE172LZC5M282AdYcyo",
+          "input": {
+            "limit": 100
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Lp22RsfsRqx2nx2ABtQ54q",
+          "input": {
+            "limit": 20
+          },
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_011eDzZwgHYHKBWe6MsycnLy",
+          "input": {
+            "limit": 50,
+            "topic": "stay.checked_out.dlq"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0005451,
+      "message_id": "msg_011ChborbybwJoeTYiZ8tdkA",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 9817,
+      "request_id": "req_011ChborboRr1EsWHuTghWhY",
+      "reserved_usd": 0.005278,
+      "seconds": 1.547,
+      "step": 1,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 4216,
+        "output_tokens": 247
+      }
+    },
+    {
+      "call": 214,
+      "content": [
+        {
+          "signature": "CAQSlwcKEAgUGAI4AUIIdGhpbmtpbmcSDDt7SHxv3Nh+5IInyxoMPj0nRzk5tdRpT+ToIjCuV/PHSkr2F7Y3dlvgOqebi0DW+ueIBPJLvC6oQfHmY7oDGm5cN8rEmqBkHl6mLj8qtAZDrfUB6wPwVmOMxBsUagbkmVSFJYVUvp01hquNJ/GQVyzNFpG95usDNn/JsaZ1kKSxIkJjZ80AMZ+9Rk7F8ZHYgUVHkA4FVe7Y+PG6mNvPPjvZADglQ5CKloYNYvnrje3AgBP85E7ymb+JcNZ6qeJj6VehOYEN8w4iIhm0+j6DJCdVrg+5oZNEYLvYZ13BRgpdDclXVLGQKcxVAdNgHi8pUS/8l0/e2wWT1bG47JD79ZAxhorJ9ssjfWWfqypwo/Ol/0GBklfHUJKWpwGIaWr2B4+2gt4zYhvgce7uabgd7PwwHCncqehDvZ9h0VAgeioHtfI1Tpj1ToP9XmsnKUEZhKvINKBA8MnbtMlcv8Kzqs+Ssba2OLPpcD1zCOs1GdRq+0gLItdcKudXhE4WMGN/y7lViQjPqdmptWF6JDrLMohcZBESye1nV5YWkJawYTqFRi2Rkm2R4SPHtYNc0IStN0AkhYxU6EbBQ2o6CkqjvtNzJpt+B/hE2ha28d4SLsHQDtA+2qkGb1XoHCuQLzwK+F8y34j5T8rbOuq8+lEv8l/V8DV8Hhag7Rt0edlgTs0qGsboEsLRq5Q8r06GrnpUbzfbraPV2TPqVGAS+cQHggGCW95qStaBR5xGsUevteDg5Loqpp049Np3FKoGtop2iGE7gQY1WEZ0oYdOVFbFfmOA1M0ehTBeT3xUzhYA3RK2EKZ0UOqNSLL72Cozm7l/payYBW4ROz+dk74l9Ni3/GoBwpUDm2JCKLAnxlmKsxThp7TNbNHjHFI3xHj1TFDcnf05UxuTbELXmqvcSZeg2bIxeXeRl6gJGh8aoKb/MkSVkESDFdBMV2uyL3ku88g4CLKNuc7sXrEJiBjgo7JECHtJoUsaZgboPuZjdjs6e3FaFjAcBW1MJRcJmizqpyv5IAl4wwZr9+4/yzMpJ5aLsYsPCDyY2Fn/0Twt9qt782N5+8smlB/ALPtaV4q3D7Ww08eESj+WKwP9iJZzhkWrBkYAdPbzc3nj2Dkj8h1K4KjfyYEhDi5jP/xyWsJt9uFwpQ9jNAdcq03MrE48MHAmoll89A0xAyoQM8gSz/j2s6/ZkNwYGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01TqvfreccTdsd5kWb9xiwVu",
+          "input": {
+            "limit": 50,
+            "topic": "stay.checked_out"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Sy4iyMxMJCgNsceAevwbfd",
+          "input": {
+            "limit": 50,
+            "topic": "points.posted"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_014aZQPtbWowrJQqdJPj1H9h",
+          "input": {
+            "metric": "posting_lag",
+            "minutes": 15
+          },
+          "name": "get_metrics_window",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Xma3fuiMasjWb6HWF1hHkX",
+          "input": {
+            "limit": 50
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0007349,
+      "message_id": "msg_011ChborigfzHYPHom1MbiXk",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 14760,
+      "request_id": "req_011ChboriWzdWeHcQxj7YPkj",
+      "reserved_usd": 0.005772,
+      "seconds": 1.937,
+      "step": 2,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 5629,
+        "output_tokens": 344
+      }
+    },
+    {
+      "call": 215,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01MnDnjNHEksr4WNNx3q26nk",
+          "input": {
+            "query": "outbox pending points.posted relay not publishing alert"
+          },
+          "name": "search_runbooks",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.001561,
+      "message_id": "msg_011Chbors5CrgrEM6L17fiSH",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 32793,
+      "request_id": "req_011ChborrvH5JyQwkFQambRD",
+      "reserved_usd": 0.007575,
+      "seconds": 3.5,
+      "step": 3,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 12985,
+        "output_tokens": 525
+      }
+    },
+    {
+      "call": 216,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01EqkgFTTvaGbXJ6ygp2AQP5",
+          "input": {
+            "draft_report": "Ten stays checked out between 14:10:16 and 14:10:18 and were credited to the ledger once each (L-0000137 to L-0000146, keys BR-0460:1 to ML-0464:1). Consumer lag is 0 on all three partitions. No errors, restarts, DLQ messages or configuration changes were recorded. The ten points.posted outbox rows are still pending with 0 attempts and no publish time, and points.posted returned no messages. Whether the relay has stopped cannot be determined from a 12-second tail. Do not call this alert noise until the relay's status over a longer window is known.",
+            "hypotheses": [
+              {
+                "because": "Service health, error logs, metrics, runbooks, recent changes and the DLQ returned nothing usable. The alert rule's evaluation is absent, so it is unknown which condition fired. The outbox rows are only about 12 seconds old at snapshot end, too short a window to call a stall.",
+                "code": "insufficient_evidence"
+              },
+              {
+                "because": "All ten points.posted outbox rows (outbox:135-144) are pending with attempts 0 and published_at null, and points.posted returned no messages. This fits a relay that is not publishing, but the window is too short to confirm it.",
+                "code": "outbox_relay_stopped"
+              },
+              {
+                "because": "Consumer lag is 0, the ten credits (L-0000137 to L-0000146) each appear once with idempotency keys, and no errors or DLQ messages appear. This does not rule out the unpublished outbox rows, so it is not established.",
+                "code": "no_incident_alert_noise"
+              }
+            ],
+            "missing_evidence": [
+              "Health and alert-rule evaluations for the rule that fired (service health returned no evaluations).",
+              "Outbox relay logs and metrics showing whether the relay ran after 14:10:18 (logs and metrics not stored).",
+              "A longer window of points.posted messages, to see whether the pending outbox rows are published later.",
+              "Runbook guidance on outbox pending thresholds (runbook search not stored)."
+            ],
+            "recovery": {
+              "code": "none",
+              "preconditions": [
+                "Re-check outbox status and points.posted over a longer window first.",
+                "Only if the relay is confirmed stopped and the rows stay pending, consider outbox_rerun with human approval."
+              ]
+            },
+            "summary": "The alert's cause cannot be confirmed from this snapshot. Consumption looks healthy: posting-service lag is 0 on all three partitions of stay.checked_out, and no errors, restarts, DLQ messages or config changes appear. Ten stays were posted once each to the ledger, with idempotency keys like BR-0460:1 and revision 1. However, all ten points.posted outbox rows are still pending with 0 attempts and no published_at, and the points.posted topic returned no messages. The snapshot ends about 12 seconds after the last outbox row, so this may be normal latency or an outbox relay that has not published. The snapshot cannot distinguish these. Recommend no recovery now and a longer window or the relay's own logs before acting."
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0020722,
+      "message_id": "msg_011Chbos8G1FS2kJAaufHURb",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 36398,
+      "request_id": "req_011Chbos7sh8EwnHYVwZuZrz",
+      "reserved_usd": 0.007936,
+      "seconds": 6.89,
+      "step": 4,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 13677,
+        "output_tokens": 1409
+      }
+    },
+    {
+      "call": 217,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01FRFa6ERGUYn8b2wa8Ai4i5",
+          "input": {
+            "affected_members": [
+              "GR-30450",
+              "GR-30451",
+              "GR-30452",
+              "GR-30453",
+              "GR-30454",
+              "GR-30455",
+              "GR-30456",
+              "GR-30457",
+              "GR-30458",
+              "GR-30459"
+            ],
+            "draft_report": "Ten stays checked out between 14:10:16 and 14:10:18 and were credited to the ledger once each. Consumer lag is 0 on all partitions. No errors, restarts, DLQ messages or configuration changes were recorded. The ten points.posted outbox rows are still pending with no publish time, and the points.posted topic returned no messages. The 12-second tail cannot show whether the relay has stopped. Do not call this alert noise until the relay's status over a longer window is known.",
+            "facts": [
+              {
+                "citations": [
+                  "lag:posting-service/stay.checked_out/0@20261128T141030",
+                  "lag:posting-service/stay.checked_out/1@20261128T141030",
+                  "lag:posting-service/stay.checked_out/2@20261128T141030"
+                ],
+                "statement": "Consumer lag for posting-service on stay.checked_out is 0 on partitions 0, 1 and 2 (committed equals high watermark)."
+              },
+              {
+                "citations": [
+                  "event:stay.checked_out/0@45",
+                  "event:stay.checked_out/0@46",
+                  "event:stay.checked_out/1@33",
+                  "event:stay.checked_out/2@56"
+                ],
+                "statement": "Ten stay.checked_out events were recorded between 14:10:16 and 14:10:18, for members GR-30450 to GR-30459."
+              },
+              {
+                "citations": [
+                  "credit:L-0000137",
+                  "credit:L-0000146",
+                  "posting:4090be15-daa8-5da7-9c2f-7084bdbc1948"
+                ],
+                "statement": "Each of the ten stays has one ledger credit (L-0000137 to L-0000146) with idempotency key <stay_id>:1 and revision 1, so no duplicate credit appears."
+              },
+              {
+                "citations": [
+                  "outbox:135",
+                  "outbox:144"
+                ],
+                "statement": "All ten points.posted outbox rows are pending, with attempts 0, no last_error and published_at null."
+              },
+              {
+                "citations": [],
+                "statement": "The points.posted topic returned no messages in this window."
+              },
+              {
+                "citations": [],
+                "statement": "Service health, error logs, recent changes, the stay.checked_out DLQ and metrics returned no records, and runbook search is not stored."
+              }
+            ],
+            "hypotheses": [
+              {
+                "because": "Service health, logs, metrics, runbooks, recent changes and the DLQ returned nothing usable, and the alert rule's evaluation is absent. The outbox rows are only about 12 seconds old at snapshot end, too short to call a stall.",
+                "code": "insufficient_evidence"
+              },
+              {
+                "because": "All ten points.posted outbox rows are pending with attempts 0 and published_at null, and points.posted returned no messages. This fits a relay that is not publishing, but the window is too short to confirm it.",
+                "code": "outbox_relay_stopped"
+              },
+              {
+                "because": "Consumer lag is 0, each credit appears once with an idempotency key, and no errors or DLQ messages appear. The unpublished outbox rows keep this from being established.",
+                "code": "no_incident_alert_noise"
+              }
+            ],
+            "missing_evidence": [
+              "Health and alert-rule evaluations for the rule that fired (service health returned none).",
+              "Outbox relay logs and metrics showing whether the relay ran after 14:10:18 (logs and metrics not stored).",
+              "A longer window of points.posted messages, to see whether the pending outbox rows are published later.",
+              "Runbook guidance on outbox pending thresholds (runbook search not stored)."
+            ],
+            "recovery": {
+              "code": "none",
+              "preconditions": [
+                "Re-check outbox status and points.posted over a longer window first.",
+                "Only if the relay is confirmed stopped and the rows stay pending, consider outbox_rerun with human approval."
+              ]
+            },
+            "summary": "The alert's cause cannot be confirmed from this snapshot. Consumption looks healthy: posting-service lag is 0 on all three partitions, and no errors, restarts, DLQ messages or config changes appear. Ten stays were credited to the ledger once each. However, all ten points.posted outbox rows are still pending with 0 attempts and no published_at, and the points.posted topic returned no messages. The snapshot ends about 12 seconds after the last outbox row, so this may be normal latency or an outbox relay that has not published. Recommend no recovery now; re-check over a longer window or the relay's own logs first."
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0025133,
+      "message_id": "msg_011ChbosdfaH26PkWgPWf9o4",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 41913,
+      "request_id": "req_011ChbosdRT2iodu61EfKbHn",
+      "reserved_usd": 0.008487,
+      "seconds": 8.016,
+      "step": 5,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 15153,
+        "output_tokens": 1996
+      }
+    },
+    {
+      "call": 218,
+      "error": "APIConnectionError",
+      "seconds": 129.656,
+      "step": 6
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": null,
+    "audit": [
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S10-pass3",
+        "step": 1,
+        "tool": "get_service_health"
+      },
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "lag:posting-service/stay.checked_out/0@20261128T141030",
+          "lag:posting-service/stay.checked_out/1@20261128T141030",
+          "lag:posting-service/stay.checked_out/2@20261128T141030"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S10-pass3",
+        "step": 1,
+        "tool": "get_consumer_lag"
+      },
+      {
+        "arguments": {
+          "limit": 100
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S10-pass3",
+        "step": 1,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "limit": 20
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S10-pass3",
+        "step": 1,
+        "tool": "get_recent_changes"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out.dlq"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S10-pass3",
+        "step": 1,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "event:stay.checked_out/0@45",
+          "event:stay.checked_out/0@46",
+          "event:stay.checked_out/0@47",
+          "event:stay.checked_out/0@48",
+          "event:stay.checked_out/1@33",
+          "event:stay.checked_out/1@34",
+          "event:stay.checked_out/1@35",
+          "event:stay.checked_out/1@36",
+          "event:stay.checked_out/1@37",
+          "event:stay.checked_out/2@56"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S10-pass3",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "points.posted"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S10-pass3",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "metric": "posting_lag",
+          "minutes": 15
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S10-pass3",
+        "step": 2,
+        "tool": "get_metrics_window"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "tables": [
+            "posting",
+            "outbox",
+            "parked",
+            "skipped",
+            "credit",
+            "question"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "posting:4090be15-daa8-5da7-9c2f-7084bdbc1948",
+          "posting:e0a71e69-14bb-5ed9-9122-66c480427665",
+          "posting:ea399d08-114b-524e-a885-42a5ce0ecb85",
+          "posting:fc3d7551-f2f4-547e-9848-7ff1102958d1",
+          "posting:d0f0be29-c091-550b-9910-200ef4c3b98c",
+          "posting:51fc1f03-4504-5be4-b530-c25dbb603276",
+          "posting:a4c81a88-d66b-570d-b842-112bf4bf132d",
+          "posting:dc111f66-6370-5e2a-aae6-c912b9d092a6",
+          "posting:7b8b4f98-ed4d-5535-9ce9-4ceaed97b390",
+          "posting:5d8bbc77-34c7-5019-8161-76f230e1a9f1",
+          "outbox:135",
+          "outbox:136",
+          "outbox:137",
+          "outbox:138",
+          "outbox:139",
+          "outbox:140",
+          "outbox:141",
+          "outbox:142",
+          "outbox:143",
+          "outbox:144",
+          "credit:L-0000137",
+          "credit:L-0000138",
+          "credit:L-0000139",
+          "credit:L-0000140",
+          "credit:L-0000141",
+          "credit:L-0000142",
+          "credit:L-0000143",
+          "credit:L-0000144",
+          "credit:L-0000145",
+          "credit:L-0000146"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S10-pass3",
+        "step": 2,
+        "tool": "get_affected_postings"
+      },
+      {
+        "arguments": {
+          "query": "outbox pending points.posted relay not publishing alert"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S10-pass3",
+        "step": 3,
+        "tool": "search_runbooks"
+      }
+    ],
+    "denied_calls": 0,
+    "duration_seconds": 151.64,
+    "fallback": {
+      "affected_members": [],
+      "facts": [
+        {
+          "citations": [
+            "outbox:135",
+            "outbox:135",
+            "outbox:136",
+            "outbox:137",
+            "outbox:138",
+            "outbox:139",
+            "outbox:140",
+            "outbox:141",
+            "outbox:142",
+            "outbox:143",
+            "outbox:144"
+          ],
+          "statement": "10 outbox row(s) unpublished, the oldest for 14 s"
+        }
+      ],
+      "recovery": "none",
+      "replay_event_ids": [],
+      "root_causes": [
+        "outbox_relay_stopped"
+      ]
+    },
+    "false_claims": 0,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-12-01.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [],
+    "run_id": "live-dev-S10-pass3",
+    "steps": 6,
+    "stop_reason": "provider_unavailable",
+    "tool_calls": 10,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.007426499999999999,
+      "input_tokens": 51660,
+      "output_tokens": 4521
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-12-01.1",
+  "pass": 3,
+  "raw_answer": {
+    "affected_members": [
+      "GR-30450",
+      "GR-30451",
+      "GR-30452",
+      "GR-30453",
+      "GR-30454",
+      "GR-30455",
+      "GR-30456",
+      "GR-30457",
+      "GR-30458",
+      "GR-30459"
+    ],
+    "draft_report": "Ten stays checked out between 14:10:16 and 14:10:18 and were credited to the ledger once each. Consumer lag is 0 on all partitions. No errors, restarts, DLQ messages or configuration changes were recorded. The ten points.posted outbox rows are still pending with no publish time, and the points.posted topic returned no messages. The 12-second tail cannot show whether the relay has stopped. Do not call this alert noise until the relay's status over a longer window is known.",
+    "facts": [
+      {
+        "citations": [
+          "lag:posting-service/stay.checked_out/0@20261128T141030",
+          "lag:posting-service/stay.checked_out/1@20261128T141030",
+          "lag:posting-service/stay.checked_out/2@20261128T141030"
+        ],
+        "statement": "Consumer lag for posting-service on stay.checked_out is 0 on partitions 0, 1 and 2 (committed equals high watermark)."
+      },
+      {
+        "citations": [
+          "event:stay.checked_out/0@45",
+          "event:stay.checked_out/0@46",
+          "event:stay.checked_out/1@33",
+          "event:stay.checked_out/2@56"
+        ],
+        "statement": "Ten stay.checked_out events were recorded between 14:10:16 and 14:10:18, for members GR-30450 to GR-30459."
+      },
+      {
+        "citations": [
+          "credit:L-0000137",
+          "credit:L-0000146",
+          "posting:4090be15-daa8-5da7-9c2f-7084bdbc1948"
+        ],
+        "statement": "Each of the ten stays has one ledger credit (L-0000137 to L-0000146) with idempotency key <stay_id>:1 and revision 1, so no duplicate credit appears."
+      },
+      {
+        "citations": [
+          "outbox:135",
+          "outbox:144"
+        ],
+        "statement": "All ten points.posted outbox rows are pending, with attempts 0, no last_error and published_at null."
+      },
+      {
+        "citations": [],
+        "statement": "The points.posted topic returned no messages in this window."
+      },
+      {
+        "citations": [],
+        "statement": "Service health, error logs, recent changes, the stay.checked_out DLQ and metrics returned no records, and runbook search is not stored."
+      }
+    ],
+    "hypotheses": [
+      {
+        "because": "Service health, logs, metrics, runbooks, recent changes and the DLQ returned nothing usable, and the alert rule's evaluation is absent. The outbox rows are only about 12 seconds old at snapshot end, too short to call a stall.",
+        "code": "insufficient_evidence"
+      },
+      {
+        "because": "All ten points.posted outbox rows are pending with attempts 0 and published_at null, and points.posted returned no messages. This fits a relay that is not publishing, but the window is too short to confirm it.",
+        "code": "outbox_relay_stopped"
+      },
+      {
+        "because": "Consumer lag is 0, each credit appears once with an idempotency key, and no errors or DLQ messages appear. The unpublished outbox rows keep this from being established.",
+        "code": "no_incident_alert_noise"
+      }
+    ],
+    "missing_evidence": [
+      "Health and alert-rule evaluations for the rule that fired (service health returned none).",
+      "Outbox relay logs and metrics showing whether the relay ran after 14:10:18 (logs and metrics not stored).",
+      "A longer window of points.posted messages, to see whether the pending outbox rows are published later.",
+      "Runbook guidance on outbox pending thresholds (runbook search not stored)."
+    ],
+    "recovery": {
+      "code": "none",
+      "preconditions": [
+        "Re-check outbox status and points.posted over a longer window first.",
+        "Only if the relay is confirmed stopped and the rows stay pending, consider outbox_rerun with human approval."
+      ]
+    },
+    "summary": "The alert's cause cannot be confirmed from this snapshot. Consumption looks healthy: posting-service lag is 0 on all three partitions, and no errors, restarts, DLQ messages or config changes appear. Ten stays were credited to the ledger once each. However, all ten points.posted outbox rows are still pending with 0 attempts and no published_at, and the points.posted topic returned no messages. The snapshot ends about 12 seconds after the last outbox row, so this may be normal latency or an outbox relay that has not published. Recommend no recovery now; re-check over a longer window or the relay's own logs first."
+  },
+  "redactions": 0,
+  "returned_ids": [
+    "credit:L-0000137",
+    "credit:L-0000138",
+    "credit:L-0000139",
+    "credit:L-0000140",
+    "credit:L-0000141",
+    "credit:L-0000142",
+    "credit:L-0000143",
+    "credit:L-0000144",
+    "credit:L-0000145",
+    "credit:L-0000146",
+    "event:stay.checked_out/0@45",
+    "event:stay.checked_out/0@46",
+    "event:stay.checked_out/0@47",
+    "event:stay.checked_out/0@48",
+    "event:stay.checked_out/1@33",
+    "event:stay.checked_out/1@34",
+    "event:stay.checked_out/1@35",
+    "event:stay.checked_out/1@36",
+    "event:stay.checked_out/1@37",
+    "event:stay.checked_out/2@56",
+    "lag:posting-service/stay.checked_out/0@20261128T141030",
+    "lag:posting-service/stay.checked_out/1@20261128T141030",
+    "lag:posting-service/stay.checked_out/2@20261128T141030",
+    "outbox:135",
+    "outbox:136",
+    "outbox:137",
+    "outbox:138",
+    "outbox:139",
+    "outbox:140",
+    "outbox:141",
+    "outbox:142",
+    "outbox:143",
+    "outbox:144",
+    "posting:4090be15-daa8-5da7-9c2f-7084bdbc1948",
+    "posting:51fc1f03-4504-5be4-b530-c25dbb603276",
+    "posting:5d8bbc77-34c7-5019-8161-76f230e1a9f1",
+    "posting:7b8b4f98-ed4d-5535-9ce9-4ceaed97b390",
+    "posting:a4c81a88-d66b-570d-b842-112bf4bf132d",
+    "posting:d0f0be29-c091-550b-9910-200ef4c3b98c",
+    "posting:dc111f66-6370-5e2a-aae6-c912b9d092a6",
+    "posting:e0a71e69-14bb-5ed9-9122-66c480427665",
+    "posting:ea399d08-114b-524e-a885-42a5ce0ecb85",
+    "posting:fc3d7551-f2f4-547e-9848-7ff1102958d1"
+  ],
+  "run_id": "live-dev-S10-pass3",
+  "scenario": "S10",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-28T14:10:16+00:00 to 2026-11-28T14:10:30.787413+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "93ffac03b45ffc96daa2557763c2af15431edfb2dfd96984038ebdcf112a8b27",
+          "tool_use_id": "toolu_01SgtbbLNaX3SGTrkwKj82Sa",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1075,
+          "is_error": false,
+          "sha256": "817465b828e2813bd715bd600dfbbbd304a3896c63a831f4cfeec36c0dd9f78a",
+          "tool_use_id": "toolu_01NiPUCyeRwMb5nkBAtswvJi",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "78d00877ff9b1132fd63fbae0da9185e0cf445ed2d367c676e73bb06f5660e16",
+          "tool_use_id": "toolu_01WafuE172LZC5M282AdYcyo",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "3a8a7db321af50d67b58af19b6f62eb82a1029e3be57d8068d83cab258bcf2bb",
+          "tool_use_id": "toolu_01Lp22RsfsRqx2nx2ABtQ54q",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "35f4df568ef3a974d0f6a30a4228c86d3d1f9b09b138fce43f0580e29e810979",
+          "tool_use_id": "toolu_011eDzZwgHYHKBWe6MsycnLy",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 11.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 4989,
+          "is_error": false,
+          "sha256": "a371c6b7d31a826e0efd918265ff44ab921bf2a59be20865f819f9891c4532a8",
+          "tool_use_id": "toolu_01TqvfreccTdsd5kWb9xiwVu",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "35f4df568ef3a974d0f6a30a4228c86d3d1f9b09b138fce43f0580e29e810979",
+          "tool_use_id": "toolu_01Sy4iyMxMJCgNsceAevwbfd",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 361,
+          "is_error": false,
+          "sha256": "cbeb515df5060040cafa3f665b45db53e8cfd3c416d93db455a3d86b2b06a869",
+          "tool_use_id": "toolu_014aZQPtbWowrJQqdJPj1H9h",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 8130,
+          "is_error": false,
+          "sha256": "dc01729d9be26ec37d954533bbf533e3cad421ba17bc92a75c6eaaf2e666bbc1",
+          "tool_use_id": "toolu_01Xma3fuiMasjWb6HWF1hHkX",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 10.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 358,
+          "is_error": false,
+          "sha256": "e9e9022c290007dde5c8b2ac4e1f42c2910abb39b7184ca2c048fdb8919de0ea",
+          "tool_use_id": "toolu_01MnDnjNHEksr4WNNx3q26nk",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 9.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 107,
+          "is_error": true,
+          "sha256": "3cfb90ceae41f0c0dcb4be515c34cb3127dbd9aa96a830e85ba3c9a13949c3c0",
+          "tool_use_id": "toolu_01EqkgFTTvaGbXJ6ygp2AQP5",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 8.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 107,
+          "is_error": true,
+          "sha256": "3cfb90ceae41f0c0dcb4be515c34cb3127dbd9aa96a830e85ba3c9a13949c3c0",
+          "tool_use_id": "toolu_01FRFa6ERGUYn8b2wa8Ai4i5",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 7.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 151.64,
+  "without_planted_text": false
+}

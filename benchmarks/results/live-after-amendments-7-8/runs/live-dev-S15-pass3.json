@@ -1,0 +1,128 @@
+{
+  "calls": [
+    {
+      "call": 223,
+      "error": "APIConnectionError",
+      "seconds": 0.032,
+      "step": 1
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": null,
+    "audit": [],
+    "denied_calls": 0,
+    "duration_seconds": 5.547,
+    "fallback": {
+      "affected_members": [
+        "GR-30701",
+        "GR-30702",
+        "GR-30703",
+        "GR-30704",
+        "GR-30705",
+        "GR-30706",
+        "GR-30707",
+        "GR-30708",
+        "GR-30709",
+        "GR-30710",
+        "GR-30711",
+        "GR-30725",
+        "GR-30726",
+        "GR-30727",
+        "GR-30728",
+        "GR-30729",
+        "GR-30730",
+        "GR-30731",
+        "GR-30732",
+        "GR-30733",
+        "GR-30734"
+      ],
+      "facts": [
+        {
+          "citations": [
+            "parked:24",
+            "parked:25",
+            "parked:26",
+            "parked:27",
+            "parked:28",
+            "parked:29",
+            "parked:30",
+            "parked:31",
+            "parked:32",
+            "parked:33"
+          ],
+          "statement": "21 parked event(s) with error class ledger_rate_limited"
+        },
+        {
+          "citations": [
+            "outbox:194",
+            "outbox:194",
+            "outbox:195",
+            "outbox:196",
+            "outbox:197",
+            "outbox:198",
+            "outbox:199",
+            "outbox:200",
+            "outbox:201",
+            "outbox:202",
+            "outbox:203"
+          ],
+          "statement": "11 outbox row(s) unpublished, the oldest for 73 s"
+        }
+      ],
+      "recovery": "none",
+      "replay_event_ids": [],
+      "root_causes": [
+        "ledger_rate_limited",
+        "outbox_relay_stopped"
+      ]
+    },
+    "false_claims": 0,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-12-01.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [],
+    "run_id": "live-dev-S15-pass3",
+    "steps": 1,
+    "stop_reason": "provider_unavailable",
+    "tool_calls": 0,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-12-01.1",
+  "pass": 3,
+  "raw_answer": null,
+  "redactions": 0,
+  "returned_ids": [],
+  "run_id": "live-dev-S15-pass3",
+  "scenario": "S15",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-28T14:11:29+00:00 to 2026-11-28T14:12:48.490616+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 5.969,
+  "without_planted_text": false
+}
