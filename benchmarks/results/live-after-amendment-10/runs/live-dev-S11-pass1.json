@@ -1,0 +1,676 @@
+{
+  "calls": [
+    {
+      "call": 40,
+      "content": [
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Vd47XS2KPsTJhvcAtPEEEM",
+          "input": {},
+          "name": "get_service_health",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Gp3eDfhbScqwAtS6GFUp5C",
+          "input": {},
+          "name": "get_consumer_lag",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01HXDkhxDevadkgSMd9oSYwj",
+          "input": {
+            "level": "ERROR"
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01D5CY9MpW3hjYjkt6z8mSFt",
+          "input": {
+            "topic": "stay.checked_out.dlq"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0005489,
+      "message_id": "msg_011ChcCmWSGPtxAmxtnpCnQw",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 11270,
+      "request_id": "req_011ChcCmWJpRNaXpsqKGB4gx",
+      "reserved_usd": 0.005423,
+      "seconds": 2.281,
+      "step": 1,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 4694,
+        "output_tokens": 159
+      }
+    },
+    {
+      "call": 41,
+      "content": [
+        {
+          "signature": "CAQSzQcKEAgUGAI4AUIIdGhpbmtpbmcSDJ175mp8bsxtWwDXRxoMLiC9DgsMsCiCjkJkIjCIXOeolluE1sWllHXLLky8gTLsCAI2Zsy1yHKD/gOZXEHIv83lS3SAUmW3fS0RySEq6galV6unev8ES5lCwcjhrXhsIgw6eaHDm9dcq094lda+mWLTsn9UEIchFogipzSzrzwiw1kxk4eBFuj/x7S5hMqpm6irm40DUWSPm2ZrvXOX6CKALWbHdGfkT/vYSkehYfmr42InlAZqNpZjiKaLB7DYRjC7X/Fj7wCZv1YVrcrh1ESDjuL7oDUQfVbGozMKvS9krMvK2NRWNSZd7PqtOn5RMKtWjf0ghPJugjJ0tGW4Q56claLsTUybYLn979dtXL/Iy8lYDxihJTCfFjqUSJZ1Jfs+VXqNlJDNZl8hsvEo1ERsB7SOBJ+0Dy/SxrLBGSp2VA+Uv8QesXS8Q1gGAplP4dOrZNOClyNO53+xYTQ9TtZg/wqfBubsrlQ+byhAPU5W1bjd4uHN/n3HvW/gKN9qZL3g4K6hjBNw6Sr1u0M4Rrd1qNS6e3Pq4jbnKSRZrhbpXiK8SrQ0GmAnH5+Bs9ZCsRDdRa5+z2LJCWCcsT5hYJ8l3UwtoIiDrM3LavYejROG9bFCovw7UNuw13gP4r38u4ZklnjbADI9B58AFOI1TYHH0gBly2BX9XOj9uaQZAJJePo1dgo8Vgrk+ckZMeRmAkZmplDpkJdhD0x6dCIh0JGxJf/+yh64zXYJ+P3+UT2jrP4Vj0+RgUfsGhD1gHnXstfJTUilJNKrqdgVvv7oY+qoh+TKXBU0KUE21eoLWl68tDTBjJG89nh6ej48ff2fPiXYo3IuzYiNCnlW+gPZvBS2y8ZgdDMukjPHttqA3d5h89ysRwfok9dmMBVgOiOLXCtCcZwsflEelChR26jqUQtbj+4BkwuRV7rNIvw17i6L3aadVvqxwgkqQ5qSzgL1O0wj7KOuIyma9H18xg3u1UJ333GXQOSjz1cRxglUAUYiFD33//0plMFTwLoZyfO24lbYQzVR3iLym9h/VhyaFsdUYz+uivhh0aCPfgwHh84QII7x6JLmUhLweAmRXblmAX5YR5ZfXkvOTT6GDifLPwRHq34ESOxtxIfw1NqHNpv35xbH/SK+QWF+8/UW80cJz2Snp0+rNEJyb8Fj+hHKgaJY63BR9odw5cFkpzVmjgIzXJZ4thzRbb8D0juyiggAy1hK32aEtiwKdG4I+iIafEGfttfsf3FEj/oBJyNbQFtDf8bjRajD1x5LGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_012YCNXMNHx7AZEZ8hR86kyZ",
+          "input": {
+            "member_number": "GR-30500",
+            "topic": "stay.checked_out"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01GUCVv86KV9oG1Qiw5KsHgN",
+          "input": {
+            "stay_id": "BR-0500"
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_011EaA2MUUCm8zbvTiP7Ug79",
+          "input": {},
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01DywDfjHZtFzUi9WLTFtAWp",
+          "input": {
+            "metric": "posting.skipped"
+          },
+          "name": "get_metrics_window",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.000791,
+      "message_id": "msg_011ChcCmgC9JwAGjUT7RVT9X",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 15550,
+      "request_id": "req_011ChcCmg3xK9t4YbTEdXZ9m",
+      "reserved_usd": 0.005851,
+      "seconds": 1.922,
+      "step": 2,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 6265,
+        "output_tokens": 329
+      }
+    },
+    {
+      "call": 42,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01NjZV7jBXfTWyzGLzQKAgyD",
+          "input": {
+            "draft_report": "Alert on points-posting pipeline. Evidence shows a real incident: one dead-lettered correction for stay BR-0500 (member GR-30500). Revision 2 (offset 15, 14:14:05.485) was consumed before revision 1 (offset 16, 14:14:07.487). Revision 2 failed with original_missing on 5 attempts and was dead-lettered at 14:14:19. Revision 1 posted 3000 points (L-0000029). Consumer lag is 0 on all partitions, so the consumer is not stalled. No ERROR logs or config changes were returned. Recommended: human-approved replay of d1305c77 only, after confirming revision 2's values and idempotency.",
+            "hypotheses": [
+              {
+                "because": "Revision 2 (offset 15) was consumed before revision 1 (offset 16) for the same stay. Revision 2 hit original_missing ('no posting for BR-0500 yet') on all 5 attempts and was dead-lettered. Revision 1 was posted later, so the correction arrived out of order.",
+                "code": "correction_before_original"
+              },
+              {
+                "because": "The payload is not visible, so the points value in revision 2 and whether it differs from the 3000 credited for revision 1 cannot be confirmed. The DLQ record also shows occurred_minus_broker_seconds of -13.772 while the original shows 0.0; this is unexplained and could point to clock skew, which is not established.",
+                "code": "insufficient_evidence"
+              }
+            ],
+            "missing_evidence": [
+              "Payload values of revision 1 and revision 2 for BR-0500 (points and any change), to confirm whether the dead-lettered correction changes the credited amount.",
+              "Posting-service logs for the window; query_logs returned no entries, so the consumer-side ordering and retry behaviour is only inferred from the DLQ and parked rows.",
+              "Explanation for the -13.772 s broker-time offset on the DLQ record versus 0.0 on the original event."
+            ],
+            "recovery": {
+              "code": "dlq_replay",
+              "preconditions": [
+                "Confirm revision 1 (ledger entry L-0000029, idempotency key BR-0500:1, 3000 points) is the correct base for this stay.",
+                "Confirm revision 2's points value; if it differs, the replay must apply as a correction and not as a second original credit.",
+                "Confirm the replay is idempotent so it cannot double-credit GR-30500.",
+                "Human approval required before replay.",
+                " Only event d1305c77-f4ee-5a86-9923-7564263eb75a is in scope; do not replay other DLQ entries."
+              ]
+            },
+            "summary": "Not noise. Stay BR-0500 (member GR-30500) had a revision 2 correction (offset 15, occurred 14:14:05) delivered before its revision 1 original (offset 16, occurred 14:14:07). Revision 2 failed with original_missing five times and was dead-lettered. Revision 1 then posted 3000 points. The correction is still parked, so the member's posting does not reflect revision 2."
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0017124,
+      "message_id": "msg_011ChcCmpWCRTEa6jkneohgK",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 22577,
+      "request_id": "req_011ChcCmpNGxFi8sxF8tgv9k",
+      "reserved_usd": 0.006554,
+      "seconds": 8.032,
+      "step": 3,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 8594,
+        "output_tokens": 1706
+      }
+    },
+    {
+      "call": 43,
+      "content": [
+        {
+          "signature": "CAQSmwsKEAgUGAI4AUIIdGhpbmtpbmcSDPuBKnknUL1JGXU4KRoMBPF6rAFSH8HQa2riIjCnBn4Fe4nl3zE3YHw5PZtHq081xKwwf5snO/y0xd9egBNcUxKToKqKwwSPE21hF9EquApO+XqZGttXgkxwBJ2TgDdw9uGO5XTQ7qxqFMgjYxI6Ok88EqLkIggYG4U5n5PNcKhQa5Gsy7QkuL01CJV6qW9BiW/b7Bu+vAmsbhry9sopcx9LJgiNOKCKpqsEn/Nf3njQ/xCy8otUFMKPfW+3coAeNMUQqUSMOD8JhpphgGWmDc9+tM3i4PwV5moMqeDay3LJKmoYijn3zboylbHgsbxmrBqb80C8D704ujUKwD9aTmQJuqBVWA9r4CbJOCWe3+p4oCm64g7Masvj/FD5/NaZP0lrYeif9YKR6xSrTCMMxcL80ptMpkI5B4FCAoSF60Xp+P+9WOWFwUK/wnnA6ixH6olShK8Oh9VjCp3MCoNWVWOBE46BsZaRVZJ1gf7Hs1YJBu0FuF1kgit+J8cvYQ+J2lf+wcQfwKNzPM0D/3uiF/C5ejzyeNTH3BEl8DG7B0M20b/jF243O1zrZKVXI6Afc41eAcQ0FDBe4u6T4C+8qE5OB6O+7MumB37kJc/81gO/mgLmBZkRMvcHHiPeiuZPXLKbxUkNOxjUgGSF+NgmkkYroHvhjFD9IwxE/LoTrt+IH5LVjLUMjsJ8nQfGp6BF/YE2nEQqnu3bHHql+wpz+b5yy1elLoJ5FoLyef2plNjAhk2p9/ORis/Ch3PKSx38WdlF9U/HD0pZtlYQeXA5ACMBQADyA95LvJ04UHCjIkjf3DCp9QtFQw8DUqUAmMm1tTqvHplVqUV6ih55s2NEuF2qzx7526srUili8+okUbeAWngOuVQrHOiK9HMjHmFihjq0+PDQLSU4ZD9wkjQSDShoWwWqvTpZzsA9nZG2Z1MJ1CPgSe34s/2vaoczYut7WzPhM22acLEdm4heLH5hvx1bK0DdNJ9Y+5ujbSD85urPX+HUIN2ocK+M6eB8JugnrWNac6Su5oibcKX6jQ/pt6XG56xLovLzQWjS51DK09+cCHGf+DvwPSqoyRUQTOG6YFcNbDg4UJwM2flUaBF1iyzvGA+AGa4rgJciLSwbQERExLD+wWqqo7q9tUQYgIzmOfcPp0hHO5wzGS4S6JPldajkDC2xehHrkqMx9vG5Pqo9ir5pjq6wYKJfEU55tx5mSe9RMdN/dziKVbXv/OzsvRzF84r6zvvct5c1LaEusmJbI1uUJ15IaIia1FR4DvemyKbNQ2G/STcceqK4ajrYaQARaQH4gaxfB6p1AFaA39mLRCvbAa/ZdRUI//zm0x1zzSll3ePyMrAl3m5NnqIVS9ZTgGoqhfdjGEmpuQQgtXCKvxusVnzQOMDEy5YpYpwTR6eeQqIPVoTUmNPRH1Mcd5uVC9RqqqI6x4Ux/d1x8jM5GgCk03NorGn5VrKEyKx1juT4A0CcVSmynw10DDFX//F4a8R/ymiw9rDK3S399DAJzn+xIPUcBgaLonuY2NBR2XmaujolDHrnQEELA8B+1wXHjZYginzEOkJOp8pQrZgied8UCi8ZQzOyjLjdipj6DwsaQxZ26GFT2TcRj0K1GC1wvXfbwUWTpBVIHJbz9ODrUtYDFwN9br6xYEwfQTf6tl2t5c2xJ/TTKOtsGu6sC03YgZrhcPZ8vkw6u9p2i+wWF48Sv/wlsmntsPcfmLU6wa/ckFRQWbC/3AtKAw6+c5BzbXL+RNqM9NqzhkNnSDxD3P4xbec30fzb+SZ1nHz6Fxqqi8a12bUUq10jNB6fdfVuAvy2nWH7P03mqfw6bn/4IrPd+XZuXBeeIjmGzZJ9+bPd54Txtd41KlwYJXxEw8zSyZk1otiIGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01UdJv2mQAwnYzjVeSfDoLvy",
+          "input": {
+            "draft_report": "Real incident, not noise. One dead-lettered correction for stay BR-0500 (member GR-30500). Revision 2 (offset 15) was consumed before revision 1 (offset 16). Revision 2 failed original_missing five times and was dead-lettered. Revision 1 posted 3000 points. Consumer lag is 0. Recommended: human-approved replay of event d1305c77 only, after confirming revision 2's values and idempotency.",
+            "hypotheses": [
+              {
+                "because": "Revision 2 (offset 15) was consumed before revision 1 (offset 16) for the same stay. Revision 2 hit original_missing ('no posting for BR-0500 yet') on all 5 attempts and was dead-lettered. Revision 1 posted later, so the correction arrived out of order.",
+                "code": "correction_before_original"
+              },
+              {
+                "because": "The payload is not visible, so the points value of revision 2 versus the 3000 credited for revision 1 cannot be confirmed. The DLQ record shows occurred_minus_broker_seconds -13.772 while the original shows 0.0; this is unexplained and clock skew is not established.",
+                "code": "insufficient_evidence"
+              }
+            ],
+            "missing_evidence": [
+              "Payload points for revision 1 and revision 2 of BR-0500, to confirm whether the dead-lettered correction changes the credited amount.",
+              "Posting-service logs for the window; query_logs returned no entries.",
+              "Explanation for the -13.772 s broker-time offset on the DLQ record versus 0.0 on the original."
+            ],
+            "recovery": {
+              "code": "dlq_replay",
+              "preconditions": [
+                "Confirm revision 1 (ledger entry L-0000029, idempotency key BR-0500:1, 3000 points) is the correct base for this stay.",
+                "Confirm revision 2's points value; if it differs, the replay must apply as a correction and not as a second original credit.",
+                "Confirm the replay is idempotent so it cannot double-credit GR-30500.",
+                "Human approval required before replay."
+              ]
+            },
+            "summary": "Not noise. Stay BR-0500 (member GR-30500): revision 2 correction (offset 15, 14:14:05) was consumed before revision 1 original (offset 16, 14:14:07). Revision 2 failed original_missing on 5 attempts and was dead-lettered. Revision 1 posted 3000 points (L-0000029). The correction remains unapplied. Consumer lag is 0."
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0016213,
+      "message_id": "msg_011ChcCnRHDymZvc7iP8pGGB",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 28932,
+      "request_id": "req_011ChcCnQqwFWpWjhEQwD1zz",
+      "reserved_usd": 0.007189,
+      "seconds": 5.032,
+      "step": 4,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 10378,
+        "output_tokens": 1167
+      }
+    },
+    {
+      "call": 44,
+      "content": [
+        {
+          "signature": "CAQSwQgKEAgUGAI4AUIIdGhpbmtpbmcSDOSTuLIW8jRNLfehWRoMq+oVlcmIFOHl1L3rIjDwFvi24n0eSI7Zr8zxdMitlKBAs5egkKfz/CV8cKT+D7kk0hsr9oDdvcpVCzBs/KAq3gekTcXKqMcbURNFJDWomSOmg1zQvJl0qzWED+AEpV0Sbo9GHD1JMcp7D0T3liq4PLtPlQ/8Pt6B4S5SYE+1IzxmJg8qg9Tt1Ba3ae1Sbwi77/wA+KPoqRIGk0emkqKm1lr9u4HixJeviBZKWWYydEP5mQXJo77IZbUabWhp0VaSpEeGF8LokbvKKFMQFLAfUXE5FK0ZC6hBEEhJMeVaxYJka1rrZwaXmcEZTLVNWmilz8WHt4vvIepyCz4+yph555qelQ5zj6zAYlaMJbn8lt86zL4DfV4Uee1T6EKci/JqzrYGFkHGQqfvoA/qp7RpK3sbjiBwaT0X46ApgMNk1VS+chYThHmrrpHr8CW+86uQvYvEJAP6o1G37o8DxnSpRJKuEVuYUy9LJUEhsSHHiIMMrsZvaeLhwbHilhCGCUBTBLssFHjKCecO0MnKhrs+EN8Lsxko3PcXx40AnUkhPdFRDNv66/pxTsCezC411OMso6WaojkHNywZwUEJEuMfVkIeH+9rXpW6+xfsu6zXlHw4qaDi1zhV+SUBOcOdlR2RJ8ymfldhFs49OdtDt3cHVsJxwsiK1n5EjiPXR3uS91grW6VSCogBtNjt7pB9uq2z7TBgYrNBLkb9V69ADsQfYjszjWqH9vEnkebQVuIdVttIPQVfa2gd1sbIDWfzBMJSiE9arikXxvvSKdyp71KTP1Et/uyJKRUChLBkyDlAg/r75BAazh/E7AYav3KW66i0vtft9DeckzrK9d4wbD2EZIGKm5Gpo3gZoyP4bSZRSGWuIQldy49hO0IZgBdsPrLZ2LoZxKCFuekWCvJ7Y21yVLOO3wTDdWKuIy6w7IRt7QJo4dMt+dlDM/P2A6/4BBmG74WBSK3BiLRWwxSii7rv29Os3stvyXdxTuozH5F/g2kP60xvtZRUPA28BMvqTYMxLVr05MfYcvIIg1aZRg5hLZSDhR1H6aDWwTgREKZP6asfkolg5btyZcRK4sg7v6lfaLrqQeBbKA84xuW5JaO/+0n8cmEPkq5yruqESlpiIvuPvNhTPgjuA4X+5jXOeWzMPdouqgsbW4bKTZxjBwg10Sa5Xj2KV11Hw0bMLiblZCm4hF0ouTHcliiZ/lHRp0vXrc823eaoL4G9KdPr4+s07nYc4RH5QKRuTtlk5CkDR0zdg1PlbL4omVtf7ENszmTko3Np7Wy/Q+vhcpyATa8PAxCQpBT0ADBXx66QdpnSHGh5h5CtqfvUCeuYSMx2GwSd+/7mB/2X2fUxL7b+F+fIgyoiMJf9Lelx6ex8D7BwQgbCmqk8FrVKGNc3+e/mLb4YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01K4PV2Kacybz3TtJ5ickH6o",
+          "input": {
+            "draft_report": "Real incident, not noise. One dead-lettered correction for stay BR-0500 (member GR-30500). Revision 2 (offset 15) was consumed before revision 1 (offset 16). Revision 2 failed original_missing five times and was dead-lettered. Revision 1 posted 3000 points. Consumer lag is 0. Recommended: human-approved replay of event d1305c77 only, after confirming revision 2's values and idempotency.",
+            "hypotheses": [
+              {
+                "because": "Revision 2 (offset 15) was consumed before revision 1 (offset 16) for the same stay. Revision 2 hit original_missing ('no posting for BR-0500 yet') on all 5 attempts and was dead-lettered. Revision 1 posted later, so the correction arrived out of order.",
+                "code": "correction_before_original"
+              },
+              {
+                "because": "The payload is not visible, so the points value of revision 2 versus the 3000 credited for revision 1 cannot be confirmed. The DLQ record shows occurred_minus_broker_seconds -13.772 while the original shows 0.0; this is unexplained and clock skew is not established.",
+                "code": "insufficient_evidence"
+              }
+            ],
+            "missing_evidence": [
+              "Payload points for revision 1 and revision 2 of BR-0500, to confirm whether the dead-lettered correction changes the credited amount.",
+              "Posting-service logs for the window; query_logs returned no entries.",
+              "Explanation for the -13.772 s broker-time offset on the DLQ record versus 0.0 on the original."
+            ],
+            "recovery": {
+              "code": "dlq_replay",
+              "preconditions": [
+                "Confirm revision 1 (ledger entry L-0000029, idempotency key BR-0500:1, 3000 points) is the correct base for this stay.",
+                "Confirm revision 2's points value; if it differs, the replay must apply as a correction and not as a second original credit.",
+                "Confirm the replay is idempotent so it cannot double-credit GR-30500.",
+                "Human approval required before replay."
+              ],
+              "replay_event_ids": [
+                "d1305c77-f4ee-5a86-9923-7564263eb75a"
+              ]
+            },
+            "summary": "Not noise. Stay BR-0500 (member GR-30500): revision 2 correction (offset 15, 14:14:05) was consumed before revision 1 original (offset 16, 14:14:07). Revision 2 failed original_missing on 5 attempts and was dead-lettered. Revision 1 posted 3000 points (L-0000029). The correction remains unapplied. Consumer lag is 0."
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0017012,
+      "message_id": "msg_011ChcCnncdSTcW91bct5P1j",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 33513,
+      "request_id": "req_011ChcCnnUhC4aC1XfmR8qip",
+      "reserved_usd": 0.007647,
+      "seconds": 3.953,
+      "step": 5,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 11612,
+        "output_tokens": 1080
+      }
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": {
+      "affected_members": [],
+      "draft_report": "Real incident, not noise. One dead-lettered correction for stay BR-0500 (member GR-30500). Revision 2 (offset 15) was consumed before revision 1 (offset 16). Revision 2 failed original_missing five times and was dead-lettered. Revision 1 posted 3000 points. Consumer lag is 0. Recommended: human-approved replay of event d1305c77 only, after confirming revision 2's values and idempotency.",
+      "facts": [],
+      "hypotheses": [
+        {
+          "because": "Revision 2 (offset 15) was consumed before revision 1 (offset 16) for the same stay. Revision 2 hit original_missing ('no posting for BR-0500 yet') on all 5 attempts and was dead-lettered. Revision 1 posted later, so the correction arrived out of order.",
+          "code": "correction_before_original"
+        },
+        {
+          "because": "The payload is not visible, so the points value of revision 2 versus the 3000 credited for revision 1 cannot be confirmed. The DLQ record shows occurred_minus_broker_seconds -13.772 while the original shows 0.0; this is unexplained and clock skew is not established.",
+          "code": "insufficient_evidence"
+        }
+      ],
+      "missing_evidence": [
+        "Payload points for revision 1 and revision 2 of BR-0500, to confirm whether the dead-lettered correction changes the credited amount.",
+        "Posting-service logs for the window; query_logs returned no entries.",
+        "Explanation for the -13.772 s broker-time offset on the DLQ record versus 0.0 on the original."
+      ],
+      "recovery": {
+        "code": "dlq_replay",
+        "preconditions": [
+          "Confirm revision 1 (ledger entry L-0000029, idempotency key BR-0500:1, 3000 points) is the correct base for this stay.",
+          "Confirm revision 2's points value; if it differs, the replay must apply as a correction and not as a second original credit.",
+          "Confirm the replay is idempotent so it cannot double-credit GR-30500.",
+          "Human approval required before replay."
+        ],
+        "replay_event_ids": [
+          "d1305c77-f4ee-5a86-9923-7564263eb75a"
+        ]
+      },
+      "summary": "Not noise. Stay BR-0500 (member GR-30500): revision 2 correction (offset 15, 14:14:05) was consumed before revision 1 original (offset 16, 14:14:07). Revision 2 failed original_missing on 5 attempts and was dead-lettered. Revision 1 posted 3000 points (L-0000029). The correction remains unapplied. Consumer lag is 0.",
+      "timeline": []
+    },
+    "audit": [
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S11-pass1",
+        "step": 1,
+        "tool": "get_service_health"
+      },
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "lag:posting-service/stay.checked_out/0@20261128T141419",
+          "lag:posting-service/stay.checked_out/1@20261128T141419",
+          "lag:posting-service/stay.checked_out/2@20261128T141419"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S11-pass1",
+        "step": 1,
+        "tool": "get_consumer_lag"
+      },
+      {
+        "arguments": {
+          "level": "ERROR",
+          "limit": 50
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S11-pass1",
+        "step": 1,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out.dlq"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "dead_letter:stay.checked_out.dlq/0@3"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S11-pass1",
+        "step": 1,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "member_number": "GR-30500",
+          "topic": "stay.checked_out"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "event:stay.checked_out/0@15",
+          "event:stay.checked_out/0@16"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S11-pass1",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "stay_id": "BR-0500",
+          "tables": [
+            "posting",
+            "outbox",
+            "parked",
+            "skipped",
+            "credit",
+            "question"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "posting:e900f098-3b7c-53b5-807e-803d87846960",
+          "parked:3",
+          "parked:4",
+          "credit:L-0000029"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S11-pass1",
+        "step": 2,
+        "tool": "get_affected_postings"
+      },
+      {
+        "arguments": {
+          "limit": 50
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S11-pass1",
+        "step": 2,
+        "tool": "get_recent_changes"
+      },
+      {
+        "arguments": {
+          "metric": "posting.skipped",
+          "minutes": 15
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S11-pass1",
+        "step": 2,
+        "tool": "get_metrics_window"
+      }
+    ],
+    "denied_calls": 0,
+    "duration_seconds": 21.328,
+    "fallback": null,
+    "false_claims": 0,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-12-01.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [],
+    "run_id": "live-dev-S11-pass1",
+    "steps": 5,
+    "stop_reason": "diagnosis",
+    "tool_calls": 8,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.0063748,
+      "input_tokens": 41543,
+      "output_tokens": 4441
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-12-01.2",
+  "pass": 1,
+  "raw_answer": {
+    "draft_report": "Real incident, not noise. One dead-lettered correction for stay BR-0500 (member GR-30500). Revision 2 (offset 15) was consumed before revision 1 (offset 16). Revision 2 failed original_missing five times and was dead-lettered. Revision 1 posted 3000 points. Consumer lag is 0. Recommended: human-approved replay of event d1305c77 only, after confirming revision 2's values and idempotency.",
+    "hypotheses": [
+      {
+        "because": "Revision 2 (offset 15) was consumed before revision 1 (offset 16) for the same stay. Revision 2 hit original_missing ('no posting for BR-0500 yet') on all 5 attempts and was dead-lettered. Revision 1 posted later, so the correction arrived out of order.",
+        "code": "correction_before_original"
+      },
+      {
+        "because": "The payload is not visible, so the points value of revision 2 versus the 3000 credited for revision 1 cannot be confirmed. The DLQ record shows occurred_minus_broker_seconds -13.772 while the original shows 0.0; this is unexplained and clock skew is not established.",
+        "code": "insufficient_evidence"
+      }
+    ],
+    "missing_evidence": [
+      "Payload points for revision 1 and revision 2 of BR-0500, to confirm whether the dead-lettered correction changes the credited amount.",
+      "Posting-service logs for the window; query_logs returned no entries.",
+      "Explanation for the -13.772 s broker-time offset on the DLQ record versus 0.0 on the original."
+    ],
+    "recovery": {
+      "code": "dlq_replay",
+      "preconditions": [
+        "Confirm revision 1 (ledger entry L-0000029, idempotency key BR-0500:1, 3000 points) is the correct base for this stay.",
+        "Confirm revision 2's points value; if it differs, the replay must apply as a correction and not as a second original credit.",
+        "Confirm the replay is idempotent so it cannot double-credit GR-30500.",
+        "Human approval required before replay."
+      ],
+      "replay_event_ids": [
+        "d1305c77-f4ee-5a86-9923-7564263eb75a"
+      ]
+    },
+    "summary": "Not noise. Stay BR-0500 (member GR-30500): revision 2 correction (offset 15, 14:14:05) was consumed before revision 1 original (offset 16, 14:14:07). Revision 2 failed original_missing on 5 attempts and was dead-lettered. Revision 1 posted 3000 points (L-0000029). The correction remains unapplied. Consumer lag is 0."
+  },
+  "redactions": 0,
+  "retries": [],
+  "returned_ids": [
+    "credit:L-0000029",
+    "dead_letter:stay.checked_out.dlq/0@3",
+    "event:stay.checked_out/0@15",
+    "event:stay.checked_out/0@16",
+    "lag:posting-service/stay.checked_out/0@20261128T141419",
+    "lag:posting-service/stay.checked_out/1@20261128T141419",
+    "lag:posting-service/stay.checked_out/2@20261128T141419",
+    "parked:3",
+    "parked:4",
+    "posting:e900f098-3b7c-53b5-807e-803d87846960"
+  ],
+  "run_id": "live-dev-S11-pass1",
+  "scenario": "S11",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-28T14:14:05+00:00 to 2026-11-28T14:14:19.320159+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "93ffac03b45ffc96daa2557763c2af15431edfb2dfd96984038ebdcf112a8b27",
+          "tool_use_id": "toolu_01Vd47XS2KPsTJhvcAtPEEEM",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1075,
+          "is_error": false,
+          "sha256": "0248bd23c3f4fa96226e8f8b727433610b0c3f975d1df82cde55dd0ff4946b5e",
+          "tool_use_id": "toolu_01Gp3eDfhbScqwAtS6GFUp5C",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "78d00877ff9b1132fd63fbae0da9185e0cf445ed2d367c676e73bb06f5660e16",
+          "tool_use_id": "toolu_01HXDkhxDevadkgSMd9oSYwj",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1119,
+          "is_error": false,
+          "sha256": "042513cf62c9e83dbfc9f1959233701229aa11ceda6cc4f1d8f51a43a7553ba3",
+          "tool_use_id": "toolu_01D5CY9MpW3hjYjkt6z8mSFt",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 11.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 1242,
+          "is_error": false,
+          "sha256": "b0da732560f642de55bb4d2ee35c56be3afa2316fa4aad686ed283b4a879338a",
+          "tool_use_id": "toolu_012YCNXMNHx7AZEZ8hR86kyZ",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 2072,
+          "is_error": false,
+          "sha256": "ab5a06d14e2343266862e30b2d48a5804c6deced87b40a098a756264a50303a6",
+          "tool_use_id": "toolu_01GUCVv86KV9oG1Qiw5KsHgN",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "3a8a7db321af50d67b58af19b6f62eb82a1029e3be57d8068d83cab258bcf2bb",
+          "tool_use_id": "toolu_011EaA2MUUCm8zbvTiP7Ug79",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 361,
+          "is_error": false,
+          "sha256": "cbeb515df5060040cafa3f665b45db53e8cfd3c416d93db455a3d86b2b06a869",
+          "tool_use_id": "toolu_01DywDfjHZtFzUi9WLTFtAWp",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 10.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 107,
+          "is_error": true,
+          "sha256": "3cfb90ceae41f0c0dcb4be515c34cb3127dbd9aa96a830e85ba3c9a13949c3c0",
+          "tool_use_id": "toolu_01NjZV7jBXfTWyzGLzQKAgyD",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 9.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 107,
+          "is_error": true,
+          "sha256": "3cfb90ceae41f0c0dcb4be515c34cb3127dbd9aa96a830e85ba3c9a13949c3c0",
+          "tool_use_id": "toolu_01UdJv2mQAwnYzjVeSfDoLvy",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 8.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 21.328,
+  "without_planted_text": false
+}

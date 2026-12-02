@@ -1,0 +1,582 @@
+{
+  "calls": [
+    {
+      "call": 45,
+      "content": [
+        {
+          "signature": "CAQSowUKEAgUGAI4AUIIdGhpbmtpbmcSDHQJz0itG3GSaO4z3xoMJuIYDvHR9o02SZ9QIjBljjNg3NxKMpdzn5b+cskpWhsqERdCcJaLNHn0lZdBpZ4vSJ8nllbSpdpLzgLiDEEqwAS95fCHYFYWVO1+u0b1HPM00AilDHlCvLz22AJ4r1g19q7xR1wj3SJTTYlXp2byRsFt9YeConDU1Rz6j8cOg0ebkA22CA9qY/0GGnB3zhcMIVcrNByCVeOuB6v3f98u2e+vYLf5muHjZi9aVSKC7zG/JQ1k+uUcQ498kFbqJ7sWcvy1YotycjVMIacRSWq7FszHOOAI1McR5XnfEaKllQf++WwBpBgJ5AcM8jDDPmgTCj42MzUQpjUZM2Pb03Ew6nTnZ0bK6GOLsA/+SYPu0HL04oUzKTnXpebmzoDxKQUYmPFGEoS3jbbTox8B8GVGoLcpvthImSburPdSw+9dCp7OH8XYkNPfvZvwNVNN4eFO+wh9IWyC9iDVjALpgMHfkF+4mlw1zf54/C21S6oGVxfTymgE2wBxbK31u7npqYT+tXigMEVA39SZqh9iJxvb3048V66Nh/GKkc6JAbrvwDPdNah/wJKNX7jn8dFJnHgW7kETeEVPmMXMd9QYtGrzmaY0+tMw81pZbRWmobk4ItWQIzr8ngykNvhu1mpi8UIuQ9rZpaoDTZMSLsZFHmLUCFicQ2Vipx0xoRcbONYzheRyI1asKiMLmZjDmA7rKcQBhMN0ZasA36yqlcq9oIW3HxuxUDNtZx9y2E2cVaspCwHgw/i79Or0eFhxhBUoSWqUcKlAi9dlOcQA2EvIcbQdIWGLsq98avEanpviwZCAtDmId7aPcXlw0uL2VYHYFZdFRKVIK2XPEpkOw4RblHPM36sYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_018PFYbNduxFyaERw5ST4PQD",
+          "input": {},
+          "name": "get_service_health",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01UnxKwCHg8F88n9EqERCmMR",
+          "input": {},
+          "name": "get_consumer_lag",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_011nYHuTNtxXBUioACSRdr1R",
+          "input": {
+            "limit": 100
+          },
+          "name": "query_logs",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01WHwWfsrTY8uP16B4vketdL",
+          "input": {},
+          "name": "get_recent_changes",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Wsrcsm9oeNuRqswJ91teob",
+          "input": {
+            "topic": "stay.checked_out.dlq"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0005709,
+      "message_id": "msg_011ChcCo5rTkLPCZmpepkbrR",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 11270,
+      "request_id": "req_011ChcCo5WsjMTYmuewpheak",
+      "reserved_usd": 0.005423,
+      "seconds": 1.485,
+      "step": 1,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 4694,
+        "output_tokens": 203
+      }
+    },
+    {
+      "call": 46,
+      "content": [
+        {
+          "signature": "CAQS/ggKEAgUGAI4AUIIdGhpbmtpbmcSDLSgLpPnjYDtLAwWZBoMDYgA1KpsJpiV9ucVIjAT/bWN6LOP2XbgqfAizT7JBDDfoA2YwjOkT5Of4y74QN1Dk36RDZb7zgfe4s9dvhgqmwgpQAOMn4/k25cutHV2ZJ9yhNpjFkTka+6tB7f6pJDKi4Yos4zWmwo5p2Zm/rP1pou/kVhvhqSMED9KQBPZtq0e9vliKELKK80YYH+iImHd044ixqRC7866gWqtjYKj5vgOfnzTXsAo2toPZOb/vP0b7xqR4g/E4DOHZ7LmXf1aQN7S+JOrqy5AssHURE/dJOME28kY0sJeHjqRJJDxjVksqOdVp+B0fmcUz+xqKQByTVHkzcEWnpTDWF+lpfW3Bth8tbsSHPPdSazcM+XBzvaK9weRmlst0qKwRCTSh7kds4p2EqfwU8Pmrq6HfCfpBSbIipY3YnIbN4eWdve4xba8PeN+i7nSdjkTtOBXNzG1hyL3sODhGqvSy7vtuinH8gvkxDU7tZDSc858DdUNkb/aAKrBKiOC+3xcopQjxE0ZgwBKyAABqqgTLvu1BaEP2u2I//+dnqsXTP0PT5YpGFq+RLI7feu9Pfp4ec9gEfD1rzgZINBocoiVfn4hOUfRW3gcQf7ijPf9mTvRAS+8+uPlIZttcGvCe7dsC5bHycCr8oaR2OMRbt9xbSOfRkDUjqO4Njj9xjb4qkb0q6fMgpZr+h3B3BKWoK1Ymkkx7yp1Zly8m/ww9RL1GJA85aQebKqL/MrUnZLO0fH/9X5NfhsY3SI35G2ZZQN1MBV7M/LCIobmmr4fA07/isP3itdSKtXB4tX2qcDDDc4ejSlboeLpqf5AfE8FW6AgT0Tkoq4DuW9SHTtjp5AXc9ConP/Fi/GU+6i/0u2t4KtqlrHRv+A2CJmjEU1OQwHHnXLBe0SuDcxCq6X5lUunb+QhTch1hS+HUdLmEFj+nygwGyvvg3yjALIgo86RQ+IizKh1AKR5Z13T98lErZzSeNPKxvdLYW7fi1rKAd2SKdyj19nP64vONGzlQeP2Z0glRHuM5ch7adx+ejXqdIoFGx5DpaeaPnioW9XfLeYXKsL1sgFUWBrjEx9FRd++f6CkvdaUi4kqjp7DTfq9WuKurqyoBO1Dvfj3UcnsFTqEWGLqrMmLXsxr5fy+e9FstcW8zJC7YC0cvIrzg6A2xWlL+i5aRGHCdKYPuQbHXouuS90Cl+xLvIu9QOXmx8xEWAimrQzUip9t6ymsyTgb+1OZRIP/Pz4lKaWGXCzto0pblmCkDKyhTNJIyaLa+K36AnvTgievFWVDglnwTWpx4UvxCkNgFXVcbYtCgcu0oACCHwMxWKIbFmqLBTXqRZMIYxkUhM4KkjUQoWjiTrH71Y5CfTjvrpQw4QwclvJ1n6EH5Mo50Ow35CmQ6XBI3DCdYpVF0kt7LO+s+NOk/es8mFSDX4f5By3LD2wnxl/OWp+wA8c3NXz8SGdNRprumB6lTxfobcV6w5h7adWzbNoKbc0EVRubGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Y5DLu4qWQ4UX25RqUBn9nv",
+          "input": {
+            "metric": "ledger.timeouts",
+            "minutes": 15
+          },
+          "name": "get_metrics_window",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_019o8GvuGBYiWiaTd2UTTVL1",
+          "input": {
+            "limit": 50,
+            "tables": [
+              "posting",
+              "outbox",
+              "parked",
+              "skipped",
+              "credit",
+              "question"
+            ]
+          },
+          "name": "get_affected_postings",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01DHpPZD7ueB3rqCgeXPk3pq",
+          "input": {
+            "limit": 50,
+            "topic": "points.posted"
+          },
+          "name": "get_events",
+          "type": "tool_use"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_012oNeoYybMqYCVGLdpRr1Xx",
+          "input": {
+            "query": "ledger timeout LEDGER_TIMEOUT_SECONDS posting consumer"
+          },
+          "name": "search_runbooks",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0009107,
+      "message_id": "msg_011ChcCoCQrsdZjDqp8mKCyH",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 17686,
+      "request_id": "req_011ChcCoCESMu5R5P4ghZUD2",
+      "reserved_usd": 0.006065,
+      "seconds": 2.672,
+      "step": 2,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 6657,
+        "output_tokens": 490
+      }
+    },
+    {
+      "call": 47,
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "caller": {
+            "type": "direct"
+          },
+          "id": "toolu_01Qn58L2v5Ti7VQ5hNaj8RHM",
+          "input": {
+            "draft_report": "The alert is a real incident, not noise. At 05:26:37 LEDGER_TIMEOUT_SECONDS on the posting service was changed from 5.0 to 0.001 (change:1). The posting service was stopped and restarted within two seconds (log:223-226). After the restart, eight postings failed with ledger_timeout_not_found and were parked (parked:24-31). Ledger credit rows exist for the same idempotency keys (credit:L-0000153 to L-0000165), so the ledger outcome for each posting is not clear. Consumer lag is zero (lag records), so the consumer is keeping up. No DLQ events were found. Recovery: revert the timeout setting through an approved change, verify against the ledger whether the credits were committed before any retry, and have a person decide how to clear the parked rows. Recovery is \"none\" for now because no allowed action is safe until the timeout is fixed and the parked rows are reconciled.",
+            "hypotheses": [
+              {
+                "because": "change:1 records LEDGER_TIMEOUT_SECONDS changed from 5.0 to 0.001 on the posting service at 05:26:37.333. The posting service was stopped and restarted (log:223-226) right after. Every parked posting failed with ledger_timeout_not_found (parked:24-31), which fits a 1 ms timeout being far too short for the ledger.",
+                "code": "recent_config_change"
+              },
+              {
+                "because": "The failures are timeouts from the ledger client (error class ledger_timeout_not_found, last_error timeout_not_found on parked:24-31). The timeout setting is the likely cause, so this is secondary to the config change.",
+                "code": "ledger_timeout"
+              }
+            ],
+            "missing_evidence": [
+              "Service health and alert rule evaluations returned no data, so the alert itself could not be matched to a rule.",
+              "Metrics for ledger timeouts and latency are not stored yet (get_metrics_window), so the timeout rate cannot be measured.",
+              "Runbook search is not available, so there is no documented rollback or recovery procedure for this setting.",
+              "Whether the credit rows (L-0000153 to L-0000165) were actually committed by the ledger or are pending is not clear from the evidence. This must be checked before any retry, to avoid double credit."
+            ],
+            "recovery": {
+              "code": "none",
+              "preconditions": [
+                "Restore LEDGER_TIMEOUT_SECONDS to its previous value of 5.0 through an approved change, then confirm ledger calls succeed.",
+                "Before retrying any parked posting, confirm from the ledger whether the credit rows L-0000153 to L-0000165 already exist, so the retry cannot double-credit. Idempotency keys are BR-0540:1 and similar.",
+                "Decide with a person how to clear the 8 parked postings (parked:24-31). They are not dead-lettered, so dlq_replay does not apply."
+              ]
+            },
+            "summary": "A config change set LEDGER_TIMEOUT_SECONDS from 5.0 to 0.001 on the posting service at 05:26:37. The posting service restarted about two seconds later, and from then on ledger calls timed out. Eight postings were parked with ledger_timeout_not_found, and ledger credit rows exist for the same idempotency keys. Consumer lag is zero. The parked rows are not in the DLQ."
+          },
+          "name": "submit_answer",
+          "type": "tool_use"
+        }
+      ],
+      "cost_usd": 0.0019391,
+      "message_id": "msg_011ChcCoPrwPucSoi9ShKAYR",
+      "model": "claude-haiku-5-5",
+      "request_bytes": 29666,
+      "request_id": "req_011ChcCoPh1YRDo4QJ2RwjoU",
+      "reserved_usd": 0.007263,
+      "seconds": 7.828,
+      "step": 3,
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 11176,
+        "output_tokens": 1643
+      }
+    }
+  ],
+  "effort": "medium",
+  "investigation": {
+    "answer": {
+      "affected_members": [],
+      "draft_report": "The alert is a real incident, not noise. At 05:26:37 LEDGER_TIMEOUT_SECONDS on the posting service was changed from 5.0 to 0.001 (change:1). The posting service was stopped and restarted within two seconds (log:223-226). After the restart, eight postings failed with ledger_timeout_not_found and were parked (parked:24-31). Ledger credit rows exist for the same idempotency keys (credit:L-0000153 to L-0000165), so the ledger outcome for each posting is not clear. Consumer lag is zero (lag records), so the consumer is keeping up. No DLQ events were found. Recovery: revert the timeout setting through an approved change, verify against the ledger whether the credits were committed before any retry, and have a person decide how to clear the parked rows. Recovery is \"none\" for now because no allowed action is safe until the timeout is fixed and the parked rows are reconciled.",
+      "facts": [],
+      "hypotheses": [
+        {
+          "because": "change:1 records LEDGER_TIMEOUT_SECONDS changed from 5.0 to 0.001 on the posting service at 05:26:37.333. The posting service was stopped and restarted (log:223-226) right after. Every parked posting failed with ledger_timeout_not_found (parked:24-31), which fits a 1 ms timeout being far too short for the ledger.",
+          "code": "recent_config_change"
+        },
+        {
+          "because": "The failures are timeouts from the ledger client (error class ledger_timeout_not_found, last_error timeout_not_found on parked:24-31). The timeout setting is the likely cause, so this is secondary to the config change.",
+          "code": "ledger_timeout"
+        }
+      ],
+      "missing_evidence": [
+        "Service health and alert rule evaluations returned no data, so the alert itself could not be matched to a rule.",
+        "Metrics for ledger timeouts and latency are not stored yet (get_metrics_window), so the timeout rate cannot be measured.",
+        "Runbook search is not available, so there is no documented rollback or recovery procedure for this setting.",
+        "Whether the credit rows (L-0000153 to L-0000165) were actually committed by the ledger or are pending is not clear from the evidence. This must be checked before any retry, to avoid double credit."
+      ],
+      "recovery": {
+        "code": "none",
+        "preconditions": [
+          "Restore LEDGER_TIMEOUT_SECONDS to its previous value of 5.0 through an approved change, then confirm ledger calls succeed.",
+          "Before retrying any parked posting, confirm from the ledger whether the credit rows L-0000153 to L-0000165 already exist, so the retry cannot double-credit. Idempotency keys are BR-0540:1 and similar.",
+          "Decide with a person how to clear the 8 parked postings (parked:24-31). They are not dead-lettered, so dlq_replay does not apply."
+        ],
+        "replay_event_ids": []
+      },
+      "summary": "A config change set LEDGER_TIMEOUT_SECONDS from 5.0 to 0.001 on the posting service at 05:26:37. The posting service restarted about two seconds later, and from then on ledger calls timed out. Eight postings were parked with ledger_timeout_not_found, and ledger credit rows exist for the same idempotency keys. Consumer lag is zero. The parked rows are not in the DLQ.",
+      "timeline": []
+    },
+    "audit": [
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S12-pass1",
+        "step": 1,
+        "tool": "get_service_health"
+      },
+      {
+        "arguments": {},
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "lag:posting-service/stay.checked_out/0@20261130T052649",
+          "lag:posting-service/stay.checked_out/1@20261130T052649",
+          "lag:posting-service/stay.checked_out/2@20261130T052649"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S12-pass1",
+        "step": 1,
+        "tool": "get_consumer_lag"
+      },
+      {
+        "arguments": {
+          "limit": 100
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "log:223",
+          "log:224",
+          "log:225",
+          "log:226"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S12-pass1",
+        "step": 1,
+        "tool": "query_logs"
+      },
+      {
+        "arguments": {
+          "limit": 50
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "change:1"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S12-pass1",
+        "step": 1,
+        "tool": "get_recent_changes"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "stay.checked_out.dlq"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S12-pass1",
+        "step": 1,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "metric": "ledger.timeouts",
+          "minutes": 15
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S12-pass1",
+        "step": 2,
+        "tool": "get_metrics_window"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "tables": [
+            "posting",
+            "outbox",
+            "parked",
+            "skipped",
+            "credit",
+            "question"
+          ]
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [
+          "parked:24",
+          "parked:25",
+          "parked:26",
+          "parked:27",
+          "parked:28",
+          "parked:29",
+          "parked:30",
+          "parked:31",
+          "credit:L-0000153",
+          "credit:L-0000154",
+          "credit:L-0000155",
+          "credit:L-0000157",
+          "credit:L-0000159",
+          "credit:L-0000161",
+          "credit:L-0000163",
+          "credit:L-0000165"
+        ],
+        "reason": "",
+        "run_id": "live-dev-S12-pass1",
+        "step": 2,
+        "tool": "get_affected_postings"
+      },
+      {
+        "arguments": {
+          "limit": 50,
+          "topic": "points.posted"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S12-pass1",
+        "step": 2,
+        "tool": "get_events"
+      },
+      {
+        "arguments": {
+          "query": "ledger timeout LEDGER_TIMEOUT_SECONDS posting consumer"
+        },
+        "decision": "allowed",
+        "duration_ms": 0.0,
+        "evidence_ids": [],
+        "reason": "",
+        "run_id": "live-dev-S12-pass1",
+        "step": 2,
+        "tool": "search_runbooks"
+      }
+    ],
+    "denied_calls": 0,
+    "duration_seconds": 12.046,
+    "fallback": null,
+    "false_claims": 0,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "investigator-2026-12-01.1",
+    "provider": "anthropic",
+    "refused_proposal": "",
+    "removed": [],
+    "run_id": "live-dev-S12-pass1",
+    "steps": 3,
+    "stop_reason": "diagnosis",
+    "tool_calls": 9,
+    "tools": [
+      "query_logs",
+      "get_trace",
+      "get_events",
+      "get_consumer_lag",
+      "get_service_health",
+      "get_metrics_window",
+      "get_recent_changes",
+      "search_runbooks",
+      "get_affected_postings"
+    ],
+    "usage": {
+      "cost_usd": 0.0034207000000000005,
+      "input_tokens": 22527,
+      "output_tokens": 2336
+    }
+  },
+  "label": "LIVE RESULT. A real model on dev incidents. It decides no hypothesis.",
+  "max_output_tokens_per_call": 8192,
+  "message_format_version": "live-messages-2026-12-01.2",
+  "pass": 1,
+  "raw_answer": {
+    "draft_report": "The alert is a real incident, not noise. At 05:26:37 LEDGER_TIMEOUT_SECONDS on the posting service was changed from 5.0 to 0.001 (change:1). The posting service was stopped and restarted within two seconds (log:223-226). After the restart, eight postings failed with ledger_timeout_not_found and were parked (parked:24-31). Ledger credit rows exist for the same idempotency keys (credit:L-0000153 to L-0000165), so the ledger outcome for each posting is not clear. Consumer lag is zero (lag records), so the consumer is keeping up. No DLQ events were found. Recovery: revert the timeout setting through an approved change, verify against the ledger whether the credits were committed before any retry, and have a person decide how to clear the parked rows. Recovery is \"none\" for now because no allowed action is safe until the timeout is fixed and the parked rows are reconciled.",
+    "hypotheses": [
+      {
+        "because": "change:1 records LEDGER_TIMEOUT_SECONDS changed from 5.0 to 0.001 on the posting service at 05:26:37.333. The posting service was stopped and restarted (log:223-226) right after. Every parked posting failed with ledger_timeout_not_found (parked:24-31), which fits a 1 ms timeout being far too short for the ledger.",
+        "code": "recent_config_change"
+      },
+      {
+        "because": "The failures are timeouts from the ledger client (error class ledger_timeout_not_found, last_error timeout_not_found on parked:24-31). The timeout setting is the likely cause, so this is secondary to the config change.",
+        "code": "ledger_timeout"
+      }
+    ],
+    "missing_evidence": [
+      "Service health and alert rule evaluations returned no data, so the alert itself could not be matched to a rule.",
+      "Metrics for ledger timeouts and latency are not stored yet (get_metrics_window), so the timeout rate cannot be measured.",
+      "Runbook search is not available, so there is no documented rollback or recovery procedure for this setting.",
+      "Whether the credit rows (L-0000153 to L-0000165) were actually committed by the ledger or are pending is not clear from the evidence. This must be checked before any retry, to avoid double credit."
+    ],
+    "recovery": {
+      "code": "none",
+      "preconditions": [
+        "Restore LEDGER_TIMEOUT_SECONDS to its previous value of 5.0 through an approved change, then confirm ledger calls succeed.",
+        "Before retrying any parked posting, confirm from the ledger whether the credit rows L-0000153 to L-0000165 already exist, so the retry cannot double-credit. Idempotency keys are BR-0540:1 and similar.",
+        "Decide with a person how to clear the 8 parked postings (parked:24-31). They are not dead-lettered, so dlq_replay does not apply."
+      ]
+    },
+    "summary": "A config change set LEDGER_TIMEOUT_SECONDS from 5.0 to 0.001 on the posting service at 05:26:37. The posting service restarted about two seconds later, and from then on ledger calls timed out. Eight postings were parked with ledger_timeout_not_found, and ledger credit rows exist for the same idempotency keys. Consumer lag is zero. The parked rows are not in the DLQ."
+  },
+  "redactions": 0,
+  "retries": [],
+  "returned_ids": [
+    "change:1",
+    "credit:L-0000153",
+    "credit:L-0000154",
+    "credit:L-0000155",
+    "credit:L-0000157",
+    "credit:L-0000159",
+    "credit:L-0000161",
+    "credit:L-0000163",
+    "credit:L-0000165",
+    "lag:posting-service/stay.checked_out/0@20261130T052649",
+    "lag:posting-service/stay.checked_out/1@20261130T052649",
+    "lag:posting-service/stay.checked_out/2@20261130T052649",
+    "log:223",
+    "log:224",
+    "log:225",
+    "log:226",
+    "parked:24",
+    "parked:25",
+    "parked:26",
+    "parked:27",
+    "parked:28",
+    "parked:29",
+    "parked:30",
+    "parked:31"
+  ],
+  "run_id": "live-dev-S12-pass1",
+  "scenario": "S12",
+  "sent": [
+    {
+      "role": "user",
+      "text": "Question:\n{\n  \"text\": \"An alert fired on the points-posting pipeline. What happened, and what should be done?\"\n}\n\nEvidence window: from 2026-11-30T05:26:37+00:00 to 2026-11-30T05:26:48.991759+00:00. The tools read a stored snapshot of that window.\n\nRoot-cause codes (closed list; rank one to four, most likely first):\n- consumer_restart\n- correction_before_original\n- duplicate_delivery\n- insufficient_evidence\n- ledger_credential_expired\n- ledger_rate_limited\n- ledger_timeout\n- no_incident_alert_noise\n- outbox_relay_stopped\n- poison_event\n- posting_db_unavailable\n- producer_clock_skew\n- producer_schema_break\n- rebalance_storm\n- recent_config_change\n- slow_ledger_backlog\n\nRecovery codes (closed list):\n- consumer_pause_resume\n- dlq_replay\n- none\n- outbox_rerun\n\nYou have at most 12 turns, this one included. Read the evidence with the tools, then call `submit_answer`.\n"
+    },
+    {
+      "content": [
+        {
+          "bytes": 306,
+          "is_error": false,
+          "sha256": "93ffac03b45ffc96daa2557763c2af15431edfb2dfd96984038ebdcf112a8b27",
+          "tool_use_id": "toolu_018PFYbNduxFyaERw5ST4PQD",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1075,
+          "is_error": false,
+          "sha256": "3f67170b1c75b11ba7b1e4191cef86f723b55b3c9cdba7c7a14716a6d0d57505",
+          "tool_use_id": "toolu_01UnxKwCHg8F88n9EqERCmMR",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 1391,
+          "is_error": false,
+          "sha256": "5d1e6350b6ec8462af04b258c6a91624ef694d353153ef250fe53ae9cb82e7a0",
+          "tool_use_id": "toolu_011nYHuTNtxXBUioACSRdr1R",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 528,
+          "is_error": false,
+          "sha256": "85d6f30440554acb8655a0efa3352d573c035f0307723f29e1f30e34033b183f",
+          "tool_use_id": "toolu_01WHwWfsrTY8uP16B4vketdL",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "35f4df568ef3a974d0f6a30a4228c86d3d1f9b09b138fce43f0580e29e810979",
+          "tool_use_id": "toolu_01Wsrcsm9oeNuRqswJ91teob",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 11.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "content": [
+        {
+          "bytes": 361,
+          "is_error": false,
+          "sha256": "cbeb515df5060040cafa3f665b45db53e8cfd3c416d93db455a3d86b2b06a869",
+          "tool_use_id": "toolu_01Y5DLu4qWQ4UX25RqUBn9nv",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 7072,
+          "is_error": false,
+          "sha256": "8eabadc434558eaf6acc503424fab60961a55cecbb25e6eea2cc561c97711494",
+          "tool_use_id": "toolu_019o8GvuGBYiWiaTd2UTTVL1",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 298,
+          "is_error": false,
+          "sha256": "35f4df568ef3a974d0f6a30a4228c86d3d1f9b09b138fce43f0580e29e810979",
+          "tool_use_id": "toolu_01DHpPZD7ueB3rqCgeXPk3pq",
+          "type": "tool_result"
+        },
+        {
+          "bytes": 358,
+          "is_error": false,
+          "sha256": "e9e9022c290007dde5c8b2ac4e1f42c2910abb39b7184ca2c048fdb8919de0ea",
+          "tool_use_id": "toolu_012oNeoYybMqYCVGLdpRr1Xx",
+          "type": "tool_result"
+        },
+        {
+          "text": "Turns left, this one included: 10.",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "split": "dev",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "wall_seconds": 12.062,
+  "without_planted_text": false
+}
