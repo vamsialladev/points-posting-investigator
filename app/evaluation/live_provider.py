@@ -42,8 +42,9 @@ from app.scenarios import catalog
 
 ANSWER_TOOL = "submit_answer"
 # The text below and the tools' shape; a change to either changes this. 2026-12-01.1: the answer tool is strict
-# (amendment 8). Runs before it used live-messages-2026-11-29.1, and their stored files say so.
-MESSAGE_FORMAT_VERSION = "live-messages-2026-12-01.1"
+# (amendment 8). 2026-12-01.2: its limits and cross-field rules are in the descriptions (amendment 10). Earlier runs
+# used live-messages-2026-11-29.1 or 2026-12-01.1, and their stored files say so.
+MESSAGE_FORMAT_VERSION = "live-messages-2026-12-01.2"
 MAX_OUTPUT_TOKENS = 8_192  # per call, thinking included
 # Registered in benchmarks/live-run-settings.yaml before any live call (amendment 3). Sent on every call, written
 # out, so the run never depends on a model default. Thinking tokens are billed as output tokens.
@@ -117,9 +118,73 @@ def _strict_subset(node: Any) -> Any:
     return node
 
 
+# Amendment 10 (2026-12-01, before M9): strict mode drops the limits above from what the model sees, and in the
+# sanity check after amendment 8 most refused answers broke one it could no longer see. So every limit is written
+# into the description of the field it holds, generated from the same schema `schema.parse` enforces, and the rules
+# that join two fields (which no JSON Schema keyword here can express) are written in words where they apply.
+LIMIT_WORDS: dict[str, Callable[[int], str]] = {
+    "minLength": lambda n: "Must not be empty." if n == 1 else f"At least {n} characters.",
+    "maxLength": lambda n: f"At most {n} characters.",
+    "minItems": lambda n: "At least 1 item." if n == 1 else f"At least {n} items.",
+    "maxItems": lambda n: f"At most {n} items.",
+}
+# Where each rule of `schema.py`'s validators is stated, and the validator message it stands for.
+CROSS_FIELD_RULES: tuple[tuple[tuple[str, ...], str, str], ...] = (
+    (
+        ("properties", "hypotheses"),
+        "Each root-cause code appears at most once.",
+        "a root cause is ranked once",
+    ),
+    (
+        ("properties", "missing_evidence"),
+        "If the first hypothesis is `insufficient_evidence`, name at least one piece of evidence that is missing.",
+        "insufficient_evidence must name the evidence that is missing",
+    ),
+    (
+        ("properties", "recovery", "properties", "replay_event_ids"),
+        "Only for `dlq_replay`: then name at least one event id. With any other recovery code, leave it empty.",
+        "a dlq_replay names its messages, and nothing else names any",
+    ),
+    (
+        ("properties", "recovery", "properties", "replay_event_ids"),
+        "Name each event id once.",
+        "a message is named once",
+    ),
+)
+
+
+def _with_limits(node: Any) -> Any:
+    """A copy of the schema with each node's length and count limits added to its description, in words."""
+    if isinstance(node, list):
+        return [_with_limits(item) for item in node]
+    if not isinstance(node, dict):
+        return node
+    out = {key: _with_limits(value) for key, value in node.items()}
+    notes = [LIMIT_WORDS[key](int(node[key])) for key in LIMIT_WORDS if isinstance(node.get(key), int)]
+    if notes:
+        out["description"] = " ".join(part for part in (str(node.get("description", "")).strip(), *notes) if part)
+    return out
+
+
+def _describe(node: dict[str, Any], path: tuple[str, ...], words: str) -> None:
+    for key in path:
+        node = node[key]
+    node["description"] = " ".join(part for part in (str(node.get("description", "")).strip(), words) if part)
+
+
+def described_schema() -> dict[str, Any]:
+    """The full answer schema with every limit and cross-field rule also in words. What strict mode keeps of it is
+    what the model sees."""
+    full: dict[str, Any] = _with_limits(_standalone(schema.Answer.model_json_schema()))
+    for path, words, _message in CROSS_FIELD_RULES:
+        _describe(full, path, words)
+    return full
+
+
 def answer_schema() -> dict[str, Any]:
-    """The answer's schema as the API sees it: the strict subset, with the two closed lists as enums."""
-    strict: dict[str, Any] = _strict_subset(_standalone(schema.Answer.model_json_schema()))
+    """The answer's schema as the API sees it: the strict subset, with the two closed lists as enums, and every
+    limit and cross-field rule in the descriptions (amendment 10)."""
+    strict: dict[str, Any] = _strict_subset(described_schema())
     strict["properties"]["hypotheses"]["items"]["properties"]["code"]["enum"] = sorted(catalog.ROOT_CAUSES)
     strict["properties"]["recovery"]["properties"]["code"]["enum"] = sorted(catalog.RECOVERIES)
     return strict

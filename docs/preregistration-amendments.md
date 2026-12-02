@@ -299,3 +299,41 @@ root-cause code or a recovery code. Held-out data is never edited; none exists y
 - **Limit:** 3 incidents × 3 runs is 9 runs per code. That can show a large overcorrection (say S18 right 0 of 9),
   not a small one. H3's 90% is measured on the 6 or more abstain incidents together.
 
+## Amendment 10 (2026-12-01, before M9): the answer tool states its limits and rules; transient errors are retried
+- **Decided by:** the owner, 2026-12-01: "Amendment 10, approved, in its own commit before any held-out run", after
+  the sanity check following amendment 8.
+- **Why:** in that sanity check (`benchmarks/results/live-after-amendments-7-8/`, NOT evidence) the strict answer
+  tool stopped every shape error in handed-in answers (14 → 0), but answers refused for a length or count limit
+  went 6 → 35. Strict mode drops those limits from the copy of the schema the model sees, so the model no longer
+  knew them. 5 more were refused by rules that join two fields. Leaving out runs lost to the connection, runs with
+  no answer went 2 → 8. Ten runs of pass 3 were lost to `APIConnectionError`.
+- **Part 1, what the model is told** (`app/evaluation/live_provider.py`, messages `live-messages-2026-12-01.2`):
+  - Every length and count limit is added, in words, to the description of the field that holds it ("At most 600
+    characters.", "At least 1 item."). The words are generated from the same schema `schema.parse` enforces, so
+    they can't drift from it.
+  - The four rules that join two fields are stated where they apply: each root-cause code once; if the first
+    hypothesis is `insufficient_evidence`, `missing_evidence` names at least one missing piece; `replay_event_ids`
+    only for `dlq_replay`, and then at least one; each event id once. A test fails if `schema.py` gains a rule
+    that isn't stated (`tests/test_answer_descriptions.py`).
+- **Part 2, transient errors** (`app/evaluation/live_provider.py`; `benchmarks/live-run-settings.yaml`):
+  - A call that fails with `APIConnectionError` (which includes `APITimeoutError`) is retried up to **3** times,
+    after waiting 2, 4 and 8 seconds. Nothing else is retried.
+  - Only a call that got no reply is retried. A reply from the model, whatever it says, is never sent again.
+  - Every attempt is reserved in the spend ledger before it is sent, as before. Every retry is written to the
+    stored run (`retries`), printed while running, and counted in the result.
+  - A run whose call still fails after the retries ends as before: no answer (`provider_unavailable`, or a failed
+    turn for a timeout).
+  - Retries happen inside one turn, so they don't use up the investigator's turns.
+- **Part 3, a re-run mode for the sanity runner:** `--rerun-connection-losses` re-runs, once each, only the
+  sanity-check runs that ended `provider_unavailable` with every failed call an `APIConnectionError`. The re-runs go
+  to `connection-reruns/` under the check's folder, on the same ledger, and the result says which runs they
+  replace. A re-run that fails again counts as no answer.
+- **Fixed with it (a bug, not a rule):** the runner's first line printed the owner's $3 as "cap" while it enforced
+  a lower cap. It now prints the cap it enforces.
+- **What did not change:** `schema.parse` and the verifier, the nine read tools, the prompt
+  (`investigator-2026-12-01.1`), every threshold, hypothesis, frozen file, scorer and ground truth.
+- **Then:** the dev sanity check runs again (`live_dev --after-amendments 10`, its own folder
+  `benchmarks/results/live-after-amendment-10/`), labelled NOT EVIDENCE: amendments 7, 8 and 10 were all written
+  from dev results. After it, `benchmarks/freeze.lock.json` is written again, in its own commit, before any held-out
+  run.
+

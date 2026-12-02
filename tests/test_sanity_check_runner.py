@@ -66,7 +66,7 @@ def test_the_dry_run_writes_its_own_folder_with_amended_scoring_and_a_before_and
     result = json.loads((folder / "investigator-dry-run-dev.json").read_text(encoding="utf-8"))
     assert result["label"] == live_dev.DRY_LABEL and result["scoring"] == live_dev.AMENDED_SCORING
     assert result["prompt_version"] == "investigator-2026-12-01.1"
-    assert result["message_format_version"] == "live-messages-2026-12-01.1"
+    assert result["message_format_version"] == live_dev.live.MESSAGE_FORMAT_VERSION  # a dry run uses today's code
     comparison = (folder / "before-and-after.md").read_text(encoding="utf-8")
     assert "SANITY CHECK, NOT EVIDENCE" in comparison and "DRY RUN" in comparison
     assert "| alert-noise mistakes (ranked first, truth is something else) | 11 |" in comparison
