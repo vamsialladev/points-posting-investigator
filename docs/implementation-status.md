@@ -1,6 +1,6 @@
 # Implementation status
 
-- **Last updated:** 2026-12-01
+- **Last updated:** 2026-12-02
 - **Where it stands (2026-12-01):** RFC-0002 Phases 1 to 7 are done. The one live run on the 18 dev incidents
   happened on 2026-11-30 (top-1 32/54; the rules 12/18), plus 5 infrastructure re-runs: **$0.39 of the $3 cap**.
   Amendments 5 to 9 are registered before M9, each in its own commit, and the scorer uses 5 and 6. The dev sanity
@@ -12,6 +12,9 @@
 - **Amendment 10 (2026-12-01, owner approved):** the answer tool states its limits and rules, transient errors are
   retried, the sanity runner has a connection re-run mode; frozen again before any held-out run. PR 44 merged. The
   dev sanity check after amendment 10 waits for the owner's key and "machine is free".
+- **2026-12-02:** the dev sanity check after amendment 10 is done (NOT evidence): 57 runs + 1 connection re-run,
+  $0.37; Phase 7 in total **$1.15 of $3**. Top-1 38/54; S18 (real alert noise) 0/3. Freeze still matches; `.env` on
+  mock. Results in `benchmarks/results/live-after-amendment-10/`.
 - **Earlier (2026-11-30):** Phase 7's live provider and runner were built and proved with a dry run (ADR-0030).
   - Phase 4: the investigator, its run records and GenAI spans. Phase 5: human-approved replay (ADR-0027 to
     ADR-0029). Phase 6: the mock evaluation of the 18 dev incidents (`benchmarks/results/mock/`).

@@ -21,6 +21,12 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
 2. Run `scripts\test.ps1`: it should give about **1375 passed, 219 skipped**, coverage 88%.
+   **Done 2026-12-02: the live sanity check after amendment 10 (SANITY CHECK, NOT EVIDENCE).** 57 runs + 1
+   connection re-run, $0.367428; Phase 7 in total **$1.151904 of $3**. Top-1 38/54 (was 32/54, then 29/54);
+   answers failing the schema 9/64; runs with no answer 2; wrong recovery proposals 2. Worse: S18 (real alert noise)
+   0/3, alert-noise mistakes 7. Freeze still matches; `.env` back on mock. Results in
+   `benchmarks/results/live-after-amendment-10/`. Next: the owner decides on S18 before the held-out run (M9).
+   Earlier the same day, kept as written:
    **Amendment 10 (2026-12-01, owner approved):** limits and cross-field rules in the answer tool's descriptions,
    transient-error retries (3, after 2/4/8 s), `--rerun-connection-losses`, the printed cap fixed; frozen again
    (`5bb214b`). Next, in order:

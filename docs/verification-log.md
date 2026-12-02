@@ -3,6 +3,24 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Milestone 3, the live sanity check after amendment 10, before M9 (2026-12-02): SANITY CHECK, NOT EVIDENCE
+Owner, 2026-12-02: "Key set. Machine is free. PR 45 is merged; run from main: batch 1, then batch 2, then re-run
+mode only for runs lost to connection errors. Then confirm the freeze lock still matches, switch .env back to mock
+with -Off, and commit the results labelled "sanity check, not evidence"." Tool: Claude Code (Opus 5.5). Claude Haiku
+5.5, 18 dev incidents, 3 passes. Amendments 7, 8 and 10 were written from these same incidents, so this decides no
+hypothesis. Results: `benchmarks/results/live-after-amendment-10/`.
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | Ready, from main | `gh pr view 45`; `git pull` on `main`; `scripts\preflight.ps1 -Profile live-ai`; `scripts/freeze_lock.py --check` | PR 45 merged as `db77df2`; runs from `db77df2`. Preflight READY; freeze matches |
+| 2 | **Batch 1** | `live_dev --live --after-amendments 10 --confirm "machine is free" --passes 2` | 38 runs, $0.252884 counted (156 calls, 6 failed and counted at their reserve). S05 pass 2: 3 retries, then `provider_unavailable`. S06 pass 2: 2 retries, then answered |
+| 3 | **Batch 2** | same with `--passes 3` | 19 runs, no retries, no connection loss; check total $0.361457 |
+| 4 | **Connection re-run** | same with `--rerun-connection-losses` | 1 run (S05 pass 2), answered (diagnosis). Check total **$0.367428** (239 calls); Phase 7 in total **$1.151904 of $3** |
+| 5 | Before and after (NOT evidence) | `before-and-after.md` | Top-1 32/54 (before) → 29/54 (after 7-8) → **38/54**. Answers failing the schema 17/64 → 40/79 → **9/64**. Runs with no answer 7 → 17 → **2**. Wrong recovery proposals 7 → 18 → **2**. Asserted false claims 4 → 0 → 0. S17 changes 0/3. p95 70.6 → 33.2 → **24.3 s**. Cost per run $0.0057 |
+| 6 | **Where it got worse** | same | S18, the one real alert-noise incident: 2/3 → 2/3 → **0/3**. All three runs ranked `insufficient_evidence` first and alert noise second. Alert-noise mistakes 11 → 4 → **7**. Reported, not tuned: tuning on dev again would be written from these same incidents |
+| 7 | How the retry row reads | `before-and-after.md`, row "transient retries" | It counts the scored runs only: "2 in 1 run" (S06). The 3 retries of the replaced S05 run are in its stored run file and the ledger, not in the row: 5 retries in all |
+| 8 | Freeze and mock | `scripts/freeze_lock.py --check`; `scripts\env_set_live.ps1 -Off`; preflight | "freeze matches" after all runs. `.env` back on mock, key emptied; preflight live-ai NOT READY (key missing, provider mock, live AI off), as expected |
+
 ## Milestone 3, amendment 10 and the second sanity-check runner, before M9 (2026-12-01)
 Owner, 2026-12-01: "Amendment 10, approved, in its own commit before any held-out run": the limits and cross-field
 rules in the answer tool's descriptions; a pre-registered retry policy for transient errors; a re-run mode for runs
