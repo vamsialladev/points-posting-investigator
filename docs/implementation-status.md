@@ -9,6 +9,9 @@
 - **Later on 2026-12-01:** the sanity re-run is done (57 runs, $0.39; Phase 7 in total **$0.78 of $3**; NOT
   evidence) and the freeze is committed (`benchmarks/freeze.lock.json`). The freeze waits on the owner's decision
   about amendment 8's side effect (answers refused for length 6 → 35) before it merges.
+- **Amendment 10 (2026-12-01, owner approved):** the answer tool states its limits and rules, transient errors are
+  retried, the sanity runner has a connection re-run mode; frozen again before any held-out run. PR 44 merged. The
+  dev sanity check after amendment 10 waits for the owner's key and "machine is free".
 - **Earlier (2026-11-30):** Phase 7's live provider and runner were built and proved with a dry run (ADR-0030).
   - Phase 4: the investigator, its run records and GenAI spans. Phase 5: human-approved replay (ADR-0027 to
     ADR-0029). Phase 6: the mock evaluation of the 18 dev incidents (`benchmarks/results/mock/`).

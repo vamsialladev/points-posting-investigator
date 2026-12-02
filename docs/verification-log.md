@@ -3,6 +3,23 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Milestone 3, amendment 10 and the second sanity-check runner, before M9 (2026-12-01)
+Owner, 2026-12-01: "Amendment 10, approved, in its own commit before any held-out run": the limits and cross-field
+rules in the answer tool's descriptions; a pre-registered retry policy for transient errors; a re-run mode for runs
+lost to connection errors; the printed cap fixed. Then re-run the dev sanity check, re-freeze, merge on green.
+Tool: Claude Code (Opus 5.5).
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | **PR 44 merged on green** | `gh pr checks 44`; `gh pr merge 44 --auto --merge` | Five required checks green; merged as `24f6d90` |
+| 2 | **Part 1: limits and rules stated** (`1bd1cee`) | `tests/test_answer_descriptions.py` (9 tests) | Every limit `schema.parse` enforces (walked from the full schema, at least 20) is in the description at the same place in what the API is sent, and no limit keyword is sent. The four fixed messages in `schema.py`'s validators equal the four stated rules, and each is one `parse` really raises. Messages `live-messages-2026-12-01.2` |
+| 3 | **Part 2: retries** (`27bad7f`) | `tests/test_transient_retries.py` (9 tests), the SDK's own error classes | `APIConnectionError` and `APITimeoutError` retried after 2, 4, 8 s inside one turn; after 3 a connection error ends the run `provider_unavailable` and a timeout is a failed turn, as before. 429, 500 and other errors are not retried; an invalid answer (a reply) is never resent. Every attempt reserved and counted; retries stored, printed and counted by the runner. Registered in `live-run-settings.yaml`. Waiting is recorded, never done, in tests |
+| 4 | **Part 3: the second sanity check, re-run mode, printed cap** (`3d70eee`) | `tests/test_sanity_check_runner.py` (13 tests) | The check after amendment 10 has its own folder and ledger, capped at **$2.215524** (= $3 − $0.784476 counted before). The finished 7-8 check refuses new live runs (format guard). Connection re-runs: once each, only connection losses, same ledger, the result names what they replace, a re-run that fails again is no answer, nothing lost is NOT RUN. The first line prints the enforced cap |
+| 5 | Changed tests | the diff of `tests/test_sanity_check_runner.py` | Two tests ran the 7-8 check live with a scripted client. That check is finished, and running it again would mix two message formats, so they now check the refusal; the same tests run against the check after amendment 10. Its rounded ledger totals are compared within $0.000002 (the stored totals are rounded to 6 places) |
+| 6 | Dry run and estimates | `live_dev --dry-run --after-amendments 10`; `--estimate --after-amendments 10 --passes 2` and `--passes 3` | 57 dry runs under `.live-dry-run/` (ignored); before-and-after shows three columns. Batch 1 (38 runs, $1.90) would start; all 57 ($2.85) refused |
+| 7 | **Re-freeze** (`5bb214b`, own commit) | `scripts/freeze_lock.py` before and after `--write` | Before: 6 differences, all from amendment 10 (`live_dev.py`, `live_provider.py`, `live-run-settings.yaml`, the amendments; the answer tool and request settings as sent). System prompt and read tools unchanged. No held-out result exists |
+| 8 | Local checks | `uv run pytest -rs --cov=app` (`.test-logs\full-2026-12-01-amendment-10.txt`), ruff, mypy | **1375 passed, 219 skipped, 0 failed, coverage 88%.** ruff and mypy clean |
+
 ## Milestone 3, amendments 5 to 9 and the sanity-check runner, before M9 (2026-12-01)
 Owner, 2026-12-01: plan approved, all six rows, with enums. Wire amendments 5 and 6 into the scorers; amendments 7
 (the alert-noise rule, word for word) and 8 (strict answer tool) each in their own commit; check the M9 held-out
