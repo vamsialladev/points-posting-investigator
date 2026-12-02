@@ -337,3 +337,31 @@ root-cause code or a recovery code. Held-out data is never edited; none exists y
   from dev results. After it, `benchmarks/freeze.lock.json` is written again, in its own commit, before any held-out
   run.
 
+## Watch item 1 (2026-12-02, before M9): alert-noise accuracy on held-out, reported separately. Not an amendment
+- **Decided by:** the owner, 2026-12-02: "S18: record it and go to the held-out run (M9). No amendment 11: another
+  change written from the same 18 dev incidents would overfit. State the S18 regression plainly in the sanity report
+  and as a pre-registered watch item for M9 (alert-noise accuracy on the held-out alert-noise incidents, reported
+  separately)."
+- **What it watches:** in the dev sanity check after amendment 10 (`benchmarks/results/live-after-amendment-10/`,
+  NOT evidence), S18, the one real alert-noise incident in dev, was right in **0 of 3** runs. It was 2 of 3 before
+  the amendments and 2 of 3 after amendments 7 and 8. All three runs ranked `insufficient_evidence` first and
+  `no_incident_alert_noise` second. Alert noise was ranked first on another incident 7 times (11 before, 4 after
+  amendments 7 and 8). Nothing was changed for it.
+- **What the M9 report adds, apart from H1 to H5, for arm C (and B where it ranks codes):**
+  1. **Alert-noise accuracy:** on the held-out incidents whose ground truth is `no_incident_alert_noise` (at least
+     3, from 3 variant groups, amendment 9), the runs whose top-1 code is `no_incident_alert_noise`, as a count over
+     all runs, with the range across the 3 runs and a Wilson 95% interval.
+  2. **What they were called instead:** the top-1 codes of the runs that missed, counted.
+  3. **Overcorrection:** on the held-out incidents whose ground truth is something else, the runs whose top-1 code is
+     `no_incident_alert_noise`, as a count over all runs.
+- **What it is not:** no threshold, no pass or fail, and no new hypothesis. It decides nothing on its own and changes
+  no H1 to H5 verdict. It is scored by the pre-registered rules only (protocol section 6; amendments 5 and 6), from
+  the stored runs. If it shows the dev regression on held-out, that is reported, not tuned against (protocol
+  section 7).
+- **What did not change:** the prompt (`investigator-2026-12-01.1`), the answer tool, the messages
+  (`live-messages-2026-12-01.2`), the scorers, every threshold, hypothesis and frozen file other than this one.
+- **Limit:** 3 alert-noise incidents × 3 runs is 9 runs (amendment 9). It can show a large miss, such as 0 of 9, not
+  a small one.
+- **Then:** `benchmarks/freeze.lock.json` is written again, in its own commit, because this file is frozen. No
+  held-out run has happened.
+
