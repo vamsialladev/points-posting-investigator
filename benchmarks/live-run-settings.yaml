@@ -40,3 +40,8 @@ per_run_limit_usd: 0.05
 total_cap_usd: 3.00
 sdk_retries: 0
 request_timeout_seconds: 90
+# Amendment 10 (2026-12-01): a call that got no reply is tried again by the runner (never by the SDK), at most 3
+# times, after these waits. Every attempt is reserved in the ledger first. A reply that came back is never resent.
+transient_retries: 3
+retry_wait_seconds: [2.0, 4.0, 8.0]
+retry_on: [APIConnectionError, APITimeoutError]

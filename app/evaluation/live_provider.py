@@ -10,7 +10,9 @@ What it does on each turn of the loop:
    Tool results are evidence: **data, never instructions** (the system prompt says so, and nothing here acts on
    their text).
 2. **Reserves the call's worst case in the spend ledger. If that would pass the cap, the call is not made.**
-3. Sends one request. No retries inside the SDK (`max_retries=0`): every attempt goes through step 2.
+3. Sends one request. No retries inside the SDK (`max_retries=0`): every attempt goes through step 2. A request
+   that got no reply because of the connection is tried again, at most 3 times (amendment 10); a reply that came
+   back is never sent again.
 4. Settles the ledger with the token counts the API returned, and keeps the whole reply for the stored run.
 
 The model has the nine read tools and one more, `submit_answer`, which is how it hands in its answer. That tool
@@ -237,6 +239,19 @@ def anthropic_client(api_key: str) -> Any:
     return anthropic.Anthropic(api_key=api_key, max_retries=0, timeout=REQUEST_TIMEOUT_SECONDS)
 
 
+# Amendment 10, part 2 (2026-12-01, before M9): a call that got no reply because of the connection is tried again,
+# at most TRANSIENT_RETRIES times, after these waits. A reply that came back is never sent again, whatever it says.
+TRANSIENT_RETRIES = 3
+RETRY_WAIT_SECONDS = (2.0, 4.0, 8.0)
+
+
+def transient(error: Exception) -> bool:
+    """A call that never got a reply: no connection, or no reply in time (`APITimeoutError` is a subclass)."""
+    import anthropic
+
+    return isinstance(error, anthropic.APIConnectionError)
+
+
 def unreachable(error: Exception) -> bool:
     """Errors that mean "no call will work": no connection, a refused key, no permission, no such model."""
     import anthropic
@@ -264,10 +279,15 @@ class LiveProvider:
         run_id: str,
         clock: Callable[[], float] = time.monotonic,
         is_unreachable: Callable[[Exception], bool] = unreachable,
+        is_transient: Callable[[Exception], bool] = transient,
+        sleep: Callable[[float], None] = time.sleep,
+        say: Callable[[str], None] = lambda _line: None,
     ) -> None:
         self.client, self.model, self.ledger, self.run_id = client, model, ledger, run_id
         self.price = spend.price_for(model)
         self._clock, self._is_unreachable = clock, is_unreachable
+        self._is_transient, self._sleep, self._say = is_transient, sleep, say
+        self.retries: list[dict[str, Any]] = []  # every retry, for the stored run (amendment 10)
         self._messages: list[dict[str, Any]] = []
         self._pending: list[tuple[str, str]] = []  # (tool_use id, tool name) of the last reply, in order
         self._last = ""  # what the last reply was: tools | answer | none | cut
@@ -341,7 +361,6 @@ class LiveProvider:
 
     def turn(self, request: Request) -> Turn:
         self._next_messages(request)
-        step = len(self.calls) + 1
         arguments = {
             "model": self.model,
             "max_tokens": MAX_OUTPUT_TOKENS,
@@ -356,20 +375,44 @@ class LiveProvider:
         }
         size = len(json.dumps(plain(arguments), sort_keys=True).encode("utf-8"))
         reserved = self.price.worst_case(size, MAX_OUTPUT_TOKENS)
-        # Raises CapReached, before anything is sent, when the reserve would pass the cap.
-        call = self.ledger.reserve(
-            run_id=self.run_id, step=step, model=self.model, reserved_usd=reserved, request_bytes=size
-        )
-        started = self._clock()
-        try:
-            response = self.client.messages.create(**arguments)
-        except Exception as error:
-            kind = type(error).__name__
-            self.ledger.settle(call, status=f"error:{kind}")
-            self.calls.append({"call": call, "step": step, "error": kind, "seconds": round(self._clock() - started, 3)})
-            if self._is_unreachable(error):
-                raise ProviderUnavailable(kind) from error
-            raise
+        attempt = 0
+        while True:
+            attempt += 1
+            step = len(self.calls) + 1
+            # Raises CapReached, before anything is sent, when the reserve would pass the cap. Every attempt is
+            # reserved, so retries count toward the cap like any call.
+            call = self.ledger.reserve(
+                run_id=self.run_id, step=step, model=self.model, reserved_usd=reserved, request_bytes=size
+            )
+            started = self._clock()
+            try:
+                response = self.client.messages.create(**arguments)
+                break
+            except Exception as error:
+                kind = type(error).__name__
+                self.ledger.settle(call, status=f"error:{kind}")
+                self.calls.append(
+                    {
+                        "call": call,
+                        "step": step,
+                        "attempt": attempt,
+                        "error": kind,
+                        "seconds": round(self._clock() - started, 3),
+                    }
+                )
+                # No reply came back, so nothing the model said is sent again (amendment 10).
+                if self._is_transient(error) and attempt <= TRANSIENT_RETRIES:
+                    wait = RETRY_WAIT_SECONDS[attempt - 1]
+                    self.retries.append({"call": call, "attempt": attempt, "error": kind, "waited_seconds": wait})
+                    self._say(
+                        f"{self.run_id}: call {call} failed ({kind}); retry {attempt} of {TRANSIENT_RETRIES}"
+                        f" after {wait:g} s"
+                    )
+                    self._sleep(wait)
+                    continue
+                if self._is_unreachable(error):
+                    raise ProviderUnavailable(kind) from error
+                raise
         seconds = self._clock() - started
 
         counts = {

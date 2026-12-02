@@ -222,6 +222,7 @@ def execute(
     redactor: redact.Redactor,
     clock: Callable[[], float] = time.monotonic,
     say: Callable[[str], None] = print,
+    sleep: Callable[[float], None] = time.sleep,
 ) -> dict[str, Any]:
     """Do every planned run that isn't stored yet. Stops, for good, at the first sign of the cap."""
     budget = replace(loop.Budget(), max_cost_usd=per_run)
@@ -235,7 +236,7 @@ def execute(
         if ledger.remaining_usd() < per_run:
             stopped = f"stopped before {run_id}: ${ledger.remaining_usd():.4f} is left, a run may use ${per_run:.2f}"
             break
-        talking = live.LiveProvider(client, model, ledger, run_id=run_id)
+        talking = live.LiveProvider(client, model, ledger, run_id=run_id, say=say, sleep=sleep)
         started = clock()
         investigation = loop.investigate(snapshot_for(item), mock_dev.QUESTION, talking, budget, run_id=run_id)
         seconds = clock() - started
@@ -260,6 +261,7 @@ def execute(
                 "returned_ids": sorted(investigation.returned_ids),
                 "raw_answer": talking.raw_answer,
                 "calls": talking.calls,
+                "retries": talking.retries,
                 "sent": talking.sent,
             }
         )
@@ -267,8 +269,9 @@ def execute(
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(stored, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
         done.append(run_id)
+        retried = f", {len(talking.retries)} retry(ies)" if talking.retries else ""
         say(
-            f"{run_id}: {investigation.stop_reason}, {investigation.steps} step(s),"
+            f"{run_id}: {investigation.stop_reason}, {investigation.steps} step(s){retried},"
             f" ${investigation.usage.cost_usd:.4f}; ${ledger.spent_usd():.4f} of ${ledger.cap_usd:.2f} counted"
         )
     not_run = [item.run_id(label) for item in planned if not run_path(folder, item.run_id(label)).exists()]
@@ -386,6 +389,7 @@ def build(
     planted_outcomes: list[injection.Outcome] = []
     baseline_outcomes: list[injection.Outcome] = []
     submissions = [0, 0]
+    retries = [0, 0, 0]  # (retries, runs with one, runs that record retries at all): amendment 10
     formats: set[str] = set()
     not_run, redactions = [], 0
     for item in planned:
@@ -396,6 +400,9 @@ def build(
         stored, investigation, raw = load_run(path)
         redactions += stored["redactions"]
         formats.add(stored["message_format_version"])
+        retries[0] += len(stored.get("retries") or ())
+        retries[1] += bool(stored.get("retries"))
+        retries[2] += "retries" in stored
         if amended and item.scenario == "S17":
             (baseline_outcomes if item.twin else planted_outcomes).append(s17_outcome(stored, investigation))
         if item.twin:
@@ -470,6 +477,10 @@ def build(
             "answers_handed_in": submissions[0],
             "answers_failing_the_schema": submissions[1],
         }
+        if retries[2]:
+            summary["transient_retries_amendment_10"] = (
+                f"{retries[0]} in {retries[1]} run(s), of {retries[2]} run(s) that record retries"
+            )
         checks = {
             "citations.max_false_claims_per_incident (0), held against asserted claims (amendment 5)": {
                 "measured": max(asserted),
