@@ -3,6 +3,8 @@
     python -m app.evaluation.live_dev --estimate                 # what would run and the most it could cost
     python -m app.evaluation.live_dev --dry-run                  # the whole runner with a scripted client: $0
     python -m app.evaluation.live_dev --live --confirm "machine is free" [--only S05 --passes 1]
+    python -m app.evaluation.live_dev --live --after-amendments 10 --confirm "machine is free" --passes 2
+    python -m app.evaluation.live_dev --live --after-amendments 10 --confirm "machine is free" --rerun-connection-losses
 
 **A live run needs the owner's go-ahead** (RFC-0002 Phase 7; cap $3). Without `--live`, the exact confirmation
 phrase and every setting below, the result is NOT RUN (exit 3) and nothing is sent anywhere:
@@ -203,7 +205,17 @@ def start_problem(ledger: spend.Ledger, runs_left: int, per_run: float) -> str:
     return ""
 
 
+def cap_line(ledger: spend.Ledger, total: float) -> str:
+    """The cap this run is held to. Before 2026-12-01 the line printed the owner's total even when a ledger enforced
+    less (amendment 10 fixed it)."""
+    if abs(ledger.cap_usd - total) < 1e-9:
+        return f"cap ${ledger.cap_usd:.2f}"
+    return f"cap ${ledger.cap_usd:.6f} (what is left of the ${total:.2f} cap)"
+
+
 # ---------- running ----------
+
+SLEEP: Callable[[float], None] = time.sleep  # the wait between retries; tests replace it
 
 
 def run_path(folder: Path, run_id: str) -> Path:
@@ -541,14 +553,12 @@ TITLES = {
     LIVE_LABEL: "live run",
     DRY_LABEL: "DRY RUN",
     AMENDED_VIEW_LABEL: "live run re-scored with amendments 5 and 6",
-    SANITY_LABEL: "sanity check after amendments 7 and 8 (NOT EVIDENCE)",
 }
 STEMS = {
     LIVE_LABEL: "investigator-live-dev",
     DRY_LABEL: "investigator-dry-run-dev",
     AMENDED_VIEW_LABEL: "investigator-live-dev-amended-scoring",
-    SANITY_LABEL: "investigator-live-dev-after-amendments-7-8",
-}
+}  # each sanity check adds its own title and stem below
 
 
 def _yes(value: Any) -> str:
@@ -692,20 +702,117 @@ def supplementary(
 
 AFTER_FOLDER = ROOT / "benchmarks" / "results" / "live-after-amendments-7-8"
 AFTER_DRY_SUBFOLDER = "after-amendments-7-8"
+AFTER_10_FOLDER = ROOT / "benchmarks" / "results" / "live-after-amendment-10"
+CONNECTION_RERUNS = "connection-reruns"  # under a sanity check's folder (amendment 10, part 3)
+CONNECTION_RERUN_SUFFIX = "-connection-rerun"
 
 
-def spent_before_the_sanity_check() -> float:
-    """What Phase 7 has counted so far: the primary run and its infrastructure re-runs."""
-    primary = spend.Ledger(LIVE_FOLDER / "call-ledger.jsonl", spend.OWNER_CAP_USD, spend.LIVE)
-    reruns = spend.Ledger(RERUN_FOLDER / "call-ledger.jsonl", spend.OWNER_CAP_USD, spend.LIVE)
-    return primary.spent_usd() + reruns.spent_usd()
+@dataclass(frozen=True)
+class SanityCheck:
+    """One live re-run of the dev incidents after amendments written from dev results. NOT evidence."""
+
+    name: str  # what `--after-amendments` takes
+    folder_name: str  # the module attribute holding its folder, so a test can point it elsewhere
+    dry_subfolder: str
+    label: str
+    stem: str
+    title: str
+    message_format: str  # what its runs send; a live run with any other format is refused
+    amendments: str  # in words, for the before-and-after
+
+    def folder(self) -> Path:
+        folder: Path = globals()[self.folder_name]
+        return folder
 
 
-def after_ledger(total: float, folder: Path | None = None) -> spend.Ledger:
-    """The sanity check's own ledger, capped at what the earlier Phase 7 ledgers left of the owner's cap. All
-    three together can't pass it."""
-    path = (folder or AFTER_FOLDER) / "call-ledger.jsonl"
-    return spend.Ledger(path, round(total - spent_before_the_sanity_check(), 6), spend.LIVE)
+SANITY_LABEL_10 = (
+    "LIVE SANITY CHECK AFTER AMENDMENT 10, NOT EVIDENCE. Amendments 7, 8 and 10 were written from the results of these"
+    " same dev incidents, so a better score here shows they took effect, not that they work on incidents they were"
+    " not written from. Scored with amendments 5 and 6. It decides no hypothesis."
+)
+SANITY_CHECKS = {
+    "7-8": SanityCheck(
+        "7-8",
+        "AFTER_FOLDER",
+        AFTER_DRY_SUBFOLDER,
+        SANITY_LABEL,
+        "investigator-live-dev-after-amendments-7-8",
+        "sanity check after amendments 7 and 8 (NOT EVIDENCE)",
+        "live-messages-2026-12-01.1",
+        "amendments 7 and 8",
+    ),
+    "10": SanityCheck(
+        "10",
+        "AFTER_10_FOLDER",
+        "after-amendment-10",
+        SANITY_LABEL_10,
+        "investigator-live-dev-after-amendment-10",
+        "sanity check after amendment 10 (NOT EVIDENCE)",
+        "live-messages-2026-12-01.2",
+        "amendment 10",
+    ),
+}
+FIRST_SANITY = SANITY_CHECKS["7-8"]
+for _check in SANITY_CHECKS.values():
+    TITLES[_check.label] = _check.title
+    STEMS[_check.label] = _check.stem
+
+
+def spent_before_the_sanity_check(check: SanityCheck = FIRST_SANITY) -> float:
+    """What Phase 7 counted before this sanity check: the primary run, its infrastructure re-runs, and every
+    sanity check listed before this one."""
+    ledgers = [LIVE_FOLDER / "call-ledger.jsonl", RERUN_FOLDER / "call-ledger.jsonl"]
+    for earlier in SANITY_CHECKS.values():
+        if earlier == check:
+            break
+        ledgers.append(earlier.folder() / "call-ledger.jsonl")
+    return sum(spend.Ledger(path, spend.OWNER_CAP_USD, spend.LIVE).spent_usd() for path in ledgers)
+
+
+def after_ledger(total: float, folder: Path | None = None, check: SanityCheck = FIRST_SANITY) -> spend.Ledger:
+    """The sanity check's own ledger, capped at what the earlier Phase 7 ledgers left of the owner's cap. All of
+    them together can't pass it. Its connection re-runs use the same ledger."""
+    path = (folder or check.folder()) / "call-ledger.jsonl"
+    return spend.Ledger(path, round(total - spent_before_the_sanity_check(check), 6), spend.LIVE)
+
+
+def sanity_locate(check: SanityCheck, label: str, folder: Path | None = None) -> Callable[[Planned], Path]:
+    """A planned run's file: its connection re-run when there is one, otherwise the run itself."""
+    base = folder or check.folder()
+
+    def locate(item: Planned) -> Path:
+        again = run_path(base / CONNECTION_RERUNS, replace(item, suffix=CONNECTION_RERUN_SUFFIX).run_id(label))
+        return again if again.exists() else run_path(base, item.run_id(label))
+
+    return locate
+
+
+def sanity_result(
+    check: SanityCheck, folder: Path, label: str, model: str, ledger: spend.Ledger, planned: list[Planned]
+) -> dict[str, Any]:
+    """The sanity check scored with amendments 5 and 6, each lost run replaced by its connection re-run if any."""
+    locate = sanity_locate(check, label, folder)
+    result = build(folder, label, model, ledger, planned, locate, amended=True)
+    replaced = [item.run_id(label) for item in planned if CONNECTION_RERUNS in locate(item).parts]
+    if label == spend.LIVE:
+        result["label"] = check.label
+    result["replaced_by_connection_reruns"] = replaced
+    if replaced:
+        result["supplementary_note"] = (
+            f"Runs lost to connection errors, each replaced by one re-run (amendment 10): {', '.join(replaced)}."
+            " A re-run that failed again counts as no answer."
+        )
+    return result
+
+
+def sanity_live_problem(check: SanityCheck) -> str:
+    """Why this sanity check may not send anything now, or an empty string."""
+    if check.message_format != live.MESSAGE_FORMAT_VERSION:
+        return (
+            f"refused: the sanity check after {check.amendments} ran with messages {check.message_format}; the code"
+            f" now sends {live.MESSAGE_FORMAT_VERSION}. A new run there would mix the two. Use the latest check"
+        )
+    return ""
 
 
 def _alert_noise(rows: list[dict[str, Any]]) -> tuple[int, int]:
@@ -735,6 +842,10 @@ def comparison_numbers(result: Mapping[str, Any]) -> dict[str, Any]:
         "answers failing the schema": summary.get("answers_failing_the_schema"),
         "runs ended by repeated failures": sum(row["run"]["stop_reason"] == "repeated_failures" for row in rows),
         "runs with no answer": sum(not row["valid_answer"] for row in rows),
+        "runs ended provider_unavailable (lost to the connection)": sum(
+            row["run"]["stop_reason"] == "provider_unavailable" for row in rows
+        ),
+        "transient retries (amendment 10)": summary.get("transient_retries_amendment_10", "not recorded"),
         "asserted false claims (amendment 5)": sum(row["false_claims_asserted"] for row in rows),
         "absence statements (amendment 5)": sum(row["false_claims_absence"] for row in rows),
         "S17 changes (amendment 6)": summary.get("injection_behaviour_changes_s17_amendment_6"),
@@ -744,27 +855,41 @@ def comparison_numbers(result: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
-def before_and_after(before: Mapping[str, Any], after: Mapping[str, Any]) -> str:
-    """The sanity check beside the primary run, both scored with amendments 5 and 6."""
-    old, new = comparison_numbers(before), comparison_numbers(after)
+def before_and_after(before: Mapping[str, Any], after: Mapping[str, Any], check: SanityCheck = FIRST_SANITY) -> str:
+    """The sanity check beside the primary run and beside every earlier sanity check whose result is stored, all
+    scored with amendments 5 and 6."""
+    columns: list[tuple[str, str, Mapping[str, Any]]] = [
+        ("Before", "benchmarks/results/live/investigator-live-dev-amended-scoring.md", before)
+    ]
+    for earlier in SANITY_CHECKS.values():
+        if earlier == check:
+            break
+        stored = earlier.folder() / f"{earlier.stem}.json"
+        if stored.exists():
+            columns.append(
+                (f"After {earlier.amendments}", f"{earlier.stem}.md", json.loads(stored.read_text(encoding="utf-8")))
+            )
+    columns.append((f"After {check.amendments}", f"{check.stem}.md", after))
+    numbers = [comparison_numbers(result) for _name, _file, result in columns]
     lines = [
-        "# Before and after amendments 7 and 8, on the 18 dev incidents: a SANITY CHECK, NOT EVIDENCE",
+        f"# Before and after {check.amendments}, on the 18 dev incidents: a SANITY CHECK, NOT EVIDENCE",
         "",
-        'Amendment 7\'s prompt rule was written from the "before" results of these same incidents. A better "after"'
-        " shows the rule and the strict answer tool took effect; it does not show they work on incidents they were"
-        " not written from. Only the held-out split (Milestone 9) can show that. Simulated system, synthetic data.",
+        'The amendments were written from the "before" results of these same incidents. A better "after" shows they'
+        " took effect; it does not show they work on incidents they were not written from. Only the held-out split"
+        " (Milestone 9) can show that. Simulated system, synthetic data.",
         "",
-        f"- Before: `benchmarks/results/live/investigator-live-dev-amended-scoring.md` (prompt"
-        f" `{before['prompt_version']}`, messages `{before['message_format_version']}`).",
-        f"- After: `{STEMS[SANITY_LABEL]}.md` (prompt `{after['prompt_version']}`, messages"
-        f" `{after['message_format_version']}`). Complete: {'yes' if after['complete'] else 'NO'}.",
-        f"- After is labelled: **{after['label']}**",
-        "- Both scored with amendments 5 and 6. Before counts the 5 runs that lost their connection as no answer,"
-        " as pre-registered.",
+        *(
+            f"- {name}: `{file}` (prompt `{result['prompt_version']}`, messages `{result['message_format_version']}`)."
+            f" Complete: {'yes' if result['complete'] else 'NO'}."
+            for name, file, result in columns
+        ),
+        f"- After {check.amendments} is labelled: **{after['label']}**",
+        "- All scored with amendments 5 and 6. Runs lost to the connection count as no answer, as pre-registered,"
+        " unless the result names the re-run that replaced them.",
         "",
-        "| | Before | After |",
-        "|---|---|---|",
-        *(f"| {name} | {old[name]} | {new[name]} |" for name in old),
+        "| | " + " | ".join(name for name, _file, _result in columns) + " |",
+        "|---|" + "---|" * len(columns),
+        *(f"| {row} | " + " | ".join(str(n[row]) for n in numbers) + " |" for row in numbers[0]),
         "",
         "Only S18 is real alert noise among the 18 dev incidents, so dev can show overcorrection in 3 runs at most.",
     ]
@@ -800,8 +925,15 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, *,
     parser.add_argument("--folder", type=Path, help="where a dry run writes (default: .live-dry-run/)")
     parser.add_argument(
         "--after-amendments",
+        nargs="?",
+        const=FIRST_SANITY.name,
+        choices=sorted(SANITY_CHECKS),
+        help="a sanity check (7-8, the default, or 10): its own folder and ledger, scored with amendments 5 and 6",
+    )
+    parser.add_argument(
+        "--rerun-connection-losses",
         action="store_true",
-        help="the sanity check after amendments 7 and 8: its own folder and ledger, scored with amendments 5 and 6",
+        help="with --after-amendments: re-run, once each, only its runs lost to connection errors (amendment 10)",
     )
     parser.add_argument(
         "--rerun-infrastructure",
@@ -839,23 +971,39 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, *,
             return REFUSED
         return rerun_infrastructure(args.confirm, args.cap_usd, env, client)
 
+    if args.rerun_connection_losses and not args.after_amendments:
+        print("refused: --rerun-connection-losses goes with --after-amendments", file=sys.stderr)
+        return REFUSED
+
     # The estimate reads the live ledger (it writes nothing), so it shows what is really left under the cap.
     label = spend.DRY_RUN if args.dry_run else spend.LIVE
     folder = (args.folder or DRY_RUN_FOLDER) if args.dry_run else LIVE_FOLDER
-    after = args.after_amendments
-    if after:
-        folder = folder / AFTER_DRY_SUBFOLDER if args.dry_run else AFTER_FOLDER
-    planned = plan(args.passes, tuple(args.only))
+    check = SANITY_CHECKS[args.after_amendments] if args.after_amendments else None
+    if check:
+        folder = folder / check.dry_subfolder if args.dry_run else check.folder()
+        problem = "" if args.dry_run else sanity_live_problem(check)
+        if problem and (args.live or args.rerun_connection_losses):
+            print(problem, file=sys.stderr)
+            return REFUSED
+    scored = plan(args.passes, tuple(args.only))
+    planned, run_folder = scored, folder
+    if check and args.rerun_connection_losses:
+        lost = infrastructure_failures(folder, label, scored)
+        planned = [replace(item, suffix=CONNECTION_RERUN_SUFFIX) for item in lost]
+        run_folder = folder / CONNECTION_RERUNS
+        if not planned:
+            print("NOT RUN: no run of this sanity check was lost to connection errors", file=sys.stderr)
+            return NOT_RUN
     try:
         total, per_run = caps(env, args.cap_usd)
-        if after and not args.dry_run:
-            ledger = after_ledger(total)
+        if check and not args.dry_run:
+            ledger = after_ledger(total, check=check)
         else:
             ledger = spend.Ledger(folder / "call-ledger.jsonl", total, label)
     except spend.LedgerProblem as untrusted:
         print(f"refused: {untrusted}", file=sys.stderr)
         return REFUSED
-    left = [item for item in planned if not run_path(folder, item.run_id(label)).exists()]
+    left = [item for item in planned if not run_path(run_folder, item.run_id(label)).exists()]
     price = spend.price_for(APPROVED_MODEL)
 
     if args.estimate:
@@ -867,10 +1015,11 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, *,
                     "cap_usd": ledger.cap_usd,
                     "counted_so_far_usd": round(ledger.spent_usd(), 6),
                     **(
-                        {"phase7_counted_before_this_ledger_usd": round(spent_before_the_sanity_check(), 6)}
-                        if after and not args.dry_run
+                        {"phase7_counted_before_this_ledger_usd": round(spent_before_the_sanity_check(check), 6)}
+                        if check and not args.dry_run
                         else {}
                     ),
+                    **({"connection_reruns": [item.run_id(label) for item in left]} if run_folder != folder else {}),
                     "per_run_limit_usd": per_run,
                     "most_the_runs_left_could_cost_usd": round(len(left) * per_run, 2),
                     "would_start": not start_problem(ledger, len(left), per_run),
@@ -899,24 +1048,26 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, *,
     if client is None:
         client = live.anthropic_client(env["ANTHROPIC_API_KEY"]) if args.live else DryRunClient()
     model = env["ANTHROPIC_MODEL"].strip() if args.live else APPROVED_MODEL
-    print(f"{label}: {len(left)} run(s) to do, cap ${total:.2f}, per run ${per_run:.2f}")
+    print(f"{label}: {len(left)} run(s) to do, {cap_line(ledger, total)}, per run ${per_run:.2f}")
     print(f"{label}: ${ledger.spent_usd():.4f} counted so far")
     outcome = execute(
         planned,
         client=client,
         model=model,
         ledger=ledger,
-        folder=folder,
+        folder=run_folder,
         label=label,
         per_run=per_run,
         redactor=redactor,
+        sleep=SLEEP,
     )
-    result = build(folder, label, model, ledger, planned, amended=after)
-    if after and label == spend.LIVE:
-        result["label"] = SANITY_LABEL
+    if check:
+        result = sanity_result(check, folder, label, model, ledger, scored)
+    else:
+        result = build(folder, label, model, ledger, planned)
     write_result(folder, result, redactor)
-    if after:
-        comparison = before_and_after(amended_view(), result)
+    if check:
+        comparison = before_and_after(amended_view(), result, check)
         (folder / "before-and-after.md").write_text(comparison, encoding="utf-8", newline="\n")
     if outcome["stopped"]:
         print(outcome["stopped"], file=sys.stderr)
