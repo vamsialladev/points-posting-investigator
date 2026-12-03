@@ -14,7 +14,15 @@ All notable changes to this project are documented here. The format follows
   - the Investigator Results Explorer (`explorer/`, Streamlit, no model, no key), with tests that trace every number
     on the page to its file and line (`tests/test_explorer_trace.py`, `tests/test_explorer_app.py`);
   - `SECURITY.md` (threat model, least-privilege roles, OWASP LLM Top 10), `CONTRIBUTING.md`,
-    `docs/INTERVIEW_NOTES.md`, an ADR index at the top of `docs/decisions.md`.
+    `docs/INTERVIEW_NOTES.md`, an ADR index at the top of `docs/decisions.md`;
+  - the demo video (2:47, AI-narrated, captions; plus a silent captioned copy) in `docs/video/`, and its narration
+    in `docs/VIDEO_SCRIPT.md`;
+  - `.github/workflows/links.yml`: lychee checks every relative link and anchor in the Markdown, case-sensitively.
+- Fixed in the close-out:
+  - `docs/ARCHITECTURE.md` was still `architecture.md` in git (a case-only rename on Windows), so links to it were
+    404 on GitHub (PR #53);
+  - its sequence diagram did not render on GitHub: semicolons in two messages (PR #54);
+  - Explorer tiles cut long labels and values off with "…"; they now wrap, and long sentences show as text.
 - Changed in the close-out:
   - `README.md` rewritten for a recruiter: problem, decision, results, design at scale, how to run;
   - `docs/architecture.md` renamed to `docs/ARCHITECTURE.md` and extended: the whole system, one incident step by

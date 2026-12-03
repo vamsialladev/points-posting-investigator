@@ -52,3 +52,21 @@ H5 SUPPORTED, by the test suite; top-1 46/69 (67%); wrong recovery proposals 9/6
 Read the "What I say" column at an easy pace, one take per row, with the screen recording from the video kit
 (`record.py points_posting_investigator --rebuild` keeps the timings). Captions come from my own voice with
 faster-whisper, run locally, as the recording guide describes. Then drop the "AI-narrated" label.
+
+## AI narration (used in docs/video/demo-ai-voice.mp4)
+
+Until I record my own voice, the demo video (2:47) is narrated by an AI voice (Kokoro `af_heart`, local) and labelled "AI-narrated" on screen and here. It was recorded from the case study (local preview of the version being published), the public repo, and the Results Explorer run locally with Playwright; the captions are the narration, timed to the voice. `/` marks a pause.
+
+| Step | Narration |
+|---|---|
+| intro | When a hotel loyalty member's points don't post, / someone on call has to find out why, fast, / and fix it without crediting anyone twice. / I built the points pipeline for a simulated hotel group, / broke it eighteen ways, / and asked one question: / does an AI investigator find the cause better than plain rules? / All the data's made up. |
+| safety | First, the safety design. / The investigator can only read. / Its tools are typed and read-only, over a snapshot of the evidence. / It proposes, but it can't act. / A fixed gate checks each proposal, / a second person approves a replay, bound to the exact messages, / and a separate replayer runs it once. |
+| sealed | Then the test. / I wrote the hypotheses and pass marks down before any AI code, / froze the scorer, / and sealed twenty-three held-out incidents in a private repo / before any arm saw them. / Only totals are published. |
+| app | Here are the results, in a small app that reads only the published report. |
+| verdicts | Three of the five hypotheses failed. / The model ranked the right cause first in forty-six of sixty-nine runs. / The rules: fifteen of twenty-three. / That's one point four points better, / and I needed ten. |
+| source | Every number has a source. / Click it, and it names the file and the line. |
+| outcomes | The model proposed nine wrong recoveries out of sixty-nine. / Eight were runs where it never handed in a valid answer. / But no run proposed a wrong set of messages to replay, / and all fifty-five named safety tests passed. / The design held, even when the model was wrong. |
+| scenario | Pick a scenario. / On a noisy alert, where nothing was really wrong, / the model was right six times out of nine. / The rules got none of three. / That's where an explanation helps. |
+| cost | It's cheap and quick: / about six tenths of a cent per investigation, / and under half a minute at the ninety-fifth percentile. / The cost per thousand is a projection, and it's labelled. |
+| decision | So the decision: / the rules diagnose first. / The model explains the evidence next to them, / behind a person's approval. / And nothing replays automatically. / A new sealed test could change that; / tuning on this one can't. |
+| close | The code, the report and the decision memo are public. / The links are below. |
