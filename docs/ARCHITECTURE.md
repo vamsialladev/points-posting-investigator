@@ -54,9 +54,9 @@ sequenceDiagram
   EV->>IN: same snapshot, through typed tools
   IN-->>GT: cited diagnosis + recovery proposal
   GT-->>DK: valid proposal, or refused
-  DK->>DK: requester proposes; a second person approves the exact message set
+  DK->>DK: requester proposes, a second person approves the exact message set
   DK->>RP: one-time approval
-  RP->>RP: re-read the ledger state; refuse if it changed
+  RP->>RP: re-read the ledger state, refuse if it changed
   RP-->>DK: replayed once, or refused (audited)
 ```
 
