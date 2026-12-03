@@ -7,6 +7,9 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- Milestone 9 groundwork, before any held-out run: the dataset from a private salt (`app/dataset/`, 64 incidents),
+  the held-out runner and scorer (`app/evaluation/heldout.py`, aggregates only), the freeze written again, and
+  ADR-0031 (gitleaks protects the private held-out repo). Arm A is reported as NOT RUN.
 - The live dev sanity check after amendment 10 (`benchmarks/results/live-after-amendment-10/`), labelled "sanity
   check, not evidence": 57 runs and 1 connection re-run, $0.37.
 - Milestone 1:

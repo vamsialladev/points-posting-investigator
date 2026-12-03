@@ -20,7 +20,15 @@ message at the end, each with a recommended answer; report in 5 lines. The owner
 
 ## Start of the next session
 1. Read `CLAUDE.md`, `docs/implementation-status.md`, this file, **RFC-0002** and `docs/failure-catalog.md`.
-2. Run `scripts\test.ps1`: it should give about **1375 passed, 219 skipped**, coverage 88%.
+2. Run `scripts\test.ps1`: it should give about **1432 passed, 219 skipped**.
+   **M9, 2026-12-02 (before any held-out run):** the plan is approved. Done: dataset code (`app/dataset/`), the
+   held-out runner and scorer (`app/evaluation/heldout.py`), freeze written again, ADR-0031. The private clone is
+   `C:\projects\project1\points-posting-heldout` (hooks staged, nothing committed or pushed: the gitleaks hooks need
+   Docker, which needs the owner's OK). Order from here: commit and push the private repo with the hooks, add the
+   salt and `python -m app.dataset write --store ..\points-posting-heldout`, generate 3 shards in its Actions
+   (report minutes after each; under 300), download, `check`, regenerate mismatches, `leakscan`, git-history leak
+   check, `seal --write` here by PR, `heldout --ready`, `heldout --deterministic`, then ask for the key and "machine
+   is free" and run `heldout --live --pass 1`, 2, 3, re-run connection losses, `-Off`, `heldout --publish`.
    **Done 2026-12-02: the live sanity check after amendment 10 (SANITY CHECK, NOT EVIDENCE).** 57 runs + 1
    connection re-run, $0.367428; Phase 7 in total **$1.151904 of $3**. Top-1 38/54 (was 32/54, then 29/54);
    answers failing the schema 9/64; runs with no answer 2; wrong recovery proposals 2. Worse: S18 (real alert noise)
