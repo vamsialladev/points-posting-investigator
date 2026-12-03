@@ -1,6 +1,10 @@
 # Implementation status
 
 - **Last updated:** 2026-12-02
+- **M9 (2026-12-02, before any held-out run):** the dataset code, the private store (`points-posting-heldout`,
+  protected by gitleaks, ADR-0031) and the held-out runner and scorer are built; the freeze is written again with
+  them. No held-out snapshot exists yet: generation runs in the private repo's Actions next, then check, leak scan,
+  seal. Arm A is NOT RUN (Milestone 5 never built).
 - **Where it stands (2026-12-01):** RFC-0002 Phases 1 to 7 are done. The one live run on the 18 dev incidents
   happened on 2026-11-30 (top-1 32/54; the rules 12/18), plus 5 infrastructure re-runs: **$0.39 of the $3 cap**.
   Amendments 5 to 9 are registered before M9, each in its own commit, and the scorer uses 5 and 6. The dev sanity

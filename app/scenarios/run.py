@@ -16,7 +16,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from app.scenarios import plans
+from app.scenarios import plans, variants
 from app.scenarios.executor import Effects, Executor, StepFailed
 from app.scenarios.steps import Plan, Step
 
@@ -52,19 +52,25 @@ def execute(
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
     say: Callable[[str], None] = print,
     executor: Executor | None = None,
+    variant: variants.Variant | None = None,
+    name: str | None = None,
 ) -> bool:
-    """Run one phase. Returns True when every step succeeded. The manifest is written either way."""
+    """Run one phase. Returns True when every step succeeded. The manifest is written either way.
+
+    A private Milestone 9 incident passes its `variant` and an opaque `name`, which names the manifest file and is
+    the only name printed: the scenario is not."""
     if phase not in PHASES:
         raise ValueError(f"phase must be one of {PHASES}")
-    built = plans.plan(scenario, run, pair)
-    path = manifest_path(scenario, run, pair, directory)
+    built = plans.plan(scenario, run, pair, variant)
+    path = directory / f"{name}.json" if name else manifest_path(scenario, run, pair, directory)
     fresh = json.loads(json.dumps(plan_json(built), default=str))  # as it will read back: lists, not tuples
     document = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {**fresh, "phases": []}
     if document["manifest"] != fresh["manifest"]:
         raise RuntimeError(f"{path.name} was written by a different plan; move it away before running this one")
     plan_steps = built.trigger if phase == "trigger" else built.reset
     record: dict[str, Any] = {"phase": phase, "started_at": now().isoformat(), "ok": False, "steps": [], "error": None}
-    say(f"{phase} {scenario}{' pair ' + pair if pair else ''} run {run}: {len(plan_steps)} step(s)")
+    shown = name or f"{scenario}{' pair ' + pair if pair else ''} run {run}"
+    say(f"{phase} {shown}: {len(plan_steps)} step(s)")
     try:
         results = (executor or Executor(effects)).run(plan_steps)
         record["steps"] = [dataclasses.asdict(result) for result in results]

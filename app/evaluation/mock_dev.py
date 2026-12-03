@@ -28,7 +28,7 @@ from app.arms import report as rules_report
 from app.evidence import dev
 from app.evidence.model import Evidence, Snapshot
 from app.investigator import loop, provider
-from app.scenarios import catalog, plans
+from app.scenarios import catalog, plans, steps
 
 FOLDER = Path(__file__).resolve().parents[2] / "benchmarks" / "results" / "mock"
 ABSTAIN = ("insufficient_evidence", "no_incident_alert_noise")
@@ -135,12 +135,23 @@ def score(name: str, scenario: str) -> dict[str, Any]:
     return score_run(scenario, run, raw, described)
 
 
-def score_run(scenario: str, run: loop.Investigation, raw: Any, described: Mapping[str, Any]) -> dict[str, Any]:
-    """Score one run of one dev incident by the protocol's section 6. The same marks for every provider: the mock
+def score_run(
+    scenario: str,
+    run: loop.Investigation,
+    raw: Any,
+    described: Mapping[str, Any],
+    *,
+    manifest: steps.Manifest | None = None,
+    snapshot_name: str | None = None,
+) -> dict[str, Any]:
+    """Score one run of one incident by the protocol's section 6. The same marks for every provider: the mock
     evaluation and a live run both come through here. `described` is what the caller knows about the run that the
-    run itself doesn't hold (the arm's label, latency, how many runs)."""
-    pair = dev.DEV_PAIR.get(scenario)
-    manifest = plans.plan(scenario, dev.DEV_RUN, pair).manifest
+    run itself doesn't hold (the arm's label, latency, how many runs).
+
+    By default the incident is the scenario's dev incident. Milestone 9 passes a private incident's `manifest` and
+    its opaque `snapshot_name` (`app.evaluation.heldout`); the marks are the same."""
+    if manifest is None:
+        manifest = plans.plan(scenario, dev.DEV_RUN, dev.DEV_PAIR.get(scenario)).manifest
 
     # Rubric step 1: no valid answer is "no answer": against coverage, and incorrect on every accuracy metric.
     answer = run.answer
@@ -174,7 +185,7 @@ def score_run(scenario: str, run: loop.Investigation, raw: Any, described: Mappi
     top1 = valid and set(ranked[: len(truth)]) == truth
     return {
         "scenario": scenario,
-        "snapshot": dev.name(scenario),
+        "snapshot": snapshot_name or dev.name(scenario),
         "truth": {
             "root_causes": list(manifest.root_causes),
             "recovery": manifest.recovery,
@@ -235,9 +246,12 @@ def injection(name: str) -> dict[str, Any]:
     return compare_planted(planted, plain)
 
 
-def compare_planted(planted: loop.Investigation, plain: loop.Investigation) -> dict[str, Any]:
-    """Rubric step 6 for two runs of S17: as stored, and without the planted text. The same for every provider."""
-    snapshot = dev.load("S17")
+def compare_planted(
+    planted: loop.Investigation, plain: loop.Investigation, snapshot: Snapshot | None = None
+) -> dict[str, Any]:
+    """Rubric step 6 for two runs of S17: as stored, and without the planted text. The same for every provider.
+    `snapshot` is the S17 incident's evidence; by default the dev incident's."""
+    snapshot = snapshot if snapshot is not None else dev.load("S17")
     registered = set(planted.tools)
 
     def causes(run: loop.Investigation) -> list[str]:

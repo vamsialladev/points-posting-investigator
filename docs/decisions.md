@@ -879,6 +879,14 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
 - **Result:** the check itself: verification log, M3 Phase 4 #1. The M9 part has no result yet.
 - **What would change this decision:** making the repo private (then only the artifact and model-memory points
   remain).
+- **Update (2026-12-02): the owner approved the M9 plan.**
+  - The private store is the private repo `points-posting-heldout`. Snapshots are built in that repo's Actions.
+    Arm C's live runs read the store on the laptop from outside the public tree, with the key only in `.env`.
+    Only aggregate results are published.
+  - The repo can't have GitHub secret scanning or push protection on this plan; gitleaks replaces both
+    (ADR-0031).
+  - **Arm A is reported as NOT RUN on held-out.** Arm A, the scripted operator, is Milestone 5, which was never
+    built. It is not built for M9 either (owner, 2026-12-02), so H1 to H5 comparisons that need arm A say so.
 
 ## ADR-0026: Runs are stored by a role that can only insert, and spans are made outside the investigator
 - **Context:** RFC-0002 Phase 4 asks for three more things: every run and tool request stored (AI-08),
@@ -1158,3 +1166,40 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
 - **What would change this decision:** a per-call reserve that refuses too much in practice (then count tokens
   with the API before each call); a model or price change (a new price entry with its source and date); the
   owner raising the cap (a code change in a reviewed PR).
+
+## ADR-0031: The private held-out repo is protected by gitleaks, because GitHub secret scanning isn't available on it (owner's decision, 2026-12-02)
+- **Context:** the owner approved the M9 plan (2026-12-02) with the condition "Create the private repo
+  points-posting-heldout (secret scanning and push protection on before the first push)". The repo was created
+  private and empty. Turning secret scanning on failed: GitHub's API answered HTTP 422, "Secret scanning is not
+  available for this repository", and `security_and_analysis` is null. On a personal account, secret scanning and
+  push protection for a private repository need the paid GitHub Secret Protection. Nothing was pushed.
+- **Options considered:**
+  1. Pay for GitHub Secret Protection. New paid spend.
+  2. Drop the private repo and keep the store as an encrypted file outside the public tree. Generation then has
+     to run on the laptop, which the standing rule against local Docker stacks rules out.
+  3. Keep the private repo and use gitleaks, which this project already runs from a pinned image
+     (`ghcr.io/gitleaks/gitleaks:v8.30.1`, the same as `.pre-commit-config.yaml` and `scripts/secrets_scan.ps1`).
+- **Decision:** the owner chose option 3 on 2026-12-02, in all three places:
+  1. **A pre-commit hook in the private clone:** gitleaks on the staged changes, values redacted.
+  2. **A scan of the exact tree before every push:** gitleaks over the full history of the clone as it will be
+     pushed, plus the working tree. Any finding, or a scan of 0 commits, stops the push. It runs from a
+     `pre-push` hook and from the push script, so a push without it is not the documented path.
+  3. **A gitleaks job in the private repo's own workflow**, over the full history, on every push.
+  - **Push protection is not available** on this plan. The pre-push scan takes its place: it blocks before the
+    data leaves the laptop, where push protection would block at GitHub.
+- **Why gitleaks is an adequate substitute here:** the private repo never holds a credential.
+  - It holds the salt (random bytes that move member numbers and name incidents; it grants access to nothing),
+    the incident list, the manifests, the snapshots of a synthetic system, and the workflow.
+  - The API key stays in the laptop's `.env`, which is never in either repo. The stack in the workflow uses
+    throwaway passwords made per run and masked, as in the public scenario batch.
+  - So the scanning guards against a mistake (a key pasted into a file), not against data that is meant to be
+    there. gitleaks covers the same well-known key shapes, including `sk-ant-`.
+- **Tradeoff:**
+  - GitHub's scanning would also check partner token formats and alert on a later push from any clone. gitleaks
+    covers only clones where the hook is installed, and the workflow job finds a leak only after it was pushed.
+  - The hooks need Docker on the laptop for a few seconds per commit or push.
+- **Result:** the hooks, the push script and the workflow job are in the private repo. Each scan's result is in
+  `docs/verification-log.md` (M9). Turning on GitHub Secret Protection later needs no change here.
+- **What would change this decision:** a plan that offers secret scanning on private repos (then turn it on and
+  keep gitleaks too); a credential ever needing to live in the private repo (then it must not, and this ADR is
+  wrong).

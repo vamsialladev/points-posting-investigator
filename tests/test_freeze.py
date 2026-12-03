@@ -80,6 +80,8 @@ def test_the_freeze_covers_the_prompt_the_answer_schema_the_scorers_and_the_amen
         "app/evaluation/claims.py",
         "app/evaluation/injection.py",
         "app/scenarios/composition.py",
+        "app/evaluation/heldout.py",
+        "app/arms/rules.py",
         "benchmarks/thresholds.yaml",
         "docs/preregistration-amendments.md",
     ):

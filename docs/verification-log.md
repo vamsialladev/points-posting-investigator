@@ -3,6 +3,23 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Milestone 9, the dataset, the private store and the held-out runner, before any held-out run (2026-12-02)
+Owner, 2026-12-02: the M9 plan approved ("Create the private repo points-posting-heldout … Build the held-out
+snapshots in its Actions … Run live arm C on held-out on my laptop … Publish aggregate results only"), then "Use
+gitleaks instead of GitHub secret scanning for the private repo … Arm A: report it as NOT RUN … Continue the plan in
+order". Tool: Claude Code (Opus 5.5). No model call, $0. No held-out snapshot exists yet.
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | Private repo created | `gh repo create vamsialladev/points-posting-heldout --private` | private, empty; nothing pushed |
+| 2 | Secret scanning on the private repo | `gh api -X PATCH repos/vamsialladev/points-posting-heldout` (`security_and_analysis`) | **refused, HTTP 422**: "Secret scanning is not available for this repository". Stopped before the first push; the owner chose gitleaks (ADR-0031) |
+| 3 | The dataset code | `uv run pytest tests/test_dataset.py` | 41 passed (made-up salt): 64 incidents (18 dev, 18 validation, 23 held-out, 5 stress); amendment 9's composition; the store refuses a folder inside this repo; the seal refuses a store that doesn't check clean; the leak scan finds a planted private value |
+| 4 | The held-out runner and scorer | `uv run pytest tests/test_heldout_runner.py` (log `.test-logs/heldout-runner.txt`) | 16 passed, on stand-ins (the public dev incidents under made-up IDs; no held-out data): arm B equals the dev rules report; arm C (mock) equals the stored dev mock results; the live runner with the scripted client stores and scores a pass; H1 to H4 are NOT TESTED without a complete live arm C; the H1 to H4 boundaries; watch item 1; the public report holds no incident, member, stay or event ID; nothing runs on a store that isn't checked and sealed |
+| 5 | The cap for held-out | `test_the_real_held_out_plan_is_three_batches_of_24_and_each_fits_the_cap` | dev ledgers counted $1.151904, so **$1.848096** is left. 72 runs at $0.05 could cost $3.60, so the run is 3 batches of 24 (one pass each, at most $1.20) |
+| 6 | Freeze written again, own commit | `scripts/freeze_lock.py --write` | 17 files (`app/evaluation/heldout.py` and `app/arms/rules.py` added; `mock_dev.py` changed: an incident's manifest and snapshot can be passed in, defaults unchanged); "freeze matches" |
+| 7 | Full offline suite | `scripts\test.ps1` (log `.test-logs/m9-runner-full.txt`) | 1431 passed, 219 skipped, 1 failed (ADR-0031 lacked the `**Decision:**` heading the guidance test reads); fixed, `tests/test_repo_guidance.py` passes |
+| 8 | Private clone set up | `git config core.hooksPath .githooks` in `C:\projects\project1\points-posting-heldout` | pre-commit (gitleaks on staged changes), pre-push (`scripts/scan.sh`: full history and working tree; any finding or 0 commits stops the push), workflow `heldout.yml` (gitleaks job; one shard per dispatch, throwaway masked passwords, private artifact). Staged, **not committed**: the hooks need Docker on the laptop |
+
 ## Milestone 3, the live sanity check after amendment 10, before M9 (2026-12-02): SANITY CHECK, NOT EVIDENCE
 Owner, 2026-12-02: "Key set. Machine is free. PR 45 is merged; run from main: batch 1, then batch 2, then re-run
 mode only for runs lost to connection errors. Then confirm the freeze lock still matches, switch .env back to mock
