@@ -7,6 +7,20 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- The Stage 10 close-out ($0, no model calls):
+  - ADR-0032 and `docs/decision-memo.md`: rules first, the model as an explaining assistant behind a person's
+    approval, no automatic replay;
+  - `docs/failure-analysis.md` (why H1 to H3 missed, aggregates only) and `docs/reproducibility.md`;
+  - the Investigator Results Explorer (`explorer/`, Streamlit, no model, no key), with tests that trace every number
+    on the page to its file and line (`tests/test_explorer_trace.py`, `tests/test_explorer_app.py`);
+  - `SECURITY.md` (threat model, least-privilege roles, OWASP LLM Top 10), `CONTRIBUTING.md`,
+    `docs/INTERVIEW_NOTES.md`, an ADR index at the top of `docs/decisions.md`.
+- Changed in the close-out:
+  - `README.md` rewritten for a recruiter: problem, decision, results, design at scale, how to run;
+  - `docs/architecture.md` renamed to `docs/ARCHITECTURE.md` and extended: the whole system, one incident step by
+    step, components, the benchmark and the scaling path;
+  - the requirements matrix and implementation status: M9's benchmark rows verified; BENCH-13 deferred (held-out
+    failing cases stay private).
 - The M9 held-out result (`benchmarks/results/heldout/`, aggregates only): arm C live, 3 passes, $0.45. H1 to H3
   NOT SUPPORTED, H4 SUPPORTED, H5 SUPPORTED by the test suite; watch item 1 reported apart.
 - Milestone 9 groundwork, before any held-out run: the dataset from a private salt (`app/dataset/`, 64 incidents),

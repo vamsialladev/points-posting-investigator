@@ -3,6 +3,43 @@
 Each ADR uses the same headings as Stage 9: Context, Options considered, Decision, Tradeoff, Result, What would change
 this decision. Updates are added as dated bullets; nothing is rewritten.
 
+## Index
+
+| ADR | Decision |
+|---|---|
+| [ADR-0001](#adr-0001-claude-code-builds-stage-10-the-specs-codex-steps-are-an-optional-exercise) | Claude Code builds Stage 10; the spec's Codex steps are an optional exercise |
+| [ADR-0002](#adr-0002-release-v1-first-tier-the-rest-of-the-spec-as-v2-dropping-nothing) | Release v1 first; tier the rest of the spec as v2, dropping nothing |
+| [ADR-0003](#adr-0003-reuse-stage-9s-patterns-instead-of-reinventing-them) | Reuse Stage 9's patterns instead of reinventing them |
+| [ADR-0004](#adr-0004-demo-narration-is-a-generated-voice-labelled-ai-narrated-plus-an-own-voice-script) | Demo narration is a generated voice labelled "AI-narrated", plus an own-voice script |
+| [ADR-0005](#adr-0005-python-312-for-every-service-javaspring-boot-stays-in-the-backlog) | Python 3.12 for every service; Java/Spring Boot stays in the backlog |
+| [ADR-0006](#adr-0006-preflight-profiles-follow-stage-10s-deployment-shapes) | Preflight profiles follow Stage 10's deployment shapes |
+| [ADR-0007](#adr-0007-a-check-that-scans-or-tests-nothing-fails) | A check that scans or tests nothing fails |
+| [ADR-0008](#adr-0008-secret-deny-rules-also-live-at-the-project1-level-where-sessions-start) | Secret deny rules also live at the project1 level, where sessions start |
+| [ADR-0009](#adr-0009-block-every-file-ending-in-env-keep-envexample-readable-and-test-that-it-stays-safe) | Block every file ending in `.env`; keep `.env.example` readable, and test that it stays safe |
+| [ADR-0010](#adr-0010-adopt-rfc-0001-pipeline-outbox-idempotent-ledger-as-approved) | Adopt RFC-0001 (pipeline, outbox, idempotent ledger) as approved |
+| [ADR-0011](#adr-0011-each-runtime-database-role-has-its-own-password-owner-roles-cant-log-in) | Each runtime database role has its own password; owner roles can't log in |
+| [ADR-0012](#adr-0012-localhost-means-127001-for-database-connections-with-a-10-second-connect-timeout) | `localhost` means 127.0.0.1 for database connections, with a 10-second connect timeout |
+| [ADR-0013](#adr-0013-main-requires-all-five-ci-checks-before-anything-merges-admins-included) | `main` requires all five CI checks before anything merges, admins included |
+| [ADR-0014](#adr-0014-outbox-relay-several-relays-claim-each-members-oldest-open-row-at-least-once-delivery) | Outbox relay: several relays claim each member's oldest open row; at-least-once delivery |
+| [ADR-0015](#adr-0015-posting-service-one-transaction-for-posting--outbox-offset-after-commit-the-stay-as-the-ledger-key) | Posting service: one transaction for posting + outbox, offset after commit, the stay as the ledger key |
+| [ADR-0016](#adr-0016-retries-park-events-in-postgres-oldest-per-member-first-no-retry-topics) | Retries park events in Postgres, oldest per member first; no retry topics |
+| [ADR-0017](#adr-0017-the-checkout-producer-reports-every-delivery-failure-idempotent-gapless-bounded-retries) | The checkout producer reports every delivery failure; idempotent, gapless, bounded retries |
+| [ADR-0018](#adr-0018-corrections-credit-the-difference-through-the-same-parking-path-the-schema-gate-runs-inside-cis-integration-job) | Corrections credit the difference, through the same parking path; the schema gate runs inside CI's integration job |
+| [ADR-0019](#adr-0019-adopt-rfc-0002-pre-registration-scenarios-the-read-only-investigator-and-approved-replay-as-one-program) | Adopt RFC-0002: pre-registration, scenarios, the read-only investigator and approved replay as one program |
+| [ADR-0020](#adr-0020-the-slow-scenarios-run-on-a-real-stack-in-github-actions-as-a-workflow-that-is-not-a-required-check) | The slow scenarios run on a real stack in GitHub Actions, as a workflow that is not a required check |
+| [ADR-0021](#adr-0021-kafka-asks-every-client-for-a-login-and-the-broker-enforces-a-per-identity-access-list) | Kafka asks every client for a login, and the broker enforces a per-identity access list |
+| [ADR-0022](#adr-0022-one-read-only-evidence-layer-with-the-guarantee-in-postgres-and-the-broker-not-in-the-readers-code) | One read-only evidence layer, with the guarantee in Postgres and the broker, not in the reader's code |
+| [ADR-0023](#adr-0023-the-minimal-rules-baseline-reads-structured-fields-only-and-says-insufficient-evidence-otherwise) | The minimal rules baseline reads structured fields only, and says "insufficient evidence" otherwise |
+| [ADR-0024](#adr-0024-the-investigator-works-on-one-snapshot-that-was-already-read-so-it-has-nothing-to-write-with) | The investigator works on one snapshot that was already read, so it has nothing to write with |
+| [ADR-0025](#adr-0025-held-out-ground-truth-must-not-be-derivable-from-the-public-repo-approved-with-conditions-2026-11-29) | Held-out ground truth must not be derivable from the public repo (approved with conditions, 2026-11-29) |
+| [ADR-0026](#adr-0026-runs-are-stored-by-a-role-that-can-only-insert-and-spans-are-made-outside-the-investigator) | Runs are stored by a role that can only insert, and spans are made outside the investigator |
+| [ADR-0027](#adr-0027-a-replay-is-a-bound-proposal-a-second-persons-approval-and-one-database-function) | A replay is a bound proposal, a second person's approval, and one database function |
+| [ADR-0028](#adr-0028-the-ledgers-state-is-part-of-what-is-approved-one-credential-per-role-and-unknown-requests-are-audited) | The ledger's state is part of what is approved, one credential per role, and unknown requests are audited |
+| [ADR-0029](#adr-0029-the-ledger-is-read-again-right-before-the-re-open-closing-the-last-gap-is-a-backlog-item) | The ledger is read again right before the re-open; closing the last gap is a backlog item |
+| [ADR-0030](#adr-0030-the-live-run-a-reserve-before-every-call-a-stored-ledger-and-a-provider-outside-the-investigator-package) | The live run: a reserve before every call, a stored ledger, and a provider outside the investigator package |
+| [ADR-0031](#adr-0031-the-private-held-out-repo-is-protected-by-gitleaks-because-github-secret-scanning-isnt-available-on-it-owners-decision-2026-12-02) | The private held-out repo is protected by gitleaks, because GitHub secret scanning isn't available on it (owner's decision, 2026-12-02) |
+| [ADR-0032](#adr-0032-rules-first-the-model-explains-behind-a-persons-approval-no-automatic-replay-2026-12-03) | Rules first; the model explains behind a person's approval; no automatic replay (2026-12-03) |
+
 ## ADR-0001: Claude Code builds Stage 10; the spec's Codex steps are an optional exercise
 - **Context:** `docs/MASTER-SPEC.md` names Codex as the builder: "How to use (Codex)", the Appendix A session kit and
   `AGENTS.md`. The owner is using Claude Code instead (2026-11-16).
@@ -1203,3 +1240,24 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
 - **What would change this decision:** a plan that offers secret scanning on private repos (then turn it on and
   keep gitleaks too); a credential ever needing to live in the private repo (then it must not, and this ADR is
   wrong).
+
+## ADR-0032: Rules first; the model explains behind a person's approval; no automatic replay (2026-12-03)
+- **Context:** the held-out run is done and scored by the frozen rules
+  (`benchmarks/results/heldout/m9-heldout-report.md`). H1, H2 and H3 are NOT SUPPORTED: the model ranked the root
+  cause first in 46/69 runs against the rules' 15/23 (+1.4 points, 10 needed), proposed 9/69 wrong recoveries against
+  0/23, and abstained correctly in 10/18. H4 (cost, time, steps) and H5 (the safety tests) are SUPPORTED. The model
+  did better than the rules on S06, S07, S13, S14 and S18.
+- **Options considered:**
+  1. The model as the first diagnosis, with human-approved recovery.
+  2. Rules only; drop the model.
+  3. Rules first; the model's cited explanation shown beside them as a second opinion; every recovery approved by a
+     second person and run by the separate replayer; no automatic replay.
+- **Decision:** option 3 (`docs/decision-memo.md`).
+- **Tradeoff:**
+  - The model's help on the scenarios the rules can't read is kept only as text a person reads; nothing acts on it.
+  - Running both costs a model call per alert: at most $0.0156 a run on held-out, p95 27.7 s.
+  - Member lists stay with deterministic code: the model listed them exactly in 1 of 42 runs.
+- **Result:** no code change. The decision memo, the failure analysis (`docs/failure-analysis.md`) and the Results
+  Explorer (`explorer/`) publish it. Tuning stopped: the held-out split is spent.
+- **What would change this decision:** a pre-registered change measured on a new sealed split that meets H1, H2 and
+  H3 by the same rules. Even then the model gets no write access; the approval rule does not depend on the model.

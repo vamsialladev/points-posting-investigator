@@ -267,7 +267,7 @@ tables).
 | Migrations, roles, seeds | `migrations/posting/`, `migrations/ledger/`, `app/pipeline/seed.py` | PIPE-09, DEL-01 |
 | Load generator, with a hard rate cap | `app/pipeline/loadgen.py` | PIPE-10 |
 | First CI workflow | `.github/workflows/ci.yml`, `scripts\ci_local.ps1` (new steps) | DEL-03 (part) |
-| Docs | `docs/event-semantics.md` (PIPE-07/08), `docs/architecture.md` (Mermaid), `docs/data-dictionary.md` (mapped to Stage 9's `PostingQueueItem`), `docs/scaling-and-limits.md`, `docs/tech-debt-register.md`, `docs/real-system-swap-guide.md` (lens files, kept short), ADR-0010 onward for D1–D12 | PIPE-07, PIPE-08 |
+| Docs | `docs/event-semantics.md` (PIPE-07/08), `docs/ARCHITECTURE.md` (Mermaid; renamed from `architecture.md` on 2026-12-03), `docs/data-dictionary.md` (mapped to Stage 9's `PostingQueueItem`), `docs/scaling-and-limits.md`, `docs/tech-debt-register.md`, `docs/real-system-swap-guide.md` (lens files, kept short), ADR-0010 onward for D1–D12 | PIPE-07, PIPE-08 |
 
 ### Not in M2
 - **Any AI**, and anything under `app/arms/` or `app/investigator/` (M5, M6), so M3's pre-registration stays first.

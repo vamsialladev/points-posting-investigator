@@ -3,6 +3,24 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Stage 10 close-out: decision, Results Explorer, docs, video and site (2026-12-03)
+Owner, 2026-12-03: "Stage 10 close-out, end to end … $0: no model calls … I approve publishing once every check
+passes." Tool: Claude Code (Opus 5.5). No model call, $0. Aggregates only: nothing from the private repo beyond the
+published report.
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | PR #51 (the held-out report) merged on green | `gh pr view 51` | MERGED; all five checks SUCCESS |
+| 2 | The rules re-run on dev equals the stored result | `uv run python -m app.arms.report --check` | "result files are current" |
+| 3 | The mock investigator re-run on dev equals the stored result | `uv run python -m app.evaluation.mock_dev --check` | "result files are current" |
+| 4 | The freeze and the pre-registration still match | `uv run python scripts/freeze_lock.py`; `uv run python scripts/prereg_lock.py` | "freeze matches"; "lock matches" |
+| 5 | **The trace test caught two unsourced numbers in the Explorer while it was built** | `uv run pytest tests/test_explorer_trace.py` | "23" in "three passes over the 23 incidents" and "0" in "registered maximum 0" had no figure. The first became words; the second now reads its figure from `READ-FIRST.md` |
+| 6 | Every number on every Explorer line is one of that line's figures, for all 21 scenario choices × 3 arms; every figure is on its cited line; sums and projections recomputed independently | `uv run pytest tests/test_explorer_trace.py tests/test_explorer_app.py` | 94 passed (`.test-logs/explorer-4.txt`) |
+| 7 | The Explorer renders with no console errors at 1280 and 375 px; no sideways overflow at 375 | local Streamlit, built-in browser | 0 errors; scroll width 375 of 375; a Source popover names the file and line |
+| 8 | Lint and format | `uv run ruff check .`; `uv run ruff format --check .` | all checks passed; 276 files formatted |
+| 9 | The full offline suite with the coverage gate | `uv run pytest --cov -rs`; `uv run pytest --junitxml=.test-logs/closeout-offline.xml` | 1,746 tests: 1,527 passed, 219 skipped (they need the real stack; CI runs them), 0 failed; coverage 86.65% (gate 80%) |
+| 10 | Stale branches inventoried, nothing deleted | `git branch -r --merged origin/main`; `git branch --no-merged main` | 47 remote branches, all merged into `main`; every local branch merged; 48 local `pr/*` fetch refs. Deleting waits for the owner's yes |
+
 ## Milestone 9, the dataset, the private store and the held-out runner, before any held-out run (2026-12-02)
 Owner, 2026-12-02: the M9 plan approved ("Create the private repo points-posting-heldout … Build the held-out
 snapshots in its Actions … Run live arm C on held-out on my laptop … Publish aggregate results only"), then "Use

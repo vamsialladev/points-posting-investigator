@@ -1,4 +1,5 @@
-# One image for the pipeline's Python services (ledger mock now; posting service and relay in the next PRs).
+# One image for the pipeline's Python services (ledger mock, posting service, retry worker, outbox relay);
+# docker-compose.yml picks each service's command.
 # Synthetic data only. No secrets are baked in: they arrive as environment variables at run time (.dockerignore
 # keeps .env and tests out of the build context).
 FROM python:3.12.16-slim

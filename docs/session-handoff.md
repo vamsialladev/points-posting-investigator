@@ -1,5 +1,14 @@
 # Session handoff
 
+**Stage 10 closed out (2026-12-03, $0).** The decision is ADR-0032 and `docs/decision-memo.md`: rules first, the
+model as an explaining assistant behind a person's approval, no automatic replay. Published with it: the failure
+analysis, the reproducibility guide, the Results Explorer (`explorer/`, deploy steps for the owner in the PR), the
+README, `SECURITY.md`, `CONTRIBUTING.md`, `docs/ARCHITECTURE.md`, `docs/INTERVIEW_NOTES.md`, the ADR index, the
+AI-narrated video and the site case study (vamsialladev.github.io PR #35). **Open for the owner:** deploy the
+Explorer on Streamlit Community Cloud (main file `explorer/streamlit_app.py`, Python 3.12), then the card turns
+"Live"; the stale-branch list waits for a yes before anything is deleted. No milestone is in progress; the next work
+is v2 (`docs/implementation-plan.md`), and any new model claim needs a new sealed split.
+
 **M9 held-out run done (2026-12-03).** Arm C live (Claude Haiku 5.5) on the 23 sealed held-out incidents, 3 passes,
 $0.448962 (Phase 7 in total $1.600867 of $3); `.env` back on mock, key emptied. Verdicts: H1, H2 and H3 NOT
 SUPPORTED, H4 SUPPORTED, H5 SUPPORTED by the test suite. Watch item 1 apart: alert noise 6/9. Read
@@ -280,7 +289,7 @@ Evidence that exists now:
   - the ledger mock
   - migrations: posting 0001–0004, ledger 0001
 
-  How it all behaves: `docs/event-semantics.md` and `docs/architecture.md`.
+  How it all behaves: `docs/event-semantics.md` and `docs/ARCHITECTURE.md`.
 - **Tests:** 358 offline; 68 real-stack (`scripts\stack.ps1 up`, then `scripts\test_integration.ps1`). Every crash and
   concurrency test passed 10/10 on a quiet machine (`docs/evidence/m2-pr-b2b-repeat-runs-final.md`,
   `m2-pr-c-repeat-runs*.md`).
