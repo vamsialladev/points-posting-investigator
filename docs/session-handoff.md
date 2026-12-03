@@ -1,5 +1,11 @@
 # Session handoff
 
+**M9 held-out run done (2026-12-03).** Arm C live (Claude Haiku 5.5) on the 23 sealed held-out incidents, 3 passes,
+$0.448962 (Phase 7 in total $1.600867 of $3); `.env` back on mock, key emptied. Verdicts: H1, H2 and H3 NOT
+SUPPORTED, H4 SUPPORTED, H5 SUPPORTED by the test suite. Watch item 1 apart: alert noise 6/9. Read
+`benchmarks/results/heldout/READ-FIRST.md`. Per-run records stay in the private repo `points-posting-heldout`.
+Held-out results are reported, never tuned against (protocol section 7).
+
 **Updated:** 2026-12-01 (UTC). **RFC-0002 Phases 1 to 6 are done for what each owns (Phase 5: human-approved
 replay, ADR-0027 to ADR-0029; Phase 6: the mock evaluation of the 18 dev incidents, results in
 `benchmarks/results/mock/`, mock providers only). Phase 7: the live provider and runner (ADR-0030), and the one
