@@ -42,6 +42,9 @@ FROZEN = (
     "app/evaluation/claims.py",
     "app/evaluation/injection.py",
     "app/scenarios/composition.py",
+    "app/evaluation/heldout.py",  # M9's runner and scorer (added 2026-12-02, before any held-out run)
+    # Arm B, which H1 and H2 compare against (added 2026-12-02, before any held-out run).
+    "app/arms/rules.py",
     # The registered rules the scores are held against.
     "benchmarks/thresholds.yaml",
     "benchmarks/preregistration.lock.json",
