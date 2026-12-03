@@ -1179,7 +1179,7 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
      to run on the laptop, which the standing rule against local Docker stacks rules out.
   3. Keep the private repo and use gitleaks, which this project already runs from a pinned image
      (`ghcr.io/gitleaks/gitleaks:v8.30.1`, the same as `.pre-commit-config.yaml` and `scripts/secrets_scan.ps1`).
-- **Decision (owner, 2026-12-02): option 3, in all three places.**
+- **Decision:** the owner chose option 3 on 2026-12-02, in all three places:
   1. **A pre-commit hook in the private clone:** gitleaks on the staged changes, values redacted.
   2. **A scan of the exact tree before every push:** gitleaks over the full history of the clone as it will be
      pushed, plus the working tree. Any finding, or a scan of 0 commits, stops the push. It runs from a
