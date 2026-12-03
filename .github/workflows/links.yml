@@ -1,0 +1,26 @@
+name: Links
+
+# Every relative link in the repo's Markdown must resolve on a case-sensitive file system (Linux), so a link to
+# docs/ARCHITECTURE.md fails while git still holds docs/architecture.md. Not a required check yet: adding it to the
+# branch protection is the owner's call (CLAUDE.md rule 6).
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Repo links (offline, case-sensitive)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Relative links and anchors in every Markdown file
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --offline --no-progress --include-fragments --root-dir "${{ github.workspace }}" "./**/*.md"
+          fail: true
