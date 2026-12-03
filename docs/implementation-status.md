@@ -1,6 +1,12 @@
 # Implementation status
 
 - **Last updated:** 2026-12-03
+- **Stage 10 close-out (2026-12-03, $0, no model calls):** the decision (ADR-0032, `docs/decision-memo.md`: rules
+  first, the model as an explaining assistant behind a person's approval, no automatic replay), the held-out failure
+  analysis (`docs/failure-analysis.md`), `docs/reproducibility.md`, the Results Explorer (`explorer/`, every number
+  traced by `tests/test_explorer_trace.py`), the README for a recruiter, `SECURITY.md`, `CONTRIBUTING.md`,
+  `docs/ARCHITECTURE.md` (renamed from `architecture.md`), `docs/INTERVIEW_NOTES.md`, an ADR index, the narrated
+  demo video and the site case study (PRs). Tuning stopped: the held-out split is spent.
 - **M9 held-out run (2026-12-03):** H1, H2, H3 NOT SUPPORTED; H4 SUPPORTED; H5 SUPPORTED by the test suite;
   arm A NOT RUN. $0.448962 on held-out; Phase 7 $1.600867 of $3. `benchmarks/results/heldout/READ-FIRST.md`.
 - **M9 (2026-12-02, before any held-out run):** the dataset code, the private store (`points-posting-heldout`,
@@ -50,7 +56,7 @@
 | 6 | AI investigator (arm C) on the mock provider | v1 | Planned (M6) |
 | 7 | Recovery controls | v1 | Planned (M7) |
 | 8 | UI, auth, minimal automation slice, Playwright end to end | v1 | Planned (M8) |
-| 9 | Benchmark | v1 | Planned (M9) |
+| 9 | Benchmark | v1 | Implemented and verified (held-out run 2026-12-03; arm A NOT RUN, M5 never built; `make bench` and the Eval Harness export still planned) |
 | 10 | Automation engine in full + n8n | v2 | Planned (v2) |
 | 11 | Stage 9 adapter + MCP read-only tools | v2 | Planned (v2) |
 | 12 | Security hardening + threat model (v1 slice: draft, SECURITY.md) | v1 slice / v2 | Planned (M8) |
@@ -72,10 +78,11 @@ These are the only statuses used in `docs/requirements-matrix.md`:
 
 Plus `Planned (M#)` for a v1 requirement no milestone has reached, and `Planned (v2)` for "what's next".
 
-## Counts (from `docs/requirements-matrix.md`, 2026-11-30)
-`tests/test_repo_guidance.py::test_status_counts_match_the_matrix` keeps this table honest.
+## Counts (from `docs/requirements-matrix.md`, 2026-12-03)
+`tests/test_repo_guidance.py::test_status_counts_match_the_matrix` keeps this table honest. One v1 row is Deferred
+(BENCH-13: held-out failing cases stay private).
 
 | Release | Rows | Implemented and verified | Manual step required | Planned |
 |---|---|---|---|---|
-| v1 | 142 | 79 | 0 | 63 |
+| v1 | 142 | 88 | 0 | 53 |
 | v2 | 32 | 0 | 0 | 32 |
