@@ -35,6 +35,13 @@ TAG = {
 }
 
 st.set_page_config(page_title="Investigator Results Explorer · Stage 10", page_icon="🔎", layout="wide")
+# Metric tiles cut labels and values off with "…" when a column is narrow; wrap them instead, so no figure is hidden.
+st.html(
+    "<style>"
+    "[data-testid='stMetricLabel'] *, [data-testid='stMetricValue'], [data-testid='stMetricValue'] * "
+    "{ white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }"
+    "</style>"
+)
 
 
 def sources(line: Line) -> str:
@@ -50,9 +57,22 @@ def sources(line: Line) -> str:
     return "\n".join(f"- {c}" for c in seen) or "- no number on this line; the wording comes from the report"
 
 
+LONG = 16  # characters a metric tile shows in a third of the page before it cuts the value off with "…"
+MARKDOWN = re.compile(r"([\\`*_\[\]$~#|<>])")
+
+
+def escape(text: str) -> str:
+    """Plain text for st.markdown: no emphasis, links or LaTeX from the report's wording."""
+    return MARKDOWN.sub(lambda m: "\\" + m.group(0), text)
+
+
 def show(line: Line, col: st.delta_generator.DeltaGenerator, key: str) -> None:
     with col:
-        st.metric(line.label, line.text)
+        if len(line.text) <= LONG:
+            st.metric(line.label, line.text)
+        else:
+            # A metric tile cuts long values off; wrapped text shows all of it, with the same label above.
+            st.markdown(f"{escape(line.label)}  \n**{escape(line.text)}**")
         st.caption(f"**{TAG[line.kind]}** · {line.note}" if line.note else f"**{TAG[line.kind]}**")
         with st.popover("Source", key=key):
             st.markdown(sources(line))
