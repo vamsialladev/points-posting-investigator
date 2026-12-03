@@ -9,7 +9,10 @@ Explorer on Streamlit Community Cloud (main file `explorer/streamlit_app.py`, Py
 "Live"; the stale-branch list waits for a yes before anything is deleted. No milestone is in progress; the next work
 is v2 (`docs/implementation-plan.md`), and any new model claim needs a new sealed split. The new link check
 (`.github/workflows/links.yml`) is not a required check yet; adding it to the branch protection is the owner's call.
-One CI flake to watch: the Kafka broker dropped mid-run once on PR #53 (verification log, close-out #13).
+One CI flake to watch: the Kafka broker dropped mid-run once on PR #53 (verification log, close-out #13). The case
+study is live (site PR #35 merged). Still open from the matrix, not claimed: a "real output, synthetic data" example on
+the card (PORT-01), a Stage 9 link and an event-semantics section on the case study (PORT-02), a "How I work" table and
+stills (PORT-06).
 
 **M9 held-out run done (2026-12-03).** Arm C live (Claude Haiku 5.5) on the 23 sealed held-out incidents, 3 passes,
 $0.448962 (Phase 7 in total $1.600867 of $3); `.env` back on mock, key emptied. Verdicts: H1, H2 and H3 NOT
