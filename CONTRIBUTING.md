@@ -44,7 +44,7 @@ scripts\ci_local.ps1
 
 ## Commits and pull requests
 
-- Branch from `main`; open a pull request. `main` needs all five CI checks, admins included.
+- Branch from `main`; open a pull request. `main` needs all six CI checks, admins included.
 - [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `test:`, `chore:`,
   `ci:`, `refactor:`.
 - Update `CHANGELOG.md`, `docs/requirements-matrix.md`, `docs/implementation-status.md` and

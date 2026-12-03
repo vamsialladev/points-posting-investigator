@@ -348,6 +348,9 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
   command, rightly.
 - **What would change this decision:** a second contributor (then add required reviews), or moving to rulesets for
   several branches.
+- **Amendment (2026-12-03, the owner's call):** a sixth required check, "Repo links (offline, case-sensitive)"
+  (`.github/workflows/links.yml`), after a case-only rename left `docs/ARCHITECTURE.md` a 404 on GitHub (verification
+  log, close-out #12). The title keeps "five" so existing links to this ADR still resolve.
 
 ## ADR-0014: Outbox relay: several relays claim each member's oldest open row; at-least-once delivery
 - **Context:** M2's second PR publishes committed outbox rows to Kafka. It must stay correct when a relay crashes,

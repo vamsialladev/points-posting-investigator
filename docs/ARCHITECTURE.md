@@ -1,8 +1,9 @@
 # Architecture
 
 Simulated system, synthetic data. A fictional hotel group's points-posting pipeline, an alert-triggered read-only
-AI investigator, and human-approved recovery. Everything runs locally with Docker Compose and in GitHub Actions; no
-part of it is deployed. The Results Explorer (`explorer/`) is a separate read-only app over the published results.
+AI investigator, and human-approved recovery. The pipeline runs locally with Docker Compose and in GitHub Actions; no
+part of it is deployed. The Results Explorer (`explorer/`) is a separate read-only app over the published results,
+live on Streamlit Community Cloud at <https://points-posting-explorer.streamlit.app/> (no model, no key, no storage).
 
 ## 1. The whole system
 
