@@ -7,6 +7,8 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- The M9 held-out result (`benchmarks/results/heldout/`, aggregates only): arm C live, 3 passes, $0.45. H1 to H3
+  NOT SUPPORTED, H4 SUPPORTED, H5 SUPPORTED by the test suite; watch item 1 reported apart.
 - Milestone 9 groundwork, before any held-out run: the dataset from a private salt (`app/dataset/`, 64 incidents),
   the held-out runner and scorer (`app/evaluation/heldout.py`, aggregates only), the freeze written again, and
   ADR-0031 (gitleaks protects the private held-out repo). Arm A is reported as NOT RUN.

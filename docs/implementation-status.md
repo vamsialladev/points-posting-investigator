@@ -1,6 +1,8 @@
 # Implementation status
 
-- **Last updated:** 2026-12-02
+- **Last updated:** 2026-12-03
+- **M9 held-out run (2026-12-03):** H1, H2, H3 NOT SUPPORTED; H4 SUPPORTED; H5 SUPPORTED by the test suite;
+  arm A NOT RUN. $0.448962 on held-out; Phase 7 $1.600867 of $3. `benchmarks/results/heldout/READ-FIRST.md`.
 - **M9 (2026-12-02, before any held-out run):** the dataset code, the private store (`points-posting-heldout`,
   protected by gitleaks, ADR-0031) and the held-out runner and scorer are built; the freeze is written again with
   them. No held-out snapshot exists yet: generation runs in the private repo's Actions next, then check, leak scan,
