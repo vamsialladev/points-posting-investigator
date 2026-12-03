@@ -15,6 +15,11 @@ the model as an explaining assistant behind a person's approval, and no automati
 > The held-out incidents stay in a private repo; this repo publishes aggregates only.
 
 <!-- DEMO-VIDEO -->
+<!-- AI-NARRATED-DEMO:START -->
+<a href="https://vamsialla.com/projects/points-posting-investigator.html#demo"><img src="docs/video/demo-ai-voice.jpg" alt="Demo video, AI-narrated: the Stage 10 case study, the read-only safety design, the sealed held-out test, the Investigator Results Explorer with its verdicts and a cited source, the safety outcomes, the alert-noise scenario, cost and latency, and the decision memo" width="720"></a>
+
+**Demo video (2:47, AI-narrated):** [watch it with sound on vamsialla.com](https://vamsialla.com/projects/points-posting-investigator.html#demo) (GitHub can't play MP4 files from a repo) · [download the MP4](docs/video/demo-ai-voice.mp4) · captions burned in ([text](docs/video/demo-ai-voice.srt)). The narrator is an AI voice (Kokoro); my own-voice version will replace it.
+<!-- AI-NARRATED-DEMO:END -->
 
 **Results Explorer:** a small read-only app over the published results (`explorer/`). Pick a scenario type and an
 arm; every number shows its source file and line. It calls no model and needs no key. Run it locally with the

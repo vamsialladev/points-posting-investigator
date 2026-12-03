@@ -15,6 +15,16 @@ from explorer.model import ARMS, build, scenarios
 ROOT = Path(__file__).resolve().parents[1]
 APP = str(ROOT / "explorer" / "streamlit_app.py")
 STDLIB = set(sys.stdlib_module_names)
+LONG = 16  # the app's limit for a metric tile (streamlit_app.LONG); kept here so the test does not import the page
+WRAPPED = re.compile(r"(.+)  \n\*\*(.+)\*\*", re.S)
+
+
+def wrapped_line(body: str) -> tuple[str, str]:
+    """(label, text) of a long value the page shows as wrapped text instead of a metric tile."""
+    m = WRAPPED.fullmatch(body)
+    assert m, body
+    unescape = lambda s: re.sub(r"\\(.)", r"\1", s)  # noqa: E731
+    return unescape(m.group(1)), unescape(m.group(2))
 
 
 def run(scenario: str = "all", arm: str = "live") -> AppTest:
@@ -31,9 +41,12 @@ def run(scenario: str = "all", arm: str = "live") -> AppTest:
 def test_every_arm_renders_the_models_lines(scenario: str, arm: str) -> None:
     at = run(scenario, arm)
     view = build(scenario, arm)
-    shown = {(m.label, m.value) for m in at.metric}
-    expected = {(line.label, line.text) for line in view.lines() if line not in view.verdicts}
-    assert shown == expected
+    tiles = [(m.label, m.value) for m in at.metric]
+    wrapped = [wrapped_line(m.value) for m in at.markdown if WRAPPED.fullmatch(m.value)]
+    expected = [(line.label, line.text) for line in view.lines() if line not in view.verdicts]
+    assert sorted(tiles + wrapped) == sorted(expected)
+    assert all(len(value) <= LONG for _, value in tiles), "a tile would cut its value off"
+    assert all(len(value) > LONG for _, value in wrapped)
     verdicts = [a.value for a in (*at.success, *at.error)]
     for line in view.verdicts:
         assert line.text in verdicts

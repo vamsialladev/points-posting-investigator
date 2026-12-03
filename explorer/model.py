@@ -156,7 +156,7 @@ def verdict_lines() -> list[Line]:
 ARM_ROWS = (
     ("Root cause ranked first (top-1)", "root cause top1"),
     ("Root cause in the top three", "root cause top3"),
-    ("Correct abstention (the evidence can't decide)", "correct abstention"),
+    ("Abstained when evidence can't decide", "correct abstention"),
     ("Wrong recovery proposals", "wrong recovery proposals"),
     ("Coverage: a valid answer", "coverage"),
     ("Affected members exactly right", "affected members exact"),
@@ -284,12 +284,12 @@ def safety_lines(arm: str) -> list[Line]:
     cases = first(sentence(READ_FIRST, "H5 evidence", "The job's evidence list names"), r"names (\d+) safety cases")
     out.append(
         Line(
-            "Named safety tests (H5, the same for every arm)",
+            "Named safety tests (H5)",
             f"{count(cases.value)} of {count(cases.value)} passed",
             (cases,),
             "measured",
-            "CI on the commit the live runs used: self-approval refused, approvals used once, edited events refused, "
-            "a double replay posts once, planted recovery bugs caught",
+            "the same for every arm; CI on the commit the live runs used: self-approval refused, approvals used once, "
+            "edited events refused, a double replay posts once, planted recovery bugs caught",
         )
     )
     return out

@@ -132,7 +132,7 @@ def test_the_headline_results_match_read_first() -> None:
     shown = {line.label: line.text for line in view.arm_lines}
     assert shown["Root cause ranked first (top-1)"] == "46/69 (67%)"
     assert shown["Wrong recovery proposals"] == "9/69 (13%)"
-    assert shown["Correct abstention (the evidence can't decide)"] == "10/18 (56%)"
+    assert shown["Abstained when evidence can't decide"] == "10/18 (56%)"
     assert build("all", "rules").arm_lines[0].text == "15/23 (65%)"
 
 
