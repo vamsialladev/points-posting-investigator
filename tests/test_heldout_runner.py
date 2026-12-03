@@ -275,5 +275,23 @@ def test_the_readiness_check_names_the_store_the_seal_and_the_freeze(tmp_path: P
     store.write(folder)
     found = heldout.readiness(folder)
     assert any("does not check clean" in problem for problem in found)
-    assert any("seal" in problem for problem in found)
+    # Before the seal was committed this said the set is not sealed; with the real seal committed (2026-12-03) a
+    # store with no snapshots can't be hashed against it. Either way it is refused, and the reason names the seal step.
+    sealing = ("not sealed", "differs from the seal", "can't be hashed")
+    assert any(any(words in problem for words in sealing) for problem in found)
     assert not any(incident.id in " ".join(found) for incident in store.incidents(folder))
+
+
+def test_a_store_whose_hash_differs_from_the_committed_seal_is_refused(tmp_path: Path) -> None:
+    from app.dataset import store
+
+    seal = tmp_path / "heldout.seal.json"
+    seal.write_text(json.dumps({"sha256": "0" * 64, "incidents": 23}), encoding="utf-8")
+    folder = tmp_path / "store"
+    folder.mkdir()
+    (folder / "salt.txt").write_text("ef" * 32, encoding="utf-8")
+    store.write(folder)
+    assert heldout.seal_problems(folder, seal) == ["the store can't be hashed: a manifest or snapshot is missing"]
+    assert heldout.seal_problems(folder, tmp_path / "missing.json") == [
+        "benchmarks/heldout.seal.json is not committed: the set is not sealed"
+    ]
