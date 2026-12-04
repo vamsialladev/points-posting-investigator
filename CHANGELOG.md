@@ -17,12 +17,16 @@ All notable changes to this project are documented here. The format follows
     `docs/INTERVIEW_NOTES.md`, an ADR index at the top of `docs/decisions.md`;
   - the demo video (2:47, AI-narrated, captions; plus a silent captioned copy) in `docs/video/`, and its narration
     in `docs/VIDEO_SCRIPT.md`;
-  - `.github/workflows/links.yml`: lychee checks every relative link and anchor in the Markdown, case-sensitively.
+  - `.github/workflows/links.yml`: lychee checks every relative link and anchor in the Markdown, case-sensitively;
+    a required check on `main` since 2026-12-03;
+  - the Explorer is live on Streamlit Community Cloud (https://points-posting-explorer.streamlit.app), linked from
+    the README, `docs/ARCHITECTURE.md`, the Stage 10 card and the case study.
 - Fixed in the close-out:
   - `docs/ARCHITECTURE.md` was still `architecture.md` in git (a case-only rename on Windows), so links to it were
     404 on GitHub (PR #53);
   - its sequence diagram did not render on GitHub: semicolons in two messages (PR #54);
-  - Explorer tiles cut long labels and values off with "…"; they now wrap, and long sentences show as text.
+  - Explorer tiles cut long labels and values off with "…"; they now wrap, and long sentences show as text;
+  - 4 mypy errors in `explorer/streamlit_app.py`; `explorer/` is now in CI's mypy run (PR #56).
 - Changed in the close-out:
   - `README.md` rewritten for a recruiter: problem, decision, results, design at scale, how to run;
   - `docs/architecture.md` renamed to `docs/ARCHITECTURE.md` and extended: the whole system, one incident step by

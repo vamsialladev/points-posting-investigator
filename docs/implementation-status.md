@@ -84,5 +84,5 @@ Plus `Planned (M#)` for a v1 requirement no milestone has reached, and `Planned 
 
 | Release | Rows | Implemented and verified | Manual step required | Planned |
 |---|---|---|---|---|
-| v1 | 142 | 89 | 0 | 52 |
-| v2 | 32 | 0 | 0 | 32 |
+| v1 | 143 | 93 | 0 | 49 |
+| v2 | 31 | 0 | 0 | 31 |
