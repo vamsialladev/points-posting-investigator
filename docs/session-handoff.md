@@ -4,15 +4,14 @@
 model as an explaining assistant behind a person's approval, no automatic replay. Published with it: the failure
 analysis, the reproducibility guide, the Results Explorer (`explorer/`, deploy steps for the owner in the PR), the
 README, `SECURITY.md`, `CONTRIBUTING.md`, `docs/ARCHITECTURE.md`, `docs/INTERVIEW_NOTES.md`, the ADR index, the
-AI-narrated video and the site case study (vamsialladev.github.io PR #35). **Open for the owner:** deploy the
-Explorer on Streamlit Community Cloud (main file `explorer/streamlit_app.py`, Python 3.12), then the card turns
-"Live"; the stale-branch list waits for a yes before anything is deleted. No milestone is in progress; the next work
-is v2 (`docs/implementation-plan.md`), and any new model claim needs a new sealed split. The new link check
-(`.github/workflows/links.yml`) is not a required check yet; adding it to the branch protection is the owner's call.
-One CI flake to watch: the Kafka broker dropped mid-run once on PR #53 (verification log, close-out #13). The case
-study is live (site PR #35 merged). Still open from the matrix, not claimed: a "real output, synthetic data" example on
-the card (PORT-01), a Stage 9 link and an event-semantics section on the case study (PORT-02), a "How I work" table and
-stills (PORT-06).
+AI-narrated video and the site case study (vamsialladev.github.io PRs #35 and #37). **The Explorer is live** at
+https://points-posting-explorer.streamlit.app (deployed by the owner, verified headless; the card is "Live").
+`explorer/` is type-checked in CI, and the link check (`.github/workflows/links.yml`) is the sixth required check on
+`main` (ADR-0013 amendment). PORT-01, PORT-02, PORT-06 and PORT-09 are verified (site PR #37, merged as `b58d05f` and checked live at 1280 and
+375 px; verification log close-out #23–#29). **Open for the
+owner:** the stale-branch list waits for a yes before anything is deleted. No milestone is in progress; the next work
+is v2 (`docs/implementation-plan.md`), and any new model claim needs a new sealed split. One CI flake to watch: the
+Kafka broker dropped mid-run once on PR #53 (verification log, close-out #13).
 
 **M9 held-out run done (2026-12-03).** Arm C live (Claude Haiku 5.5) on the 23 sealed held-out incidents, 3 passes,
 $0.448962 (Phase 7 in total $1.600867 of $3); `.env` back on mock, key emptied. Verdicts: H1, H2 and H3 NOT

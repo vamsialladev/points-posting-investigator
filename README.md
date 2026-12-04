@@ -21,9 +21,10 @@ the model as an explaining assistant behind a person's approval, and no automati
 **Demo video (2:47, AI-narrated):** [watch it with sound on vamsialla.com](https://vamsialla.com/projects/points-posting-investigator.html#demo) (GitHub can't play MP4 files from a repo) · [download the MP4](docs/video/demo-ai-voice.mp4) · captions burned in ([text](docs/video/demo-ai-voice.srt)). The narrator is an AI voice (Kokoro); my own-voice version will replace it.
 <!-- AI-NARRATED-DEMO:END -->
 
-**Results Explorer:** a small read-only app over the published results (`explorer/`). Pick a scenario type and an
-arm; every number shows its source file and line. It calls no model and needs no key. Run it locally with the
-commands in [Run it locally](#run-it-locally).
+**Try it live: [Investigator Results Explorer](https://points-posting-explorer.streamlit.app/)** (free hosting:
+may take ~30 s to wake). A small read-only app over the published results (`explorer/`). Pick a scenario type and an
+arm; every number shows its source file and line. It calls no model, needs no key and stores nothing. Or run it
+locally with the commands in [Run it locally](#run-it-locally).
 
 ## At a glance
 
@@ -240,8 +241,9 @@ scripts\preflight.ps1 -Profile core
 
 ## Testing and quality
 
-CI runs five required jobs on every pull request: lint, types and offline tests with an 80% coverage gate; real Kafka,
-Karapace and Postgres; migrations round trip; a gitleaks scan of the full history; pip-audit on the lock. On the
+CI runs six required jobs on every pull request: lint, types (`app/` and `explorer/`) and offline tests with an 80%
+coverage gate; real Kafka, Karapace and Postgres; migrations round trip; a gitleaks scan of the full history;
+pip-audit on the lock; and an offline, case-sensitive check of every relative Markdown link. On the
 commit the held-out runs used (`b564fd5`): 1,432 offline tests passed and 205 on the real stack, where a skipped test
 fails the job. The Explorer's tests check that every number on the page traces to the report.
 

@@ -102,11 +102,15 @@ st.info(
 with st.sidebar:
     st.header("Your view")
     options = scenarios()
-    scenario = st.selectbox("Scenario type", list(options), format_func=options.get, key="scenario")
-    arm = st.radio("Arm", list(ARMS), format_func=ARMS.get, index=2, key="arm")
+    picked_scenario = st.selectbox("Scenario type", list(options), format_func=lambda key: options[key], key="scenario")
+    picked_arm = st.radio("Arm", list(ARMS), format_func=lambda key: ARMS[key], index=2, key="arm")
     st.caption("Arm A, a scripted operator, was never built, so it was not run.")
     st.caption("Simulated engagement · synthetic data")
 
+if picked_scenario is None or picked_arm is None:  # both lists are fixed and non-empty, so this never happens
+    st.stop()
+scenario: str = picked_scenario
+arm: str = picked_arm
 view = build(scenario, arm)
 
 st.subheader("The decision")
