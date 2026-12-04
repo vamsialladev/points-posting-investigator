@@ -3,6 +3,84 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Branch clean-up after the Stage 10 close-out (2026-12-03)
+Owner, 2026-12-03: "Yes: delete the 47 merged remote branches and the local pr/* refs, but first log each one (name
+and tip commit) in the verification log, and skip main, any branch with an open PR, and any branch whose commits are
+referenced by screenshots or links in a PR or on the site." Tool: Claude Code (Opus 5.5). $0. This section was
+committed before anything was deleted; every commit below stays reachable from `main` (all were merged).
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | The 47 are the branches of close-out #10 | `git for-each-ref --merged origin/main refs/remotes/origin`; `gh pr list --state all` | 52 merged remote branches today: the 47 from #10 (PRs #1–#51 and `m3/ops-db`) plus 5 merged since (PRs #52–#56: `closeout/stage10`, `fix/architecture-case`, `closeout/video`, `closeout/explorer-wrap`, `closeout/explorer-live`). The 5 are outside the approval and are kept. 0 unmerged remote branches |
+| 2 | Open PRs | `gh pr list --state open` | none |
+| 3 | References in PRs and on the site | a scan of every PR and issue body and comment in this repo and `vamsialladev.github.io`, and every tracked file and file name on the site, for each tip SHA (7+ characters) and for GitHub `tree`/`blob`/`compare`/`commits`/`raw` links naming the branch | 2 hits, both tip SHAs cited in PR bodies: `m3/rules-baseline` (`e30193e`, PR #21) and `m3/phase7-sanity-check-and-freeze` (`9be55eb`, PR #44). **Both kept**, with their `pr/21` and `pr/44` refs. The 12 screenshots in PR text are all site-repo commits (`15a397d`, `f73f8c7`), none of these branches. No branch name appears in a link |
+| 4 | **45 remote branches to delete** (name, tip commit, PR) | the table below | see below |
+| 5 | **46 local `pr/*` fetch refs to delete** (`refs/remotes/pr/*`, local only; 48 minus `pr/21` and `pr/44`) | `git for-each-ref refs/remotes/pr/` | the list below. `pr/35`–`pr/39` have no remote branch; their tips (`9b9c5f5`, `b173052`, `82bff28`, `25f23fa`, `3261556`) appear nowhere in PR text or on the site |
+| 6 | **Deleted after this log was pushed** (`8682735`) | `git push origin --force-with-lease=refs/heads/<b>:<tip> :refs/heads/<b>` for all 45 in one push; `git update-ref -d <ref> <tip>` for each `pr/*` | 45 of 45 remote branches deleted (each lease matched the tip above); 46 of 46 `pr/*` refs deleted. After `git fetch --prune`: remote heads `main`, the two kept, the five of PRs #52–#56 and this PR's branch; `pr/21` and `pr/44` remain |
+| 7 | `.env` is on mock with the API key empty (never opened) | `scripts\preflight.ps1 -Profile live-ai` | NOT READY: "ANTHROPIC_API_KEY is missing", "live-ai needs AI_PROVIDER=anthropic, not mock", "live-ai needs FEATURE_LIVE_AI=true". `-Profile core`: READY |
+
+Remote branches deleted (tip commit before deletion):
+
+| # | Branch | Tip commit | PR |
+|---|---|---|---|
+| 1 | `m3/ops-db` | `8a0ef7c8549dd812284ffae4b221b2e9a0f11f3a` | none (merged into `main` with the M3 branches) |
+| 2 | `fix/env-deny-rules` | `fdeca348c932564ab6b902996b4e6568ed941a59` | #1 |
+| 3 | `chore/m1-followups` | `d919ff3e54583199057d18c017a42bd3024b7b4b` | #2 |
+| 4 | `m2/stack-ledger-ci` | `d3300cc07753a112613b2207564da380d0fcff16` | #3 |
+| 5 | `fix/ledger-race-test` | `2e49cea882144f9aca6a246a0456f2fc485879c6` | #4 |
+| 6 | `m2/outbox-relay` | `434fc761ee09a7d112a56527eeb86d5bd88592ca` | #5 |
+| 7 | `m2/posting-service` | `92024a6b620cbb19b466774f32ac2ab556594018` | #6 |
+| 8 | `docs/handoff-after-b2a` | `9de8fe9e98e6d760d74eee45f76fe9d30f2f554f` | #7 |
+| 9 | `m2/parking-retry` | `f158a644a386e3435f8fe5877e69a1fd7670dcec` | #8 |
+| 10 | `m2/pr-c` | `100d72f9d7eb6dc48c135605cb0bf8b04a27e5ad` | #9 |
+| 11 | `docs/handoff-after-m2` | `f3112e7acaa1b35c3fdc15c6d1e9c81ac562f41a` | #10 |
+| 12 | `m3/plan-and-preregistration` | `9fc7ad1565bc5b8b81d9f22e3960ecc5a592ca86` | #11 |
+| 13 | `fix/retry-test-first-claim-race` | `84d81c413bc62cf188951e252e4a2601d45b4535` | #12 |
+| 14 | `m3/scenario-plans` | `201653d04b3eab0a7703377d2c74425eebf34ecf` | #13 |
+| 15 | `m3/scenario-executor` | `3386727554799752a2caec16fe114b4acb5383eb` | #14 |
+| 16 | `m3/catalog-s13` | `15ae3cb638d2c95445817f6d37ed1e04aa56de2e` | #15 |
+| 17 | `m3/scenario-batch-ci` | `3d6544567cff0b20ba4b0ebd4f515a9392f373a3` | #16 |
+| 18 | `m3/kafka-sasl` | `e2f70cf7c2afcdc9b4abe647d821b4424eda7ae5` | #17 |
+| 19 | `m3/rebalance-evidence` | `743f9d9e82faed109305f29f669afab83fc872cc` | #18 |
+| 20 | `m3/evidence-layer` | `f20cc81cf4f94d7435432aaf4de3a7377668118f` | #19 |
+| 21 | `m3/dev-snapshots` | `2c3d74797de3586ce7dbf97c138e0d2ae8b5d3d4` | #20 |
+| 22 | `m3/phase3-close` | `885bd3e48d04fb77cf7f8927dd693ccb118e03ca` | #22 |
+| 23 | `m3/investigator-core` | `ed0f25f9b3712ee6aebbe3d89d002b1ccd0db65d` | #23 |
+| 24 | `m3/phase4-log` | `d485186887000bb81cebb5ee7ad0684a473029a4` | #24 |
+| 25 | `m3/investigator-records` | `293899eaa3195b2852e6e720ebfd32aed257122f` | #25 |
+| 26 | `m3/phase4b-log` | `0070c9dde42d1f7a447ed8cabf4c689891ddda7b` | #26 |
+| 27 | `m3/phase5-replay` | `6e1479d544263163b0b6e20010104c2c2185bd05` | #27 |
+| 28 | `m3/phase5-log` | `c56895beb1c1ce26a8291169d367dd185159796b` | #28 |
+| 29 | `m3/phase5-hardening` | `20a4acb308321a4493ceac2005eb53d573b86e6d` | #29 |
+| 30 | `m3/phase5-hardening-log` | `e8763bbdf812a1b69465b96aea388d35b99f76ac` | #30 |
+| 31 | `m3/replay-gap` | `67f425cc12608e520f40ab280957d87a6becefc6` | #31 |
+| 32 | `m3/phase6-mock-evaluation` | `7de8502825e5d8c073f45e8eef687a6f2e3da3e5` | #32 |
+| 33 | `m3/phase6-log` | `364ba785a928391b98ab17e80fc3ed4d044d9fed` | #33 |
+| 34 | `m3/pre-m9-amendments` | `35457aaf05a68ae7051757cf9b652beb12b75b10` | #34 |
+| 35 | `m3/live-env-script` | `335b34be2d709f951d47dba78a83aaba4aa58ad1` | #40 |
+| 36 | `m3/phase7-live-run` | `b45fd8f9674b99dec7f82a2ab937a1a91dc93932` | #41 |
+| 37 | `m3/phase7-followups` | `5a706ed46564908bbc138917ae253346a3cc1aef` | #42 |
+| 38 | `m3/phase7-amendments-5-8` | `7d7e1a169258bbbac743a5114ffa0a395ec51c48` | #43 |
+| 39 | `m3/amendment-10` | `2462540a82af4de14b2e3efc0194dfc80792f60d` | #45 |
+| 40 | `m3/sanity-check-10` | `8904f4bf866260cde10ad730238425c3f093d7d2` | #46 |
+| 41 | `m3/s18-watch-item` | `eec9e46926dbe77e5c102addfa057fc34c3e5195` | #47 |
+| 42 | `m9/heldout-runner` | `3c2d7bd41767ce540be5d06878b03e6e6779a224` | #48 |
+| 43 | `m9/seal` | `79d16a9c6ab97fc1a1413ba45efff828efac4d0f` | #49 |
+| 44 | `m9/deterministic` | `7819f02bcb69f6b7b78286385018ebbf45a845e1` | #50 |
+| 45 | `m9/heldout-report` | `d538c9b0ae765b38c4f996adc948b4d0a902cf0c` | #51 |
+
+Local `pr/*` refs deleted (tip commit): `pr/1` `fdeca34`, `pr/2` `d919ff3`, `pr/3` `d3300cc`, `pr/4` `2e49cea`, `pr/5`
+`434fc76`, `pr/6` `92024a6`, `pr/7` `9de8fe9`, `pr/8` `f158a64`, `pr/9` `100d72f`, `pr/10` `f3112e7`, `pr/11` `9fc7ad1`,
+`pr/12` `84d81c4`, `pr/13` `201653d`, `pr/14` `3386727`, `pr/15` `15ae3cb`, `pr/16` `3d65445`, `pr/17` `e2f70cf`,
+`pr/18` `743f9d9`, `pr/19` `f20cc81`, `pr/20` `2c3d747`, `pr/22` `885bd3e`, `pr/23` `ed0f25f`, `pr/24` `d485186`,
+`pr/25` `293899e`, `pr/26` `0070c9d`, `pr/27` `6e1479d`, `pr/28` `c56895b`, `pr/29` `20a4acb`, `pr/30` `e8763bb`,
+`pr/31` `67f425c`, `pr/32` `7de8502`, `pr/33` `364ba78`, `pr/34` `35457aa`, `pr/35` `9b9c5f5`, `pr/36` `b173052`,
+`pr/37` `82bff28`, `pr/38` `25f23fa`, `pr/39` `3261556`, `pr/40` `335b34b`, `pr/41` `b45fd8f`, `pr/42` `5a706ed`,
+`pr/43` `7d7e1a1`, `pr/45` `2462540`, `pr/46` `8904f4b`, `pr/47` `eec9e46`, `pr/48` `3c2d7bd`.
+
+Kept: `main`; `m3/rules-baseline` and `m3/phase7-sanity-check-and-freeze` (tips cited in PRs #21 and #44) with
+`pr/21` and `pr/44`; the 5 branches of PRs #52–#56; every local branch (not part of the approval).
+
 ## Stage 10 close-out: decision, Results Explorer, docs, video and site (2026-12-03)
 Owner, 2026-12-03: "Stage 10 close-out, end to end … $0: no model calls … I approve publishing once every check
 passes." Tool: Claude Code (Opus 5.5). No model call, $0. Aggregates only: nothing from the private repo beyond the
