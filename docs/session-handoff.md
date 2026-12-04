@@ -5,7 +5,11 @@ up: 45 merged remote branches and 46 local `pr/*` refs deleted, each logged firs
 log, "Branch clean-up"); kept are `main`, `m3/rules-baseline` and `m3/phase7-sanity-check-and-freeze` (their tips are
 cited in PRs #21 and #44) and the five newer branches of PRs #52–#56. `.env` is on mock with the API key empty
 (`scripts\preflight.ps1 -Profile live-ai`: NOT READY, "ANTHROPIC_API_KEY is missing", "live-ai needs
-AI_PROVIDER=anthropic, not mock"). Next work, only when the owner asks: v2 (`docs/implementation-plan.md`); any new
+AI_PROVIDER=anthropic, not mock"). **The owner deleted the "stage10" Anthropic key on 2026-12-04**; `.env` stays on
+mock with the key empty, so any future live run needs a new key, the owner's OK and a cap. The six later merged
+branches are gone (deleted by the portfolio audit). This repo has no Dependabot; `anthropic` is pinned `~=2.14.0`,
+and any bump needs an eval re-run (the mock dev check, and a live sanity run with the owner's OK and a cap) before it merges. Verification log,
+"Stage 10 housekeeping". Next work, only when the owner asks: v2 (`docs/implementation-plan.md`); any new
 model claim needs a new sealed split.
 
 **Stage 10 close-out (2026-12-03, $0).** The decision is ADR-0032 and `docs/decision-memo.md`: rules first, the

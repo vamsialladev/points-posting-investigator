@@ -3,6 +3,17 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Stage 10 housekeeping (2026-12-04)
+Owner, 2026-12-04: "Final Stage 10 housekeeping, $0". Tool: Claude Code (Opus 5.5). No model call, $0.
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | **The "stage10" Anthropic key is deleted** | the owner deleted it in the Anthropic Console on 2026-12-04 (owner's statement; not checkable from here without a key) | recorded. No key is in `.env`: `scripts\preflight.ps1 -Profile live-ai` NOT READY, "ANTHROPIC_API_KEY is missing", "live-ai needs AI_PROVIDER=anthropic, not mock", "live-ai needs FEATURE_LIVE_AI=true". `.env` stays on mock with the key empty and was not opened |
+| 2 | The 5 newer merged branches (PRs #52–#56) and `docs/branch-cleanup` | `git ls-remote --heads origin` after `git fetch --prune` | none remain (the portfolio audit deleted them). Remote heads: `main`, `m3/rules-baseline`, `m3/phase7-sanity-check-and-freeze` (kept, branch clean-up #3). Nothing deleted in this session |
+| 3 | The anthropic 2.x Dependabot PR | `gh pr list --state all --search "author:app/dependabot"`; `gh search prs --owner vamsialladev --state open --author app/dependabot anthropic` | **This repo has none, open or closed**: it has no `.github/dependabot.yml`, and it already pins `anthropic~=2.14.0`. Six open anthropic Dependabot PRs exist in other repos (guest-request-agent, fde-account-research-agent, hotel-ops-analytics-agent, hotel-tools-mcp, hotel-ops-assistant, eval-harness#25); not touched. The rule is in the handoff: any anthropic bump here needs an eval re-run before merging |
+| 4 | CI on `main` | `gh run list --branch main` | `82ad596` (PR #57 merge): CI and Links success |
+| 5 | The Explorer and the case study links | `curl -L` on each; Playwright (installed Chrome) as a fresh visitor | the case study, Projects, the demo MP4 and the repo: 200. The Explorer root answers curl with 303 to `/-/login` (Streamlit Cloud's cookie step); in a browser a visitor with no cookies reaches the app ("Investigator Results Explorer"), no sign-in page; `/~/+/` 200. The outer Streamlit page logs two 404s of its own (`cdn.heapanalytics.com/js/heap-.js`, `/api/v2/user/details`); the app frame has none, as in close-out #23 |
+
 ## Branch clean-up after the Stage 10 close-out (2026-12-03)
 Owner, 2026-12-03: "Yes: delete the 47 merged remote branches and the local pr/* refs, but first log each one (name
 and tip commit) in the verification log, and skip main, any branch with an open PR, and any branch whose commits are
