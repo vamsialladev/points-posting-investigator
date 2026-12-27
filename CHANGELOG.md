@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Security
+- `filelock` 4.2.10 to 4.3.0 in `uv.lock` (30 advisories; a development tool's dependency).
+- One dated exception in the dependency audit, allowed by the owner until 2027-01-31: CVE-2026-137940 in Pillow, which
+  has no fixed version. Streamlit installs Pillow for the Explorer, and nothing here uses the affected ImageMath
+  division. From 2027-02-01 the audit fails on it again.
+
 ### Added
 - The Stage 10 close-out ($0, no model calls):
   - ADR-0032 and `docs/decision-memo.md`: rules first, the model as an explaining assistant behind a person's
