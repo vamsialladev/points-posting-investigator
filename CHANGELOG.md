@@ -13,6 +13,9 @@ All notable changes to this project are documented here. The format follows
   division. From 2027-02-01 the audit fails on it again.
 
 ### Added
+- `realruns/`: a run of Claude Sonnet 5.6 and Claude Haiku 5.5 against the rules on 46 new private incidents. Sealed,
+  with an $18.00 cap held below the SDK and a dry run that sends nothing. **Not run yet.** The frozen files are
+  unchanged.
 - The Stage 10 close-out ($0, no model calls):
   - ADR-0032 and `docs/decision-memo.md`: rules first, the model as an explaining assistant behind a person's
     approval, no automatic replay;

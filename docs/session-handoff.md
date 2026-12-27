@@ -1,5 +1,12 @@
 # Session handoff
 
+**Larger-model run: built and sealed, not run (2026-12-27, $0).** The owner approved one more live run on 2026-12-26:
+Claude Sonnet 5.6 and Claude Haiku 5.5 against the rules, on 46 new private incidents, $18.00 cap. The plan, the marks
+and the limits are in `realruns/README.md`; the runner is `realruns/`, outside the frozen files. The first private
+split isn't scored again. The new set is on its own branch of the private repo, and its hash is
+`realruns/new-set.seal.json`. **The owner starts the run** (`python -m realruns run`). Afterwards: the results go into
+`realruns/`, `docs/known-limitations.md`, the README, the Explorer and the case study, whichever way they turn out.
+
 **Stage 10 is closed (2026-12-03).** Nothing is in progress and nothing waits on the owner. The branches are cleaned
 up: 45 merged remote branches and 46 local `pr/*` refs deleted, each logged first with its tip commit (verification
 log, "Branch clean-up"); kept are `main`, `m3/rules-baseline` and `m3/phase7-sanity-check-and-freeze` (their tips are

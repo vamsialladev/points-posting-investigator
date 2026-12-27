@@ -3,6 +3,18 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Larger-model run: built, not run (2026-12-27)
+Owner, 2026-12-26: approved Stage 10 with a larger model, $18.00 cap, started by the owner. Tool: Claude Code
+(Opus 5.6). No model call, $0. Plan and limits: `realruns/README.md`.
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | A new private set, generated on the real stack | the private repo's generation workflow in GitHub Actions, new salt | 46 incidents (18, 23 and 5 in the three private splits). One snapshot disagreed with its manifest and was generated again; the other 45 came out the same, byte for byte |
+| 2 | Every snapshot matches its manifest | `store.check` on the new set | 46 checked, 0 with a problem |
+| 3 | The set is sealed before any model call | `python -m app.dataset seal --store <new set>` (no `--write`) | `realruns/new-set.seal.json`; `benchmarks/heldout.seal.json` is unchanged |
+| 4 | The whole program without a model | `python -m realruns dry` | 230 runs on the 18 public dev incidents, 476 stand-in calls, finished. The sealed set was not opened |
+| 5 | The real run | the owner | **NOT RUN** |
+
 ## Stage 10 housekeeping (2026-12-04)
 Owner, 2026-12-04: "Final Stage 10 housekeeping, $0". Tool: Claude Code (Opus 5.5). No model call, $0.
 

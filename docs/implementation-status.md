@@ -1,6 +1,8 @@
 # Implementation status
 
-- **Last updated:** 2026-12-03
+- **Last updated:** 2026-12-27
+- **Larger-model run (2026-12-27):** built and sealed, **NOT RUN**. Claude Sonnet 5.6 and Claude Haiku 5.5 against
+  the rules on 46 new private incidents, $18.00 cap (`realruns/README.md`). The frozen files are unchanged.
 - **Stage 10 close-out (2026-12-03, $0, no model calls):** the decision (ADR-0032, `docs/decision-memo.md`: rules
   first, the model as an explaining assistant behind a person's approval, no automatic replay), the held-out failure
   analysis (`docs/failure-analysis.md`), `docs/reproducibility.md`, the Results Explorer (`explorer/`, every number
