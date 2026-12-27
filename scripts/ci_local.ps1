@@ -32,7 +32,10 @@ if ($Skip -notcontains "checks") {
     Step "checks" "known vulnerabilities in the locked dependencies" {
         $req = Join-Path $env:TEMP "ppi-ci-local-requirements-audit.txt"
         uv export --frozen --no-hashes --no-emit-project --all-groups -o $req -q
-        uvx pip-audit==2.10.1 -r $req --no-deps --disable-pip
+        # The same dated exception as in .github/workflows/ci.yml. Recheck by 2027-01-31.
+        $allowed = @()
+        if ((Get-Date).ToUniversalTime().ToString("yyyy-MM-dd") -lt "2027-02-01") { $allowed = @("--ignore-vuln", "CVE-2026-137940") }
+        uvx pip-audit==2.10.1 -r $req --no-deps --disable-pip @allowed
         $code = $LASTEXITCODE
         Remove-Item $req -ErrorAction SilentlyContinue
         $global:LASTEXITCODE = $code

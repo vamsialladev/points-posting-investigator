@@ -159,6 +159,11 @@ jobs:
         with:
           version: "0.13.5"
           python-version: "3.12"
+      # One dated exception, allowed by the owner on 2026-12-27: CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9) in Pillow, which
+      # Streamlit installs for the Explorer. No fixed version exists, and the affected feature, ImageMath division, is
+      # used neither here nor by Streamlit. Recheck by 2027-01-31: from the day after, this step fails on it again.
       - run: |
           uv export --frozen --no-hashes --no-emit-project --all-groups -o requirements-audit.txt -q
-          uvx pip-audit==2.10.1 -r requirements-audit.txt --no-deps --disable-pip
+          allowed=()
+          if [[ "$(date -u +%F)" < "2027-02-01" ]]; then allowed=(--ignore-vuln CVE-2026-137940); fi
+          uvx pip-audit==2.10.1 -r requirements-audit.txt --no-deps --disable-pip "${allowed[@]}"
