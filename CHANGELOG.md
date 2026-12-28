@@ -14,8 +14,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 - `realruns/`: a run of Claude Sonnet 5.6 and Claude Haiku 5.5 against the rules on 46 new private incidents. Sealed,
-  with an $18.00 cap held below the SDK and a dry run that sends nothing. **Not run yet.** The frozen files are
-  unchanged.
+  with an $18.00 cap held below the SDK and a dry run that sends nothing. The frozen files are unchanged. **Run on
+  2026-12-27** for $11.4594, measured (real model run on synthetic data): right root cause first for Sonnet 91/92, Haiku
+  98/138, the rules 29/46. Sonnet misses the cost limit, and the no-more-wrong-recoveries mark by one run.
+- ADR-0033 and an update to the decision memo: the rules stay first, and the larger model is asked where they can't
+  decide. A recommendation, not built.
+- `realruns/afterwards.py`: the run by the first test's own definitions, totals only. The Explorer shows both.
 - The Stage 10 close-out ($0, no model calls):
   - ADR-0032 and `docs/decision-memo.md`: rules first, the model as an explaining assistant behind a person's
     approval, no automatic replay;

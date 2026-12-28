@@ -1,8 +1,9 @@
 """Every number the Explorer shows, read from the published held-out report. Standard library only.
 
-The Explorer reads three public files and nothing else:
+The Explorer reads these public files and nothing else:
 - `benchmarks/results/heldout/m9-heldout-report.md`, written by `python -m app.evaluation.heldout --publish`;
 - `benchmarks/results/heldout/READ-FIRST.md`, the hand-written reading of that report;
+- `realruns/results/report.md` and `realruns/results/afterwards.md`, the later run with a larger model, both generated;
 - `docs/failure-catalog.md` (scenario names) and `docs/continuity.md` (the per-1,000 unit).
 
 Each `Figure` keeps the exact text it was read from (`raw`), the file and the 1-based line, so the page can show a
@@ -21,7 +22,9 @@ REPORT = "benchmarks/results/heldout/m9-heldout-report.md"
 READ_FIRST = "benchmarks/results/heldout/READ-FIRST.md"
 CATALOG = "docs/failure-catalog.md"
 CONTINUITY = "docs/continuity.md"
-SOURCES = (REPORT, READ_FIRST, CATALOG, CONTINUITY)
+LARGER = "realruns/results/report.md"
+AFTERWARDS = "realruns/results/afterwards.md"
+SOURCES = (REPORT, READ_FIRST, LARGER, AFTERWARDS, CATALOG, CONTINUITY)
 
 NUMBER = re.compile(r"(?<![\w.\-/`])\d[\d,]*(?:\.\d+)?(?![\w\-`])")
 RATE = re.compile(r"^\**(\d+)/(\d+)\**(?: \((\d+)%; Wilson (\d+)% (\d+) to (\d+)%\))?")

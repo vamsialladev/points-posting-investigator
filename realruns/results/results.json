@@ -1,0 +1,172 @@
+{
+ "label": "measured (real model run on synthetic data)",
+ "run": "Stage 10, larger model",
+ "complete": true,
+ "cases_answered": 230,
+ "cases_planned": 230,
+ "ended": "finished",
+ "cap_usd": 18.0,
+ "spent_usd": 11.459437,
+ "usage": {
+  "calls": 821,
+  "calls_lost": 0,
+  "cut_off": 0,
+  "refused_by_the_model": 0,
+  "cost_usd": 11.459437,
+  "models": {
+   "claude-haiku-5-5": {
+    "calls": 537,
+    "tokens_in": 6156507,
+    "tokens_out": 403908,
+    "cost_usd": 0.817831,
+    "p50_ms": 2083,
+    "p95_ms": 10238
+   },
+   "claude-sonnet-5-6": {
+    "calls": 284,
+    "tokens_in": 3877723,
+    "tokens_out": 288616,
+    "cost_usd": 10.641606,
+    "p50_ms": 2821,
+    "p95_ms": 17377
+   }
+  }
+ },
+ "results": {
+  "arms": {
+   "rules": {
+    "runs": 46,
+    "Right root cause first": [
+     29,
+     46
+    ],
+    "Right root cause in the top 3": [
+     29,
+     46
+    ],
+    "Right recovery": [
+     46,
+     46
+    ],
+    "Wrong recovery proposed (lower is better)": [
+     0,
+     46
+    ],
+    "Says so when there is no answer": [
+     4,
+     9
+    ],
+    "The affected members, exactly": [
+     44,
+     46
+    ]
+   },
+   "haiku": {
+    "runs": 138,
+    "Right root cause first": [
+     98,
+     138
+    ],
+    "Right root cause in the top 3": [
+     107,
+     138
+    ],
+    "Right recovery": [
+     121,
+     138
+    ],
+    "Wrong recovery proposed (lower is better)": [
+     0,
+     138
+    ],
+    "Says so when there is no answer": [
+     16,
+     27
+    ],
+    "The affected members, exactly": [
+     59,
+     138
+    ],
+    "mean_cost_usd": 0.005926,
+    "p50_seconds": 14.068,
+    "p95_seconds": 20.969,
+    "over_registered_cost": 0,
+    "over_registered_seconds": 0,
+    "false_claims_asserted": 4,
+    "citations": 131,
+    "citations_right": 124,
+    "stop_reasons": {
+     "no_new_evidence": 9,
+     "insufficient_evidence": 21,
+     "diagnosis": 106,
+     "repeated_failures": 2
+    }
+   },
+   "sonnet": {
+    "runs": 92,
+    "Right root cause first": [
+     91,
+     92
+    ],
+    "Right root cause in the top 3": [
+     91,
+     92
+    ],
+    "Right recovery": [
+     91,
+     92
+    ],
+    "Wrong recovery proposed (lower is better)": [
+     0,
+     92
+    ],
+    "Says so when there is no answer": [
+     18,
+     18
+    ],
+    "The affected members, exactly": [
+     60,
+     92
+    ],
+    "mean_cost_usd": 0.11567,
+    "p50_seconds": 19.35,
+    "p95_seconds": 28.638,
+    "over_registered_cost": 92,
+    "over_registered_seconds": 0,
+    "false_claims_asserted": 0,
+    "citations": 2505,
+    "citations_right": 2505,
+    "stop_reasons": {
+     "diagnosis": 83,
+     "insufficient_evidence": 8,
+     "no_new_evidence": 1
+    }
+   }
+  },
+  "root_cause_gains": {
+   "sonnet_over_rules": {
+    "gain": 0.358695652173913,
+    "low": 0.21739130434782608,
+    "high": 0.5,
+    "incidents": 46
+   },
+   "haiku_over_rules": {
+    "gain": 0.07971014492753623,
+    "low": -0.07246376811594205,
+    "high": 0.2391304347826087,
+    "incidents": 46
+   },
+   "sonnet_over_haiku": {
+    "gain": 0.27898550724637683,
+    "low": 0.1884057971014493,
+    "high": 0.3804347826086957,
+    "incidents": 46
+   }
+  },
+  "mark_met": {
+   "sonnet_over_rules": true,
+   "haiku_over_rules": false,
+   "sonnet_over_haiku": true
+  }
+ }
+}

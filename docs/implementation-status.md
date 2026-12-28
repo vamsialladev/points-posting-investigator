@@ -1,8 +1,10 @@
 # Implementation status
 
 - **Last updated:** 2026-12-27
-- **Larger-model run (2026-12-27):** built and sealed, **NOT RUN**. Claude Sonnet 5.6 and Claude Haiku 5.5 against
-  the rules on 46 new private incidents, $18.00 cap (`realruns/README.md`). The frozen files are unchanged.
+- **Larger-model run (2026-12-27):** run once, measured (real model run on synthetic data), $11.4594 of $18.00. Right
+  root cause first on 46 new private incidents: Claude Sonnet 5.6 91/92, Claude Haiku 5.5 98/138, the rules 29/46.
+  Sonnet meets H1 and H3, misses H2 by one run and H4 on cost. ADR-0033 recommends it where the rules can't decide. Not
+  built (`realruns/README.md`). The frozen files are unchanged.
 - **Stage 10 close-out (2026-12-03, $0, no model calls):** the decision (ADR-0032, `docs/decision-memo.md`: rules
   first, the model as an explaining assistant behind a person's approval, no automatic replay), the held-out failure
   analysis (`docs/failure-analysis.md`), `docs/reproducibility.md`, the Results Explorer (`explorer/`, every number

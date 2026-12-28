@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import itertools
+import json
 import re
 from pathlib import Path
 
@@ -134,6 +135,24 @@ def test_the_headline_results_match_read_first() -> None:
     assert shown["Wrong recovery proposals"] == "9/69 (13%)"
     assert shown["Abstained when evidence can't decide"] == "10/18 (56%)"
     assert build("all", "rules").arm_lines[0].text == "15/23 (65%)"
+
+
+def test_the_larger_model_is_shown_with_the_marks_it_missed() -> None:
+    """Counts come from the run's stored totals; the wrong recovery and the cost over the limit are on the page."""
+    stored = json.loads((ROOT / "realruns/results/results.json").read_text(encoding="utf-8"))["results"]["arms"]
+    shown = {line.label: line for line in build("all", "live").larger}
+    for label, arm in (
+        ("Larger model: right cause first", "sonnet"),
+        ("The rules, same incidents", "rules"),
+        ("Small model, same incidents", "haiku"),
+    ):
+        hits, runs = stored[arm]["Right root cause first"]
+        assert shown[label].text.startswith(f"{hits}/{runs} (")
+    right, runs = stored["sonnet"]["Right recovery"]
+    assert shown["Larger model: wrong recovery proposals"].text.startswith(f"{runs - right}/{runs} (")
+    cost = shown["Larger model: cost per run, mean"]
+    assert cost.text == model.money(round(stored["sonnet"]["mean_cost_usd"], 4)) and cost.note.endswith("not met")
+    assert all(build(s, a).larger == list(shown.values()) for s, a in ALL)
 
 
 def test_mock_is_never_presented_as_live() -> None:

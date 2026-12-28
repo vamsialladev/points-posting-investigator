@@ -1,11 +1,11 @@
 # Session handoff
 
-**Larger-model run: built and sealed, not run (2026-12-27, $0).** The owner approved one more live run on 2026-12-26:
-Claude Sonnet 5.6 and Claude Haiku 5.5 against the rules, on 46 new private incidents, $18.00 cap. The plan, the marks
-and the limits are in `realruns/README.md`; the runner is `realruns/`, outside the frozen files. The first private
-split isn't scored again. The new set is on its own branch of the private repo, and its hash is
-`realruns/new-set.seal.json`. **The owner starts the run** (`python -m realruns run`). Afterwards: the results go into
-`realruns/`, `docs/known-limitations.md`, the README, the Explorer and the case study, whichever way they turn out.
+**Larger-model run: done (2026-12-27, $11.4594 of $18.00).** Claude Sonnet 5.6 found the right root cause first in 91/92
+runs on 46 new private incidents, Claude Haiku 5.5 in 98/138, the rules in 29/46. The results are in
+`realruns/results/`, the decision memo, ADR-0033, the README, the Explorer and the case study. This set is spent too:
+don't tune on it. The saved answers name incidents, so they stay next to the private set, uncommitted.
+**For the owner, if the recommendation is to be built:** accept a cost limit above $0.05 for the incidents that go to
+the larger model, and approve a new sealed test of the combined order. Nothing else waits.
 
 **Stage 10 is closed (2026-12-03).** Nothing is in progress and nothing waits on the owner. The branches are cleaned
 up: 45 merged remote branches and 46 local `pr/*` refs deleted, each logged first with its tip commit (verification

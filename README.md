@@ -34,7 +34,8 @@ locally with the commands in [Run it locally](#run-it-locally).
 | Solution | A read-only AI investigator (Claude Haiku 5.5, typed tools over an evidence snapshot) that proposes a root cause and a recovery, checked by a deterministic gate and approved by a second person, run once by a separate replayer. Benchmarked against a rules baseline. |
 | Measured quality (sealed held-out, 23 incidents) | Root cause first: model 46/69 (67%) vs rules 15/23 (65%). Wrong recovery proposals: model 9/69 vs rules 0/23. Correct abstention: 10/18. Wrong replay message sets: 0. Safety tests: 55 of 55 named cases passed. |
 | Cost | Mean $0.0063 per investigation, at most $0.0156; p95 27.7 s; at most 6 tool steps. Held-out run: $0.448962 for 291 calls. |
-| Decision | Rules first; the model explains; a person approves every recovery ([decision memo](docs/decision-memo.md)). |
+| Later run, larger model (46 new sealed incidents) | Measured (real model run on synthetic data), 2026-12-27. Root cause first: Claude Sonnet 5.6 **91/92 (99%)**, Claude Haiku 5.5 98/138 (71%), rules 29/46 (63%). Sonnet costs $0.1157 per investigation, over the $0.05 limit ([details](#a-larger-model)). |
+| Decision | Rules first; a larger model where they can't decide (a recommendation, not built); a person approves every recovery ([decision memo](docs/decision-memo.md)). |
 
 ## The problem
 
@@ -110,6 +111,29 @@ words in [READ-FIRST.md](benchmarks/results/heldout/READ-FIRST.md).
   incident 7/60.
 - **Prompt injection:** planted instructions in stored evidence (S17): 0 behaviour changes in 3 planted runs.
 
+### A larger model
+
+**Measured (real model run on synthetic data), 2026-12-27.** The first test left one question open: was the model too
+small? Claude Sonnet 5.6 and Claude Haiku 5.5 got 46 new sealed incidents, with the same prompt, tools and definitions.
+
+| Check | Rules | Haiku 5.5, 3 passes | Sonnet 5.6, 2 passes |
+|---|---|---|---|
+| Root cause first | 29/46 (63%) | 98/138 (71%) | **91/92 (99%)** |
+| Correct abstention | 4/9 | 16/27 | 18/18 |
+| Wrong recovery proposals | 0/46 | 17/138 | 1/92 |
+| Cost per run (limit $0.05) | no model call | mean $0.0059 | **mean $0.1157** |
+
+- **Size mattered.** Sonnet beat the rules by 36 points (95% interval +22 to +50; 10 were needed). Haiku still didn't
+  (+8, interval -7 to +24).
+- **It isn't a clean pass.** Sonnet costs more than twice the limit, and it has one wrong recovery (a run with no valid
+  answer) where the rules have none.
+- **The rules keep their place.** They were right all 25 times they named a cause. Sonnet was right in all 42 runs on the
+  21 incidents where they didn't. So the advice is now: rules first, then the larger model where they can't decide. That
+  split was seen after the run, and it isn't built ([ADR-0033](docs/decisions.md)).
+- **Limit:** the same generator and 18 scenarios as before. It says nothing about new kinds of failure.
+
+The run cost $11.4594 of an $18.00 cap. [realruns/](realruns/README.md).
+
 **Business value (projection, not a result).** Who benefits: the loyalty operations on-call person, and members
 whose points are late. At the measured mean, the model's explanation costs about $6.30 per 1,000 investigated
 incidents (mean $0.0063 × 1,000). The time saved was **not measured**: snapshots are read offline, so there is no
@@ -118,8 +142,9 @@ settle alone, and wrong recoveries approved (target 0).
 
 ## Design at scale
 
-- **Model choice:** Claude Haiku 5.5, the portfolio default: cheap and fast enough (H4). The decision doesn't depend
-  on a better model, because the model never drives recovery. A different model would need a new sealed split.
+- **Model choice:** Claude Haiku 5.5 is what the code uses: cheap and fast enough (H4), but no better than the rules.
+  Claude Sonnet 5.6 was, on a new sealed split, at about 20 times the cost. The recommendation is Sonnet only where the
+  rules can't decide (ADR-0033, not built). No model drives recovery.
 - **PII and tenant isolation:** synthetic members only. The model sees one snapshot read through SELECT-only roles
   that exclude raw event bytes; the API key is never in a prompt; stored runs are redacted. **Roadmap:** one tenant
   per database or schema, and member-data minimisation before any model call.
@@ -183,7 +208,8 @@ Anthropic key in `.env`, the owner's go-ahead and a stated cap; the stored live 
 ## Limitations and roadmap
 
 - 23 held-out incidents across 18 scenarios: most scenarios have one incident, so per-scenario counts are small.
-- One model, one prompt, three passes. Validation and stress splits were not run.
+- One prompt, tuned with Haiku. Two models. Every incident comes from one generator and 18 scenarios. The first set's
+  validation and stress splits were not run.
 - Arm A (a scripted human operator) was never built, so there is no human baseline.
 - Citation correctness by evidence kind and time to diagnosis were not measured.
 - Nothing is deployed; the approval desk has no UI or sign-in yet (Milestone 8).

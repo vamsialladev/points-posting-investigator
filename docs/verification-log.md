@@ -3,6 +3,18 @@
 Real results only, newest milestone first. Each row: what was checked, the exact command, and the result. Tool: Claude
 Code (Opus 5.5) did all of Milestone 1 and Milestone 2. Claude Code (Fable 5.2) does Milestone 3 onwards (RFC-0002).
 
+## Larger-model run: run once and read (2026-12-27)
+Started by the owner. Measured (real model run on synthetic data). Tool: Claude Code (Opus 5.6) for the checks.
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | Every run was saved | `python -m realruns run` (the owner) | 230 of 230 runs, 821 calls, 0 lost, 0 cut off, 0 refused by the model. 10,034,230 tokens in, 692,524 out. $11.4594 of the $18.00 cap |
+| 2 | The report comes out the same from the saved answers | `run.report` on the private store | every total equal |
+| 3 | The result by the first test's definitions | `python -m realruns.afterwards` | `realruns/results/afterwards.md`. The run's own report shows 0 wrong recoveries for each model because it counts only proposed ones. By the first test's definition it is 17/138 for Haiku and 1/92 for Sonnet, and those are the numbers in the memo |
+| 4 | Did anything sent to Sonnet give the answer away? | a search of all 92 conversations for the true cause's code, a scenario number and the words manifest, ground truth and scenario | 0 hits |
+| 5 | Sonnet's one miss | read by hand | a run with no valid answer; its other pass on the same incident was right |
+| 6 | The whole offline suite, after the results went in | `pytest` over every file, in two parts at once | 1,568 passed, 220 skipped (they need the real database or Kafka and run in CI), 0 failed |
+
 ## Larger-model run: built, not run (2026-12-27)
 Owner, 2026-12-26: approved Stage 10 with a larger model, $18.00 cap, started by the owner. Tool: Claude Code
 (Opus 5.6). No model call, $0. Plan and limits: `realruns/README.md`.
@@ -13,7 +25,7 @@ Owner, 2026-12-26: approved Stage 10 with a larger model, $18.00 cap, started by
 | 2 | Every snapshot matches its manifest | `store.check` on the new set | 46 checked, 0 with a problem |
 | 3 | The set is sealed before any model call | `python -m app.dataset seal --store <new set>` (no `--write`) | `realruns/new-set.seal.json`; `benchmarks/heldout.seal.json` is unchanged |
 | 4 | The whole program without a model | `python -m realruns dry` | 230 runs on the 18 public dev incidents, 476 stand-in calls, finished. The sealed set was not opened |
-| 5 | The real run | the owner | **NOT RUN** |
+| 5 | The real run | the owner | **NOT RUN** when this was written; see the section above |
 
 ## Stage 10 housekeeping (2026-12-04)
 Owner, 2026-12-04: "Final Stage 10 housekeeping, $0". Tool: Claude Code (Opus 5.5). No model call, $0.

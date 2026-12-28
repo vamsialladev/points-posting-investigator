@@ -10,7 +10,9 @@ import re
 from dataclasses import dataclass, field
 
 from explorer.figures import (
+    AFTERWARDS,
     CONTINUITY,
+    LARGER,
     READ_FIRST,
     REPORT,
     Cell,
@@ -107,10 +109,12 @@ class View:
     cost: list[Line]
     watch: list[Line]
     projections: list[Line] = field(default_factory=list)
+    larger: list[Line] = field(default_factory=list)
 
     def lines(self) -> list[Line]:
         return [
             *self.verdicts,
+            *self.larger,
             *self.arm_lines,
             *self.scenario_lines,
             *self.safety,
@@ -396,6 +400,48 @@ def projection_lines(arm: str) -> list[Line]:
     ]
 
 
+def larger_lines() -> list[Line]:
+    """The later run on new sealed incidents. The same for every choice: it was published as totals only."""
+    same, split, run = "Same definitions", "Where the rules answer", "Stage 10"
+    small, large = "Haiku 5.5", "Sonnet 5.6"
+    cause, after = "right root cause first", "looked at after the run; no mark was set for it"
+    mean = first(cell(LARGER, run, "Mean cost", large), r"([\d.]+)")
+    limit = first(cell(LARGER, run, "Mean cost", "Registered limit"), r"([\d.]+)")
+    return [
+        rate_line("Larger model: right cause first", cell(AFTERWARDS, same, cause, large), "Claude Sonnet, two passes"),
+        rate_line("The rules, same incidents", cell(AFTERWARDS, same, cause, "The rules"), "one run per incident"),
+        rate_line("Small model, same incidents", cell(AFTERWARDS, same, cause, small), "Claude Haiku, three passes"),
+        quoted(
+            "Larger model over the rules",
+            cell(LARGER, run, "Sonnet 5.6 over the rules", "Difference"),
+            note="the mark fixed before the run was met; the interval redraws whole incidents",
+        ),
+        rate_line(
+            "Larger model: abstained when evidence can't decide", cell(AFTERWARDS, same, "correct abstention", large)
+        ),
+        rate_line(
+            "Larger model: wrong recovery proposals",
+            cell(AFTERWARDS, same, "wrong recovery proposals", large),
+            "a run with no valid answer counts as wrong; the rules had none",
+        ),
+        rate_line(
+            "The rules, when they name a cause", cell(AFTERWARDS, split, "the rules name a cause", "The rules"), after
+        ),
+        rate_line(
+            "Larger model, when the rules don't",
+            cell(AFTERWARDS, split, "the rules say not enough evidence", large),
+            after,
+        ),
+        Line(
+            "Larger model: cost per run, mean",
+            money(mean.value),
+            (mean, limit),
+            "measured",
+            f"the registered limit is {money(limit.value)}: not met",
+        ),
+    ]
+
+
 def build(scenario: str, arm: str) -> View:
     if arm not in ARMS or scenario not in scenarios():
         raise ValueError("unknown scenario or arm")
@@ -409,4 +455,5 @@ def build(scenario: str, arm: str) -> View:
         cost_lines(arm),
         watch_lines(arm),
         projection_lines(arm),
+        larger_lines(),
     )

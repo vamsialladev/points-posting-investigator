@@ -12,7 +12,7 @@ import yaml
 pytest.importorskip("anthropic")
 
 from app.evaluation import heldout, spend
-from realruns import run
+from realruns import afterwards, run
 from tests.test_heldout_guard import seal_problems
 
 
@@ -45,6 +45,29 @@ def test_the_new_seal_holds_a_hash_and_a_count_and_is_not_the_old_one() -> None:
 def test_without_an_open_seal_only_public_dev_incidents_are_played() -> None:
     names = {i.scenario for i in run.items()}
     assert len(run.items()) == run.INCIDENTS and len(names) == 18
+
+
+def test_the_later_reading_uses_the_first_tests_definitions() -> None:
+    """On the public dev incidents, with the rules' own rows standing in for the two models' runs."""
+    rules = afterwards.rules_rows()
+    quiet = afterwards.silent(rules)
+    assert quiet and quiet < set(rules)
+    saved = [
+        {"job": f"{name}:{n:02d}:1", "calls": [{"cost_microusd": 20_000}], "answer": {"score": row}}
+        for name in ("haiku", "sonnet")
+        for n, row in rules.items()
+    ]
+    text = afterwards.write(rules, saved)
+    first = next(line for line in text.splitlines() if line.startswith("| right root cause first"))
+    cells = [c.strip() for c in first.strip("|").split("|")][1:]
+    assert len(set(cells)) == 1 and cells[0].startswith(f"{sum(r['top1'] for r in rules.values())}/{run.INCIDENTS} (")
+    assert "| Sonnet 5.6 cost per such incident, mean | $0.0200 |" in text
+
+
+def test_the_published_totals_name_no_incident() -> None:
+    for name in ("report.md", "afterwards.md", "results.json"):
+        text = (run.HERE / "results" / name).read_text(encoding="utf-8")
+        assert "GR-" not in text and "sonnet:" not in text and "haiku:" not in text
 
 
 def test_a_missing_private_set_stops_the_run(monkeypatch: pytest.MonkeyPatch, tmp_path: Any) -> None:
