@@ -1,5 +1,12 @@
 # Session handoff
 
+**Larger-model run: done (2026-12-27, $11.4594 of $18.00).** Claude Sonnet 5.6 found the right root cause first in 91/92
+runs on 46 new private incidents, Claude Haiku 5.5 in 98/138, the rules in 29/46. The results are in
+`realruns/results/`, the decision memo, ADR-0033, the README, the Explorer and the case study. This set is spent too:
+don't tune on it. The saved answers name incidents, so they stay next to the private set, uncommitted.
+**For the owner, if the recommendation is to be built:** accept a cost limit above $0.05 for the incidents that go to
+the larger model, and approve a new sealed test of the combined order. Nothing else waits.
+
 **Stage 10 is closed (2026-12-03).** Nothing is in progress and nothing waits on the owner. The branches are cleaned
 up: 45 merged remote branches and 46 local `pr/*` refs deleted, each logged first with its tip commit (verification
 log, "Branch clean-up"); kept are `main`, `m3/rules-baseline` and `m3/phase7-sanity-check-and-freeze` (their tips are

@@ -22,6 +22,8 @@ CASE_STUDY = "https://vamsialla.com/projects/points-posting-investigator.html"
 DOCS = {
     "The held-out report (generated)": f"{REPO}/blob/main/benchmarks/results/heldout/m9-heldout-report.md",
     "Read this first: the report in plain words": f"{REPO}/blob/main/benchmarks/results/heldout/READ-FIRST.md",
+    "The larger-model run (generated)": f"{REPO}/blob/main/realruns/results/report.md",
+    "The larger-model run, by the first test's definitions": f"{REPO}/blob/main/realruns/results/afterwards.md",
     "The decision memo": f"{REPO}/blob/main/docs/decision-memo.md",
     "Why H1 to H3 missed": f"{REPO}/blob/main/docs/failure-analysis.md",
     "The pre-registered hypotheses": f"{REPO}/blob/main/docs/hypotheses.md",
@@ -115,13 +117,15 @@ view = build(scenario, arm)
 
 st.subheader("The decision")
 st.success(
-    "Diagnose with the rules first. Use the model as an assistant that explains the evidence, behind a person's "
-    "approval. No automatic replay.",
+    "Diagnose with the rules first. Where the rules can't decide, ask a larger model, behind a person's approval. No "
+    "automatic replay.",
     icon="✅",
 )
 st.caption(
-    "On sealed incidents the model was not better than the rules at finding the root cause, it proposed more wrong "
-    "recoveries, and it abstained less often than it should. It was cheap and fast. The safety design held."
+    "In the first test the small model was not better than the rules at finding the root cause, it proposed more wrong "
+    "recoveries, and it abstained less often than it should. It was cheap and fast. The safety design held. A later "
+    "run on new sealed incidents showed that the model's size mattered: see the larger model below. The combined order "
+    "is a recommendation. It isn't built, and it needs its own test."
 )
 
 st.subheader("Hypothesis verdicts")
@@ -133,6 +137,14 @@ for i, line in enumerate(view.verdicts):
     (c2.success if line.text.startswith("SUPPORTED") else c2.error)(line.text)
     with c3.popover("Source", key=f"verdict-{i}"):
         st.markdown(sources(line))
+
+st.subheader("Later: a larger model on new sealed incidents")
+st.caption(
+    "Measured (real model run on synthetic data). Same prompt, tools and rules as the first test, on incidents that "
+    "nobody had scored. A run was allowed to cost more than the registered limit, so that the limit didn't decide the "
+    "result. The incidents come from the same generator and scenarios as before. The same for every choice on the left."
+)
+grid(view.larger, "larger")
 
 st.subheader(ARMS[arm])
 grid(view.arm_lines, "arm")

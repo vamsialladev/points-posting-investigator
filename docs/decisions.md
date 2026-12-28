@@ -39,6 +39,7 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
 | [ADR-0030](#adr-0030-the-live-run-a-reserve-before-every-call-a-stored-ledger-and-a-provider-outside-the-investigator-package) | The live run: a reserve before every call, a stored ledger, and a provider outside the investigator package |
 | [ADR-0031](#adr-0031-the-private-held-out-repo-is-protected-by-gitleaks-because-github-secret-scanning-isnt-available-on-it-owners-decision-2026-12-02) | The private held-out repo is protected by gitleaks, because GitHub secret scanning isn't available on it (owner's decision, 2026-12-02) |
 | [ADR-0032](#adr-0032-rules-first-the-model-explains-behind-a-persons-approval-no-automatic-replay-2026-12-03) | Rules first; the model explains behind a person's approval; no automatic replay (2026-12-03) |
+| [ADR-0033](#adr-0033-where-the-rules-cant-decide-ask-the-larger-model-the-rules-stay-first-2026-12-27) | Where the rules can't decide, ask the larger model; the rules stay first (2026-12-27) |
 
 ## ADR-0001: Claude Code builds Stage 10; the spec's Codex steps are an optional exercise
 - **Context:** `docs/MASTER-SPEC.md` names Codex as the builder: "How to use (Codex)", the Appendix A session kit and
@@ -1264,3 +1265,27 @@ this decision. Updates are added as dated bullets; nothing is rewritten.
   Explorer (`explorer/`) publish it. Tuning stopped: the held-out split is spent.
 - **What would change this decision:** a pre-registered change measured on a new sealed split that meets H1, H2 and
   H3 by the same rules. Even then the model gets no write access; the approval rule does not depend on the model.
+- **Update 2026-12-27:** ADR-0033 changes which model is asked, and when. The rest stands.
+
+## ADR-0033: Where the rules can't decide, ask the larger model; the rules stay first (2026-12-27)
+- **Context:** one run on 46 new sealed incidents, measured (real model run on synthetic data;
+  `realruns/results/report.md`, `realruns/results/afterwards.md`). Claude Sonnet 5.6 ranked the right cause first in
+  91/92 runs, Claude Haiku 5.5 in 98/138, the rules in 29/46. Sonnet's gain over the rules is +36 points (95% interval
+  +22 to +50; 10 needed). By the first test's definitions Sonnet meets H1 and H3, misses H2 by one run with no valid
+  answer (1/92 against 0/46), and misses H4: every run cost more than $0.05 (mean $0.1157).
+- **Options considered:**
+  1. Keep Haiku as the second opinion on every incident.
+  2. Sonnet as the first diagnosis on every incident.
+  3. The rules first; Sonnet only where they say "insufficient evidence"; approval as before.
+- **Decision:** option 3, as a recommendation. The rules were right in 25 of the 25 incidents where they named a cause,
+  and Sonnet in all 42 runs on the other 21.
+- **Tradeoff:**
+  - $0.1346 for each incident sent to the model ($0.0614 over all incidents), against $0.0059 for Haiku. The registered
+    limit is $0.05, so the owner has to accept a new one first.
+  - One more path to keep: the rules' "insufficient evidence" decides who is asked.
+  - Member lists stay with deterministic code. Sonnet had them exactly right in 50 of 52 runs, but it also listed
+    members where none were affected: 283 of the 625 it named are right.
+- **Result:** no code change. The split between the two was read from the results after the run, so it is a hypothesis
+  that a new test has to confirm.
+- **What would change this decision:** a new sealed set where the rules are wrong when they name a cause, or where the
+  larger model misses on a kind of failure outside today's 18 scenarios.

@@ -6,6 +6,33 @@
 - **Evidence:** `benchmarks/results/heldout/m9-heldout-report.md` (generated) and `READ-FIRST.md` (plain words).
   Every number below comes from those two files.
 
+## Update, 2026-12-27: a larger model changes one part
+
+Measured (real model run on synthetic data), on 46 new sealed incidents nobody had scored. Same prompt, tools, rules
+and definitions as before. Numbers: `realruns/results/report.md` and `realruns/results/afterwards.md`.
+
+| Check (the mark from the first test) | The rules | Claude Haiku 5.5 | Claude Sonnet 5.6 | Sonnet meets it |
+|---|---|---|---|---|
+| Right root cause first (10 points over the rules) | 29/46 (63%) | 98/138 (71%) | **91/92 (99%)**, +36 points (95% interval +22 to +50) | **yes** |
+| Wrong recovery proposals (no more than the rules) | 0/46 | 17/138 | 1/92, a run with no valid answer | **no, by one run** |
+| Correct abstention (at least 90%) | 4/9 | 16/27 (59%) | 18/18 | yes |
+| Cost per investigation (at most $0.05) | no model call | mean $0.0059 | mean $0.1157, every run over the limit | **no** |
+
+Only the first mark was fixed again before this run. The other three are the first test's marks, applied afterwards.
+
+**What stays.** The rules go first. When they name a cause, they were right 25 of 25 times, and they cost nothing. Every
+recovery still needs a second person, and nothing replays by itself. Haiku still doesn't beat the rules.
+
+**What changes.** Where the rules say "insufficient evidence" (21 of 46 incidents), ask the larger model instead of
+Haiku. It was right in all 42 runs on those incidents. That costs $0.1346 per question, or $0.0614 spread over every
+incident.
+
+**What this isn't.** The combined order was seen in the results after the run. It isn't built, and no test was made for
+it. It also needs the owner's OK to raise the $0.05 limit. And the incidents come from the same generator and the same
+18 scenarios as before, so it says nothing about a kind of failure that isn't in the catalog. ADR-0033.
+
+The rest of this memo is the decision of 2026-12-03, unchanged.
+
 ## The decision
 
 1. **Diagnose with the rules first.** When a points-posting alert fires, the deterministic rules baseline gives the
