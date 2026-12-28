@@ -12,6 +12,10 @@ All notable changes to this project are documented here. The format follows
   has no fixed version. Streamlit installs Pillow for the Explorer, and nothing here uses the affected ImageMath
   division. From 2027-02-01 the audit fails on it again.
 
+### Fixed
+- The live Explorer stopped with an error right after the update that added the larger model: Streamlit Cloud ran the
+  new page with the old modules still in memory. `explorer/codeguard.py` drops them when the files change.
+
 ### Added
 - `realruns/`: a run of Claude Sonnet 5.6 and Claude Haiku 5.5 against the rules on 46 new private incidents. Sealed,
   with an $18.00 cap held below the SDK and a dry run that sends nothing. The frozen files are unchanged. **Run on

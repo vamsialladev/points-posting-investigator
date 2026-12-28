@@ -15,7 +15,11 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from explorer.model import ARMS, Line, build, scenarios
+from explorer.codeguard import refresh
+
+refresh(Path(__file__).resolve().parent)  # before the import below: an updated app can still hold the old modules
+
+from explorer.model import ARMS, Line, build, scenarios  # noqa: E402
 
 REPO = "https://github.com/vamsialladev/points-posting-investigator"
 CASE_STUDY = "https://vamsialla.com/projects/points-posting-investigator.html"
