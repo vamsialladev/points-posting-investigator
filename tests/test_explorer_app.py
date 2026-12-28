@@ -5,12 +5,14 @@ from __future__ import annotations
 import ast
 import re
 import sys
+import types
 from pathlib import Path
 
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from explorer.model import ARMS, build, scenarios
+from explorer.codeguard import STAMP_KEY, refresh
+from explorer.model import ARMS, Line, build, scenarios
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = str(ROOT / "explorer" / "streamlit_app.py")
@@ -72,6 +74,31 @@ def test_the_page_says_simulated_and_synthetic() -> None:
     at = run()
     text = " ".join(x.value for x in at.info)
     assert "simulated client engagement" in text and "synthetic" in text and "No model is called" in text
+
+
+def test_an_updated_app_does_not_keep_the_old_modules(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The live app stopped with an AttributeError on 2026-12-27: a new page, with the old module still in memory."""
+    old = types.ModuleType("explorer.model")
+    old.ARMS, old.Line, old.scenarios = ARMS, Line, scenarios  # type: ignore[attr-defined]
+    old.build = lambda scenario, arm: types.SimpleNamespace(verdicts=[])  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "explorer.model", old)
+    monkeypatch.delenv(STAMP_KEY, raising=False)
+    at = AppTest.from_file(APP, default_timeout=30)
+    at.run()
+    assert not at.exception, at.exception
+    assert sys.modules["explorer.model"] is not old
+
+
+def test_the_modules_are_dropped_only_when_a_file_changes(tmp_path: Path) -> None:
+    (tmp_path / "model.py").write_text("A = 1\n", encoding="utf-8")
+    loaded: dict[str, object] = {"explorer": 1, "explorer.model": 1, "explorers": 1, "json": 1}
+    environ: dict[str, str] = {}
+    assert refresh(tmp_path, environ, loaded) == ["explorer", "explorer.model"]
+    assert set(loaded) == {"explorers", "json"}
+    loaded["explorer.model"] = 2
+    assert refresh(tmp_path, environ, loaded) == []
+    (tmp_path / "model.py").write_text("A = 1\nB = 2\n", encoding="utf-8")
+    assert refresh(tmp_path, environ, loaded) == ["explorer.model"]
 
 
 def test_the_page_has_no_number_of_its_own() -> None:

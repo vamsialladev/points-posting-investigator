@@ -14,6 +14,7 @@ Started by the owner. Measured (real model run on synthetic data). Tool: Claude 
 | 4 | Did anything sent to Sonnet give the answer away? | a search of all 92 conversations for the true cause's code, a scenario number and the words manifest, ground truth and scenario | 0 hits |
 | 5 | Sonnet's one miss | read by hand | a run with no valid answer; its other pass on the same incident was right |
 | 6 | The whole offline suite, after the results went in | `pytest` over every file, in two parts at once | 1,568 passed, 220 skipped (they need the real database or Kafka and run in CI), 0 failed |
+| 7 | The live Explorer after the merge, signed out | the built-in browser | **It stopped with an AttributeError** at the new section: the new page ran with the old `explorer.model` in memory. Fixed with `explorer/codeguard.py`; `tests/test_explorer_app.py::test_an_updated_app_does_not_keep_the_old_modules` replays it |
 
 ## Larger-model run: built, not run (2026-12-27)
 Owner, 2026-12-26: approved Stage 10 with a larger model, $18.00 cap, started by the owner. Tool: Claude Code
